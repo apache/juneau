@@ -72,7 +72,8 @@ import org.apache.juneau.rest.server.*;
  * </ul>
  */
 @SuppressWarnings({
-	"java:S1192" // Repeated literals are wire-format keys; constants would obscure the response shapes.
+	"java:S1192", // Repeated literals are wire-format keys; constants would obscure the response shapes.
+	"java:S2093" // The session is closed only when this helper owns it, which a try-with-resources cannot express.
 })
 public final class CachedRows {
 

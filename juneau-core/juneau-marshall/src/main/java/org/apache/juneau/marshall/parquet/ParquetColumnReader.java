@@ -53,7 +53,7 @@ final class ParquetColumnReader {
 	 * @param numValues Number of level/value entries in the page.
 	 * @param maxDefLevel Maximum definition level; the leaf is present iff its def level equals this.
 	 * @param defBitWidth Bit width of the RLE-encoded definition levels.  For multi-level OPTIONAL nesting
-	 * 	(GAP-14) this is wider than 1 so intermediate-null vs leaf-null can be distinguished.
+	 * 	this is wider than 1 so intermediate-null vs leaf-null can be distinguished.
 	 */
 	ParquetColumnReader(byte[] pageData, int numValues, int maxDefLevel, int defBitWidth) {
 		this.numValues = numValues;
@@ -86,7 +86,7 @@ final class ParquetColumnReader {
 	 * Returns the definition level read by the most recent {@link #advance()} call.
 	 *
 	 * <p>
-	 * Used by multi-level OPTIONAL reconstruction (GAP-14) to tell a null intermediate group
+	 * Used by multi-level OPTIONAL reconstruction to tell a null intermediate group
 	 * (def &lt; maxDefLevel-1) apart from a present group with a null leaf (def == maxDefLevel-1).
 	 *
 	 * @return The last definition level (0 when the column carries no definition levels).
@@ -110,7 +110,7 @@ final class ParquetColumnReader {
 	boolean readBoolean() throws IOException {
 		if (nextNull)
 			return false;
-		// PLAIN BOOLEAN is bit-packed 1 bit/value, LSB-first (GAP-4).  Pull a fresh byte every 8 present
+		// PLAIN BOOLEAN is bit-packed 1 bit/value, LSB-first.  Pull a fresh byte every 8 present
 		// booleans; null slots consume no bit (matches the writer, which only packs present values).
 		if (boolBitPos == 8) {
 			boolByte = valueStream.read();
@@ -146,7 +146,7 @@ final class ParquetColumnReader {
 	}
 
 	/**
-	 * Reads a legacy INT96 value (GAP-8) — 12 bytes: an 8-byte little-endian nanoseconds-of-day followed
+	 * Reads a legacy INT96 value — 12 bytes: an 8-byte little-endian nanoseconds-of-day followed
 	 * by a 4-byte little-endian Julian day number — and converts it to an {@link Instant}.  Used by
 	 * Impala/Hive/older-Spark timestamp columns.  Returns <jk>null</jk> for a null slot.
 	 */

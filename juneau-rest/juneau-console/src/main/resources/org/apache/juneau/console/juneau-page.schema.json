@@ -194,7 +194,18 @@
           "allOf": [ { "$ref": "#/$defs/slots" } ],
           "propertyNames": { "enum": ["brand", "actions", "replace", "banner"] }
         },
-        "badges":   { "type": "array", "items": { "$ref": "#/$defs/badge" } }
+        "badges":   { "type": "array", "items": { "$ref": "#/$defs/badge" } },
+        "search": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["endpoint"],
+          "description": "Global search the command palette queries (a SearchMixin mount). The header draws a search trigger only when this member is present.",
+          "properties": {
+            "endpoint": { "type": "string", "pattern": "^/([^/\\\\\\s]|$)", "description": "Same-origin path of the search endpoint (starts with a single slash)." },
+            "minChars": { "type": "integer", "minimum": 1, "maximum": 10, "description": "Characters needed before a query is sent (client default 2)." },
+            "limit":    { "type": "integer", "minimum": 1, "maximum": 10, "description": "Hits asked for per group (client default 5)." }
+          }
+        }
       }
     },
     "footer": {
@@ -613,7 +624,7 @@
       "countsEndpoint": { "type": "string" },
       "labels": { "type": "object" },
       "actions": { "type": "array", "items": { "$ref": "#/$defs/detailAction" } },
-      "tabs": { "type": "array", "items": { "type": "object", "required": ["id", "title"], "properties": { "id": { "type": "string" }, "kind": { "enum": ["fields", "table", "chart", "client", "calendar"], "description": "When omitted, the tab is a client-side handle declaration (id, title, model) with no content kind; Java-built tabs always set it." }, "title": { "type": "string" } } } },
+      "tabs": { "type": "array", "items": { "type": "object", "required": ["id", "title"], "properties": { "id": { "type": "string" }, "kind": { "enum": ["fields", "table", "chart", "client", "calendar", "timeline"], "description": "When omitted, the tab is a client-side handle declaration (id, title, model) with no content kind; Java-built tabs always set it." }, "title": { "type": "string" } } } },
       "model": { "$ref": "#/$defs/model" },
       "region": {
         "type": "object",

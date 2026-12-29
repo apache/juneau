@@ -66,7 +66,7 @@ class PetstoreBundleParity_Test extends TestBase {
 		return sb.toString();
 	}
 
-	private static final Pattern CONVENTION_KEY = Pattern.compile("^(.+)\\.(col|preset|action)\\.(.+)$");
+	private static final Pattern CONVENTION_KEY = Pattern.compile("^(.+)\\.(col|preset|action)\\.(.++)$");
 
 	/**
 	 * Whether the page sources look a bundle key up.

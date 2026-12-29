@@ -133,7 +133,7 @@ class DealsViewer_Test extends TestBase {
 	//------------------------------------------------------------------------------------------------------------------
 
 	@Test void c01_theViewerFactCarriesTheIdAndName() throws Exception {
-		var t = page(as(REP), "/console/deals").toString();
+		var t = page(as(REP), "/console/deals");
 		assertTrue(t.contains("\"viewer\""), "the facts carry a viewer");
 		assertTrue(t.contains("rep01"), t);
 	}

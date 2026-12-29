@@ -18,6 +18,7 @@ package org.apache.juneau.console.bus;
 
 import static org.apache.juneau.commons.utils.Shorts.*;
 
+import java.security.*;
 import java.time.*;
 import java.util.*;
 import java.util.function.*;
@@ -79,6 +80,7 @@ public final class BusPolicy {
 	private final int maxFrameBytes;
 	private final int maxUpstreamPerSecond;
 	private final Function<HttpServletRequest,Map<String,Object>> sessionAttributes;
+	private final Function<HttpServletRequest,Principal> principal;
 
 	private BusPolicy(Builder b) {
 		downstream = Collections.unmodifiableMap(new LinkedHashMap<>(b.downstream));
@@ -95,6 +97,7 @@ public final class BusPolicy {
 		maxFrameBytes = b.maxFrameBytes;
 		maxUpstreamPerSecond = b.maxUpstreamPerSecond;
 		sessionAttributes = b.sessionAttributes;
+		principal = b.principal;
 	}
 
 	/**
@@ -227,6 +230,12 @@ public final class BusPolicy {
 	public Function<HttpServletRequest,Map<String,Object>> sessionAttributes() { return sessionAttributes; }
 
 	/**
+	 * @return The function that resolves the caller of a session request.  Defaults to the container principal
+	 * 	({@code getUserPrincipal()}).
+	 */
+	public Function<HttpServletRequest,Principal> principal() { return principal; }
+
+	/**
 	 * Builder for {@link BusPolicy}.
 	 *
 	 * <h2 class='section'>Example:</h2>
@@ -254,6 +263,7 @@ public final class BusPolicy {
 		int maxFrameBytes = 65536;
 		int maxUpstreamPerSecond = 20;
 		Function<HttpServletRequest,Map<String,Object>> sessionAttributes = req -> Map.of();
+		Function<HttpServletRequest,Principal> principal = HttpServletRequest::getUserPrincipal;
 
 		Builder() {}
 
@@ -392,6 +402,23 @@ public final class BusPolicy {
 		 */
 		public Builder sessionAttributes(Function<HttpServletRequest,Map<String,Object>> value) {
 			sessionAttributes = Objects.requireNonNull(value, "sessionAttributes");
+			return this;
+		}
+
+		/**
+		 * Sets the function that resolves the caller of a session request, for deployments whose callers are identified
+		 * by something other than the container principal (for example a bearer token).
+		 *
+		 * <p>
+		 * The result is recorded as the session's principal when it opens, and is compared with the result for the
+		 * request that later reads the event stream, so a client must present the same credentials on both.  Session
+		 * lookups over a WebSocket handshake still use the container principal.
+		 *
+		 * @param value The function.  Must not be <jk>null</jk>; it may return <jk>null</jk> for an anonymous caller.
+		 * @return This object.
+		 */
+		public Builder principal(Function<HttpServletRequest,Principal> value) {
+			principal = Objects.requireNonNull(value, "principal");
 			return this;
 		}
 

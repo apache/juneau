@@ -652,11 +652,11 @@ out.map_noHeader = !Object.hasOwn(fixMap, 'hdr');
 		categories: [{ id: 'checkup', label: 'Check-up', color: 'blue', description: 'Routine' }],
 		events: [{ id: 'v1', title: 'Vaccine', start: '2026-08-04', allDay: true, categoryId: 'checkup' }] };
 	const root = NS.build(spec, 'a/b 1');
-	out.build_marker = root.getAttribute('data-juneau-calendar');
-	out.build_contract = root.getAttribute('data-juneau-calendar-contract');
-	out.build_endpoint = root.getAttribute('data-juneau-calendar-endpoint');
-	out.build_weekstart = root.getAttribute('data-juneau-calendar-weekstart');
-	out.build_todayShape = /^\d{4}-\d{2}-\d{2}$/.test(root.getAttribute('data-juneau-calendar-today') || '');
+	out.build_marker = root.dataset.juneauCalendar ?? null;
+	out.build_contract = root.dataset.juneauCalendarContract ?? null;
+	out.build_endpoint = root.dataset.juneauCalendarEndpoint ?? null;
+	out.build_weekstart = root.dataset.juneauCalendarWeekstart ?? null;
+	out.build_todayShape = /^\d{4}-\d{2}-\d{2}$/.test(root.dataset.juneauCalendarToday || '');
 	out.build_firstWeekday = root.querySelectorAll('.jc-cal-weekday')[0].textContent;
 	out.build_navEnabled = root.querySelector('[data-juneau-calendar-prev]').disabled !== true;
 	out.build_legendClass = root.querySelector('.jc-cal-legend-item').getAttribute('class');
@@ -667,7 +667,7 @@ out.map_noHeader = !Object.hasOwn(fixMap, 'hdr');
 	out.build_noFetch = pendingFetches.length === 0;
 	const bare = NS.build({ id: 'bare', events: [] }, null);
 	out.build_bareNavDisabled = bare.querySelector('[data-juneau-calendar-prev]').disabled === true;
-	out.build_bareNoEndpoint = bare.getAttribute('data-juneau-calendar-endpoint') == null;
+	out.build_bareNoEndpoint = bare.dataset.juneauCalendarEndpoint == null;
 }
 
 // Timed chips carry a leading HH:mm label; spanning seed events paint as bars, not chips.

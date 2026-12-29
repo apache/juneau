@@ -302,6 +302,8 @@ public class ConsoleFreemarkerMixin extends FreemarkerMixin {
 			cfg.setSharedVariable(BridgeDirectiveModel.NAME, new BridgeDirectiveModel());
 		if (n(cfg.getSharedVariable(BadgeDirectiveModel.NAME)))
 			cfg.setSharedVariable(BadgeDirectiveModel.NAME, new BadgeDirectiveModel());
+		if (n(cfg.getSharedVariable(SearchDirectiveModel.NAME)))
+			cfg.setSharedVariable(SearchDirectiveModel.NAME, new SearchDirectiveModel());
 		if (n(cfg.getSharedVariable(FactsDirectiveModel.NAME)))
 			cfg.setSharedVariable(FactsDirectiveModel.NAME, new FactsDirectiveModel());
 	}

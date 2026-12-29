@@ -187,7 +187,7 @@ public interface BusEventsMixin {
 			res.setStatus(403);
 			return;
 		}
-		var session = bus.session(id, hreq.getUserPrincipal()).orElse(null);
+		var session = bus.sessionFor(id, hreq).orElse(null);
 		if (session == null) {
 			res.setStatus(404);
 			return;

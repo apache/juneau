@@ -160,7 +160,9 @@ public class HoconSerializerSession extends WriterSerializerSession implements R
 					out.append(" ");
 					if (value instanceof BeanMap value2)
 						writeBeanMap(out, value2, getBeanTypeName(this, cMeta, cMeta, pMeta), false);
-					else if (cMeta.isBean() && !(value instanceof Map))
+					else if (value instanceof Map value3)
+						writeMap(out, value3, cMeta.isMap() ? cMeta : object(), false);
+					else if (cMeta.isBean())
 						writeBeanMap(out, toBeanMap(value), getBeanTypeName(this, cMeta, cMeta, pMeta), false);
 					else
 						writeMap(out, (Map) value, cMeta.isMap() ? cMeta : object(), false);
@@ -222,8 +224,8 @@ public class HoconSerializerSession extends WriterSerializerSession implements R
 					out.append(" ");
 					if (value instanceof BeanMap value2)
 						writeBeanMap(out, value2, getBeanTypeName(this, valueType, getClassMetaForObject(value), null), false);
-					else
-						writeMap(out, (Map) value, object(), false);
+					else if (value instanceof Map value3)
+						writeMap(out, value3, object(), false);
 				} else {
 					out.equalsSign();
 					out.w("null");

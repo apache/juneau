@@ -56,7 +56,8 @@ class ConsoleTemplateValidator_SelfLint_Test extends TestBase {
 		"c1/jl-card-template.ftlh",       // CardDirective_JobLog_Test expects the template= rejection; dangling-template also flags it
 		"c1/cv-pinned-stale.ftlh",        // ViewContractVersion_Test.b03_render_prebuiltSlotMeta_failsWithE28 expects E-28
 		"c1/rv-card-both.ftlh",           // CardDirective_TerminalView_Test expects the src= and template= rejection; card-src-and-body also flags it
-		"c1/rv-card-template.ftlh"        // CardDirective_TerminalView_Test rejects template= on a terminal-view card
+		"c1/rv-card-template.ftlh",       // CardDirective_TerminalView_Test rejects template= on a terminal-view card
+		"admin/search-unknown.ftlh"        // SearchDirective_Test expects the unknown-attribute rejection
 	);
 
 	private static Path basedir() {

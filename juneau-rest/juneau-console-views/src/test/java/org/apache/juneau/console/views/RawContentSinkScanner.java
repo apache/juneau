@@ -115,8 +115,10 @@ final class RawContentSinkScanner {
 		new AllowedJsSink(VIEWS_JS_DIR + "/juneau-views.js", "slot.innerHTML = markup;"),
 		new AllowedJsSink(VIEWS_JS_DIR + "/juneau-ribbon.js", "b.innerHTML = markup;"),
 		new AllowedJsSink(VIEWS_JS_DIR + "/juneau-helpers.js", "span.innerHTML = markup;"),
-		// First-party icon-registry SVG (resolveIcon), never request/row text: column search and sort glyphs, detail header actions.
-		new AllowedJsSink(VIEWS_JS_DIR + "/juneau-views.js", "icon.innerHTML = markup;", 2),
+		// First-party icon-registry SVG (resolveIcon), never request/row text: column search and sort glyphs, detail header actions, timeline kind icons.
+		new AllowedJsSink(VIEWS_JS_DIR + "/juneau-views.js", "icon.innerHTML = markup;", 3),
+		// The command palette's search glyph: the same first-party icon-registry SVG.
+		new AllowedJsSink(VIEWS_JS_DIR + "/juneau-views.js", "glyph.innerHTML = markup;"),
 		new AllowedJsSink(VIEWS_JS_DIR + "/juneau-views.js", "orderSpan.insertAdjacentHTML(\"afterbegin\", markup);"),
 		new AllowedJsSink(CONSOLE_JS_DIR + "/juneau-console.js", "iconSpan.innerHTML = glyph;"),
 		// Author-trusted markup, NOT inert: a template element keeps scripts from running, but on* handlers fire

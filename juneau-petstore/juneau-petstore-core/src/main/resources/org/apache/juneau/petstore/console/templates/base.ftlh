@@ -14,6 +14,7 @@
   See the License for the specific language governing permissions and
   limitations under the License.
 --><@console brand="Juneau Petstore" icon="symbol:paw_print" title=(pageTitle!"") theme=(petstoreTheme!"open") schemeToggle=true themeSelector=true favicon="symbol:paw_print">
+<@search endpoint="/console/search"/>
 <#-- P4 pages pass the viewer's roles for the row-action visibleWhen rules; other pages have no roles. -->
 <#if roles??><@facts>{ viewer: { roles: [ <#list roles as r>'${r}'<#sep>, </#list> ] } }</@facts></#if>
 <@scripts phase="after-toolkit"><script src="${assetUrl('/console/petstore.js')}"></script></@scripts>

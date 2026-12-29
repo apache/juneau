@@ -47,7 +47,11 @@ class RowDetailTabs_Parity_Test extends TestBase {
 			.tab(DetailTab.calendar("Visits", CalendarDef.create().id("visits").endpoint("/rest/pets/{id}/visits/{year}/{month}")
 				.categories(EventCategory.create().id("checkup").label("Check-up").color(CategoryColor.BLUE))
 				.events(CalendarEvent.create().id("v1").title("Vaccine").start("2026-08-04").categoryId("checkup"))
-				.initial(2026, 8)).id("visits"));
+				.initial(2026, 8)).id("visits"))
+			.tab(DetailTab.timeline("Activity", TimelineDef.of("/rest/pets/{id}/activity")
+				.kind("NOTE", "note").kind("TASK", "check-square", StatusTone.WARNING).kindLabel("NOTE", "Note")
+				.compactKinds("TASK").filterChips(true).pageSize(10)
+				.compose(RowAction.create("note").label("Add note").endpoint("/rest/pets/{id}/notes").form("/rest/pets/{id}/notes/form"))).id("activity"));
 		return d.toMap("pets", List.of(Column.create("id"), Column.create("name")), "id");
 	}
 
@@ -69,8 +73,8 @@ class RowDetailTabs_Parity_Test extends TestBase {
 		var r = RegionsHarness.reportWith("row-detail-parity.cjs", ViewsMixin.HELPERS_JS_RESOURCE,
 			"/org/apache/juneau/console/views/" + GOLDEN);
 		assumeTrue(r != null, "node not available or row-detail-parity.cjs not found - behavioral layer skipped");
-		assertEquals("summary|orders|trend|custom|visits", r.get("tabIds"));
-		assertEquals("Summary|Orders|Trend|Custom|Visits", r.get("tabLabels"));
+		assertEquals("summary|orders|trend|custom|visits|activity", r.get("tabIds"));
+		assertEquals("Summary|Orders|Trend|Custom|Visits|Activity", r.get("tabLabels"));
 		assertEquals("open", r.get("headerLinkId"));
 		assertEquals("/pets/s-7", r.get("headerLinkHref"));
 		assertEquals(true, r.get("noFetch"));

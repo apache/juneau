@@ -20,6 +20,7 @@ import static java.nio.charset.StandardCharsets.*;
 
 import java.io.*;
 
+import org.apache.juneau.console.views.*;
 import org.apache.juneau.http.*;
 import org.apache.juneau.http.response.*;
 import org.apache.juneau.petstore.console.accounts.*;
@@ -29,11 +30,15 @@ import org.apache.juneau.petstore.console.deals.*;
 import org.apache.juneau.petstore.console.dev.*;
 import org.apache.juneau.petstore.console.ops.*;
 import org.apache.juneau.petstore.console.pets.*;
+import org.apache.juneau.petstore.console.search.*;
 import org.apache.juneau.rest.server.*;
 
 /**
  * Root of the petstore admin console, mounted at {@code /console} beside the {@code /petstore} API and sharing its
  * {@link org.apache.juneau.petstore.service.PetStore}.
+ *
+ * <p>
+ * It also serves the header search, {@code GET /console/search}, through {@link SearchMixin}; see {@link PetstoreSearch}.
  *
  * <p>
  * Every page renders through {@code base.ftlh} (the {@code <@console>} chrome and nav tree).
@@ -73,9 +78,16 @@ import org.apache.juneau.rest.server.*;
 	"java:S110", // Inheritance depth comes from the BasicRestServlet hierarchy, not this page.
 	"resource" // The response writer is owned by the servlet container; Eclipse JDT @Owning warning is by design.
 })
-public class PetstoreConsoleResource extends PetstoreConsolePage {
+public class PetstoreConsoleResource extends PetstoreConsolePage implements SearchMixin {
 
 	private static final long serialVersionUID = 1L;
+
+	private final transient SearchDef searchDef = PetstoreSearch.def(this::store);
+
+	@Override /* Overridden from SearchMixin */
+	public SearchDef searchDef() {
+		return searchDef;
+	}
 
 	/**
 	 * {@code GET /console} redirects to the store dashboard.

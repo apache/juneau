@@ -264,6 +264,7 @@ public class MsgPackBase64 extends MsgPack {
 	 *
 	 * @return A new builder.
 	 */
+	@Override /* MsgPack */
 	public Builder copy() {
 		return new Builder(((MsgPackSerializer)getSerializer()).copy(), ((MsgPackParser)getParser()).copy());
 	}

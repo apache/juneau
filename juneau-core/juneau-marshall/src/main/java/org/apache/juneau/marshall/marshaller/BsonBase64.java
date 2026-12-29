@@ -263,6 +263,7 @@ public class BsonBase64 extends Bson {
 	 *
 	 * @return A new builder.
 	 */
+	@Override /* Bson */
 	public Builder copy() {
 		return new Builder(((BsonSerializer)getSerializer()).copy(), ((BsonParser)getParser()).copy());
 	}

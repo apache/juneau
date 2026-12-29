@@ -38,10 +38,6 @@ class JavaPropsCollapse_Behavior_Test extends TestBase {
 		return JavaPropsSerializer.create().collapseValues();
 	}
 
-	private static String j5(Object o) throws Exception {
-		return Json5Serializer.DEFAULT.write(o);
-	}
-
 	public static class Addr {
 		public String city = "Albany";
 		public String note = null;

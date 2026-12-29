@@ -16,6 +16,7 @@
  */
 package org.apache.juneau.marshall.marshaller;
 
+import static org.apache.juneau.commons.utils.Shorts.*;
 import static org.junit.jupiter.api.Assertions.*;
 
 import java.lang.reflect.*;
@@ -192,7 +193,7 @@ class MarshallerBuilderSurface_Test extends TestBase {
 	}
 
 	private static Class<?> builderOf(Class<?> facade) {
-		return Arrays.stream(facade.getDeclaredClasses()).filter(c -> c.getSimpleName().equals("Builder")).findFirst().orElse(null);
+		return Arrays.stream(facade.getDeclaredClasses()).filter(c -> eq(c.getSimpleName(), "Builder")).findFirst().orElse(null);
 	}
 
 	private static List<String> all() {

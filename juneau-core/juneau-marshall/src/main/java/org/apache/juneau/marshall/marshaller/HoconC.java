@@ -220,6 +220,7 @@ public class HoconC extends Hocon {
 	 *
 	 * @return A new builder.
 	 */
+	@Override /* Hocon */
 	public Builder copy() {
 		return new Builder(((HoconSerializer)getSerializer()).copy(), ((HoconParser)getParser()).copy());
 	}

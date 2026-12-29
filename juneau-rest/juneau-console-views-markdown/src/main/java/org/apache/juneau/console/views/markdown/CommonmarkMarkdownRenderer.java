@@ -22,7 +22,12 @@ import java.util.*;
 
 import org.commonmark.Extension;
 import org.commonmark.ext.gfm.tables.TablesExtension;
+import org.commonmark.node.AbstractVisitor;
+import org.commonmark.node.Code;
+import org.commonmark.node.Image;
+import org.commonmark.node.ListBlock;
 import org.commonmark.node.Node;
+import org.commonmark.node.Text;
 import org.commonmark.parser.Parser;
 import org.commonmark.renderer.html.AttributeProvider;
 import org.commonmark.renderer.html.HtmlRenderer;
@@ -46,14 +51,23 @@ import org.commonmark.renderer.html.HtmlRenderer;
  * commonmark-java's {@link Parser} and {@link HtmlRenderer} are immutable and thread-safe once built, so a single
  * instance of this class is safe to share across threads and reuse for every render.
  *
+ * <p>
+ * A renderer built with {@link MarkdownProfile#NOTES} accepts only a small subset (see {@link MarkdownProfile}), for
+ * short user-typed text.
+ *
  * <h2 class='section'>See Also:</h2>
  * <ul>
  * 	<li class='jc'>{@link MarkdownRenderer}
+ * 	<li class='jc'>{@link MarkdownProfile}
  * 	<li class='link'><a class="doclink" href="https://github.github.com/gfm/#tables-extension-">GFM tables extension</a>
  * </ul>
  */
 public class CommonmarkMarkdownRenderer implements MarkdownRenderer {
 
+	/** The longest source, in characters, that a {@link MarkdownProfile#NOTES} renderer accepts. */
+	public static final int NOTES_MAX_LENGTH = 8000;
+
+	private final MarkdownProfile profile;
 	private final Parser parser;
 	private final HtmlRenderer renderer;
 
@@ -62,22 +76,55 @@ public class CommonmarkMarkdownRenderer implements MarkdownRenderer {
 	 *
 	 * <p>
 	 * Builds a parser/renderer pair with the GFM tables extension enabled, raw HTML escaped, and unsafe URLs
-	 * stripped.
+	 * stripped.  Same as {@link #CommonmarkMarkdownRenderer(MarkdownProfile) new CommonmarkMarkdownRenderer(MarkdownProfile.DOCUMENT)}.
 	 */
 	public CommonmarkMarkdownRenderer() {
-		List<Extension> extensions = List.of(TablesExtension.create());
-		parser = Parser.builder().extensions(extensions).build();
-		renderer = HtmlRenderer.builder()
-			.extensions(extensions)
-			.escapeHtml(true)
-			.attributeProviderFactory(ctx -> new SafeUrlAttributeProvider())
-			.build();
+		this(MarkdownProfile.DOCUMENT);
+	}
+
+	/**
+	 * Constructor.
+	 *
+	 * <p>
+	 * {@link MarkdownProfile#DOCUMENT} builds the full renderer.  {@link MarkdownProfile#NOTES} builds the short-text
+	 * subset: only paragraphs and lists are block-level, there is no tables extension, images become their alt text,
+	 * every link opens in a new tab, and the source may not be longer than {@link #NOTES_MAX_LENGTH} characters.
+	 *
+	 * @param profile The profile.  Must not be <jk>null</jk>.
+	 * @throws IllegalArgumentException If <jv>profile</jv> is <jk>null</jk>.
+	 */
+	public CommonmarkMarkdownRenderer(MarkdownProfile profile) {
+		if (profile == null)
+			throw iaex("Markdown profile must not be null.");
+		this.profile = profile;
+		if (profile == MarkdownProfile.NOTES) {
+			parser = Parser.builder().enabledBlockTypes(Set.of(ListBlock.class)).build();
+			renderer = HtmlRenderer.builder()
+				.escapeHtml(true)
+				.attributeProviderFactory(ctx -> new NotesAttributeProvider())
+				.build();
+		} else {
+			List<Extension> extensions = List.of(TablesExtension.create());
+			parser = Parser.builder().extensions(extensions).build();
+			renderer = HtmlRenderer.builder()
+				.extensions(extensions)
+				.escapeHtml(true)
+				.attributeProviderFactory(ctx -> new SafeUrlAttributeProvider())
+				.build();
+		}
 	}
 
 	@Override /* MarkdownRenderer */
 	public String toHtml(String markdown) {
 		if (markdown == null)
 			throw iaex("Markdown source must not be null.");
+		if (profile == MarkdownProfile.NOTES) {
+			if (markdown.length() > NOTES_MAX_LENGTH)
+				throw iaex("Markdown source is %s characters; the notes profile accepts at most %s.", markdown.length(), NOTES_MAX_LENGTH);
+			var doc = parser.parse(markdown);
+			doc.accept(new ImageToAltText());
+			return renderer.render(doc);
+		}
 		return renderer.render(parser.parse(markdown));
 	}
 
@@ -111,6 +158,51 @@ public class CommonmarkMarkdownRenderer implements MarkdownRenderer {
 				attributes.remove("href");
 			if (eq(tagName, "img") && attributes.containsKey("src") && ! isSafeUrl(attributes.get("src")))
 				attributes.remove("src");
+		}
+	}
+
+	/** The {@link MarkdownProfile#NOTES} attribute provider: the URL checks of {@link SafeUrlAttributeProvider}, plus new-tab links. */
+	private static final class NotesAttributeProvider implements AttributeProvider {
+		private final SafeUrlAttributeProvider urls = new SafeUrlAttributeProvider();
+
+		@Override
+		public void setAttributes(Node node, String tagName, Map<String,String> attributes) {
+			urls.setAttributes(node, tagName, attributes);
+			if (eq(tagName, "a")) {
+				attributes.put("rel", "noopener noreferrer");
+				attributes.put("target", "_blank");
+			}
+		}
+	}
+
+	/** Replaces each image with the plain text of its alt text, so a note never loads a picture. */
+	private static final class ImageToAltText extends AbstractVisitor {
+		@Override
+		public void visit(Image image) {
+			var alt = new StringBuilder();
+			image.accept(new AltCollector(alt));
+			var text = new Text(alt.toString());
+			image.insertBefore(text);
+			image.unlink();
+		}
+	}
+
+	/** Gathers the literal text under an image. */
+	private static final class AltCollector extends AbstractVisitor {
+		private final StringBuilder out;
+
+		AltCollector(StringBuilder out) {
+			this.out = out;
+		}
+
+		@Override
+		public void visit(Text text) {
+			out.append(text.getLiteral());
+		}
+
+		@Override
+		public void visit(Code code) {
+			out.append(code.getLiteral());
 		}
 	}
 }

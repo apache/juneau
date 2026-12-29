@@ -238,7 +238,7 @@ public class ParquetSerializer extends OutputStreamSerializer implements Parquet
 		 * <p>
 		 * A self-referential type (e.g. <c>class Node { String val; Node next; }</c>) is expanded into this
 		 * many nested column levels so acyclic data (trees, linked lists) up to this depth round-trips
-		 * losslessly instead of degrading to a {@code toString} representation (GAP-13).  Structure deeper
+		 * losslessly instead of degrading to a {@code toString} representation.  Structure deeper
 		 * than this is truncated to <jk>null</jk> (documented-lossy).  Larger values support deeper structures
 		 * at the cost of a wider schema; the schema is expanded structurally regardless of the actual data
 		 * depth, so keep this modest for recursive types with high fan-out.

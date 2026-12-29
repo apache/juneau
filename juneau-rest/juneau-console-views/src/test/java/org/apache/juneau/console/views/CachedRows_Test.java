@@ -114,7 +114,9 @@ class CachedRows_Test extends TestBase {
 		var other = Json.to(get(cr(3, "a05b").secret(secret), "/head", "alice").body(), Map.class).get("scope");
 		assertEquals(a, a2);
 		assertEquals(5, new HashSet<>(List.of(a, b, t, g, other)).size());
-		assertThrows(IllegalArgumentException.class, () -> cr(3, "a05").secret(new byte[4]));
+		var helper = cr(3, "a05");
+		var shortSecret = new byte[4];
+		assertThrows(IllegalArgumentException.class, () -> helper.secret(shortSecret));
 	}
 
 	@Test void a06_invalidateBumpsEpoch() throws Exception {

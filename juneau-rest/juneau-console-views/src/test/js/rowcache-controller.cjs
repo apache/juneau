@@ -243,6 +243,15 @@ async function scenario(id, fn) {
 		return r.data.length === 1 && r.data[0].id === 'e' && JSON.stringify(all.data.map(x => x.id)) === '["b","c","e"]';
 	});
 
+	await scenario('t20_liveUpsertKeepsOmittedFields', async () => {
+		const s = fakeServer(); const { c } = make(s);
+		s.rows = [{ id: 'a', name: 'alpha', qty: 1, canEdit: true }];
+		await ask(c, req());
+		c.applyOps([{ remove: false, key: 'a', row: { id: 'a', name: 'alpha2', qty: 5 } }]);
+		const all = await ask(c, req());
+		return all.data.length === 1 && all.data[0].name === 'alpha2' && all.data[0].qty === 5 && all.data[0].canEdit === true;
+	});
+
 	await scenario('t13_refreshDropsCopyAndReloads', async () => {
 		const s = fakeServer(); const { c, backend } = make(s);
 		await ask(c, req());
@@ -298,7 +307,10 @@ async function scenario(id, fn) {
 		const s = fakeServer();
 		let release; const gate = new Promise(r => { release = r; });
 		const inner = s.fetch;
-		const fetch = async (url, opts) => { if (url.includes('/snapshot')) await gate; return inner(url, opts); };
+		const fetch = async (url, opts) => {
+			if (url.includes('/snapshot')) await gate;
+			return inner(url, opts);
+		};
 		const { c, log } = make(s, null, { fetch });
 		await c.start();
 		const during = await new Promise(resolve => c.ajax(req(), resolve, {}));

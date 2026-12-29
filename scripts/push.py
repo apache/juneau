@@ -839,6 +839,228 @@ def push_to_upstream(git, repo_dir, step_num, label, step_prefix, row_labels):
     return True
 
 
+#: The branch names PR mode numbers itself: exactly `jb` and digits (jb12-foo is somebody else's branch).
+JB_BRANCH = re.compile(r"^jb(\d+)$")
+
+#: The branch PR mode starts from and opens its pull request against.
+BASE_BRANCH = "master"
+
+
+class PrModeError(Exception):
+    """PR mode cannot start (or finish picking a branch); the message says why and what to do."""
+
+
+def _git_lines(repo_dir, *argv):
+    """The output lines of `git <argv>`; PrModeError when git fails (fails closed, as the prechecks do)."""
+    result = subprocess.run(["git", *argv], cwd=repo_dir, capture_output=True, text=True, check=False)
+    if result.returncode != 0:
+        detail = (result.stderr or result.stdout or "").strip() or f"exit {result.returncode}"
+        raise PrModeError(f"`git {' '.join(argv)}` failed: {detail}")
+    return result.stdout.splitlines()
+
+
+def _heads(repo_dir, pattern):
+    """(local branch names, origin branch names) matching the glob pattern."""
+    local = [line.strip() for line in _git_lines(repo_dir, "branch", "--list", pattern, "--format=%(refname:short)")]
+    remote = []
+    for line in _git_lines(repo_dir, "ls-remote", "--heads", "origin", pattern):
+        ref = line.split("\t")[-1].strip()
+        remote.append(ref[len("refs/heads/"):] if ref.startswith("refs/heads/") else ref)
+    return [name for name in local if name], remote
+
+
+def next_branch_name(repo_dir):
+    """`jb<N>` with N one past the highest `jb<digits>` branch, locally or on origin (1 when there is none)."""
+    local, remote = _heads(repo_dir, "jb*")
+    numbers = [int(m.group(1)) for m in (JB_BRANCH.match(name) for name in local + remote) if m]
+    return f"jb{max(numbers, default=0) + 1}"
+
+
+def branch_exists(repo_dir, name):
+    """True when a branch of that name exists locally or on origin."""
+    local, remote = _heads(repo_dir, name)
+    return name in local or name in remote
+
+
+def check_branch_name(repo_dir, name):
+    """PrModeError unless `name` is a valid branch name."""
+    result = subprocess.run(["git", "check-ref-format", "--branch", name], cwd=repo_dir,
+                            capture_output=True, text=True, check=False)
+    if result.returncode != 0:
+        raise PrModeError(f"--branch {name!r} is not a valid branch name.")
+
+
+def gh_problem():
+    """Why `gh pr create` cannot run (not installed, or not logged in), or None when it can."""
+    if shutil.which("gh") is None:
+        return "the GitHub CLI (`gh`) is not on PATH. Install it (https://cli.github.com), or use --no-pr or --direct."
+    result = subprocess.run(["gh", "auth", "status"], capture_output=True, text=True, check=False)
+    if result.returncode != 0:
+        return "the GitHub CLI is not logged in (`gh auth status` failed). Run `gh auth login`, or use --no-pr or --direct."
+    return None
+
+
+def split_message(message):
+    """(PR title, PR body): the first line of the commit message, and the rest -- or the title again when no rest."""
+    lines = message.strip().splitlines()
+    title = lines[0].strip() if lines else ""
+    body = "\n".join(lines[1:]).strip()
+    return title, body or title
+
+
+def push_branch_command(branch):
+    """The explicit-refspec push of the PR branch (never a bare push, never master)."""
+    return ["git", "push", "origin", f"{branch}:{branch}"]
+
+
+def pr_create_command(branch, title, body):
+    """`gh pr create` argv; title and body are separate items (no shell involved)."""
+    return ["gh", "pr", "create", "--base", BASE_BRANCH, "--head", branch, "--title", title, "--body", body]
+
+
+def compare_url(remote_url, branch):
+    """The GitHub compare URL for the branch, from origin's URL; "" when it is not a GitHub URL."""
+    m = re.match(r"^(?:git@github\.com:|https://github\.com/|ssh://git@github\.com/)(.+?)(?:\.git)?/?$", remote_url.strip())
+    return f"https://github.com/{m.group(1)}/compare/{BASE_BRANCH}...{branch}?expand=1" if m else ""
+
+
+def pr_mode_problem(repo_dir, args, current):
+    """Why PR mode must refuse before changing anything (a message), or None.  Sets args.pr_branch when it is fine.
+    Called only for runs that commit and push without --direct."""
+    if current != BASE_BRANCH:
+        return (f"PR mode starts from {BASE_BRANCH} but this is {current}. Switch to {BASE_BRANCH}, "
+                "or use --direct to commit and push this branch to its upstream.")
+    if not args.no_pr:
+        problem = gh_problem()
+        if problem:
+            return f"cannot open a pull request: {problem}"
+    try:
+        if args.branch:
+            check_branch_name(repo_dir, args.branch)
+            if branch_exists(repo_dir, args.branch):
+                return f"branch {args.branch} already exists locally or on origin. Pick another --branch name."
+            args.pr_branch = args.branch
+        else:
+            args.pr_branch = next_branch_name(repo_dir)
+    except PrModeError as e:
+        return str(e)
+    return None
+
+
+def ensure_free_branch(repo_dir, args):
+    """Just before the branch is created (the gates take a long time): an automatically numbered name that was taken
+    meanwhile is renumbered; a --branch name that was taken is a refusal.  PrModeError when it cannot be settled."""
+    if not branch_exists(repo_dir, args.pr_branch):
+        return
+    if args.branch:
+        raise PrModeError(f"branch {args.pr_branch} now exists locally or on origin. Nothing was changed.")
+    args.pr_branch = next_branch_name(repo_dir)
+
+
+def recovery_lines(branch, title, body, progress, no_pr):
+    """The by-hand finish after a failure: which branch holds the work and the exact commands that remain."""
+    push = shlex.join(push_branch_command(branch))
+    pr = shlex.join(pr_create_command(branch, title, body))
+    if "branch" not in progress:
+        return ["No branch was created and nothing was committed; the staged work is untouched."]
+    lines = []
+    if "commit" not in progress:
+        lines += [f"Branch {branch} exists and holds your staged (uncommitted) work.",
+                  f"  git commit -m {shlex.quote(title)}"]
+    else:
+        lines.append(f"Branch {branch} holds the work (committed).")
+    if "push" not in progress:
+        lines.append(f"  {push}")
+    if not no_pr:
+        lines.append(f"  {pr}")
+    lines.append(f"  git checkout {BASE_BRANCH}")
+    return lines
+
+
+def say_recovery(repo_dir, branch, title, body, progress, no_pr):
+    """Print where the work is and how to finish; back to master only when the working tree is clean (never deletes
+    or resets anything)."""
+    if "commit" in progress:
+        status = subprocess.run(["git", "status", "--porcelain"], cwd=repo_dir, capture_output=True, text=True,
+                                check=False)
+        if status.returncode == 0 and not status.stdout.strip() and current_branch(repo_dir) == branch:
+            back = subprocess.run(["git", "checkout", BASE_BRANCH], cwd=repo_dir, capture_output=True, text=True,
+                                  check=False)
+            if back.returncode == 0:
+                progress = [*progress, "back"]
+    say(f"\n⚠ The work is on branch {branch}. To finish by hand:", "warn")
+    lines = recovery_lines(branch, title, body, progress, no_pr)
+    if "back" in progress:
+        lines = [line for line in lines if line != f"  git checkout {BASE_BRANCH}"]
+        lines.append(f"(local {BASE_BRANCH} is already back at its original commit)")
+    for line in lines:
+        say(f"   {line}", "warn")
+
+
+def create_branch(repo_dir, branch, step_num):
+    """`git checkout -b <branch> --no-track` (keeps the index and working tree); --no-track because a branch that
+    tracked origin/master would push straight to master.  False when it failed."""
+    return run_command(
+        ["git", "checkout", "-b", branch, "--no-track"],
+        f"🌿 Step {step_num}: Creating branch {branch}...",
+        repo_dir, step_id="branch", title=f"Branch {branch}", label="Branch", capture=True,
+        summarize=lambda _text: branch,
+    )
+
+
+def push_branch(repo_dir, branch, step_num, label, step_prefix, row_labels):
+    """Pushes the PR branch with an explicit refspec; False when it could not be pushed."""
+    if not run_command(
+        push_branch_command(branch),
+        f"🚀 Step {step_num}: Pushing branch {branch} to origin{label}...",
+        repo_dir,
+        step_id=f"{step_prefix}push", title=f"Push{label}", label=row_labels[1],
+        tty=True, summarize=lambda _text: f"origin/{branch} ✓", watchdog=WATCHDOG_SECONDS,
+    ):
+        aborted(f"\n❌ git push failed{label}.")
+        return False
+    say(f"✅ Step {step_num}: Branch pushed to origin{label}.")
+    return True
+
+
+def open_pull_request(repo_dir, branch, title, body, step_num):
+    """Opens the PR with `gh pr create`; returns its URL, or None when it failed."""
+    say(f"\n🔀 Step {step_num}: Opening pull request...")
+    command = pr_create_command(branch, title, body)
+    with marked_step("pr", "Open PR", label="Open PR") as step:  # NOSONAR python:S1192 -- the step label reads clearer inline than as a constant
+        result = subprocess.run(command, cwd=repo_dir, capture_output=True, text=True, check=False)
+        if result.returncode != 0:
+            step.fail()
+            say(f"❌ gh pr create failed: {(result.stderr or result.stdout).strip()}", "error")
+            return None
+        lines = result.stdout.strip().splitlines()
+        return lines[-1].strip() if lines else ""
+
+
+def finish_pr(repo_dir, args, step_num):
+    """After the branch is pushed: open the PR (unless --no-pr) and return to master.  Returns the exit code."""
+    branch = args.pr_branch
+    title, body = split_message(args.message)
+    progress = ["branch", "commit", "push"]
+    if args.no_pr:
+        url = compare_url(toolkit("git").remote_url(repo_dir), branch)
+        say(f"ℹ Branch {branch} pushed; no pull request opened (--no-pr)." + (f" Compare: {url}" if url else ""))
+    else:
+        url = open_pull_request(repo_dir, branch, title, body, step_num)
+        if url is None:
+            say_recovery(repo_dir, branch, title, body, progress, args.no_pr)
+            return 1
+        say(f"✅ Pull request opened: {url}")
+        step_num += 1
+    back = subprocess.run(["git", "checkout", BASE_BRANCH], cwd=repo_dir, capture_output=True, text=True, check=False)
+    if back.returncode != 0:
+        say(f"❌ Could not switch back to {BASE_BRANCH}: {(back.stderr or back.stdout).strip()}", "error")
+        say(f"   The work is on branch {branch}. Run: git checkout {BASE_BRANCH}", "error")
+        return 1
+    say(f"✅ Back on {BASE_BRANCH}.")
+    return 0
+
+
 def commit_and_push(  # NOSONAR python:S3776 -- Cognitive complexity is acceptable for this utility function
     repo_dir,
     message,
@@ -850,6 +1072,8 @@ def commit_and_push(  # NOSONAR python:S3776 -- Cognitive complexity is acceptab
     pre_commit_hook=None,
     step_prefix="",
     row_labels=("Commit", "Push"),
+    branch=None,
+    progress=None,
 ):
     """
     Commit whatever is already staged and push, treating "nothing staged" and "nothing to push"
@@ -908,6 +1132,11 @@ def commit_and_push(  # NOSONAR python:S3776 -- Cognitive complexity is acceptab
             juneau-docs Docusaurus smoke build, which only needs to run before a commit that
             actually contains new docs content. None (the default) means no such check is needed.
 
+        branch: PR mode: create this branch (`git checkout -b <branch> --no-track`, keeping the index) before the
+            commit and push it with an explicit refspec instead of pushing to the upstream.  Needs something staged.
+        progress: PR mode: a list the steps that completed ("branch", "commit", "push") are appended to, so the
+            caller can say where the work is after a failure.
+
     Returns:
         tuple: (status, step_num)
         - status: "ok" (proceed with the rest of the flow), "nothing_to_do" (nothing was
@@ -917,6 +1146,8 @@ def commit_and_push(  # NOSONAR python:S3776 -- Cognitive complexity is acceptab
           actually ran (unchanged for "nothing_to_do"/"error").
     """
     git = toolkit("git")
+    if progress is None:
+        progress = []
     say(f"\n🔍 Checking for upstream changes{label}...")
     upstream = check_upstream_state(git, repo_dir, git_cmd, label)
     if upstream is None:
@@ -930,6 +1161,11 @@ def commit_and_push(  # NOSONAR python:S3776 -- Cognitive complexity is acceptab
         return ("error", step_num)
 
     # Nothing staged skips the commit, not the push -- see docstring above.
+    if branch is not None and not has_staged and commits_ahead:
+        say(f"\n❌ ERROR: Nothing is staged, but {BASE_BRANCH} has {commits_ahead} unpushed commit(s){label}. "
+            "PR mode opens a pull request from staged work only. Nothing was committed or pushed.", "error")
+        say("   Push them with --direct, or move them to a branch by hand.", "error")
+        return ("error", step_num)
     if not has_staged and not commits_ahead:
         say(f"\nℹ Nothing staged and no unpushed commits{label}.")
         say(f"🎉 Push{label} completed successfully (nothing to commit or push)!")
@@ -964,17 +1200,28 @@ def commit_and_push(  # NOSONAR python:S3776 -- Cognitive complexity is acceptab
         if pre_commit_hook is not None and not pre_commit_hook():
             return ("error", step_num)
 
+        if branch is not None:
+            if not create_branch(repo_dir, branch, step_num):
+                return ("error", step_num)
+            progress.append("branch")
+            step_num += 1
+
         # Step N: Commit the index as-is -- see docstring above for why there is no `git add .`.
         if not commit_index(repo_dir, message, step_num, label, step_prefix, row_labels):
             return ("error", step_num)
+        progress.append("commit")
         step_num += 1
     else:
         say(f"\nℹ Nothing staged to commit{label} -- {commits_ahead} unpushed commit(s) "
             "already on this branch will be pushed now.")
 
     # Step N (or N+1): Push to remote -- to the tracked upstream (git.push_command), never a guessed remote.
-    if not push_to_upstream(git, repo_dir, step_num, label, step_prefix, row_labels):
+    if branch is not None:
+        if not push_branch(repo_dir, branch, step_num, label, step_prefix, row_labels):
+            return ("error", step_num)
+    elif not push_to_upstream(git, repo_dir, step_num, label, step_prefix, row_labels):
         return ("error", step_num)
+    progress.append("push")
     step_num += 1
 
     return ("ok", step_num)
@@ -1010,14 +1257,17 @@ PLAN_LABELS = {
     "prechecks": "Prechecks", "tracker": "Tracker", "container-tags": "Tags",
     "bom": "BOM", "javadoc-html": "Javadoc HTML", "build": "Compile", "tests": "Java Tests", "perf": "Perf", "py-tests": "Python Tests",  # NOSONAR python:S1192 -- step label literals read clearer inline than constants
     "js-tests": "Browser Tests", "traces": "Traces", "timing": "Timing", "coverage": "Coverage",
-    "install": "Install", "commit": "Commit", "push": "Push",
+    "install": "Install", "branch": "Branch", "commit": "Commit", "push": "Push", "pr": "Open PR",
 }
+
+#: The Push row's label when the push is of a PR branch.
+PUSH_BRANCH_LABEL = "Push branch"
 
 #: test.py's rows that take a step number, in order.  Perf is a row without a number, so it is not here.
 TEST_PY_NUMBERED_STEPS = ("build", "tests", "py-tests", "js-tests")
 
 
-def push_plan(args, script_dir, console):
+def push_plan(args, script_dir, console):  # NOSONAR python:S3776 -- one flat list of conditional plan steps; splitting it would only scatter the sequence
     """The top-level steps this run will take, in order, as (id, label) pairs, for the console's pending rows and
     Overall figure."""
     ids = [] if args.test_only else ["prechecks"]
@@ -1036,11 +1286,15 @@ def push_plan(args, script_dir, console):
         if console and (script_dir / PUSH_TIMINGS_SCRIPT).exists():
             ids.append("timing")
     ids.append("install")
+    pr_mode = not args.test_only and not getattr(args, "direct", False)
     if not args.test_only:
-        ids += ["commit", "push"]
+        ids += ["branch", "commit", "push"] if pr_mode else ["commit", "push"]
+        if pr_mode and not getattr(args, "no_pr", False):
+            ids.append("pr")
         if console and not args.no_coverage and not args.dry_run:
             ids.append("coverage")
-    return [(step_id, PLAN_LABELS[step_id]) for step_id in ids]
+    labels = {**PLAN_LABELS, "push": PUSH_BRANCH_LABEL} if pr_mode else PLAN_LABELS
+    return [(step_id, labels[step_id]) for step_id in ids]
 
 
 def session_header(project, branch):
@@ -1096,6 +1350,8 @@ Examples:
   python3 push.py "Tweaked console JS" --no-js-tests
   python3 push.py "Fixed bug in RestClient" --detail modules
   python3 push.py "Fixed bug in RestClient" --console board
+  python3 push.py "CI hot fix" --direct
+  python3 push.py "Fixed bug in RestClient" --no-pr --branch jb7
         """
     )
     
@@ -1126,6 +1382,26 @@ Examples:
         "--dry-run",
         action="store_true",
         help="Show what would be done without actually doing it"
+    )
+
+    parser.add_argument(
+        "--direct",
+        action="store_true",
+        help="Commit on the current branch and push it to its upstream, with no branch and no pull request "
+             "(for CI hot fixes). The default is a jb<N> branch and a pull request."
+    )
+
+    parser.add_argument(
+        "--no-pr",
+        action="store_true",
+        dest="no_pr",
+        help="Push the jb<N> branch but do not open the pull request (prints the compare URL)."
+    )
+
+    parser.add_argument(
+        "--branch",
+        metavar="NAME",
+        help="Name the PR branch instead of numbering jb<N>; it must not exist locally or on origin."
     )
 
     parser.add_argument(
@@ -1203,6 +1479,9 @@ Examples:
         parser.error("--js-tests and --no-js-tests are mutually exclusive")
     if args.test_only and (args.tracker_audit or args.skip_tests):
         parser.error("--test-only cannot be combined with --tracker-audit or --skip-tests")
+    if args.direct and (args.no_pr or args.branch):
+        parser.error("--direct cannot be combined with --no-pr or --branch")
+    args.pr_branch = None
     args.jdk_home = None
     if args.jdk:
         try:
@@ -1241,6 +1520,12 @@ def _main():  # NOSONAR python:S3776 -- Cognitive complexity is acceptable for t
     console = not run.Sinks().is_default
     jdk_line = apply_jdk(args)
 
+    if not args.test_only and not args.direct:
+        problem = pr_mode_problem(juneau_root, args, current_branch(juneau_root))
+        if problem:
+            print(f"❌ ERROR: {problem} Nothing was changed.", file=sys.stderr)
+            return 2
+
     if not console or args.dry_run:
         print("=" * 70)
         print("🚀 Juneau Build and Push Script")
@@ -1250,6 +1535,12 @@ def _main():  # NOSONAR python:S3776 -- Cognitive complexity is acceptable for t
             print("🧪 TEST-ONLY MODE (--test-only) - build and test gates only; nothing is committed or pushed")
         else:
             print(f"Commit message: '{args.message}'")
+        if args.pr_branch:
+            title, _ = split_message(args.message)
+            print(f"🔀 PR mode: branch {args.pr_branch}, push {shlex.join(push_branch_command(args.pr_branch)[2:])}, "
+                  + ("no pull request (--no-pr)" if args.no_pr else f"PR title: {title}"))
+        elif not args.test_only:
+            print("➡ DIRECT mode (--direct): commit on the current branch and push to its upstream")
         if args.skip_tests:
             print("⚠ Tests will be SKIPPED")
         if jdk_line:
@@ -1295,10 +1586,23 @@ def _main():  # NOSONAR python:S3776 -- Cognitive complexity is acceptable for t
             print(f"  {step_num}. Build and install: skipped (test.py --full has already installed)")
         step_num += 1
         if not args.test_only:
+            if args.pr_branch:
+                print(f"  {step_num}. Branch: git checkout -b {args.pr_branch} --no-track (keeps the staged index)")
+                step_num += 1
             print(f"  {step_num}. Commit whatever is already staged: git commit -m \"{args.message}\" "
                   "(refuses if anything is unstaged/untracked-and-not-gitignored -- stage or discard it first)")
             step_num += 1
-            print(f"  {step_num}. Push to the tracked upstream")
+            if args.pr_branch:
+                print(f"  {step_num}. Push branch: {shlex.join(push_branch_command(args.pr_branch))}")
+                step_num += 1
+                if args.no_pr:
+                    print(f"  {step_num}. Open PR: skipped (--no-pr); then git checkout {BASE_BRANCH}")
+                else:
+                    title, body = split_message(args.message)
+                    print(f"  {step_num}. Open PR: {shlex.join(pr_create_command(args.pr_branch, title, body))}; "
+                          f"then git checkout {BASE_BRANCH}")
+            else:
+                print(f"  {step_num}. Push to the tracked upstream")
         if not args.test_only:
             toolkit("run").checks("prechecks", "Prechecks", prechecks(juneau_root, dry_run=True, skip_tests=args.skip_tests), dry_run=True)
         print("\nDry run complete. Use without --dry-run to execute.")
@@ -1483,11 +1787,26 @@ def _push_steps_locked(s, args, run, console, script_dir, juneau_root, maven_loc
     # extracted into commit_and_push() so the "nothing staged != nothing to push" fix and the
     # unreviewed-changes guard are unit-testable against real git without invoking the mvn
     # build/test steps above.
-    push_status, step_num = commit_and_push(juneau_root, args.message, step_num)
+    progress = []
+    if args.pr_branch:
+        try:
+            ensure_free_branch(juneau_root, args)
+        except PrModeError as e:
+            return aborted(f"\n❌ ERROR: {e}")
+    push_status, step_num = commit_and_push(juneau_root, args.message, step_num, branch=args.pr_branch,
+                                            progress=progress,
+                                            row_labels=("Commit", PUSH_BRANCH_LABEL if args.pr_branch else "Push"))
     if push_status == "error":
+        if args.pr_branch and "branch" in progress:
+            title, body = split_message(args.message)
+            say_recovery(juneau_root, args.pr_branch, title, body, progress, args.no_pr)
         return 1
     if not args.skip_tests:
         jdk_passes.record_head(juneau_root, "push")  # the pushed commit passed the gate on this JDK
+    if args.pr_branch and push_status == "ok":
+        code = finish_pr(juneau_root, args, step_num)
+        if code:
+            return code
     # juneau-docs has its own push.py; point at it when it has something to push.
     say_docs_hint(juneau_root)
     if not args.no_coverage:

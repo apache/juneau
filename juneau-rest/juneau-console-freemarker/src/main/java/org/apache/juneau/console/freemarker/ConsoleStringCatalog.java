@@ -42,7 +42,7 @@ public final class ConsoleStringCatalog {
 		entry("svg", List.of("juneau.svg.")),
 		entry("views", List.of("juneau.views.", "juneau.config.", "juneau.ribbon.", "juneau.search.", "juneau.helpers.",
 			"juneau.regions.", "juneau.renders.", "juneau.bus.", "juneau.model.", "juneau.icons.", "juneau.urlstate.",
-			"juneau.pagestate.", "juneau.terminalView.")),
+			"juneau.pagestate.", "juneau.terminalView.", "juneau.palette.")),
 		entry("data", List.of("juneau.data.")),
 		entry("calendar", List.of("juneau.calendar.")),
 		entry("datatables-glue", List.of("juneau.datatables.")),

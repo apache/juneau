@@ -48,6 +48,14 @@ class PetstoreRoles_Test extends TestBase {
 		assertEquals(List.of(VIEWER), forUser("viewer", false));
 	}
 
+	@Test void a01b_roleNamesMatchExactly() {
+		assertEquals(List.of(VIEWER), forUser("mgr", true));
+		assertEquals(List.of(VIEWER), forUser("rep", true));
+		assertEquals(List.of(VIEWER), forUser("repair01", true));
+		assertEquals(List.of(VIEWER), forUser("mgr01x", true));
+		assertEquals(List.of(VIEWER), forUser("rep-04", true));
+	}
+
 	@Test void a02_noTokenSecureOffIsManager() {
 		assertEquals(List.of(MANAGER), forUser(null, false));
 	}

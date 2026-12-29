@@ -158,10 +158,10 @@ class ContactsRest_Test extends TestBase {
 		var c = client();
 		for (var id : new long[] {1L, 2L, 3L}) {
 			assertEquals(store().dealsByContact(id).size(), new JsonList(c.get("/console/contacts/deals/rows?contactId=" + id).run().assertStatus(200).getContent().asString()).size());
-			assertEquals(store().activitiesByContact(id).size(), new JsonList(c.get("/console/contacts/" + id + "/activities/rows").run().assertStatus(200).getContent().asString()).size());
+			assertEquals(store().activitiesByContact(id).size(), new JsonMap(c.get("/console/contacts/" + id + "/activities/timeline").run().assertStatus(200).getContent().asString()).getInt("total"));
 		}
 		c.get("/console/contacts/deals/rows?contactId=99999999").run().assertStatus(404);
-		c.get("/console/contacts/activities/rows").run().assertStatus(404);
+		c.get("/console/contacts/99999999/activities/timeline").run().assertStatus(404);
 	}
 
 	//-----------------------------------------------------------------------------------------------------------------
@@ -295,7 +295,7 @@ class ContactsRest_Test extends TestBase {
 		assertTrue(store().activitiesByContact(id).isEmpty());
 		var key = String.valueOf(id);
 		assertEquals(1, sink.payloads().stream().filter(p -> eq("remove", p.get("op")) && eq(key, p.get("key"))).count());
-		as("petstore-manager").get("/console/contacts/" + id + "/activities/rows").run().assertStatus(404);
+		as("petstore-manager").get("/console/contacts/" + id + "/activities/timeline").run().assertStatus(404);
 	}
 
 	//-----------------------------------------------------------------------------------------------------------------

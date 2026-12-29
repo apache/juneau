@@ -18,8 +18,6 @@ package org.apache.juneau.bean.jsonschema;
 
 import java.net.*;
 
-import org.apache.juneau.marshall.*;
-
 
 /**
  * Convenience class for representing a schema reference such as <js>"{'$ref':'/url/to/ref'}"</js>.
@@ -41,7 +39,7 @@ public class JsonSchemaRef extends JsonSchema<JsonSchemaRef> {
 	 * Strings must be valid URIs.
 	 *
 	 * <p>
-	 * URIs defined by {@link UriResolver} can be used for values.
+	 * URIs defined by {@link org.apache.juneau.marshall.UriResolver} can be used for values.
 	 *
 	 * @param uri The URI of the target reference.  Can be <jk>null</jk> to leave the property unset.
 	 */

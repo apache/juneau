@@ -187,6 +187,7 @@ public class IonBinaryBase64 extends IonBinary {
 	 *
 	 * @return A new builder.
 	 */
+	@Override /* IonBinary */
 	public Builder copy() {
 		return new Builder(((IonBinarySerializer)getSerializer()).copy(), ((IonBinaryParser)getParser()).copy());
 	}

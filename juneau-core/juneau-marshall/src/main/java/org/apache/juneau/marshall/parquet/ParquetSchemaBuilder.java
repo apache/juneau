@@ -48,7 +48,7 @@ public final class ParquetSchemaBuilder {
 	private final boolean nativeLogicalTypes;
 	private MarshallingSession session;
 
-	/** Fixed scale/precision for INT64-backed native DECIMAL emission (GAP-9). 9 fractional digits, 18 total. */
+	/** Fixed scale/precision for INT64-backed native DECIMAL emission. 9 fractional digits, 18 total. */
 	static final int DECIMAL_SCALE = 9;
 	static final int DECIMAL_PRECISION = 18;
 
@@ -69,7 +69,7 @@ public final class ParquetSchemaBuilder {
 	 * @param marshallingContext The bean context for type resolution.
 	 * @param writeDatesAsTimestamp If true, Date/Calendar/Temporal map to INT64+TIMESTAMP_MILLIS; else to BYTE_ARRAY+STRING.
 	 * @param cycleHandling How to handle structural cycles when building schema.
-	 * @param maxRecursionDepth Maximum expansion depth for self-referential bean types (GAP-13).
+	 * @param maxRecursionDepth Maximum expansion depth for self-referential bean types.
 	 */
 	public ParquetSchemaBuilder(MarshallingContext marshallingContext, boolean writeDatesAsTimestamp, ParquetCycleHandling cycleHandling, int maxRecursionDepth) {
 		this(marshallingContext, writeDatesAsTimestamp, cycleHandling, maxRecursionDepth, false);
@@ -81,9 +81,9 @@ public final class ParquetSchemaBuilder {
 	 * @param marshallingContext The bean context for type resolution.
 	 * @param writeDatesAsTimestamp If true, Date/Calendar/Temporal map to INT64+TIMESTAMP_MILLIS; else to BYTE_ARRAY+STRING.
 	 * @param cycleHandling How to handle structural cycles when building schema.
-	 * @param maxRecursionDepth Maximum expansion depth for self-referential bean types (GAP-13).
+	 * @param maxRecursionDepth Maximum expansion depth for self-referential bean types.
 	 * @param nativeLogicalTypes If true, emit binary-native DECIMAL/DATE/TIME/TIMESTAMP-micros logical types
-	 * 	instead of the default string / TIMESTAMP-millis normalization (GAP-9/10).
+	 * 	instead of the default string / TIMESTAMP-millis normalization (native logical types).
 	 */
 	public ParquetSchemaBuilder(MarshallingContext marshallingContext, boolean writeDatesAsTimestamp, ParquetCycleHandling cycleHandling, int maxRecursionDepth, boolean nativeLogicalTypes) {
 		this.marshallingContext = marshallingContext;
@@ -258,7 +258,7 @@ public final class ParquetSchemaBuilder {
 				.toList();
 			var childParentPath = parentPath != null ? parentPath + "." + name : name;
 			// Resolve each property (incl. Object->sample inference) and drop direct recursive bean properties
-			// that would exceed the depth limit (GAP-13).  Omitting them keeps the schema acyclic; on read the
+			// that would exceed the depth limit.  Omitting them keeps the schema acyclic; on read the
 			// missing column reconstructs as null (documented-lossy beyond the limit) instead of a toString.
 			var entries = new ArrayList<ResolvedProp>();
 			for (var p : props) {
@@ -266,7 +266,7 @@ public final class ParquetSchemaBuilder {
 				if (sampleBean instanceof Map<?,?> sampleBean2)
 					childSample = sampleBean2.get(p.getName());
 				ClassMeta<?> propCm = (ClassMeta<?>) p.getBeanInfo();
-				// Native logical types (GAP-9/10): a java.time temporal property carries a swap, so its
+				// Native logical types: a java.time temporal property carries a swap, so its
 				// resolved ClassMeta is an Object/String surrogate that hides the concrete type.  Recover the
 				// declared field/getter type so the DATE/TIME/TIMESTAMP-micros leaf branches can fire.  Only
 				// overrides when the declared type is one of the native logical types we emit.
@@ -280,7 +280,7 @@ public final class ParquetSchemaBuilder {
 					propCm = marshallingContext.getClassMeta(childSample.getClass());
 				// When property type is the abstract Number, re-type from a concrete numeric sample so
 				// the column uses the actual physical width (INT32/INT64/DOUBLE) and fractional values survive
-				// (GAP-12).  Only fires when the sample is itself a Number — a swapped property whose raw sample
+				// (INT64 number default).  Only fires when the sample is itself a Number — a swapped property whose raw sample
 				// is non-numeric stays on the lossless INT64 default.
 				else if (propCm != null && propCm.is(Number.class) && childSample instanceof Number) // HTT: propCm is non-null (same invariant as above)
 					propCm = marshallingContext.getClassMeta(childSample.getClass());
@@ -315,7 +315,7 @@ public final class ParquetSchemaBuilder {
 	 * Returns the property's declared field/getter class when it is a binary-native logical type
 	 * (java.time temporal, {@link java.math.BigDecimal}, or {@link java.math.BigInteger}); otherwise
 	 * <jk>null</jk>.  Used to look past a registered swap whose resolved ClassMeta hides the concrete
-	 * type, so the native logical-type leaf branches in {@link #addLeafSchema} can fire (GAP-9/10).
+	 * type, so the native logical-type leaf branches in {@link #addLeafSchema} can fire.
 	 */
 	private static Class<?> declaredNativeType(BeanPropertyMeta p) {
 		// Resolve the declared class from the field (preferred) or, for getter-only properties, the getter.
@@ -373,6 +373,10 @@ public final class ParquetSchemaBuilder {
 		if (vt == null)
 			vt = marshallingContext.getClassMeta(Object.class);
 		var mapPath = parentPath != null ? parentPath + "." + name : name;
+		// A map value that is itself a repeated column (collection or array, other than byte[]) would need two
+		// repetition levels; that layout isn't supported, so fail clearly instead of writing a file that cannot be read.
+		if (vt.isCollection() || (vt.isArray() && !vt.isByteArray()))
+			throw new SerializeException("Parquet does not support map values of collection or array type at '%s'. Wrap the values in a bean or use another format.", mapPath);
 		elements.add(new ParquetSchemaElement(name, null, null, isRoot ? null : OPTIONAL, 1, CONVERTED_MAP, null, null, null, null));
 		elements.add(new ParquetSchemaElement("key_value", null, null, REPEATED, 2, null, null, null, null, null));
 		elements.add(new ParquetSchemaElement("key", TYPE_BYTE_ARRAY, null, REQUIRED, null, CONVERTED_UTF8, LOGICAL_TYPE_STRING, null, null, mapPath + ".key_value.key"));
@@ -396,7 +400,7 @@ public final class ParquetSchemaBuilder {
 			elements.add(new ParquetSchemaElement(name, TYPE_INT32, null, repetition, null, ct, null, null, null, path));
 		} else if (cm.is(Number.class)) {
 			// A statically-typed Number leaf has no fixed physical width.  Mapping it to INT32 silently
-			// truncates values above 2^31 (e.g. 5_000_000_000L -> 705032704) — GAP-12.  Default to INT64, which
+			// truncates values above 2^31 (e.g. 5_000_000_000L -> 705032704).  Default to INT64, which
 			// is lossless for every integral Number and keeps the wire value integral.  Integral matters for
 			// round-trip correctness: an ObjectSwap whose swap type is exactly Number (e.g.
 			// enum-as-ordinal) round-trips through String.valueOf(...), and "0" parses where "0.0" would not.
@@ -417,14 +421,14 @@ public final class ParquetSchemaBuilder {
 		} else if (cm.isByteArray()) {
 			elements.add(new ParquetSchemaElement(name, TYPE_BYTE_ARRAY, null, repetition, null, null, null, null, null, path));
 		} else if (nativeLogicalTypes && cm.inner() == LocalDate.class) {
-			// DATE (GAP-10): days since epoch as INT32.  Match on inner() (the concrete class resolved from a
+			// DATE: days since epoch as INT32.  Match on inner() (the concrete class resolved from a
 			// runtime sample) since a swapped property ClassMeta reports neither is(LocalDate) nor isDateOrCalendarOrTemporal.
 			elements.add(new ParquetSchemaElement(name, TYPE_INT32, null, repetition, null, CONVERTED_DATE, LOGICAL_TYPE_DATE, null, null, path));
 		} else if (nativeLogicalTypes && (cm.inner() == LocalTime.class || cm.inner() == OffsetTime.class)) {
-			// TIME (GAP-10): micros since midnight as INT64 (TIME_MICROS).
+			// TIME: micros since midnight as INT64 (TIME_MICROS).
 			elements.add(new ParquetSchemaElement(name, TYPE_INT64, null, repetition, null, CONVERTED_TIME_MICROS, LOGICAL_TYPE_TIME, null, null, path));
 		} else if (nativeLogicalTypes && cm.isDateOrCalendarOrTemporal()) {
-			// TIMESTAMP (GAP-10): micros since epoch as INT64 (TIMESTAMP_MICROS) — sub-millisecond precise.
+			// TIMESTAMP: micros since epoch as INT64 (TIMESTAMP_MICROS) — sub-millisecond precise.
 			elements.add(new ParquetSchemaElement(name, TYPE_INT64, null, repetition, null, CONVERTED_TIMESTAMP_MICROS, LOGICAL_TYPE_TIMESTAMP, null, null, path));
 		} else if (cm.isDateOrCalendarOrTemporal() && writeDatesAsTimestamp) {
 			elements.add(new ParquetSchemaElement(name, TYPE_INT64, null, repetition, null, CONVERTED_TIMESTAMP_MILLIS, LOGICAL_TYPE_TIMESTAMP, null, null, path));
@@ -433,7 +437,7 @@ public final class ParquetSchemaBuilder {
 		} else if (cm.isDuration()) {
 			elements.add(new ParquetSchemaElement(name, TYPE_BYTE_ARRAY, null, repetition, null, CONVERTED_UTF8, LOGICAL_TYPE_STRING, null, null, path));
 		} else if (nativeLogicalTypes && (cm.is(java.math.BigDecimal.class) || cm.is(java.math.BigInteger.class))) {
-			// DECIMAL (GAP-9): unscaled value as INT64 with scale/precision in the schema.  Scale is fixed at
+			// DECIMAL: unscaled value as INT64 with scale/precision in the schema.  Scale is fixed at
 			// DECIMAL_SCALE; values requiring more fractional digits are rounded (HALF_UP) on write.
 			elements.add(new ParquetSchemaElement(name, TYPE_INT64, null, repetition, null, CONVERTED_DECIMAL, LOGICAL_TYPE_DECIMAL, DECIMAL_SCALE, DECIMAL_PRECISION, path));
 		} else if (cm.isAssignableTo(UUID.class)) {

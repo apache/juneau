@@ -4068,3 +4068,227 @@ tr.juneau-view-group--partial .juneau-view-group-aggs { font-style: italic; opac
 .juneau-view-related-limited .dt-length {
 	display: none;
 }
+
+/* ---------------------------------------------------------------------------------------------------------------
+ * Timeline: a newest-first activity feed grouped by day (detail tab or page card).
+ * ------------------------------------------------------------------------------------------------------------- */
+
+.juneau-view-timeline { display: flex; flex-direction: column; gap: var(--jc-space-3); }
+
+.juneau-view-timeline-compose,
+.juneau-view-timeline-chips { display: flex; flex-wrap: wrap; gap: var(--jc-space-2); }
+
+.juneau-view-timeline-composebtn,
+.juneau-view-timeline-chip,
+.juneau-view-timeline-older,
+.juneau-view-timeline-more,
+.juneau-view-timeline-action {
+	display: inline-flex;
+	align-items: center;
+	gap: var(--jc-space-1);
+	min-height: var(--jc-chrome-control-height-compact);
+	padding: 0 var(--jc-chrome-control-padding-x);
+	border: 1px solid var(--jc-table-rule);
+	border-radius: var(--jc-chrome-control-radius);
+	background: transparent;
+	color: inherit;
+	font: inherit;
+	font-size: var(--jc-chrome-font-size-2);
+	cursor: pointer;
+}
+
+.juneau-view-timeline-composebtn svg { width: var(--jc-chrome-glyph-size-small); height: var(--jc-chrome-glyph-size-small); fill: currentColor; }
+.juneau-view-timeline-chip[aria-pressed="true"] { border-color: currentColor; font-weight: bold; }
+.juneau-view-timeline-older { align-self: flex-start; }
+.juneau-view-timeline-more { border: 0; padding: 0; min-height: 0; text-decoration: underline; }
+.juneau-view-timeline-older:disabled,
+.juneau-view-timeline-action:disabled { opacity: 0.6; cursor: not-allowed; }
+
+.juneau-view-timeline-feed,
+.juneau-view-timeline-entries { list-style: none; margin: 0; padding: 0; }
+.juneau-view-timeline-feed { display: flex; flex-direction: column; gap: var(--jc-space-4); }
+
+.juneau-view-timeline-dayhead {
+	margin: 0 0 var(--jc-space-2);
+	font-size: var(--jc-chrome-font-size-2);
+	font-weight: bold;
+	color: var(--jc-text-muted);
+}
+
+.juneau-view-timeline-entries { display: flex; flex-direction: column; gap: var(--jc-space-3); border-left: 2px solid var(--jc-table-rule); padding-left: var(--jc-space-3); }
+
+.juneau-view-timeline-entry { display: flex; gap: var(--jc-space-2); align-items: flex-start; }
+.juneau-view-timeline-entry:focus-visible { outline: 2px solid currentColor; outline-offset: 2px; }
+.juneau-view-timeline-icon { flex: none; width: var(--jc-chrome-glyph-size); height: var(--jc-chrome-glyph-size); }
+.juneau-view-timeline-icon svg { width: 100%; height: 100%; fill: currentColor; }
+.juneau-view-timeline-entry.is-info .juneau-view-timeline-icon { color: var(--jc-tone-info); }
+.juneau-view-timeline-entry.is-success .juneau-view-timeline-icon { color: var(--jc-tone-success); }
+.juneau-view-timeline-entry.is-warning .juneau-view-timeline-icon { color: var(--jc-tone-warning); }
+.juneau-view-timeline-entry.is-error .juneau-view-timeline-icon { color: var(--jc-tone-error); }
+
+.juneau-view-timeline-main { display: flex; flex-direction: column; gap: var(--jc-space-1); min-width: 0; }
+.juneau-view-timeline-head { display: flex; flex-wrap: wrap; align-items: baseline; gap: var(--jc-space-2); }
+.juneau-view-timeline-title { font-weight: bold; overflow-wrap: anywhere; }
+.juneau-view-timeline-entry.is-done .juneau-view-timeline-title { text-decoration: line-through; }
+.juneau-view-timeline-source { font-size: var(--jc-chrome-font-size-1); color: var(--jc-text-muted); }
+.juneau-view-timeline-meta { display: flex; flex-wrap: wrap; gap: var(--jc-space-2); font-size: var(--jc-chrome-font-size-1); color: var(--jc-text-muted); }
+.juneau-view-timeline-overdue { color: var(--jc-tone-error); font-weight: bold; }
+
+.juneau-view-timeline-entry.is-compact .juneau-view-timeline-title { font-weight: normal; }
+.juneau-view-timeline-entry.is-compact .juneau-view-timeline-head,
+.juneau-view-timeline-entry.is-compact .juneau-view-timeline-meta { display: inline; }
+
+.juneau-view-timeline-body { overflow-wrap: anywhere; }
+.juneau-view-timeline-body > :first-child { margin-top: 0; }
+.juneau-view-timeline-body > :last-child { margin-bottom: 0; }
+.juneau-view-timeline-body.is-collapsed { max-height: 4.5em; overflow: hidden; }
+
+.juneau-view-timeline-empty { color: var(--jc-text-muted); }
+
+/*
+ * Command palette (juneau-views.js openPalette).  A dialog layer: the shared backdrop and dialog classes give the
+ * shape; these rules size it, place it near the top and style the combobox, groups and rows.  Tokens only.
+ */
+.juneau-palette-backdrop {
+	align-items: flex-start;
+	padding-block-start: 12vh;
+}
+
+.juneau-palette.juneau-view-dialog {
+	width: min(40em, calc(100% - 2em));
+	min-width: 0;
+	max-height: 70vh;
+	color: var(--jc-text, inherit);
+}
+
+.juneau-palette-field {
+	display: flex;
+	align-items: center;
+	gap: var(--jc-space-2);
+	padding: var(--jc-space-2) var(--jc-space-3);
+	border-block-end: 1px solid var(--jc-popover-border);
+}
+
+.juneau-palette-glyph {
+	display: inline-flex;
+	inline-size: var(--jc-chrome-glyph-size);
+	block-size: var(--jc-chrome-glyph-size);
+	color: var(--jc-text-muted);
+	flex: none;
+}
+
+.juneau-palette-glyph svg {
+	inline-size: 100%;
+	block-size: 100%;
+}
+
+.juneau-palette-input {
+	flex: 1 1 auto;
+	min-inline-size: 0;
+	border: 0;
+	background: transparent;
+	color: inherit;
+	font: inherit;
+	font-size: var(--jc-chrome-font-size-2);
+	padding: var(--jc-space-1);
+}
+
+.juneau-palette-input:focus-visible,
+.juneau-palette-clear:focus-visible {
+	outline: 2px solid var(--jc-focus);
+	outline-offset: 1px;
+}
+
+.juneau-palette-clear {
+	flex: none;
+	border: 0;
+	background: transparent;
+	color: var(--jc-text-muted);
+	font: inherit;
+	cursor: pointer;
+	padding: var(--jc-space-1) var(--jc-space-2);
+	border-radius: var(--jc-chrome-control-radius);
+}
+
+.juneau-palette-list {
+	overflow-y: auto;
+	padding: var(--jc-space-2);
+	min-block-size: 0;
+}
+
+.juneau-palette-group-label {
+	padding: var(--jc-space-1) var(--jc-space-2);
+	color: var(--jc-text-muted);
+	font-size: var(--jc-chrome-font-size-1);
+	font-weight: 600;
+}
+
+.juneau-palette-option {
+	display: flex;
+	flex-direction: column;
+	gap: 2px;
+	padding: var(--jc-space-2);
+	border-radius: var(--jc-chrome-control-radius);
+	cursor: pointer;
+}
+
+.juneau-palette-option.juneau-palette-active {
+	background: var(--jc-card-bg);
+	outline: 2px solid var(--jc-focus);
+	outline-offset: -2px;
+}
+
+.juneau-palette-title {
+	font-size: var(--jc-chrome-font-size-2);
+	overflow-wrap: anywhere;
+}
+
+.juneau-palette-sub,
+.juneau-palette-note {
+	color: var(--jc-text-muted);
+	font-size: var(--jc-chrome-font-size-1);
+	overflow-wrap: anywhere;
+}
+
+.juneau-palette-note {
+	padding: var(--jc-space-1) var(--jc-space-2);
+}
+
+.juneau-palette-footer {
+	display: flex;
+	flex-wrap: wrap;
+	gap: var(--jc-space-3);
+	padding: var(--jc-space-2) var(--jc-space-3);
+	border-block-start: 1px solid var(--jc-popover-border);
+	color: var(--jc-text-muted);
+	font-size: var(--jc-chrome-font-size-1);
+}
+
+.juneau-palette-hint kbd {
+	font: inherit;
+	padding: 0 var(--jc-space-1);
+	border: 1px solid var(--jc-popover-border);
+	border-radius: var(--jc-chrome-control-radius);
+	unicode-bidi: isolate;
+}
+
+@media (forced-colors: active) {
+	.juneau-palette-option.juneau-palette-active {
+		outline: 2px solid Highlight;
+		forced-color-adjust: none;
+		background: Canvas;
+		color: CanvasText;
+	}
+}
+
+@media (pointer: coarse) {
+	.juneau-palette-option {
+		min-block-size: 44px;
+		justify-content: center;
+	}
+
+	.juneau-palette-clear {
+		min-block-size: 44px;
+		min-inline-size: 44px;
+	}
+}

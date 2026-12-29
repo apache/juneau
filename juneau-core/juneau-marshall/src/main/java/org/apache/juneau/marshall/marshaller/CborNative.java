@@ -264,6 +264,7 @@ public class CborNative extends Cbor {
 	 *
 	 * @return A new builder.
 	 */
+	@Override /* Cbor */
 	public Builder copy() {
 		return new Builder(((CborSerializer)getSerializer()).copy(), ((CborParser)getParser()).copy());
 	}

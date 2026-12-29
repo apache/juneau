@@ -135,4 +135,21 @@
 			parts.dialog.classList.add('petstore-dialog-compact');
 		});
 	}
+
+	// Command palette: one petstore command, switching the color scheme between light and dark.  Page actions such as
+	// "Add deal" need no registration; the palette lists the page's own ribbon buttons.  The command clicks the
+	// header's scheme control, so the stored choice and the scheme-changed event follow the normal path.
+	if (views?.palette?.registerCommand) {
+		views.palette.registerCommand({
+			id: 'petstore.toggleScheme',
+			title: 'Toggle color scheme',
+			when: function() { return !!document.querySelector('.jc-scheme-toggle button[data-scheme]'); },
+			run: function() {
+				const dark = document.documentElement.dataset.jcScheme === 'dark';
+				const b = document.querySelector('.jc-scheme-toggle button[data-scheme="' + (dark ? 'light' : 'dark') + '"]');
+				if (b)
+					b.click();
+			}
+		});
+	}
 })();

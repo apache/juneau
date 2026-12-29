@@ -978,11 +978,11 @@
 	 * @param viewer The viewer's identity, or null/blank when none is known.
 	 * @return The expression with each token replaced.
 	 */
-	function resolveViewer(raw, viewer) {
+	function resolveViewer(raw, viewer) { // NOSONAR javascript:S3776 -- single-pass scanner over quotes and tokens; complexity is inherent
 		if (raw == null)
 			return raw;
 		const s = String(raw);
-		if (s.indexOf('$me') < 0)
+		if (!s.includes('$me'))
 			return s;
 		let out = '';
 		let quote = '';
@@ -1486,7 +1486,7 @@
 	 * @param term The global search term (blank returns an empty plan).
 	 * @param columns The searchable columns, `[{key, type}]`, in column order (duplicate keys are ignored).
 	 */
-	function globalSearchPlan(term, columns) {
+	function globalSearchPlan(term, columns) { // NOSONAR javascript:S3776 -- one branch per column type; complexity is inherent
 		if (term == null || String(term).trim() === "")
 			return [];
 		const stripped = javaStrip(String(term));

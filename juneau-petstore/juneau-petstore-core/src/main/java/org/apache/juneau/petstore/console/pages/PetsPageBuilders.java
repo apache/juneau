@@ -22,6 +22,7 @@ import static org.apache.juneau.console.freemarker.FreemarkerDsl.*;
 import java.util.*;
 
 import org.apache.juneau.commons.beanquery.*;
+import org.apache.juneau.petstore.console.pets.*;
 import org.apache.juneau.petstore.dto.*;
 import org.apache.juneau.console.freemarker.*;
 import org.apache.juneau.console.views.*;
@@ -218,15 +219,7 @@ public final class PetsPageBuilders {
 						"<dl class=\"jc-details\"><dt>Stage</dt><dd>%s</dd><dt>Amount (USD)</dt><dd>%s</dd><dt>Owner</dt><dd>%s</dd><dt>Pet</dt><dd>%s</dd></dl>"
 							.formatted(deal.getStage(), "%.2f".formatted(deal.getAmount()), escapeHtml(deal.getOwner() == null ? "" : deal.getOwner()), name));
 			}
-			default -> p.table(tableSpec("history").rowType("AuditEntry").dataMode(DataMode.CLIENT).dataUrl(href + "/history/rows")
-				.defaultOrder("at", Sort.DESC)
-				.detail(RowDetails.history())
-				.columns(
-					column("id").label("Id").defaultVisible(false),
-					column("at").label("When").render("timestamp"),
-					column("actor").label("Actor"),
-					column("action").label("Action").render(PillRenders.auditAction()),
-					column("detail").label("Detail")), "History");
+			default -> p.timeline("history", "History", AuditTimeline.def(Labels.root(), href + "/history/timeline"));
 		}
 		return p;
 	}

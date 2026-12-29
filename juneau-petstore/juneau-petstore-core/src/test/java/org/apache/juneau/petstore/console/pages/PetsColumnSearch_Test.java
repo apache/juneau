@@ -61,6 +61,6 @@ class PetsColumnSearch_Test extends TestBase {
 				seen++;
 			}
 		}
-		assertEquals(9, seen);
+		assertEquals(5, seen);
 	}
 }

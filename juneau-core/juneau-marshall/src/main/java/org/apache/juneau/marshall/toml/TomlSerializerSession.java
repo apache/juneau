@@ -94,8 +94,7 @@ public class TomlSerializerSession extends WriterSerializerSession implements Re
 	@Override
 	protected void doWrite(SerializerPipe out, Object o) throws IOException, SerializeException {
 		// A root Optional is unwrapped first; an empty Optional is written like a null root.
-		if (o instanceof Optional<?> opt)
-			o = opt.orElse(null);
+		o = getOptionalValue(o);
 		if (o == null)
 			return;
 		TomlWriter w = getTomlWriter(out);
@@ -150,7 +149,7 @@ public class TomlSerializerSession extends WriterSerializerSession implements Re
 		Predicate<Object> checkNull = x -> isKeepNullProperties() || nn(x);
 		forEachEntry(map, e -> {
 			String k = e.getKey() == null ? "null" : toString(e.getKey());
-			Object v = e.getValue();
+			Object v = getOptionalValue(e.getValue());
 			if (!checkNull.test(v))
 				return;
 			writeMapEntry(w, k, k, v, type);
@@ -166,8 +165,14 @@ public class TomlSerializerSession extends WriterSerializerSession implements Re
 			if (nn(thrown))
 				onBeanGetterException(pMeta, thrown);
 			ClassMeta<?> cMeta = (ClassMeta<?>) pMeta.getBeanInfo();
+			// An Optional property is written as its contained value; an empty one is treated as null.
+			var unwrapped = getOptionalValue(value);
+			if (unwrapped == null && !isKeepNullProperties())
+				return;
 			if (canIgnoreValue(pMeta, key, value))
 				return;
+			value = unwrapped;
+			cMeta = getOptionalType(cMeta);
 			ClassMeta<?> aType = value == null ? cMeta : getClassMetaForObject(value, cMeta);
 			if (isSimpleOrInlineTable(aType, value, pMeta)) {
 				simple.add(new AbstractMap.SimpleEntry<>(pMeta, value));
@@ -230,9 +235,10 @@ public class TomlSerializerSession extends WriterSerializerSession implements Re
 	}
 
 	private void writeKeyValue(TomlWriter w, String key, Object value, BeanPropertyMeta pMeta) throws SerializeException {
+		value = getOptionalValue(value);
 		ClassMeta<?> cMeta;
 		if (pMeta != null)
-			cMeta = (ClassMeta<?>) pMeta.getBeanInfo();
+			cMeta = getOptionalType((ClassMeta<?>) pMeta.getBeanInfo());
 		else if (value != null)
 			cMeta = getClassMetaForObject(value);
 		else
@@ -268,6 +274,8 @@ public class TomlSerializerSession extends WriterSerializerSession implements Re
 	}
 
 	private void writeValue(TomlWriter w, Object value, ClassMeta<?> aType, BeanPropertyMeta pMeta) throws SerializeException {
+		value = getOptionalValue(value);
+		aType = getOptionalType(aType);
 		if (value == null) {
 			w.stringValue(ctx.getNullValue());
 			return;
@@ -377,6 +385,8 @@ public class TomlSerializerSession extends WriterSerializerSession implements Re
 		boolean[] first = {true};
 		Predicate<Object> checkNull = x -> isKeepNullProperties() || nn(x);
 		bm.forEachValue(checkNull, (pm, k, v, th) -> {
+			if (getOptionalValue(v) == null && !isKeepNullProperties())
+				return;
 			if (!first[0]) w.w(", ");
 			first[0] = false;
 			writeKey(w, k);
@@ -391,7 +401,7 @@ public class TomlSerializerSession extends WriterSerializerSession implements Re
 		boolean[] first = {true};
 		Predicate<Object> checkNull = x -> isKeepNullProperties() || nn(x);
 		forEachEntry(map, e -> {
-			Object v = e.getValue();
+			Object v = getOptionalValue(e.getValue());
 			if (!checkNull.test(v))
 				return;
 			if (!first[0]) w.w(", ");
@@ -430,7 +440,7 @@ public class TomlSerializerSession extends WriterSerializerSession implements Re
 		Predicate<Object> checkNull = x -> isKeepNullProperties() || nn(x);
 		forEachEntry(map, e -> {
 			String k = e.getKey() == null ? "null" : toString(e.getKey());
-			Object v = e.getValue();
+			Object v = getOptionalValue(e.getValue());
 			if (!checkNull.test(v))
 				return;
 			writeMapEntry(w, path.isEmpty() ? w.pathSegment(k) : path + "." + w.pathSegment(k), k, v, type);

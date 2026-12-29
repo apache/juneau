@@ -306,13 +306,32 @@ public class PrototextParserSession extends ReaderParserSession implements Recor
 			}
 			// Coerce keys when the declared key type isn't String/Object.
 			var keyType = type.getKeyType();
+			var typed = convertMapValues(map, type);
 			if (keyType != null && !keyType.isObject() && !keyType.isString())
-				return convertToMemberType(null, map, type);
-			return (T) map;
+				return convertToMemberType(null, typed, type);
+			return (T) typed;
 		}
 		var bm = toBeanMap(type.newInstance(getOuter()));
 		populateBeanMap(bm, map);
 		return checkRequired(bm).getBean();
+	}
+
+	/**
+	 * Converts the values of a parsed message to the declared value type of the target map (for example the beans of a
+	 * <c>Map&lt;String,Bean&gt;</c>).
+	 *
+	 * @param map The parsed message.
+	 * @param type The target map type.
+	 * @return The same map when the value type is not declared, otherwise a new map with converted values.
+	 */
+	private Map<String,Object> convertMapValues(Map<String,Object> map, ClassMeta<?> type) throws ParseException, ExecutableException {
+		var valueType = type.getValueType();
+		if (valueType == null || valueType.isObject())
+			return map;
+		var result = new LinkedHashMap<String,Object>();
+		for (var e : map.entrySet())
+			result.put(e.getKey(), convertValue(e.getValue(), valueType));
+		return result;
 	}
 
 	private JsonMap toJsonMap(Map<?,?> map) throws ParseException, ExecutableException {
@@ -376,6 +395,13 @@ public class PrototextParserSession extends ReaderParserSession implements Recor
 				// route through the converter's Map→Map path so keys are coerced to the declared type.
 				// toJsonMap unconditionally toString-keys the entries which loses the enum/typed key.
 				var keyType = targetType.getKeyType();
+				var valueType = targetType.getValueType();
+				if (valueType != null && !valueType.isObject()) {
+					var typed = convertMapValues(val2, targetType);
+					if (keyType != null && !keyType.isObject() && !keyType.isString())
+						return convertToMemberType(null, typed, targetType);
+					return typed;
+				}
 				if (keyType != null && !keyType.isObject() && !keyType.isString())
 					return convertToMemberType(null, val2, targetType);
 				return toJsonMap(val2);

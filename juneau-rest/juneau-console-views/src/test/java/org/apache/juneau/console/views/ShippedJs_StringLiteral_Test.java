@@ -63,8 +63,8 @@ class ShippedJs_StringLiteral_Test extends TestBase {
 		allow("juneau-data.js", Group.SINK, 13, "developer diagnostics: the MSG table of data-source error messages and the internal chunk label \"all\", surfaced only through console diagnostics");
 		allow("juneau-data.js", Group.DEVELOPER, 68, DEV);
 		allow("juneau-data.js", Group.PROSE, 25, "developer diagnostics: registration and contract-violation reasons thrown to the page author, and IndexedDB failure reasons");
-		allow("juneau-views.js", Group.SINK, 73, "protocol and data tokens (typeof results, outcome and state names, sort direction, attribute and header names, CSS class and id prefixes, icon names, query-language example filters), plus the shell-contract diagnostics reported to the developer log");
-		allow("juneau-views.js", Group.DEVELOPER, 136, DEV);
+		allow("juneau-views.js", Group.SINK, 81, "protocol and data tokens (typeof results, outcome and state names, sort direction, attribute and header names, CSS class and id prefixes, icon names, query-language example filters), plus the shell-contract diagnostics reported to the developer log");
+		allow("juneau-views.js", Group.DEVELOPER, 144, DEV);
 		allow("juneau-views.js", Group.PROSE, 89, "developer diagnostics: sidecar, contract-version, set-filter, registration, url-state and navigate-refusal messages sent to the developer log, plus CSS selectors, DataTables event names and HTML attribute markup fragments");
 		allow("juneau-renders.js", Group.PROSE, 1, "HTML markup fragment around the spark last-value label, not user-facing text");
 		allow("juneau-stat.js", Group.DEVELOPER, 1, DEV);
@@ -81,8 +81,8 @@ class ShippedJs_StringLiteral_Test extends TestBase {
 		allow("juneau-calendar.js", Group.SINK, 4, "view and week-start attribute tokens (month, monday, sunday), not user-read text");
 		allow("juneau-calendar.js", Group.DEVELOPER, 9, DEV);
 		allow("juneau-calendar.js", Group.PROSE, 5, "malformed-event reasons, logged as developer diagnostics only");
-		allow("juneau-console.js", Group.SINK, 10, "element tag names, CSS class names and typeof/data-key tokens; no user-read text");
-		allow("juneau-console.js", Group.DEVELOPER, 102, DEV);
+		allow("juneau-console.js", Group.SINK, 14, "element tag names, CSS class names and typeof/data-key tokens; no user-read text");
+		allow("juneau-console.js", Group.DEVELOPER, 103, DEV);
 		allow("juneau-console.js", Group.PROSE, 9, "console.warn and thrown-error diagnostics, and the context labels passed to link() for developer error messages");
 		allow("juneau-charts.js", Group.SINK, 42, "ECharts option tokens, CSS custom-property names, data keys and typeof tags; no user-read text");
 		allow("juneau-charts.js", Group.DEVELOPER, 68, DEV);

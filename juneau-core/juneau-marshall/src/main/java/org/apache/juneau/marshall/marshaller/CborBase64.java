@@ -263,6 +263,7 @@ public class CborBase64 extends Cbor {
 	 *
 	 * @return A new builder.
 	 */
+	@Override /* Cbor */
 	public Builder copy() {
 		return new Builder(((CborSerializer)getSerializer()).copy(), ((CborParser)getParser()).copy());
 	}

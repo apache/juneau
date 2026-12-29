@@ -676,9 +676,10 @@ class DataTablesQuery_Test extends TestBase {
 		}
 
 		@Test void j02_meWithNoViewerPropagatesTheRejection() {
-			var e = assertThrows(BeanQuerySyntaxException.class, () -> runAs(nameFilter("$eq($me)"), null));
+			var meFilter = nameFilter("$eq($me)");
+			var e = assertThrows(BeanQuerySyntaxException.class, () -> runAs(meFilter, null));
 			assertEquals(BeanQuerySyntaxException.Code.UNKNOWN_VIEWER, e.code());
-			assertThrows(BeanQuerySyntaxException.class, () -> run(nameFilter("$eq($me)")), "the two-argument run has no viewer");
+			assertThrows(BeanQuerySyntaxException.class, () -> run(meFilter), "the two-argument run has no viewer");
 		}
 
 		@Test void j03_anEscapedTokenIsAnOrdinaryLiteral() {

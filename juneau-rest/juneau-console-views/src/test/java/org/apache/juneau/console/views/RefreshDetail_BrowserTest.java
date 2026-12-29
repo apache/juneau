@@ -293,43 +293,43 @@ class RefreshDetail_BrowserTest extends TestBase {
 		}
 	}
 
-	@Test void a01_topLevelRefreshDetailRedrawsOnlyThatTable() throws Exception {
+	@Test void a01_topLevelRefreshDetailRedrawsOnlyThatTable() {
 		var r = report;
 		assertEmpty(r::toString, r.get("jsFailures"));
 		assertBean(r::toString, r, "topLevel{queryDelta,detailDelta}", "{1,0}");
 	}
 
-	@Test void a02_nestedRefreshDetailFetchesParentRowsAndDetailAgain() throws Exception {
+	@Test void a02_nestedRefreshDetailFetchesParentRowsAndDetailAgain() {
 		var r = report;
 		assertBean(r::toString, r, "nested{queryDelta,detailRefetched}", "{1,true}");
 	}
 
-	@Test void a03_detailReopensOnTheSameTabWithTheNestedTableRedrawn() throws Exception {
+	@Test void a03_detailReopensOnTheSameTabWithTheNestedTableRedrawn() {
 		var r = report;
 		assertBean(r::toString, r, "nested{panelOpen,activeTab,nestedRedrawn}", "{true,lines,true}");
 	}
 
-	@Test void a04_fieldsTabShowsTheNewAmount() throws Exception {
+	@Test void a04_fieldsTabShowsTheNewAmount() {
 		var r = report;
 		assertBean(r::toString, r, "nested{summaryAmount}", "{102}");
 	}
 
-	@Test void a05_messageIsShownAfterTheDetailIsRebuilt() throws Exception {
+	@Test void a05_messageIsShownAfterTheDetailIsRebuilt() {
 		var r = report;
 		assertBean(r::toString, r, "nested{messageVisible}", "{true}");
 	}
 
-	@Test void a06_inlineEditRefreshDetailFetchesTheNestedTableOnce() throws Exception {
+	@Test void a06_inlineEditRefreshDetailFetchesTheNestedTableOnce() {
 		var r = report;
 		assertBean(r::toString, r, "inlineEdit{renames,linesDelta,queryDelta,messageVisible}", "{1,1,1,true}");
 	}
 
-	@Test void b01_navigateGoesToTheResultsTarget() throws Exception {
+	@Test void b01_navigateGoesToTheResultsTarget() {
 		var r = report;
 		assertBean(r::toString, r, "navigate{url,nextHits}", "{/fixture/next,1}");
 	}
 
-	@Test void b02_navigateToAnotherOriginRedrawsAndWarnsOnce() throws Exception {
+	@Test void b02_navigateToAnotherOriginRedrawsAndWarnsOnce() {
 		var r = report;
 		assertBean(r::toString, r, "navigateRefused{stayed,linesDelta,warnings}", "{true,1,1}");
 	}

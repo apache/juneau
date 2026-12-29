@@ -132,18 +132,6 @@ public class PetsRest extends PetstoreConsolePage implements RowDetailMixin {
 	}
 
 	/**
-	 * The History tab of the pet row detail: one pet's audit rows, oldest first.
-	 *
-	 * @param petId The pet id.
-	 * @return The audit rows.
-	 * @throws NotFound If {@code petId} is missing or names no pet.
-	 */
-	@RestGet(path="/history/rows")
-	public List<AuditEntry> scopedHistoryRows(@Query("petId") Long petId) {
-		return historyRows(requireScope(petId));
-	}
-
-	/**
 	 * The Deals tab of the pet row detail: the deals that carry a line for this pet, by id.
 	 *
 	 * @param petId The pet id.
@@ -277,11 +265,14 @@ public class PetsRest extends PetstoreConsolePage implements RowDetailMixin {
 	 * @param id The pet id.
 	 * @return The result toast.
 	 * @throws NotFound If the pet does not exist.
+	 * @throws Conflict If a deal still has a line for the pet.
 	 */
 	@RestDelete(path="/{id}")
 	public ActionResult delete(RestRequest req, @Path("id") long id) {
 		var actor = ConsoleWrites.actor(req);
 		var p = require(id);
+		if (store().isPetOnDeals(id))
+			throw new Conflict("Pet '%s' is on a deal; remove it from the deal first", p.getName());
 		store().deletePet(id, actor);
 		return ActionResult.success(null).message(f("Deleted '%s'", p.getName()));
 	}
@@ -350,15 +341,20 @@ public class PetsRest extends PetstoreConsolePage implements RowDetailMixin {
 	}
 
 	/**
+	 * One page of the pet's history timeline, newest first.
+	 *
+	 * @param req The request; the repeated {@code kind} parameter filters the actions.
 	 * @param id The pet id.
-	 * @return The audit rows for this pet, oldest first.
+	 * @param before The exclusive cursor: the {@code at} of the last entry of the previous page.
+	 * @param limit The page size.
+	 * @return The page.
 	 * @throws NotFound If the pet does not exist.
+	 * @throws BadRequest If the cursor is malformed.
 	 */
-	@RestGet(path="/{id}/history/rows")
-	public List<AuditEntry> historyRows(@Path("id") long id) {
+	@RestGet(path="/{id}/history/timeline")
+	public TimelinePage historyTimeline(RestRequest req, @Path("id") long id, @Query("before") String before, @Query("limit") Integer limit) {
 		require(id);
-		var t = String.valueOf(id);
-		return store().getAudit().stream().filter(x -> "Pet".equals(x.getEntity()) && t.equals(x.getEntityId())).toList();
+		return AuditTimeline.feed(req, store().getAudit(), id, before, limit);
 	}
 
 	/**

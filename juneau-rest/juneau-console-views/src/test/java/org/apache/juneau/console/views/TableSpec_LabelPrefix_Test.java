@@ -45,25 +45,28 @@ class TableSpec_LabelPrefix_Test extends TestBase {
 	@Test void a01_labelKey_column() {
 		var c = Column.create("x").labelKey("y");
 		assertEquals("y", c.labelKey());
-		assertThrows(IllegalArgumentException.class, () -> Column.create("x").labelKey(null));
-		assertThrows(IllegalArgumentException.class, () -> Column.create("x").labelKey(""));
-		assertThrows(IllegalArgumentException.class, () -> Column.create("x").labelKey("  "));
+		var bareColumn = Column.create("x");
+		assertThrows(IllegalArgumentException.class, () -> bareColumn.labelKey(null));
+		assertThrows(IllegalArgumentException.class, () -> bareColumn.labelKey(""));
+		assertThrows(IllegalArgumentException.class, () -> bareColumn.labelKey("  "));
 	}
 
 	@Test void a02_labelKey_preset() {
 		var p = FilterPreset.create("x").labelKey("y");
 		assertEquals("y", p.labelKey());
-		assertThrows(IllegalArgumentException.class, () -> FilterPreset.create("x").labelKey(null));
-		assertThrows(IllegalArgumentException.class, () -> FilterPreset.create("x").labelKey(""));
-		assertThrows(IllegalArgumentException.class, () -> FilterPreset.create("x").labelKey("  "));
+		var barePreset = FilterPreset.create("x");
+		assertThrows(IllegalArgumentException.class, () -> barePreset.labelKey(null));
+		assertThrows(IllegalArgumentException.class, () -> barePreset.labelKey(""));
+		assertThrows(IllegalArgumentException.class, () -> barePreset.labelKey("  "));
 	}
 
 	@Test void a03_labelKey_rowAction() {
 		var a = RowAction.create("x").labelKey("y");
 		assertEquals("y", a.labelKey());
-		assertThrows(IllegalArgumentException.class, () -> RowAction.create("x").labelKey(null));
-		assertThrows(IllegalArgumentException.class, () -> RowAction.create("x").labelKey(""));
-		assertThrows(IllegalArgumentException.class, () -> RowAction.create("x").labelKey("  "));
+		var bareAction = RowAction.create("x");
+		assertThrows(IllegalArgumentException.class, () -> bareAction.labelKey(null));
+		assertThrows(IllegalArgumentException.class, () -> bareAction.labelKey(""));
+		assertThrows(IllegalArgumentException.class, () -> bareAction.labelKey("  "));
 	}
 
 	@Test void a04_labelKey_notInCatalog() {
@@ -163,10 +166,11 @@ class TableSpec_LabelPrefix_Test extends TestBase {
 
 	@Test void b08_guards() {
 		var t = base();
+		var s = src();
 		assertThrows(IllegalArgumentException.class, () -> t.labels(null, "p"));
-		assertThrows(IllegalArgumentException.class, () -> t.labels(src(), null));
-		assertThrows(IllegalArgumentException.class, () -> t.labels(src(), ""));
-		assertThrows(IllegalArgumentException.class, () -> t.labels(src(), "  "));
+		assertThrows(IllegalArgumentException.class, () -> t.labels(s, null));
+		assertThrows(IllegalArgumentException.class, () -> t.labels(s, ""));
+		assertThrows(IllegalArgumentException.class, () -> t.labels(s, "  "));
 	}
 
 	@Test void b09_labelKeyWithoutLabels() {

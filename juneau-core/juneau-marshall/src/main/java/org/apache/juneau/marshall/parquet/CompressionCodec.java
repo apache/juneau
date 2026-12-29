@@ -141,7 +141,7 @@ public enum CompressionCodec {
 	 * {@code UNCOMPRESSED} (0) and {@code GZIP} (2) support both directions; {@code SNAPPY} (1) is
 	 * decode-only.  Any other value — a known-but-unsupported codec (LZO/BROTLI/LZ4/ZSTD/LZ4_RAW) or an
 	 * unrecognized id — is a hard error rather than a silent fallback to {@code UNCOMPRESSED}, which would
-	 * otherwise treat still-compressed bytes as raw page data and surface silent garbage (GAP-5).
+	 * otherwise treat still-compressed bytes as raw page data and surface silent garbage.
 	 *
 	 * @param value The Thrift codec enum value.
 	 * @return The matching supported codec.

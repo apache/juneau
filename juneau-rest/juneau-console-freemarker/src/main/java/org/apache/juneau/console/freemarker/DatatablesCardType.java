@@ -52,7 +52,7 @@ public final class DatatablesCardType implements CardTypeHandler {
 	private static final Logger LOG = Logger.getLogger(DatatablesCardType.class.getName());
 
 	/** A <c>{token}</c> placeholder in an endpoint template. */
-	private static final Pattern PLACEHOLDER = Pattern.compile("\\{[^}]+\\}");
+	private static final Pattern PLACEHOLDER = Pattern.compile("\\{[^{}]+\\}");
 
 	/** Inline {@code rows} count above which a {@code WARNING} steers the author to {@code dataUrl}. */
 	private static final int ROWS_WARN_THRESHOLD = 1_000;

@@ -94,7 +94,7 @@ public class PetstorePages_ContractTest extends TestBase {
 			.hasCardKey("pet", "/table/rowActions/0/endpoint", "/console/pets/{id}/stage")),
 		new Page("P4p", "/console/pets/1/photo", p -> p.hasActiveNav("pets", "p1", "photo").hasCardOrder("photo")),
 		new Page("P4o", "/console/pets/1/deals", p -> p.hasActiveNav("pets", "p1", "deals").hasCardOrder("pet-deals")),
-		new Page("P4h", "/console/pets/1/history", p -> p.hasActiveNav("pets", "p1", "history").hasCard("history", "datatables"))
+		new Page("P4h", "/console/pets/1/history", p -> p.hasActiveNav("pets", "p1", "history").hasCard("history", "html"))
 		// Later tasks append rows here.
 	);
 

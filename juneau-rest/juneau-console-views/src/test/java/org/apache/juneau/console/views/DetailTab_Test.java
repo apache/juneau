@@ -239,4 +239,38 @@ class DetailTab_Test extends TestBase {
 		assertThrows(IllegalArgumentException.class, DetailTab.related("K", child(), "parentId").filter("parentId", "1")::toMap);
 		assertThrows(IllegalArgumentException.class, DetailTab.related("K", child(), "parentId").filter(" ", "1")::toMap);
 	}
+
+	private static TimelineDef timelineDef() {
+		return TimelineDef.of("/deals/{id}/timeline").kind("NOTE", "note").kind("CALL", "phone", StatusTone.INFO).compactKinds("NOTE").filterChips(true).pageSize(10);
+	}
+
+	@Test void t01_timelineTab_serialisesDefinition() {
+		var m = DetailTab.timeline("Activity", timelineDef()).countFromRows().toMap();
+		assertEquals("timeline", m.get("kind"));
+		assertEquals("activity", m.get("id"));
+		assertEquals("rows", m.get("count"));
+		var t = (Map<String,Object>)m.get("timeline");
+		assertEquals("/deals/{id}/timeline", t.get("endpoint"));
+		assertEquals(10, t.get("pageSize"));
+		assertEquals(true, t.get("filterChips"));
+		var kinds = (List<Map<String,Object>>)t.get("kinds");
+		assertEquals("NOTE", kinds.get(0).get("id"));
+		assertEquals(true, kinds.get(0).get("compact"));
+		assertEquals("info", kinds.get(1).get("tone"));
+	}
+
+	@Test void t02_timelineTab_needsADefinition() {
+		var sut = DetailTab.timeline("Activity", null);
+		assertThrows(IllegalArgumentException.class, sut::toMap);
+	}
+
+	@Test void t03_timelineTab_rejectsTabLevelEndpoint() {
+		var sut = DetailTab.timeline("Activity", timelineDef()).endpoint("/x/{id}");
+		assertThrows(IllegalArgumentException.class, sut::toMap);
+	}
+
+	@Test void t04_timelineTab_invalidDefinitionIsRejected() {
+		var sut = DetailTab.timeline("Activity", TimelineDef.of("https://x/y"));
+		assertThrows(IllegalArgumentException.class, sut::toMap);
+	}
 }

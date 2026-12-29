@@ -248,6 +248,18 @@ class PetStore_Crm_Test extends TestBase {
 		assertEmpty(s.dealsByContact(2));
 	}
 
+	@Test void d01b_updateDealLogsAChangeActivityOnlyWhenSomethingChanged() {
+		var s = store();
+		var d = s.createDeal(new Deal().setAccountId(1).setContactId(1).setName("New"), null, "rep01", false);
+		var before = s.activitiesByDeal(d.getId()).size();
+		s.updateDeal(d.getId(), new Deal().setContactId(1).setName("New").setExpectedClose(d.getExpectedClose()).setPriority(d.isPriority()), "rep01");
+		assertEquals(before, s.activitiesByDeal(d.getId()).size());
+		s.updateDeal(d.getId(), new Deal().setContactId(1).setName("Newer").setExpectedClose(d.getExpectedClose()).setPriority(d.isPriority()), "rep01");
+		var acts = s.activitiesByDeal(d.getId());
+		assertEquals(before + 1, acts.size());
+		assertTrue(acts.stream().anyMatch(a -> a.getKind() == ActivityKind.CHANGE && a.getSubject().startsWith("Deal updated (name)")));
+	}
+
 	@Test void d02_deleteDealRemovesLinesAndActivities() {
 		var s = store();
 		var lineCount = s.getDealLines().size();

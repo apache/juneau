@@ -196,6 +196,7 @@ public class IonR extends Ion {
 	 *
 	 * @return A new builder.
 	 */
+	@Override /* Ion */
 	public Builder copy() {
 		return new Builder(((IonSerializer)getSerializer()).copy(), ((IonParser)getParser()).copy());
 	}

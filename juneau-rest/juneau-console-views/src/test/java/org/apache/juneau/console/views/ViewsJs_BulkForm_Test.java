@@ -18,11 +18,15 @@ package org.apache.juneau.console.views;
 
 import static org.junit.jupiter.api.Assertions.*;
 
+import java.util.stream.*;
+
 import org.apache.juneau.*;
 import org.apache.juneau.rest.mock.classic.*;
 import org.apache.juneau.rest.server.*;
 import org.apache.juneau.rest.server.servlet.*;
 import org.junit.jupiter.api.*;
+import org.junit.jupiter.params.*;
+import org.junit.jupiter.params.provider.*;
 
 /**
  * Always-on source-shape coverage for the bulk form of an {@code aggregate}-mode bulk action in
@@ -54,52 +58,27 @@ class ViewsJs_BulkForm_Test extends TestBase {
 		return body.substring(start, end < 0 ? body.length() : end);
 	}
 
-	@Test void a01_confirmBulkActionFetchesForm() throws Exception {
-		var confirm = fn(viewsJs(), "function confirmBulkAction(");
-		assertTrue(confirm.contains("action.form"), confirm);
+	static Stream<Arguments> a01_shippedFunctionContainsProvider() {
+		return Stream.of(
+			Arguments.of("confirmBulkAction fetches the form", "function confirmBulkAction(", "action.form"),
+			Arguments.of("aggregate body carries the fields", "function submitAggregateBulk(", "fields"),
+			Arguments.of("fallback modal renders the form", "function buildFallbackConfirmModal(", "opts.form"),
+			Arguments.of("selection is read again at submit", "function runBulkActionDeferred(", "selectionState.selected"),
+			Arguments.of("per-row action ignores the form", "function confirmBulkAction(", "action.bulkMode === \"aggregate\" && !isBlankToken(action.form)"),
+			Arguments.of("form bypasses the custom confirm renderer", "function openBulkConfirm(", "!formEl && window.JuneauViews?.dialogs?.confirm"),
+			Arguments.of("form forces the confirm dialog", "function confirmBulkAction(", "action.confirm === false && !hasForm"),
+			Arguments.of("second click while fetching is ignored", "function confirmBulkAction(", "if (bulkFormPending) return;"),
+			Arguments.of("selection is read again after the form fetch", "function confirmBulkAction(", "current.length"));
 	}
 
-	@Test void a02_aggregateBodyCarriesFields() throws Exception {
-		var submit = fn(viewsJs(), "function submitAggregateBulk(");
-		assertTrue(submit.contains("fields"), submit);
+	@ParameterizedTest(name = "{0}")
+	@MethodSource("a01_shippedFunctionContainsProvider")
+	void a01_shippedFunctionContains(String name, String signature, String expected) throws Exception {
+		var body = fn(viewsJs(), signature);
+		assertTrue(body.contains(expected), body);
 	}
 
-	@Test void a03_formFailedKeyUsed() throws Exception {
+	@Test void a02_formFailedKeyUsed() throws Exception {
 		assertTrue(viewsJs().contains("juneau.views.bulk.formFailed"));
-	}
-
-	@Test void a04_fallbackModalRendersTheForm() throws Exception {
-		var modal = fn(viewsJs(), "function buildFallbackConfirmModal(");
-		assertTrue(modal.contains("opts.form"), modal);
-	}
-
-	@Test void a05_selectionIsReadAgainAtSubmit() throws Exception {
-		var deferred = fn(viewsJs(), "function runBulkActionDeferred(");
-		assertTrue(deferred.contains("selectionState.selected"), deferred);
-	}
-
-	@Test void a06_perRowActionIgnoresForm() throws Exception {
-		var confirm = fn(viewsJs(), "function confirmBulkAction(");
-		assertTrue(confirm.contains("action.bulkMode === \"aggregate\" && !isBlankToken(action.form)"), confirm);
-	}
-
-	@Test void a07_formBypassesCustomConfirmRenderer() throws Exception {
-		var open = fn(viewsJs(), "function openBulkConfirm(");
-		assertTrue(open.contains("!formEl && window.JuneauViews?.dialogs?.confirm"), open);
-	}
-
-	@Test void a08_formForcesConfirmDialog() throws Exception {
-		var confirm = fn(viewsJs(), "function confirmBulkAction(");
-		assertTrue(confirm.contains("action.confirm === false && !hasForm"), confirm);
-	}
-
-	@Test void a09_secondClickWhileFetchingIsIgnored() throws Exception {
-		var confirm = fn(viewsJs(), "function confirmBulkAction(");
-		assertTrue(confirm.contains("if (bulkFormPending) return;"), confirm);
-	}
-
-	@Test void a10_selectionReadAgainAfterFormFetch() throws Exception {
-		var confirm = fn(viewsJs(), "function confirmBulkAction(");
-		assertTrue(confirm.contains("current.length"), confirm);
 	}
 }

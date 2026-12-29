@@ -464,7 +464,7 @@
 	}
 
 	function cartesian(type) {
-		return function (h, frame, tokens) {
+		return function (h, _frame, tokens) {
 			const x = isObj(h.x) ? h.x : { field: fieldOf(h.x) };
 			const xAxis = { type: AXIS_TYPE[x.type] || "category" };
 			if (x.label != null) xAxis.name = String(x.label);
@@ -861,7 +861,7 @@
 
 	function withTimeout(p, card, name) {
 		let timer;
-		const t = new Promise((res, rej) => {
+		const t = new Promise((_res, rej) => {
 			timer = setTimeout(() => rej(new Error("timed out after " + DECORATOR_TIMEOUT_MS + " ms")), DECORATOR_TIMEOUT_MS);
 		});
 		return Promise.race([Promise.resolve(p), t]).then(v => { clearTimeout(timer); return v; },
@@ -933,7 +933,7 @@
 	// ---- H. same-origin href (verbatim; ViewsJs_SameOriginPath_Test checks the copies) ---------------------------
 
 	function resolveHref(tpl, row) {
-		return tpl.replace(/\{([^}]+)\}/g, (m, f) => encodeURIComponent(row?.[f] != null ? String(row[f]) : "")); // NOSONAR javascript:S8786 - linear in practice on short inputs
+		return tpl.replace(/\{([^}]+)\}/g, (_m, f) => encodeURIComponent(row?.[f] != null ? String(row[f]) : "")); // NOSONAR javascript:S8786 - linear in practice on short inputs
 	}
 
 	/**
@@ -1094,7 +1094,7 @@
 			return p => {
 				const q = Array.isArray(p) ? p[0] : p;
 				const params = isObj(q) ? q : { value: q, name: q };
-				return text.replace(/\{([A-Za-z0-9_.-]+)\}/g, (m, tok) => {
+				return text.replace(/\{([A-Za-z0-9_.-]+)\}/g, (_m, tok) => {
 					let v;
 					if (tok === "value") v = plainValue(params);
 					else if (tok === "name" || tok === "seriesName") v = params[tok];
@@ -1113,7 +1113,7 @@
 			const col = numericColumn(fctx.frame, args.field);
 			let lo = Infinity, hi = -Infinity;
 			if (col) for (let i = 0; i < fctx.frame.rowCount; i++) if (!Number.isNaN(col[i])) { lo = Math.min(lo, col[i]); hi = Math.max(hi, col[i]); }
-			return (value, params) => {
+			return (_value, params) => {
 				const i = params && typeof params.dataIndex === "number" ? params.dataIndex : -1;
 				const v = col && i >= 0 ? col[i] : Number.NaN;
 				if (Number.isNaN(v) || !(hi > lo)) return (min + max) / 2; // NOSONAR javascript:S1940 - NaN-safe negation; the inverted comparison differs for NaN
@@ -1243,7 +1243,7 @@
 			: d.getFullYear() + "-" + two(d.getMonth() + 1) + "-" + two(d.getDate());
 	}
 
-	function markers(option, frame, spec, ctx) {
+	function markers(option, _frame, spec, ctx) {
 		const at = spec.at || "at", label = spec.label || "label";
 		return valuesOf(spec, ctx).then(rows => {
 			const data = rows.map(r => ({ xAxis: cellOf(r, at), name: cellOf(r, label) == null ? "" : String(cellOf(r, label)), meta: isObj(r.meta) ? r.meta : r }));
@@ -1308,7 +1308,7 @@
 		});
 	}
 
-	function thresholds(option, frame, spec, ctx) {
+	function thresholds(option, _frame, spec, ctx) {
 		const data = arr(spec.values).filter(isObj).map(v => {
 			const out = { yAxis: v.y, name: v.label == null ? "" : String(v.label) };
 			const color = toneColor(v.tone, ctx.tokens);
@@ -1320,7 +1320,7 @@
 				label: { position: "end", formatter: labelFn("{name}") }, data: data } });
 	}
 
-	function annotations(option, frame, spec, ctx) { // NOSONAR javascript:S3776 - flat chain of independent guards; splitting adds no clarity
+	function annotations(option, _frame, spec, ctx) { // NOSONAR javascript:S3776 - flat chain of independent guards; splitting adds no clarity
 		const label = typeof spec.label === "string" ? { formatter: labelFn(spec.label) } : undefined;
 		const presets = arr(spec.presets).filter(p => p === "max" || p === "min" || p === "average");
 		if (presets.length) {
@@ -1748,7 +1748,7 @@
 		// A src that never settles would stall the card's serialized refreshes: abort it after the same bound a decorator gets.
 		const fetcher = st.fetcher;
 		let timer;
-		const hung = new Promise((res, rej) => {
+		const hung = new Promise((_res, rej) => {
 			timer = setTimeout(() => {
 				fetcher.abort();
 				rej(new Error("timed out after " + DECORATOR_TIMEOUT_MS + " ms"));
@@ -1932,7 +1932,7 @@
 
 	// ---- J3. a source card: the data role ----
 
-	function onHandle(handle, meta, card, el) { // NOSONAR javascript:S3776 - flat chain of independent guards; splitting adds no clarity
+	function onHandle(handle, _meta, card, el) { // NOSONAR javascript:S3776 - flat chain of independent guards; splitting adds no clarity
 		const st = states.get(el);
 		if (!st || st.destroyed || handle == null) return undefined;
 		const data = window.JuneauViews?.data;
@@ -2574,7 +2574,7 @@
 		return cycle(st, true);
 	}
 
-	function destroy(card, el) {
+	function destroy(_card, el) {
 		teardown(el);
 	}
 

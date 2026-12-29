@@ -92,6 +92,12 @@ class PetStore_Test extends TestBase {
 		assertNull(s.getPet(1L));
 	}
 
+	@Test void b04b_isPetOnDeals() {
+		var s = new PetStore();
+		assertTrue(s.isPetOnDeals(1L));
+		assertFalse(s.isPetOnDeals(99999L));
+	}
+
 	@Test void b05_deletePet_unknownId_throws() {
 		var s = new PetStore();
 		assertThrows(PetstoreNotFoundException.class, () -> s.deletePet(99999L));
