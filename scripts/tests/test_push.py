@@ -1966,11 +1966,12 @@ class TestPrModeRefusals:
         assert flow("msg", "--branch", "bad..name") == 2
 
     def test_not_on_master_is_refused_and_mentions_pr_mode(self, flow, push_module, monkeypatch, capsys):
-        monkeypatch.setattr(push_module, "current_branch", lambda root: "jb3")
+        monkeypatch.setattr(push_module, "current_branch", lambda root: "hotfix")
         assert flow("msg") == 2
         assert flow.gates == []
         err = capsys.readouterr().err
         assert "PR mode starts from master" in err
+        assert "branch hotfix" in err
         assert "--direct" in err
 
     def test_direct_does_not_need_master(self, flow, push_module, monkeypatch):
@@ -2188,6 +2189,156 @@ class TestPrBranchFlow:
         chosen = argparse.Namespace(pr_branch="jb1", branch="jb1")
         with pytest.raises(push_module.PrModeError):
             push_module.ensure_free_branch(repo, chosen)
+
+
+class TestContinueExistingPr:
+    """On a jb<N> branch with an open pull request the run commits and pushes onto it and opens no new PR."""
+
+    PR = [{"number": 7, "url": "https://github.com/apache/juneau/pull/7"}]
+
+    def _on_branch(self, push_module, repo, monkeypatch, name="jb3"):
+        _run(repo, "git", "checkout", "-b", name, "--no-track")
+        monkeypatch.setattr(push_module, "current_branch", lambda root: name)
+
+    def _gh(self, push_module, monkeypatch, prs):
+        return _fake_gh(push_module, monkeypatch, out=json.dumps(prs))
+
+    def test_master_is_unchanged_and_never_asks_gh_about_prs(self, flow, push_module, monkeypatch, repo):
+        calls = self._gh(push_module, monkeypatch, self.PR)
+        assert flow("msg", "--dry-run") == 0
+        assert calls == []
+        assert push_module.parse_args(["msg"]).pr_continue is None
+
+    def test_a_jb_branch_with_an_open_pr_proceeds_and_records_the_url(self, flow, push_module, monkeypatch, repo, capsys):
+        self._on_branch(push_module, repo, monkeypatch)
+        calls = self._gh(push_module, monkeypatch, self.PR)
+        assert flow("msg") == 0
+        assert "gate" in flow.gates
+        assert calls == [["gh", "pr", "list", "--head", "jb3", "--state", "open", "--json", "number,url"]]
+
+    def test_the_dry_run_plans_the_existing_branch_and_pr(self, flow, push_module, monkeypatch, repo, capsys):
+        self._on_branch(push_module, repo, monkeypatch)
+        self._gh(push_module, monkeypatch, self.PR)
+        assert flow("msg", "--dry-run") == 0
+        out = capsys.readouterr().out
+        assert "Continuing pull request https://github.com/apache/juneau/pull/7" in out
+        assert "Use existing branch jb3" in out
+        assert "Push branch: git push origin jb3:jb3" in out
+        assert "gh pr create" not in out
+        assert "git checkout -b" not in out
+        assert _run(repo, "git", "branch", "--show-current") == "jb3"
+
+    def test_a_jb_branch_without_an_open_pr_is_refused(self, flow, push_module, monkeypatch, repo, capsys):
+        self._on_branch(push_module, repo, monkeypatch)
+        self._gh(push_module, monkeypatch, [])
+        assert flow("msg") == 2
+        assert flow.gates == []
+        assert "branch jb3 has no open pull request" in capsys.readouterr().err
+
+    def test_a_failing_gh_lookup_is_refused(self, flow, push_module, monkeypatch, repo, capsys):
+        self._on_branch(push_module, repo, monkeypatch)
+        _fake_gh(push_module, monkeypatch, code=1, out="", err="no network")
+        assert flow("msg") == 2
+        assert "gh pr list --head jb3` failed: no network" in capsys.readouterr().err
+
+    def test_gh_missing_is_refused_on_a_jb_branch(self, flow, push_module, monkeypatch, repo, capsys):
+        self._on_branch(push_module, repo, monkeypatch)
+        monkeypatch.setattr(push_module, "gh_problem", lambda: "the GitHub CLI (`gh`) is not on PATH.")
+        assert flow("msg") == 2
+        assert "cannot look up the pull request of jb3" in capsys.readouterr().err
+
+    def test_branch_flag_is_refused_when_continuing(self, flow, push_module, monkeypatch, repo, capsys):
+        self._on_branch(push_module, repo, monkeypatch)
+        self._gh(push_module, monkeypatch, self.PR)
+        assert flow("msg", "--branch", "other") == 2
+        assert "continues the pull request of jb3" in capsys.readouterr().err
+
+    @pytest.mark.parametrize("name", ["hotfix", "jb12-foo", "main", "HEAD"], ids=["other", "named-jb", "main", "detached"])
+    def test_any_other_branch_or_detached_head_is_refused(self, flow, push_module, monkeypatch, name, capsys):
+        calls = self._gh(push_module, monkeypatch, self.PR)
+        monkeypatch.setattr(push_module, "current_branch", lambda root: name)
+        assert flow("msg") == 2
+        assert flow.gates == []
+        assert calls == []
+        err = capsys.readouterr().err
+        assert "PR mode starts from master" in err
+        assert ("a detached HEAD" if name == "HEAD" else f"branch {name}") in err
+
+    def test_direct_on_a_jb_branch_never_looks_up_a_pr(self, flow, push_module, monkeypatch, repo):
+        self._on_branch(push_module, repo, monkeypatch)
+        calls = self._gh(push_module, monkeypatch, [])
+        assert flow("msg", "--direct") == 0
+        assert calls == []
+
+    def test_commit_and_push_commits_onto_the_branch_and_pushes_without_force(self, push_module, repo, remote_repo,
+                                                                                monkeypatch, capsys):
+        self._on_branch(push_module, repo, monkeypatch)
+        _stage_file(repo)
+        progress = []
+        pushes = []
+        real_run = push_module.run_command
+
+        def spy(cmd, *a, **k):
+            pushes.append(list(cmd))
+            return real_run(cmd, *a, **k)
+
+        monkeypatch.setattr(push_module, "run_command", spy)
+        status, _ = push_module.commit_and_push(repo, "More work", 1, branch="jb3", progress=progress,
+                                                existing_branch=True)
+        assert status == "ok"
+        assert progress == ["commit", "push"]
+        assert ["git", "push", "origin", "jb3:jb3"] in pushes
+        assert not any("--force" in c or "-f" in c or "--force-with-lease" in c for c in pushes)
+        assert not any(c[:3] == ["git", "checkout", "-b"] for c in pushes)
+        assert _run(remote_repo, "git", "rev-parse", "jb3") == _run(repo, "git", "rev-parse", "HEAD")
+        assert _run(repo, "git", "branch", "--show-current") == "jb3"
+        assert "Using existing branch jb3" in capsys.readouterr().out
+
+    def test_finish_prints_the_existing_pr_opens_none_and_stays_on_the_branch(self, push_module, repo, monkeypatch, capsys):
+        self._on_branch(push_module, repo, monkeypatch)
+        calls = self._gh(push_module, monkeypatch, self.PR)
+        args = argparse.Namespace(pr_branch="jb3", message="More work", no_pr=False,
+                                  pr_continue="https://github.com/apache/juneau/pull/7")
+        assert push_module.finish_pr(repo, args, 4) == 0
+        assert calls == []
+        assert "https://github.com/apache/juneau/pull/7" in capsys.readouterr().out
+        assert _run(repo, "git", "branch", "--show-current") == "jb3"
+
+    def test_unpushed_commits_with_nothing_staged_are_pushed_to_the_branch(self, push_module, repo, remote_repo, monkeypatch):
+        self._on_branch(push_module, repo, monkeypatch)
+        _run(repo, "git", "push", "-u", "origin", "jb3")
+        _local_only_commit(repo)
+        status, _ = push_module.commit_and_push(repo, "x", 1, branch="jb3", existing_branch=True)
+        assert status == "ok"
+        assert _run(remote_repo, "git", "rev-parse", "jb3") == _run(repo, "git", "rev-parse", "HEAD")
+
+    def test_the_plan_labels_the_existing_branch_and_pr(self, push_module, tmp_path):
+        args = argparse.Namespace(direct=False, no_pr=True, pr_continue="https://x/pull/7", test_only=False,
+                                  tracker_audit=False, skip_tests=True, no_coverage=True, dry_run=False)
+        plan = push_module.push_plan(args, tmp_path, False)
+        assert [i for i, _ in plan][-4:] == ["branch", "commit", "push", "pr"]
+        assert dict(plan)["branch"] == "Use existing branch"
+        assert dict(plan)["pr"] == "Existing PR"
+
+    def test_no_warning_when_up_to_date_with_master(self, push_module, repo):
+        assert push_module.behind_base_warning(repo) is None
+
+    def test_a_branch_behind_master_gets_a_warning(self, push_module, repo, remote_repo, tmp_path, monkeypatch):
+        self._on_branch(push_module, repo, monkeypatch)
+        _push_from_elsewhere(tmp_path, remote_repo)
+        warning = push_module.behind_base_warning(repo)
+        assert "1 commit(s) behind origin/master" in warning
+
+    def test_the_warning_does_not_stop_the_run(self, flow, push_module, monkeypatch, repo, remote_repo, tmp_path, capsys):
+        self._on_branch(push_module, repo, monkeypatch)
+        _push_from_elsewhere(tmp_path, remote_repo)
+        self._gh(push_module, monkeypatch, self.PR)
+        assert flow("msg") == 0
+        assert "gate" in flow.gates
+
+    def test_a_failed_fetch_gives_no_warning(self, push_module, repo):
+        _run(repo, "git", "remote", "set-url", "origin", "/nonexistent/remote.git")
+        assert push_module.behind_base_warning(repo) is None
 
 
 class TestDirectKeepsTheOldPath:
