@@ -19,6 +19,8 @@ package org.apache.juneau.marshall.protobuf;
 import static org.apache.juneau.commons.utils.StringUtils.*;
 import static org.junit.jupiter.api.Assertions.*;
 
+import java.util.*;
+
 import org.apache.juneau.*;
 import org.junit.jupiter.api.*;
 
@@ -107,5 +109,25 @@ class ProtobufSerializer_Test extends TestBase {
 	void a07_bigIntegerAsString() throws Exception {
 		// bi=1 LEN, "123" -> 0A 03 31 32 33
 		assertEquals("0A 03 31 32 33", ser(new WithBig(new java.math.BigInteger("123"))));
+	}
+
+	@Test
+	void b01_nonBeanRootsGiveClearError() {
+		var cases = new Object[][] {
+			{"a Collection", List.of(1, 2)},
+			{"an array", new int[]{1, 2}},
+			{"an array", new String[]{"a"}},
+			{"a raw Map", Map.of("k", "v")},
+			{"a non-bean value", "text"},
+			{"a non-bean value", 42}
+		};
+		for (var c : cases) {
+			var ex = assertThrows(Exception.class, () -> ProtobufSerializer.DEFAULT.write(c[1]));
+			var msg = ex.getMessage();
+			assertFalse(msg.contains("Known non-bean type"), msg);
+			assertFalse(msg.contains("Class is not a bean"), msg);
+			assertTrue(msg.contains("requires a bean root type"), msg);
+			assertTrue(msg.contains((String)c[0]), msg);
+		}
 	}
 }

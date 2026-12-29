@@ -125,4 +125,44 @@ public class StreamMarshaller extends Marshaller {
 	public final byte[] write(Object o) throws SerializeException {
 		return s.write(o);
 	}
+
+	/**
+	 * Builder for a stream-based marshaller facade.
+	 *
+	 * <p>
+	 * Adds {@link #binaryFormat(BinaryFormat)} to the common {@link Marshaller.Builder} surface.
+	 *
+	 * @param <SELF> The concrete builder type, returned from every chained method.
+	 * @param <M> The facade type returned from {@link #build()}.
+	 * @param <SB> The serializer builder type.
+	 * @param <PB> The parser builder type.
+	 */
+	@SuppressWarnings({
+		"java:S119" // 'SELF', 'SB' and 'PB' are intentional CRTP and builder-pairing type parameter names, clearer than single letters.
+	})
+	public abstract static class Builder<SELF extends Builder<SELF,M,SB,PB>, M extends StreamMarshaller, SB extends OutputStreamSerializer.Builder<?>, PB extends InputStreamParser.Builder<?>> extends Marshaller.Builder<SELF,M,SB,PB> {
+
+		/**
+		 * Constructor.
+		 *
+		 * @param sb The serializer builder to configure.  Must not be <jk>null</jk>.
+		 * @param pb The parser builder to configure.  Must not be <jk>null</jk>.
+		 */
+		protected Builder(SB sb, PB pb) {
+			super(sb, pb);
+		}
+
+		/**
+		 * Sets how binary output is converted to and from a string, on both the serializer and the parser.
+		 *
+		 * @param value The new value.  Must not be <jk>null</jk>.
+		 * @return This object.
+		 * @see MarshallingContextable.Builder#binaryFormat(BinaryFormat)
+		 */
+		public SELF binaryFormat(BinaryFormat value) {
+			sb.binaryFormat(value);
+			pb.binaryFormat(value);
+			return self();
+		}
+	}
 }

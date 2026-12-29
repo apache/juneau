@@ -30,7 +30,7 @@ import org.apache.juneau.marshall.*;
  *
  * <h2 class='section'>Examples:</h2>
  * <p class='bcode w800'>
- * 	<jk>import static</jk> org.apache.juneau.bean.html5.HtmlBuilder.*;
+ * 	<jk>import static</jk> org.apache.juneau.bean.html5.HtmlDsl.*;
  *
  * 	<jc>// Chemical formula</jc>
  * 	Sub <jv>chemical</jv> = <jsm>sub</jsm>(<js>"H"</js>, <jsm>sub</jsm>(<js>"2"</js>), <js>"O"</js>);

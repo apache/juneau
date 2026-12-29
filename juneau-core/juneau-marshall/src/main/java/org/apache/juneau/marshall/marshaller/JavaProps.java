@@ -202,4 +202,63 @@ public class JavaProps extends CharMarshaller {
 	public JavaProps(JavaPropsSerializer s, JavaPropsParser p) {
 		super(s, p);
 	}
+
+	// BEGIN GENERATED BUILDER
+
+	/**
+	 * Creates a new builder for this marshaller.
+	 *
+	 * <p>
+	 * The builder starts from the settings of this format's default serializer and parser, so building it unchanged
+	 * behaves like the static shortcuts.
+	 *
+	 * <h4 class='section'>Example:</h4>
+	 * <p class='bjava'>
+	 * 	JavaProps <jv>marshaller</jv> = JavaProps.<jsm>create</jsm>().build();
+	 * </p>
+	 *
+	 * @return A new builder.
+	 */
+	public static Builder create() {
+		return new Builder(JavaPropsSerializer.DEFAULT.copy(), JavaPropsParser.DEFAULT.copy());
+	}
+
+	/**
+	 * Creates a builder seeded from this marshaller's serializer and parser.
+	 *
+	 * <p>
+	 * Use it to derive a marshaller that is this one plus one or more changed settings.
+	 *
+	 * @return A new builder.
+	 */
+	public Builder copy() {
+		return new Builder(((JavaPropsSerializer)getSerializer()).copy(), ((JavaPropsParser)getParser()).copy());
+	}
+
+	/**
+	 * Builder for {@link JavaProps}.
+	 *
+	 * <p>
+	 * One builder carries both the serializer settings and the parser settings; {@link #build()} returns a reusable
+	 * {@link JavaProps}.
+	 */
+	public static class Builder extends CharMarshaller.FormattedBuilder<Builder, JavaProps, JavaPropsSerializer.Builder, JavaPropsParser.Builder> {
+
+		/**
+		 * Constructor.
+		 *
+		 * @param s The serializer builder to configure.  Must not be <jk>null</jk>.
+		 * @param p The parser builder to configure.  Must not be <jk>null</jk>.
+		 */
+		protected Builder(JavaPropsSerializer.Builder s, JavaPropsParser.Builder p) {
+			super(s, p);
+		}
+
+		@Override
+		public JavaProps build() {
+			return new JavaProps(sb.build(), pb.build());
+		}
+	}
+
+	// END GENERATED BUILDER
 }

@@ -413,7 +413,7 @@ public class MarkdownSerializerSession extends WriterSerializerSession implement
 	/**
 	 * Converts an array (including primitive arrays) to a List of boxed objects.
 	 */
-	private static List<Object> toObjectList(Object array) {
+	protected static List<Object> toObjectList(Object array) {
 		int len = Array.getLength(array);
 		var list = new ArrayList<>(len);
 		for (int i = 0; i < len; i++)

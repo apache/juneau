@@ -30,7 +30,7 @@ import org.apache.juneau.marshall.*;
  *
  * <h2 class='section'>Examples:</h2>
  * <p class='bcode w800'>
- * 	<jk>import static</jk> org.apache.juneau.bean.html5.HtmlBuilder.*;
+ * 	<jk>import static</jk> org.apache.juneau.bean.html5.HtmlDsl.*;
  *
  * 	<jc>// Simple date</jc>
  * 	Time <jv>date</jv> = <jsm>time</jsm>(<js>"January 15, 2024"</js>)
@@ -61,10 +61,10 @@ import org.apache.juneau.marshall.*;
  * <p>
  * The following convenience methods are provided for constructing instances of this bean:
  * <ul class='javatree'>
- * 	<li class='jc'>{@link HtmlBuilder}
+ * 	<li class='jc'>{@link HtmlDsl}
  * 	<ul class='javatree'>
- * 		<li class='jm'>{@link HtmlBuilder#time() time()}
- * 		<li class='jm'>{@link HtmlBuilder#time(Object...) time(Object...)}
+ * 		<li class='jm'>{@link HtmlDsl#time() time()}
+ * 		<li class='jm'>{@link HtmlDsl#time(Object...) time(Object...)}
  * 	</ul>
  * </ul>
  *

@@ -16,8 +16,8 @@
  */
 package org.apache.juneau.bean.openapi3.ui;
 
-import static org.apache.juneau.bean.html5.HtmlBuilder.*;
-import static org.apache.juneau.bean.html5.HtmlBuilder.a;
+import static org.apache.juneau.bean.html5.HtmlDsl.*;
+import static org.apache.juneau.bean.html5.HtmlDsl.a;
 import static org.apache.juneau.commons.http.MediaType.*;
 import static org.apache.juneau.commons.utils.Shorts.*;
 

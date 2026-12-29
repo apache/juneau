@@ -30,7 +30,7 @@ import org.apache.juneau.marshall.*;
  *
  * <h2 class='section'>Examples:</h2>
  * <p class='bcode w800'>
- * 	<jk>import static</jk> org.apache.juneau.bean.html5.HtmlBuilder.*;
+ * 	<jk>import static</jk> org.apache.juneau.bean.html5.HtmlDsl.*;
  *
  * 	<jc>// Important warning</jc>
  * 	Strong <jv>warning</jv> = <jsm>strong</jsm>(<js>"Warning: This action cannot be undone!"</js>);

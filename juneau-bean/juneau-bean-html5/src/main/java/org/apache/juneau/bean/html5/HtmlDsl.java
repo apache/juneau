@@ -17,15 +17,15 @@
 package org.apache.juneau.bean.html5;
 
 /**
- * Various useful static methods for creating HTML elements.
+ * The HTML DSL: static factory methods for creating HTML elements.
  *
  * <p>
- * The HtmlBuilder class contains lots of static creator methods to minimize the amount of code needed to produce HTML DOMs.
+ * The HtmlDsl class contains lots of static creator methods to minimize the amount of code needed to produce HTML DOMs.
  * Instead of using constructors directly, you can use these static methods for more concise code.
  *
  * <h2 class='section'>Examples:</h2>
  * <p class='bcode w800'>
- * 	<jk>import static</jk> org.apache.juneau.bean.html5.HtmlBuilder.*;
+ * 	<jk>import static</jk> org.apache.juneau.bean.html5.HtmlDsl.*;
  *
  * 	<jc>// Instead of this...</jc>
  * 	P <jv>address</jv> = <jk>new</jk> P()
@@ -129,9 +129,9 @@ package org.apache.juneau.bean.html5;
 @SuppressWarnings({
 	"java:S3051", // Named 'main' to match the HTML element name, not a program entry point
 	"java:S6213", // Method name 'var' intentionally shadows Java keyword for HTML element factory
-	"java:S6539" // Monster class; HtmlBuilder is intentionally a single static-factory facade, one creator method per HTML5 element
+	"java:S6539" // Monster class; HtmlDsl is intentionally a single static-factory facade, one creator method per HTML5 element
 })
-public class HtmlBuilder {
+public class HtmlDsl {
 
 	/**
 	 * Creates an empty {@link A} element.
@@ -2228,5 +2228,5 @@ public class HtmlBuilder {
 	/**
 	 * Constructor.
 	 */
-	protected HtmlBuilder() {} // HTT - utility class; protected constructor exists only to allow subclassing
+	protected HtmlDsl() {} // HTT - utility class; protected constructor exists only to allow subclassing
 }

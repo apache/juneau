@@ -58,7 +58,7 @@ class FreemarkerDsl_Test extends TestBase {
 	@Test void a03_noCollisions() {
 		var own = staticNames(FreemarkerDsl.class, true);
 		assertFalse(own.isEmpty());
-		for (var f : List.of(Shorts.class, HtmlBuilder.class, ConsoleDsl.class)) {
+		for (var f : List.of(Shorts.class, HtmlDsl.class, ConsoleDsl.class)) {
 			var clash = new HashSet<>(own);
 			clash.retainAll(staticNames(f, true));
 			assertTrue(clash.isEmpty(), "aliases that collide with " + f.getSimpleName() + ": " + clash);

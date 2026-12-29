@@ -151,17 +151,19 @@ public class HoconSerializerSession extends WriterSerializerSession implements R
 				onBeanGetterException(pMeta, thrown);
 			if (canIgnoreValue(pMeta, key, value))
 				return;
-			var isObject = cMeta.isBean() || cMeta.isMap();
+			// The property getter has already applied any property-level swap, so a bean/map-typed property can hold
+			// a swapped value (e.g. a String) that is no longer a bean or map; route those through writeAnything.
+			var isObject = (cMeta.isBean() || cMeta.isMap()) && (value == null || value instanceof Map || cMeta.inner().isInstance(value));
 			writeKeyPrefix(out, key, i, first);
 			if (isObject) {
 				if (enterNested(key, value, cMeta)) {
 					out.append(" ");
 					if (value instanceof BeanMap value2)
 						writeBeanMap(out, value2, getBeanTypeName(this, cMeta, cMeta, pMeta), false);
-					else if (cMeta.isBean())
+					else if (cMeta.isBean() && !(value instanceof Map))
 						writeBeanMap(out, toBeanMap(value), getBeanTypeName(this, cMeta, cMeta, pMeta), false);
 					else
-						writeMap(out, (Map) value, cMeta, false);
+						writeMap(out, (Map) value, cMeta.isMap() ? cMeta : object(), false);
 				} else {
 					out.equalsSign();
 					out.w("null");

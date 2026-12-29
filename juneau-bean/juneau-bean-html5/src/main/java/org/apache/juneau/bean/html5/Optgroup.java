@@ -29,7 +29,7 @@ import org.apache.juneau.marshall.*;
  *
  * <h2 class='section'>Examples:</h2>
  * <p class='bcode w800'>
- * 	<jk>import static</jk> org.apache.juneau.bean.html5.HtmlBuilder.*;
+ * 	<jk>import static</jk> org.apache.juneau.bean.html5.HtmlDsl.*;
  *
  * 	<jc>// Simple option group</jc>
  * 	Optgroup <jv>optgroup1</jv> = <jsm>optgroup</jsm>(<js>"Fruits"</js>,
@@ -60,10 +60,10 @@ import org.apache.juneau.marshall.*;
  * <p>
  * The following convenience methods are provided for constructing instances of this bean:
  * <ul class='javatree'>
- * 	<li class='jc'>{@link HtmlBuilder}
+ * 	<li class='jc'>{@link HtmlDsl}
  * 	<ul class='javatree'>
- * 		<li class='jm'>{@link HtmlBuilder#optgroup() optgroup()}
- * 		<li class='jm'>{@link HtmlBuilder#optgroup(Object...) optgroup(Object...)}
+ * 		<li class='jm'>{@link HtmlDsl#optgroup() optgroup()}
+ * 		<li class='jm'>{@link HtmlDsl#optgroup(Object...) optgroup(Object...)}
  * 	</ul>
  * </ul>
  *

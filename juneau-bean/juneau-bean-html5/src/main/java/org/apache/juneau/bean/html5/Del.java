@@ -29,7 +29,7 @@ import org.apache.juneau.marshall.*;
  *
  * <h2 class='section'>Examples:</h2>
  * <p class='bcode w800'>
- * 	<jk>import static</jk> org.apache.juneau.bean.html5.HtmlBuilder.*;
+ * 	<jk>import static</jk> org.apache.juneau.bean.html5.HtmlDsl.*;
  *
  * 	<jc>// Simple deleted text</jc>
  * 	Del <jv>del1</jv> = <jsm>del</jsm>(<js>"This text has been removed."</js>);
@@ -51,10 +51,10 @@ import org.apache.juneau.marshall.*;
  * <p>
  * The following convenience methods are provided for constructing instances of this bean:
  * <ul class='javatree'>
- * 	<li class='jc'>{@link HtmlBuilder}
+ * 	<li class='jc'>{@link HtmlDsl}
  * 	<ul class='javatree'>
- * 		<li class='jm'>{@link HtmlBuilder#del() del()}
- * 		<li class='jm'>{@link HtmlBuilder#del(Object...) del(Object...)}
+ * 		<li class='jm'>{@link HtmlDsl#del() del()}
+ * 		<li class='jm'>{@link HtmlDsl#del(Object...) del(Object...)}
  * 	</ul>
  * </ul>
  *

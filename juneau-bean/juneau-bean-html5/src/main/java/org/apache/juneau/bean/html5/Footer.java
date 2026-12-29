@@ -30,7 +30,7 @@ import org.apache.juneau.marshall.*;
  *
  * <h2 class='section'>Examples:</h2>
  * <p class='bcode w800'>
- * 	<jk>import static</jk> org.apache.juneau.bean.html5.HtmlBuilder.*;
+ * 	<jk>import static</jk> org.apache.juneau.bean.html5.HtmlDsl.*;
  *
  * 	<jc>// Simple page footer</jc>
  * 	Footer <jv>simple</jv> = <jsm>footer</jsm>(<js>"© 2024 My Company. All rights reserved."</js>);
@@ -90,10 +90,10 @@ import org.apache.juneau.marshall.*;
  * <p>
  * The following convenience methods are provided for constructing instances of this bean:
  * <ul class='javatree'>
- * 	<li class='jc'>{@link HtmlBuilder}
+ * 	<li class='jc'>{@link HtmlDsl}
  * 	<ul class='javatree'>
- * 		<li class='jm'>{@link HtmlBuilder#footer() footer()}
- * 		<li class='jm'>{@link HtmlBuilder#footer(Object...) footer(Object...)}
+ * 		<li class='jm'>{@link HtmlDsl#footer() footer()}
+ * 		<li class='jm'>{@link HtmlDsl#footer(Object...) footer(Object...)}
  * 	</ul>
  * </ul>
  *

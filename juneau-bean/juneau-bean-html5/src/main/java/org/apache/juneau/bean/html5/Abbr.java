@@ -30,7 +30,7 @@ import org.apache.juneau.marshall.*;
  *
  * <h2 class='section'>Examples:</h2>
  * <p class='bcode w800'>
- * 	<jk>import static</jk> org.apache.juneau.bean.html5.HtmlBuilder.*;
+ * 	<jk>import static</jk> org.apache.juneau.bean.html5.HtmlDsl.*;
  *
  * 	<jc>// Simple abbreviation</jc>
  * 	Abbr <jv>simple</jv> = <jsm>abbr</jsm>(<js>"HyperText Markup Language"</js>, <js>"HTML"</js>);
@@ -62,10 +62,10 @@ import org.apache.juneau.marshall.*;
  * <p>
  * The following convenience methods are provided for constructing instances of this bean:
  * <ul class='javatree'>
- * 	<li class='jc'>{@link HtmlBuilder}
+ * 	<li class='jc'>{@link HtmlDsl}
  * 	<ul class='javatree'>
- * 		<li class='jm'>{@link HtmlBuilder#abbr() abbr()}
- * 		<li class='jm'>{@link HtmlBuilder#abbr(String, Object...) abbr(Object, Object...)}
+ * 		<li class='jm'>{@link HtmlDsl#abbr() abbr()}
+ * 		<li class='jm'>{@link HtmlDsl#abbr(String, Object...) abbr(Object, Object...)}
  * 	</ul>
  * </ul>
  *

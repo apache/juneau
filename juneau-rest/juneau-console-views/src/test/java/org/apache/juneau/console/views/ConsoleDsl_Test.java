@@ -32,7 +32,7 @@ import org.junit.jupiter.api.*;
 class ConsoleDsl_Test extends TestBase {
 
 	/** Facade classes whose public static names no console alias may reuse. */
-	private static final List<Class<?>> FACADES = List.of(Shorts.class, HtmlBuilder.class);
+	private static final List<Class<?>> FACADES = List.of(Shorts.class, HtmlDsl.class);
 
 	/** Aliases whose name is not the lower-camel form of their return type, with the reason. */
 	private static final Set<String> NAME_EXCEPTIONS = Set.of(

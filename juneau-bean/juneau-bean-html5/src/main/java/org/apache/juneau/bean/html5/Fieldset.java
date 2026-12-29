@@ -29,7 +29,7 @@ import org.apache.juneau.marshall.*;
  *
  * <h2 class='section'>Examples:</h2>
  * <p class='bcode w800'>
- * 	<jk>import static</jk> org.apache.juneau.bean.html5.HtmlBuilder.*;
+ * 	<jk>import static</jk> org.apache.juneau.bean.html5.HtmlDsl.*;
  *
  * 	<jc>// Simple fieldset with legend</jc>
  * 	Fieldset <jv>fieldset1</jv> = <jsm>fieldset</jsm>(
@@ -55,10 +55,10 @@ import org.apache.juneau.marshall.*;
  * <p>
  * The following convenience methods are provided for constructing instances of this bean:
  * <ul class='javatree'>
- * 	<li class='jc'>{@link HtmlBuilder}
+ * 	<li class='jc'>{@link HtmlDsl}
  * 	<ul class='javatree'>
- * 		<li class='jm'>{@link HtmlBuilder#fieldset() fieldset()}
- * 		<li class='jm'>{@link HtmlBuilder#fieldset(Object...) fieldset(Object...)}
+ * 		<li class='jm'>{@link HtmlDsl#fieldset() fieldset()}
+ * 		<li class='jm'>{@link HtmlDsl#fieldset(Object...) fieldset(Object...)}
  * 	</ul>
  * </ul>
  *

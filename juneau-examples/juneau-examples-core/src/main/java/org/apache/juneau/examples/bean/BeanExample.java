@@ -18,7 +18,7 @@ package org.apache.juneau.examples.bean;
 
 import static org.apache.juneau.bean.atom.AtomBuilder.*;
 import static org.apache.juneau.bean.atom.AtomBuilder.link;
-import static org.apache.juneau.bean.html5.HtmlBuilder.*;
+import static org.apache.juneau.bean.html5.HtmlDsl.*;
 import static org.apache.juneau.bean.swagger.SwaggerBuilder.*;
 
 import java.net.*;

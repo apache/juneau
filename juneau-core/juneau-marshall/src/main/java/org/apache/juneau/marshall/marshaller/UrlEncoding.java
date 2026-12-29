@@ -225,4 +225,63 @@ public class UrlEncoding extends CharMarshaller {
 	public UrlEncoding(UrlEncodingSerializer s, UrlEncodingParser p) {
 		super(s, p);
 	}
+
+	// BEGIN GENERATED BUILDER
+
+	/**
+	 * Creates a new builder for this marshaller.
+	 *
+	 * <p>
+	 * The builder starts from the settings of this format's default serializer and parser, so building it unchanged
+	 * behaves like the static shortcuts.
+	 *
+	 * <h4 class='section'>Example:</h4>
+	 * <p class='bjava'>
+	 * 	UrlEncoding <jv>marshaller</jv> = UrlEncoding.<jsm>create</jsm>().build();
+	 * </p>
+	 *
+	 * @return A new builder.
+	 */
+	public static Builder create() {
+		return new Builder(UrlEncodingSerializer.DEFAULT.copy(), UrlEncodingParser.DEFAULT.copy());
+	}
+
+	/**
+	 * Creates a builder seeded from this marshaller's serializer and parser.
+	 *
+	 * <p>
+	 * Use it to derive a marshaller that is this one plus one or more changed settings.
+	 *
+	 * @return A new builder.
+	 */
+	public Builder copy() {
+		return new Builder(((UrlEncodingSerializer)getSerializer()).copy(), ((UrlEncodingParser)getParser()).copy());
+	}
+
+	/**
+	 * Builder for {@link UrlEncoding}.
+	 *
+	 * <p>
+	 * One builder carries both the serializer settings and the parser settings; {@link #build()} returns a reusable
+	 * {@link UrlEncoding}.
+	 */
+	public static class Builder extends CharMarshaller.FormattedBuilder<Builder, UrlEncoding, UrlEncodingSerializer.Builder, UrlEncodingParser.Builder> {
+
+		/**
+		 * Constructor.
+		 *
+		 * @param s The serializer builder to configure.  Must not be <jk>null</jk>.
+		 * @param p The parser builder to configure.  Must not be <jk>null</jk>.
+		 */
+		protected Builder(UrlEncodingSerializer.Builder s, UrlEncodingParser.Builder p) {
+			super(s, p);
+		}
+
+		@Override
+		public UrlEncoding build() {
+			return new UrlEncoding(sb.build(), pb.build());
+		}
+	}
+
+	// END GENERATED BUILDER
 }

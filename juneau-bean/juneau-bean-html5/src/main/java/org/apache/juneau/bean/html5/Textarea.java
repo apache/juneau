@@ -30,7 +30,7 @@ import org.apache.juneau.marshall.*;
  *
  * <h2 class='section'>Examples:</h2>
  * <p class='bcode w800'>
- * 	<jk>import static</jk> org.apache.juneau.bean.html5.HtmlBuilder.*;
+ * 	<jk>import static</jk> org.apache.juneau.bean.html5.HtmlDsl.*;
  *
  * 	<jc>// Basic textarea</jc>
  * 	Textarea <jv>basic</jv> = <jsm>textarea</jsm>(<js>"comments"</js>)
@@ -71,10 +71,10 @@ import org.apache.juneau.marshall.*;
  * <p>
  * The following convenience methods are provided for constructing instances of this bean:
  * <ul class='javatree'>
- * 	<li class='jc'>{@link HtmlBuilder}
+ * 	<li class='jc'>{@link HtmlDsl}
  * 	<ul class='javatree'>
- * 		<li class='jm'>{@link HtmlBuilder#textarea() textarea()}
- * 		<li class='jm'>{@link HtmlBuilder#textarea(String, String) textarea(String, String)}
+ * 		<li class='jm'>{@link HtmlDsl#textarea() textarea()}
+ * 		<li class='jm'>{@link HtmlDsl#textarea(String, String) textarea(String, String)}
  * 	</ul>
  * </ul>
  *

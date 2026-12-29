@@ -16,7 +16,7 @@
  */
 package org.apache.juneau.petstore.console.dev.flavors;
 
-import static org.apache.juneau.bean.html5.HtmlBuilder.*;
+import static org.apache.juneau.bean.html5.HtmlDsl.*;
 
 import java.util.*;
 

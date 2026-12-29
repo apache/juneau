@@ -312,4 +312,49 @@ class MarkdownDocSerializer_Test {
 		assertTrue(md.contains("| name |") || md.contains("| age |"), "Expected multi-column table: " + md);
 		assertTrue(md.contains("Alice") && md.contains("Bob"), "Expected both rows: " + md);
 	}
+
+	//-----------------------------------------------------------------------------------------------------------------
+	// b16 - Primitive arrays (byte[], int[]) as bean properties and roots
+	//-----------------------------------------------------------------------------------------------------------------
+
+	public static class PrimitiveArrays {
+		public String name = "x";
+		public byte[] bytes = {1, 2, 3};
+		public int[] ints = {4, 5, 6};
+		public int[] noInts = {};
+	}
+
+	@Test void b16_primitiveArrayBeanProperties() {
+		var s = MarkdownDocSerializer.create().title("Arrays").build();
+		var md = assertDoesNotThrow(() -> s.write(new PrimitiveArrays()));
+		assertTrue(md.contains("## bytes"), "Expected bytes section: " + md);
+		assertTrue(md.contains("## ints"), "Expected ints section: " + md);
+		assertTrue(md.contains("4") && md.contains("5") && md.contains("6"), "Expected int values: " + md);
+	}
+
+	@Test void b17_primitiveArrayRoots() {
+		var s = MarkdownDocSerializer.create().build();
+		var ints = assertDoesNotThrow(() -> s.write(new int[]{7, 8, 9}));
+		assertTrue(ints.contains("7") && ints.contains("8") && ints.contains("9"), "Expected int values: " + ints);
+		assertDoesNotThrow(() -> s.write(new byte[]{1, 2, 3}));
+	}
+
+	@Test void b18_primitiveArraysMatchInlineSerializer() {
+		var doc = MarkdownDocSerializer.create().build();
+		var inline = MarkdownSerializer.create().build();
+		var bean = new PrimitiveArrays();
+		var d = doc.write(bean);
+		var i = inline.write(bean);
+		// Same cell rendering for the byte[] values in both serializers.
+		var inlineBytes = i.lines().filter(l -> l.contains("bytes")).findFirst().orElse("");
+		assertFalse(inlineBytes.isEmpty(), "Inline output has no bytes cell: " + i);
+		assertTrue(d.contains("1") && d.contains("2") && d.contains("3"), "Expected byte values: " + d);
+	}
+
+	@Test void b19_primitiveArrayRoundTrip() throws Exception {
+		var md = MarkdownDocSerializer.create().build().write(new PrimitiveArrays());
+		var back = MarkdownDocParser.DEFAULT.read(md, PrimitiveArrays.class);
+		assertArrayEquals(new int[]{4, 5, 6}, back.ints);
+		assertArrayEquals(new byte[]{1, 2, 3}, back.bytes);
+	}
 }

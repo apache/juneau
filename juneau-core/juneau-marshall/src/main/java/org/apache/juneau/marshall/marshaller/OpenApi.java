@@ -265,4 +265,63 @@ public class OpenApi extends CharMarshaller {
 		this.s = s;
 		this.p = p;
 	}
+
+	// BEGIN GENERATED BUILDER
+
+	/**
+	 * Creates a new builder for this marshaller.
+	 *
+	 * <p>
+	 * The builder starts from the settings of this format's default serializer and parser, so building it unchanged
+	 * behaves like the static shortcuts.
+	 *
+	 * <h4 class='section'>Example:</h4>
+	 * <p class='bjava'>
+	 * 	OpenApi <jv>marshaller</jv> = OpenApi.<jsm>create</jsm>().build();
+	 * </p>
+	 *
+	 * @return A new builder.
+	 */
+	public static Builder create() {
+		return new Builder(OpenApiSerializer.DEFAULT.copy(), OpenApiParser.DEFAULT.copy());
+	}
+
+	/**
+	 * Creates a builder seeded from this marshaller's serializer and parser.
+	 *
+	 * <p>
+	 * Use it to derive a marshaller that is this one plus one or more changed settings.
+	 *
+	 * @return A new builder.
+	 */
+	public Builder copy() {
+		return new Builder(((OpenApiSerializer)getSerializer()).copy(), ((OpenApiParser)getParser()).copy());
+	}
+
+	/**
+	 * Builder for {@link OpenApi}.
+	 *
+	 * <p>
+	 * One builder carries both the serializer settings and the parser settings; {@link #build()} returns a reusable
+	 * {@link OpenApi}.
+	 */
+	public static class Builder extends CharMarshaller.FormattedBuilder<Builder, OpenApi, OpenApiSerializer.Builder, OpenApiParser.Builder> {
+
+		/**
+		 * Constructor.
+		 *
+		 * @param s The serializer builder to configure.  Must not be <jk>null</jk>.
+		 * @param p The parser builder to configure.  Must not be <jk>null</jk>.
+		 */
+		protected Builder(OpenApiSerializer.Builder s, OpenApiParser.Builder p) {
+			super(s, p);
+		}
+
+		@Override
+		public OpenApi build() {
+			return new OpenApi(sb.build(), pb.build());
+		}
+	}
+
+	// END GENERATED BUILDER
 }

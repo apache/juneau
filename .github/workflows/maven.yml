@@ -86,7 +86,7 @@ jobs:
   # scoped to juneau-rest/juneau-console-views.  A path filter would be cheaper but wrong: the fixture this
   # harness renders is assembled from three modules, so a regression can arrive from outside the views module
   # entirely.  The PAGE_META sidecar alone depends on StringUtils.escapeForScript in juneau-commons and on
-  # HtmlBuilder.rawText in juneau-bean-html5 - break either and JSON.parse fails in the browser and every page blanks,
+  # HtmlDsl.rawText in juneau-bean-html5 - break either and JSON.parse fails in the browser and every page blanks,
   # while a views-only filter stays green.  That cross-module coupling is the whole reason this harness exists.
   js-tests:
     name: JS harness (headless Chromium)

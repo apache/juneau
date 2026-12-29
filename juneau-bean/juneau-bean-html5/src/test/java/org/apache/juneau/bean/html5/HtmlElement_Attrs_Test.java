@@ -16,7 +16,7 @@
  */
 package org.apache.juneau.bean.html5;
 
-import static org.apache.juneau.bean.html5.HtmlBuilder.*;
+import static org.apache.juneau.bean.html5.HtmlDsl.*;
 import static org.junit.jupiter.api.Assertions.*;
 
 import java.net.*;

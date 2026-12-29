@@ -16,7 +16,7 @@
  */
 package org.apache.juneau.bean.html5;
 
-import static org.apache.juneau.bean.html5.HtmlBuilder.*;
+import static org.apache.juneau.bean.html5.HtmlDsl.*;
 import static org.junit.jupiter.api.Assertions.*;
 
 import java.io.*;
@@ -27,14 +27,14 @@ import org.apache.juneau.marshall.xml.*;
 import org.junit.jupiter.api.*;
 
 /**
- * Tests for the re-serializable, String-backed {@link HtmlBuilder#rawText(String)} affordance.
+ * Tests for the re-serializable, String-backed {@link HtmlDsl#rawText(String)} affordance.
  *
  * <p>
  * Unlike a one-shot {@code Reader}, a {@link RawText} is backed by a reusable {@code String} and therefore survives
  * repeated serialization.  Its content is emitted <b>verbatim</b> (no entity/whitespace encoding), mirroring the
  * existing raw {@code Reader}/{@code InputStream} path.
  */
-class HtmlBuilder_RawText_Test extends TestBase {
+class HtmlDsl_RawText_Test extends TestBase {
 
 	// A rawText body containing '<' and '&' is emitted verbatim, AND the element re-serializes identically
 	// (proves it is not one-shot like a Reader).

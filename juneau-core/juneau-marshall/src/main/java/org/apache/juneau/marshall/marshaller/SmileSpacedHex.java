@@ -22,6 +22,8 @@ import java.lang.reflect.*;
 import org.apache.juneau.marshall.parser.*;
 import org.apache.juneau.marshall.serializer.*;
 import org.apache.juneau.marshall.smile.*;
+import java.util.function.*;
+import org.apache.juneau.marshall.*;
 
 /**
  * A {@link Smile} variant that represents the output as <b>spaced-hex text</b> instead of raw Smile bytes.
@@ -156,4 +158,101 @@ public class SmileSpacedHex extends Smile {
 	public SmileSpacedHex() {
 		super(SmileSerializer.DEFAULT_SPACED_HEX, SmileParser.DEFAULT_SPACED_HEX);
 	}
+
+	// BEGIN GENERATED BUILDER
+
+	/**
+	 * Creates a new builder for this marshaller.
+	 *
+	 * <p>
+	 * The builder starts from the settings of this format's default serializer and parser, so building it unchanged
+	 * behaves like the static shortcuts.
+	 *
+	 * <h4 class='section'>Example:</h4>
+	 * <p class='bjava'>
+	 * 	SmileSpacedHex <jv>marshaller</jv> = SmileSpacedHex.<jsm>create</jsm>().build();
+	 * </p>
+	 *
+	 * @return A new builder.
+	 */
+	public static Builder create() {
+		return new Builder(SmileSerializer.DEFAULT_SPACED_HEX.copy(), SmileParser.DEFAULT_SPACED_HEX.copy());
+	}
+
+	/**
+	 * Creates a builder seeded from this marshaller's serializer and parser.
+	 *
+	 * <p>
+	 * Use it to derive a marshaller that is this one plus one or more changed settings.
+	 *
+	 * @return A new builder.
+	 */
+	public Builder copy() {
+		return new Builder(((SmileSerializer)getSerializer()).copy(), ((SmileParser)getParser()).copy());
+	}
+
+	/**
+	 * Constructor.
+	 *
+	 * @param s
+	 * 	The serializer to use for serializing output.
+	 * 	<br>Must not be <jk>null</jk>.
+	 * @param p
+	 * 	The parser to use for parsing input.
+	 * 	<br>Must not be <jk>null</jk>.
+	 */
+	public SmileSpacedHex(SmileSerializer s, SmileParser p) {
+		super(s, p);
+	}
+
+	/**
+	 * Builder for {@link SmileSpacedHex}.
+	 *
+	 * <p>
+	 * One builder carries both the serializer settings and the parser settings; {@link #build()} returns a reusable
+	 * {@link SmileSpacedHex}.
+	 *
+	 * <p>
+	 * This builder is a subtype of {@link Smile.Builder} and re-declares every chained method so that a chain
+	 * stays a SmileSpacedHex.Builder.
+	 */
+	public static class Builder extends Smile.Builder {
+
+		/**
+		 * Constructor.
+		 *
+		 * @param s The serializer builder to configure.  Must not be <jk>null</jk>.
+		 * @param p The parser builder to configure.  Must not be <jk>null</jk>.
+		 */
+		protected Builder(SmileSerializer.Builder s, SmileParser.Builder p) {
+			super(s, p);
+		}
+
+		@Override
+		public SmileSpacedHex build() {
+			return new SmileSpacedHex(sb.build(), pb.build());
+		}
+
+		@Override public Builder serializer(Consumer<? super SmileSerializer.Builder> c) { super.serializer(c); return this; }
+		@Override public Builder parser(Consumer<? super SmileParser.Builder> c) { super.parser(c); return this; }
+		@Override public Builder shared(Consumer<? super MarshallingContextable.Builder<?>> c) { super.shared(c); return this; }
+		@Override public Builder addBeanTypes() { super.addBeanTypes(); return this; }
+		@Override public Builder addBeanTypes(boolean value) { super.addBeanTypes(value); return this; }
+		@Override public Builder keepNullProperties() { super.keepNullProperties(); return this; }
+		@Override public Builder keepNullProperties(boolean value) { super.keepNullProperties(value); return this; }
+		@Override public Builder sortCollections() { super.sortCollections(); return this; }
+		@Override public Builder sortCollections(boolean value) { super.sortCollections(value); return this; }
+		@Override public Builder sortMaps() { super.sortMaps(); return this; }
+		@Override public Builder sortMaps(boolean value) { super.sortMaps(value); return this; }
+		@Override public Builder trimEmptyCollections() { super.trimEmptyCollections(); return this; }
+		@Override public Builder trimEmptyCollections(boolean value) { super.trimEmptyCollections(value); return this; }
+		@Override public Builder trimEmptyMaps() { super.trimEmptyMaps(); return this; }
+		@Override public Builder trimEmptyMaps(boolean value) { super.trimEmptyMaps(value); return this; }
+		@Override public Builder trimStrings() { super.trimStrings(); return this; }
+		@Override public Builder trimStrings(boolean value) { super.trimStrings(value); return this; }
+		@Override public Builder unsortedProperties() { super.unsortedProperties(); return this; }
+		@Override public Builder binaryFormat(BinaryFormat value) { super.binaryFormat(value); return this; }
+	}
+
+	// END GENERATED BUILDER
 }

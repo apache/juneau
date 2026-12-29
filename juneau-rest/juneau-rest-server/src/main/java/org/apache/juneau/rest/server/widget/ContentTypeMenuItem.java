@@ -16,7 +16,7 @@
  */
 package org.apache.juneau.rest.server.widget;
 
-import static org.apache.juneau.bean.html5.HtmlBuilder.*;
+import static org.apache.juneau.bean.html5.HtmlDsl.*;
 
 import java.net.*;
 import java.util.*;

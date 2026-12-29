@@ -112,8 +112,22 @@ public class ProtobufSerializerSession extends OutputStreamSerializerSession {
 		if (o == null)
 			return;
 		var cm = getClassMetaForObject(o);
-		if (cm != null && (cm.isMap() && ! cm.isBean()) && ! cm.isBeanMap())
-			throw new SerializeException("Protobuf binary serialization requires a bean root type, not a raw Map.");
+		if (cm != null && ! cm.isBean() && ! cm.isBeanMap()) {
+			String kind;
+			if (cm.isMap())
+				kind = "a raw Map";
+			else if (cm.isCollection())
+				kind = "a Collection";
+			else if (cm.isArray())
+				kind = "an array";
+			else
+				kind = "a non-bean value";
+			throw new SerializeException(
+				"Protobuf binary serialization requires a bean root type, not %s (class '%s'). "
+				+ "A protobuf message is a set of named, numbered fields, so a root list, array, map or scalar value has no wire form. "
+				+ "Wrap the value in a bean property to serialize it.",
+				kind, o.getClass().getSimpleName());
+		}
 		writeBean(w, toBeanMap(o), getClassMetaForObject(o));
 		w.flush();
 	}

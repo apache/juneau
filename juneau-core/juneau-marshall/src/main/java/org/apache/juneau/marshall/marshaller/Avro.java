@@ -172,4 +172,63 @@ public class Avro extends StreamMarshaller {
 	public Avro(AvroSerializer s, AvroParser p) {
 		super(s, p);
 	}
+
+	// BEGIN GENERATED BUILDER
+
+	/**
+	 * Creates a new builder for this marshaller.
+	 *
+	 * <p>
+	 * The builder starts from the settings of this format's default serializer and parser, so building it unchanged
+	 * behaves like the static shortcuts.
+	 *
+	 * <h4 class='section'>Example:</h4>
+	 * <p class='bjava'>
+	 * 	Avro <jv>marshaller</jv> = Avro.<jsm>create</jsm>().build();
+	 * </p>
+	 *
+	 * @return A new builder.
+	 */
+	public static Builder create() {
+		return new Builder(AvroSerializer.DEFAULT.copy(), AvroParser.DEFAULT.copy());
+	}
+
+	/**
+	 * Creates a builder seeded from this marshaller's serializer and parser.
+	 *
+	 * <p>
+	 * Use it to derive a marshaller that is this one plus one or more changed settings.
+	 *
+	 * @return A new builder.
+	 */
+	public Builder copy() {
+		return new Builder(((AvroSerializer)getSerializer()).copy(), ((AvroParser)getParser()).copy());
+	}
+
+	/**
+	 * Builder for {@link Avro}.
+	 *
+	 * <p>
+	 * One builder carries both the serializer settings and the parser settings; {@link #build()} returns a reusable
+	 * {@link Avro}.
+	 */
+	public static class Builder extends StreamMarshaller.Builder<Builder, Avro, AvroSerializer.Builder, AvroParser.Builder> {
+
+		/**
+		 * Constructor.
+		 *
+		 * @param s The serializer builder to configure.  Must not be <jk>null</jk>.
+		 * @param p The parser builder to configure.  Must not be <jk>null</jk>.
+		 */
+		protected Builder(AvroSerializer.Builder s, AvroParser.Builder p) {
+			super(s, p);
+		}
+
+		@Override
+		public Avro build() {
+			return new Avro(sb.build(), pb.build());
+		}
+	}
+
+	// END GENERATED BUILDER
 }

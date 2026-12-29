@@ -31,7 +31,7 @@ import org.apache.juneau.marshall.*;
  *
  * <h2 class='section'>Examples:</h2>
  * <p class='bcode w800'>
- * 	<jk>import static</jk> org.apache.juneau.bean.html5.HtmlBuilder.*;
+ * 	<jk>import static</jk> org.apache.juneau.bean.html5.HtmlDsl.*;
  *
  * 	<jc>// Simple underlined text</jc>
  * 	U <jv>simple</jv> = <jsm>u</jsm>(<js>"This text is underlined"</js>);
@@ -78,10 +78,10 @@ import org.apache.juneau.marshall.*;
  * <p>
  * The following convenience methods are provided for constructing instances of this bean:
  * <ul class='javatree'>
- * 	<li class='jc'>{@link HtmlBuilder}
+ * 	<li class='jc'>{@link HtmlDsl}
  * 	<ul class='javatree'>
- * 		<li class='jm'>{@link HtmlBuilder#u() u()}
- * 		<li class='jm'>{@link HtmlBuilder#u(Object...) u(Object...)}
+ * 		<li class='jm'>{@link HtmlDsl#u() u()}
+ * 		<li class='jm'>{@link HtmlDsl#u(Object...) u(Object...)}
  * 	</ul>
  * </ul>
  *

@@ -233,4 +233,95 @@ public class Hjson extends CharMarshaller {
 	public Hjson(HjsonSerializer s, HjsonParser p) {
 		super(s, p);
 	}
+
+	// BEGIN GENERATED BUILDER
+
+	/**
+	 * Creates a new builder for this marshaller.
+	 *
+	 * <p>
+	 * The builder starts from the settings of this format's default serializer and parser, so building it unchanged
+	 * behaves like the static shortcuts.
+	 *
+	 * <h4 class='section'>Example:</h4>
+	 * <p class='bjava'>
+	 * 	Hjson <jv>marshaller</jv> = Hjson.<jsm>create</jsm>().build();
+	 * </p>
+	 *
+	 * @return A new builder.
+	 */
+	public static Builder create() {
+		return new Builder(HjsonSerializer.DEFAULT.copy(), HjsonParser.DEFAULT.copy());
+	}
+
+	/**
+	 * Creates a builder seeded from this marshaller's serializer and parser.
+	 *
+	 * <p>
+	 * Use it to derive a marshaller that is this one plus one or more changed settings.
+	 *
+	 * @return A new builder.
+	 */
+	public Builder copy() {
+		return new Builder(((HjsonSerializer)getSerializer()).copy(), ((HjsonParser)getParser()).copy());
+	}
+
+	/**
+	 * Builder for {@link Hjson}.
+	 *
+	 * <p>
+	 * One builder carries both the serializer settings and the parser settings; {@link #build()} returns a reusable
+	 * {@link Hjson}.
+	 */
+	public static class Builder extends CharMarshaller.FormattedBuilder<Builder, Hjson, HjsonSerializer.Builder, HjsonParser.Builder> {
+
+		/**
+		 * Constructor.
+		 *
+		 * @param s The serializer builder to configure.  Must not be <jk>null</jk>.
+		 * @param p The parser builder to configure.  Must not be <jk>null</jk>.
+		 */
+		protected Builder(HjsonSerializer.Builder s, HjsonParser.Builder p) {
+			super(s, p);
+		}
+
+		/**
+		 * Writes keys without quotes where Hjson allows it.
+		 *
+		 * @param value The new value.
+		 * @return This object.
+		 */
+		public Builder useQuotelessKeys(boolean value) {
+			sb.useQuotelessKeys(value);
+			return self();
+		}
+
+		/**
+		 * Writes string values without quotes where Hjson allows it.
+		 *
+		 * @param value The new value.
+		 * @return This object.
+		 */
+		public Builder useQuotelessStrings(boolean value) {
+			sb.useQuotelessStrings(value);
+			return self();
+		}
+
+		/**
+		 * Writes the compact single-line form.
+		 *
+		 * @return This object.
+		 */
+		public Builder compact() {
+			sb.compact();
+			return self();
+		}
+
+		@Override
+		public Hjson build() {
+			return new Hjson(sb.build(), pb.build());
+		}
+	}
+
+	// END GENERATED BUILDER
 }

@@ -1615,7 +1615,18 @@ public class ParquetParserSession extends InputStreamParserSession implements Re
 
 	private record ListColumnInfo(String fullPath, String elementProp, ClassMeta<?> elementType) {}
 
-	private record MapColumnInfo(String keyColumnPath, String valueColumnPath) {}
+	/**
+	 * The columns of one map property.
+	 *
+	 * <p>
+	 * A bean-valued map has no single value column.  Instead it has one column per value property, keyed here by
+	 * the property path relative to the value.
+	 */
+	private static final class MapColumnInfo {
+		String keyColumnPath;
+		String valueColumnPath;
+		final Map<String,String> valuePropColumnPaths = new LinkedHashMap<>();
+	}
 
 	private static Map<String,MapColumnInfo> groupMapColumns(Set<String> columnPaths) {
 		var groups = new LinkedHashMap<String,MapColumnInfo>();
@@ -1624,27 +1635,49 @@ public class ParquetParserSession extends InputStreamParserSession implements Re
 			if (!isMapKeyValueColumnPath(rowRelPath))
 				continue;
 			var prop = mapPropertyPath(rowRelPath);
+			var info = groups.computeIfAbsent(prop, k -> new MapColumnInfo());
+			var valuePropMarker = ".key_value.value.";
+			var markerIdx = rowRelPath.indexOf(valuePropMarker);
 			if (rowRelPath.endsWith(".key_value.key"))
-				groups.put(prop, new MapColumnInfo(fullPath, null));
-			else if (rowRelPath.endsWith(".key_value.value")) {
-				var prev = groups.get(prop);
-				groups.put(prop, new MapColumnInfo(prev.keyColumnPath(), fullPath));
-			}
+				info.keyColumnPath = fullPath;
+			else if (rowRelPath.endsWith(".key_value.value"))
+				info.valueColumnPath = fullPath;
+			else if (markerIdx >= 0)
+				info.valuePropColumnPaths.put(rowRelPath.substring(markerIdx + valuePropMarker.length()), fullPath);
 		}
 		return groups;
 	}
 
 	private Map<Object,Object> mergeMapColumns(MapColumnInfo info, Map<String,List<Object>> columnData, int rowIndex) throws ParseException {
-		var keyList = (List<?>) columnData.get(info.keyColumnPath()).get(rowIndex);
+		var keyList = (List<?>) columnData.get(info.keyColumnPath).get(rowIndex);
 		if (keyList.isEmpty())
 			return m();
-		var valueList = (List<?>) columnData.get(info.valueColumnPath()).get(rowIndex);
 		var result = m();
-		var valueIter = valueList.iterator();
+		if (info.valueColumnPath != null) {
+			var valueList = (List<?>) columnData.get(info.valueColumnPath).get(rowIndex);
+			var valueIter = valueList.iterator();
+			for (var k : keyList) {
+				var v = valueIter.next();
+				Object key = ctx.nullKeyString.equals(String.valueOf(k)) ? null : k;
+				result.put(key, v);
+			}
+			return result;
+		}
+		// Bean-valued map: rebuild each value from its property columns.  A value whose properties are all null
+		// is read back as null (a null bean and an all-null bean are not distinguishable in this layout).
+		int idx = 0;
 		for (var k : keyList) {
-			var v = valueIter.next();
+			var valueMap = new JsonMap();
+			var allNull = true;
+			for (var pe : info.valuePropColumnPaths.entrySet()) {
+				var v = ((List<?>) columnData.get(pe.getValue()).get(rowIndex)).get(idx);
+				if (nn(v))
+					allNull = false;
+				setByPath(valueMap, pe.getKey(), v);
+			}
 			Object key = ctx.nullKeyString.equals(String.valueOf(k)) ? null : k;
-			result.put(key, v);
+			result.put(key, allNull ? null : valueMap);
+			idx++;
 		}
 		return result;
 	}

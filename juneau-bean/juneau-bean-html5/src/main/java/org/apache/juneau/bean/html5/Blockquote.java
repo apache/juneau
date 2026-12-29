@@ -49,10 +49,10 @@ import org.apache.juneau.marshall.*;
  * <p>
  * The following convenience methods are provided for constructing instances of this bean:
  * <ul class='javatree'>
- * 	<li class='jc'>{@link HtmlBuilder}
+ * 	<li class='jc'>{@link HtmlDsl}
  * 	<ul class='javatree'>
- * 		<li class='jm'>{@link HtmlBuilder#blockquote() blockquote()}
- * 		<li class='jm'>{@link HtmlBuilder#blockquote(Object...) blockquote(Object...)}
+ * 		<li class='jm'>{@link HtmlDsl#blockquote() blockquote()}
+ * 		<li class='jm'>{@link HtmlDsl#blockquote(Object...) blockquote(Object...)}
  * 	</ul>
  * </ul>
  *

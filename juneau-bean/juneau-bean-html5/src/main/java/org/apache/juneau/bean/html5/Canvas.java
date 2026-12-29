@@ -31,7 +31,7 @@ import org.apache.juneau.marshall.*;
  *
  * <h2 class='section'>Examples:</h2>
  * <p class='bcode w800'>
- * 	<jk>import static</jk> org.apache.juneau.bean.html5.HtmlBuilder.*;
+ * 	<jk>import static</jk> org.apache.juneau.bean.html5.HtmlDsl.*;
  *
  * 	<jc>// Basic canvas</jc>
  * 	Canvas <jv>basic</jv> = <jsm>canvas</jsm>(300, 200);
@@ -72,10 +72,10 @@ import org.apache.juneau.marshall.*;
  * <p>
  * The following convenience methods are provided for constructing instances of this bean:
  * <ul class='javatree'>
- * 	<li class='jc'>{@link HtmlBuilder}
+ * 	<li class='jc'>{@link HtmlDsl}
  * 	<ul class='javatree'>
- * 		<li class='jm'>{@link HtmlBuilder#canvas() canvas()}
- * 		<li class='jm'>{@link HtmlBuilder#canvas(Number, Number) canvas(Number, Number)}
+ * 		<li class='jm'>{@link HtmlDsl#canvas() canvas()}
+ * 		<li class='jm'>{@link HtmlDsl#canvas(Number, Number) canvas(Number, Number)}
  * 	</ul>
  * </ul>
  *

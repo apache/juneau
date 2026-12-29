@@ -38,7 +38,7 @@ import org.apache.juneau.console.views.*;
  *
  * <p>
  * <b>Disjointness invariant:</b> no alias name equals a public static method name of {@code Shorts},
- * {@code HtmlBuilder} or {@link ConsoleDsl}.  As with {@link ConsoleDsl}, a method declared in the importing
+ * {@code HtmlDsl} or {@link ConsoleDsl}.  As with {@link ConsoleDsl}, a method declared in the importing
  * class hides every statically imported method of the same name.
  */
 @SuppressWarnings("java:S1118") // Utility facade with static methods only.

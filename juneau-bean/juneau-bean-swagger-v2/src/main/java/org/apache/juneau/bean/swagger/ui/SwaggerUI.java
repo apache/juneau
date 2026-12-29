@@ -17,9 +17,9 @@
 package org.apache.juneau.bean.swagger.ui;
 
 import static java.util.Collections.*;
-import static org.apache.juneau.bean.html5.HtmlBuilder.*;
-import static org.apache.juneau.bean.html5.HtmlBuilder.a;
-import static org.apache.juneau.bean.html5.HtmlBuilder.tr;
+import static org.apache.juneau.bean.html5.HtmlDsl.*;
+import static org.apache.juneau.bean.html5.HtmlDsl.a;
+import static org.apache.juneau.bean.html5.HtmlDsl.tr;
 import static org.apache.juneau.commons.utils.CollectionUtils.*;
 import static org.apache.juneau.commons.utils.CollectionUtils.list;
 import static org.apache.juneau.commons.utils.Shorts.*;

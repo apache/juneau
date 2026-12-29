@@ -16,7 +16,7 @@
  */
 package org.apache.juneau.bean.html5;
 
-import static org.apache.juneau.bean.html5.HtmlBuilder.*;
+import static org.apache.juneau.bean.html5.HtmlDsl.*;
 import static org.apache.juneau.bct.BctAssertions.*;
 
 import org.apache.juneau.*;
@@ -25,7 +25,7 @@ import org.junit.jupiter.api.*;
 @SuppressWarnings({
 	"java:S5961" // High assertion count acceptable in comprehensive test
 })
-class HtmlBuilder_Test extends TestBase {
+class HtmlDsl_Test extends TestBase {
 
 	@Test void a01_allStaticMethods() {
 		assertString("<a></a>", a());

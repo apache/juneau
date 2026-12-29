@@ -39,4 +39,20 @@ class SseSerializer_LineBreaks_Test extends TestBase {
 		var e = new SseEvent().setData("a\rb\r\nc\nd");
 		assertEquals("data: a\ndata: b\ndata: c\ndata: d\n\n", write(e));
 	}
+
+	@Test void b01_primitiveArrayRootGivesClearError() {
+		var e1 = assertThrows(Exception.class, () -> SseSerializer.DEFAULT.write(new byte[]{1, 2, 3}));
+		assertFalse(e1.getMessage().contains("cannot be cast"), e1.getMessage());
+		assertTrue(e1.getMessage().contains("cannot serialize objects of type 'byte[]'"), e1.getMessage());
+		var e2 = assertThrows(Exception.class, () -> SseSerializer.DEFAULT.write(new int[]{1, 2, 3}));
+		assertFalse(e2.getMessage().contains("cannot be cast"), e2.getMessage());
+		assertTrue(e2.getMessage().contains("cannot serialize objects of type 'int[]'"), e2.getMessage());
+	}
+
+	@Test void b02_objectArrayStillWritesEvents() {
+		var out = SseSerializer.DEFAULT.write(new SseEvent[]{new SseEvent().setData("x")});
+		assertEquals("data: x\n\n", out);
+		var out2 = SseSerializer.DEFAULT.write(new Object[]{new SseEvent().setData("y")});
+		assertEquals("data: y\n\n", out2);
+	}
 }

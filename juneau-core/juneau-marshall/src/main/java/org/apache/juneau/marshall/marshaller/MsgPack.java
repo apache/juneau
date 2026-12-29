@@ -281,4 +281,63 @@ public class MsgPack extends StreamMarshaller {
 	public MsgPack(MsgPackSerializer s, MsgPackParser p) {
 		super(s, p);
 	}
+
+	// BEGIN GENERATED BUILDER
+
+	/**
+	 * Creates a new builder for this marshaller.
+	 *
+	 * <p>
+	 * The builder starts from the settings of this format's default serializer and parser, so building it unchanged
+	 * behaves like the static shortcuts.
+	 *
+	 * <h4 class='section'>Example:</h4>
+	 * <p class='bjava'>
+	 * 	MsgPack <jv>marshaller</jv> = MsgPack.<jsm>create</jsm>().build();
+	 * </p>
+	 *
+	 * @return A new builder.
+	 */
+	public static Builder create() {
+		return new Builder(MsgPackSerializer.DEFAULT.copy(), MsgPackParser.DEFAULT.copy());
+	}
+
+	/**
+	 * Creates a builder seeded from this marshaller's serializer and parser.
+	 *
+	 * <p>
+	 * Use it to derive a marshaller that is this one plus one or more changed settings.
+	 *
+	 * @return A new builder.
+	 */
+	public Builder copy() {
+		return new Builder(((MsgPackSerializer)getSerializer()).copy(), ((MsgPackParser)getParser()).copy());
+	}
+
+	/**
+	 * Builder for {@link MsgPack}.
+	 *
+	 * <p>
+	 * One builder carries both the serializer settings and the parser settings; {@link #build()} returns a reusable
+	 * {@link MsgPack}.
+	 */
+	public static class Builder extends StreamMarshaller.Builder<Builder, MsgPack, MsgPackSerializer.Builder, MsgPackParser.Builder> {
+
+		/**
+		 * Constructor.
+		 *
+		 * @param s The serializer builder to configure.  Must not be <jk>null</jk>.
+		 * @param p The parser builder to configure.  Must not be <jk>null</jk>.
+		 */
+		protected Builder(MsgPackSerializer.Builder s, MsgPackParser.Builder p) {
+			super(s, p);
+		}
+
+		@Override
+		public MsgPack build() {
+			return new MsgPack(sb.build(), pb.build());
+		}
+	}
+
+	// END GENERATED BUILDER
 }

@@ -677,8 +677,8 @@ files:
     depends-on:
       juneau-core/juneau-marshall:src/main/java/org/apache/juneau/marshall/ClassFormat.java: a09db8dcc5f9f33886b16625698ed8f74545ff9d
       juneau-core/juneau-marshall:src/main/java/org/apache/juneau/marshall/ClassMeta.java: 52a07e273d4ada3e0d4a3a7f616867b06c079027
-  src/main/java/org/apache/juneau/bean/html5/HtmlBuilder.java:
-    blob: 48605fa45e059f8d390d929cb47c90aae7c59a60
+  src/main/java/org/apache/juneau/bean/html5/HtmlDsl.java:
+    blob: 945c1023f0a66cf02ec6468d950d46bff2d1dc03
     tier: 0
     tier-source: rules
     status: reviewed-safe

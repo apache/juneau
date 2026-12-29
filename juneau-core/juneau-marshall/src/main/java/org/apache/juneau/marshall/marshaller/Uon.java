@@ -235,4 +235,74 @@ public class Uon extends CharMarshaller {
 	public Uon(UonSerializer s, UonParser p) {
 		super(s, p);
 	}
+
+	// BEGIN GENERATED BUILDER
+
+	/**
+	 * Creates a new builder for this marshaller.
+	 *
+	 * <p>
+	 * The builder starts from the settings of this format's default serializer and parser, so building it unchanged
+	 * behaves like the static shortcuts.
+	 *
+	 * <h4 class='section'>Example:</h4>
+	 * <p class='bjava'>
+	 * 	Uon <jv>marshaller</jv> = Uon.<jsm>create</jsm>().build();
+	 * </p>
+	 *
+	 * @return A new builder.
+	 */
+	public static Builder create() {
+		return new Builder(UonSerializer.DEFAULT.copy(), UonParser.DEFAULT.copy());
+	}
+
+	/**
+	 * Creates a builder seeded from this marshaller's serializer and parser.
+	 *
+	 * <p>
+	 * Use it to derive a marshaller that is this one plus one or more changed settings.
+	 *
+	 * @return A new builder.
+	 */
+	public Builder copy() {
+		return new Builder(((UonSerializer)getSerializer()).copy(), ((UonParser)getParser()).copy());
+	}
+
+	/**
+	 * Builder for {@link Uon}.
+	 *
+	 * <p>
+	 * One builder carries both the serializer settings and the parser settings; {@link #build()} returns a reusable
+	 * {@link Uon}.
+	 */
+	public static class Builder extends CharMarshaller.FormattedBuilder<Builder, Uon, UonSerializer.Builder<?>, UonParser.Builder<?>> {
+
+		/**
+		 * Constructor.
+		 *
+		 * @param s The serializer builder to configure.  Must not be <jk>null</jk>.
+		 * @param p The parser builder to configure.  Must not be <jk>null</jk>.
+		 */
+		protected Builder(UonSerializer.Builder<?> s, UonParser.Builder<?> p) {
+			super(s, p);
+		}
+
+		/**
+		 * Sets the quote character used for UON strings.
+		 *
+		 * @param value The new value.
+		 * @return This object.
+		 */
+		public Builder quoteCharUon(char value) {
+			sb.quoteCharUon(value);
+			return self();
+		}
+
+		@Override
+		public Uon build() {
+			return new Uon(sb.build(), pb.build());
+		}
+	}
+
+	// END GENERATED BUILDER
 }

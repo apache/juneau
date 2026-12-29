@@ -151,14 +151,14 @@ public class ParquetSerializerSession extends OutputStreamSerializerSession impl
 			var elementType = getClassMetaForObject(first2.getBean());
 			// For collection root: use element type for flat row schema (root.name, root.age).
 			// Each collection element becomes one Parquet row. Avoids list column format issues.
-			schema = new ParquetSchemaBuilder(ctx.getMarshallingContext(), ctx.writeDatesAsTimestamp, ctx.cycleHandling, ctx.maxRecursionDepth, ctx.nativeLogicalTypes).buildSchema(elementType, first);
+			schema = new ParquetSchemaBuilder(ctx.getMarshallingContext(), ctx.writeDatesAsTimestamp, ctx.cycleHandling, ctx.maxRecursionDepth, ctx.nativeLogicalTypes).session(this).buildSchema(elementType, first);
 		} else {
 			var mapFirst = (Map<?,?>) first;
 			if (!(((Map<?,?>) o).keySet().iterator().next() instanceof String)) {
-				schema = new ParquetSchemaBuilder(ctx.getMarshallingContext(), ctx.writeDatesAsTimestamp, ctx.cycleHandling, ctx.maxRecursionDepth, ctx.nativeLogicalTypes)
+				schema = new ParquetSchemaBuilder(ctx.getMarshallingContext(), ctx.writeDatesAsTimestamp, ctx.cycleHandling, ctx.maxRecursionDepth, ctx.nativeLogicalTypes).session(this)
 					.buildSchemaForKeyValuePairs(mapFirst.get("key"), mapFirst.get("value"));
 			} else {
-				schema = new ParquetSchemaBuilder(ctx.getMarshallingContext(), ctx.writeDatesAsTimestamp, ctx.cycleHandling, ctx.maxRecursionDepth, ctx.nativeLogicalTypes).buildSchemaFromMap(mapFirst);
+				schema = new ParquetSchemaBuilder(ctx.getMarshallingContext(), ctx.writeDatesAsTimestamp, ctx.cycleHandling, ctx.maxRecursionDepth, ctx.nativeLogicalTypes).session(this).buildSchemaFromMap(mapFirst);
 			}
 		}
 		var leafColumns = ParquetSchemaBuilder.getLeafColumns(schema);
@@ -286,7 +286,7 @@ public class ParquetSerializerSession extends OutputStreamSerializerSession impl
 				Object toUse;
 				if (swappedType.isBean())
 					toUse = swapped;
-				else if (origType.isBean())
+				else if (origType.isBean() && !ParquetSchemaBuilder.isScalarForm(swappedType))
 					toUse = e;
 				else
 					toUse = swapped;
@@ -360,7 +360,7 @@ public class ParquetSerializerSession extends OutputStreamSerializerSession impl
 		var path = rowRelativePath(col.path);
 		if (path.contains(".list.element"))
 			return writeListColumnChunk(out, rows, col, path, chunkStart);
-		if (isMapKeyValueColumnPath(path))
+		if (isMapKeyValueColumnPath(path) || isMapValueSubColumn(path))
 			return writeMapColumnChunk(out, rows, col, path, chunkStart);
 		// Definition-level handling for non-list/non-map columns.
 		// A leaf nested under N OPTIONAL groups needs a max def level of N (GAP-14) so the reader can tell
@@ -454,7 +454,9 @@ public class ParquetSerializerSession extends OutputStreamSerializerSession impl
 		var parts = path.split("\\.");
 		var seen = Collections.newSetFromMap(new IdentityHashMap<Object,Boolean>());
 		seen.add(row);
-		seen.add(((BeanMap<?>) row).getBean());
+		// Map-root rows (string-keyed single row or key/value pair rows) are plain Maps, not BeanMaps.
+		if (row instanceof BeanMap<?> row2)
+			seen.add(row2.getBean());
 		Object current = row;
 		int def = 0;
 		for (var i = 0; i < parts.length; i++) {
@@ -462,6 +464,8 @@ public class ParquetSerializerSession extends OutputStreamSerializerSession impl
 			if (current instanceof Optional<?> current2)
 				current = current2.orElse(null);
 			else if (current instanceof BeanMap<?> current2)
+				current = current2.get(part);
+			else if (current instanceof Map<?,?> current2)
 				current = current2.get(part);
 			else
 				current = toBeanMap(current).get(part);
@@ -478,6 +482,17 @@ public class ParquetSerializerSession extends OutputStreamSerializerSession impl
 	/** Returns true if path is a map key_value leaf (e.g. f9.key_value.key or f9.key_value.value). */
 	private static boolean isMapKeyValueColumnPath(String path) {
 		return path.endsWith(".key_value.key") || path.endsWith(".key_value.value");
+	}
+
+	/**
+	 * Returns true if path is a column of a bean-valued map's value (e.g. f9.key_value.value.name).
+	 *
+	 * <p>
+	 * Bean values of a map property are stored as one column per bean property, sharing the repetition of the
+	 * map's key column.
+	 */
+	private static boolean isMapValueSubColumn(String path) {
+		return path.contains(".key_value.value.") && !path.contains(".list.element");
 	}
 
 	/** For map key_value path like "f9.key_value.key", returns the map property name ("f9"). */
@@ -618,6 +633,8 @@ public class ParquetSerializerSession extends OutputStreamSerializerSession impl
 	private List<FlattenedEntry> extractFlattenedMapValues(List<?> rows, String path, boolean isKeyColumn) throws SerializeException {
 		var result = new ArrayList<FlattenedEntry>();
 		var mapProp = mapPropertyPath(path);
+		// Bean-valued maps: the column holds one property of each value (e.g. "name" for f9.key_value.value.name).
+		var subPath = isMapValueSubColumn(path) ? path.substring(path.indexOf(".key_value.value.") + ".key_value.value.".length()) : null;
 		for (var row : rows) {
 			var map = getMapAtPath(row, mapProp);
 			if (!map.isEmpty()) {
@@ -625,6 +642,8 @@ public class ParquetSerializerSession extends OutputStreamSerializerSession impl
 				for (var e : map.entrySet()) {
 					int rep = idx == 0 ? 0 : MAP_MAX_REP;
 					Object val = isKeyColumn ? e.getKey() : e.getValue();
+					if (nn(subPath))
+						val = getValueByPath(val, subPath);
 					val = unwrapOptional(val);
 					if (isKeyColumn)
 						val = mapKeyToStoredString(val);

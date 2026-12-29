@@ -135,7 +135,7 @@ public class MarkdownDocSerializerSession extends MarkdownSerializerSession {
 			if (cm.isBean()) {
 				writeBeanWithHeadings(w, toBeanMap(o), headingLevel);
 			} else if (cm.isCollectionOrArray()) {
-				var l = cm.isArray() ? Arrays.asList((Object[]) o) : (Collection<?>) o;
+				var l = cm.isArray() ? toObjectList(o) : (Collection<?>) o;
 				writeCollection(w, l, object(), cm);
 			} else {
 				writeAnything(w, o, cm, null);
@@ -232,7 +232,7 @@ public class MarkdownDocSerializerSession extends MarkdownSerializerSession {
 				writeMap(w, (Map<?,?>) swapped, swappedCm);
 				w.blankLine();
 			} else if (swappedCm.isCollectionOrArray()) {
-				var l = swappedCm.isArray() ? Arrays.asList((Object[]) swapped) : (Collection<?>) swapped;
+				var l = swappedCm.isArray() ? toObjectList(swapped) : (Collection<?>) swapped;
 				writeCollection(w, l, object(), swappedCm);
 				w.blankLine();
 			} else {

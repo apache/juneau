@@ -291,4 +291,63 @@ public class Json extends CharMarshaller {
 	public Json(JsonSerializer s, JsonParser p) {
 		super(s, p);
 	}
+
+	// BEGIN GENERATED BUILDER
+
+	/**
+	 * Creates a new builder for this marshaller.
+	 *
+	 * <p>
+	 * The builder starts from the settings of this format's default serializer and parser, so building it unchanged
+	 * behaves like the static shortcuts.
+	 *
+	 * <h4 class='section'>Example:</h4>
+	 * <p class='bjava'>
+	 * 	Json <jv>marshaller</jv> = Json.<jsm>create</jsm>().build();
+	 * </p>
+	 *
+	 * @return A new builder.
+	 */
+	public static Builder create() {
+		return new Builder(JsonSerializer.DEFAULT.copy(), JsonParser.DEFAULT.copy());
+	}
+
+	/**
+	 * Creates a builder seeded from this marshaller's serializer and parser.
+	 *
+	 * <p>
+	 * Use it to derive a marshaller that is this one plus one or more changed settings.
+	 *
+	 * @return A new builder.
+	 */
+	public Builder copy() {
+		return new Builder(((JsonSerializer)getSerializer()).copy(), ((JsonParser)getParser()).copy());
+	}
+
+	/**
+	 * Builder for {@link Json}.
+	 *
+	 * <p>
+	 * One builder carries both the serializer settings and the parser settings; {@link #build()} returns a reusable
+	 * {@link Json}.
+	 */
+	public static class Builder extends CharMarshaller.FormattedBuilder<Builder, Json, JsonSerializer.Builder<?>, JsonParser.Builder<?>> {
+
+		/**
+		 * Constructor.
+		 *
+		 * @param s The serializer builder to configure.  Must not be <jk>null</jk>.
+		 * @param p The parser builder to configure.  Must not be <jk>null</jk>.
+		 */
+		protected Builder(JsonSerializer.Builder<?> s, JsonParser.Builder<?> p) {
+			super(s, p);
+		}
+
+		@Override
+		public Json build() {
+			return new Json(sb.build(), pb.build());
+		}
+	}
+
+	// END GENERATED BUILDER
 }

@@ -22,6 +22,9 @@ import java.lang.reflect.*;
 import org.apache.juneau.marshall.parser.*;
 import org.apache.juneau.marshall.serializer.*;
 import org.apache.juneau.marshall.stream.*;
+import java.util.function.*;
+import org.apache.juneau.marshall.*;
+import java.nio.charset.*;
 
 /**
  * A {@link Hjson} variant that produces <b>compact</b> (single-line) Hjson output.
@@ -189,4 +192,111 @@ public class HjsonC extends Hjson {
 	public HjsonC() {
 		super(HjsonSerializer.DEFAULT_COMPACT, HjsonParser.DEFAULT);
 	}
+
+	// BEGIN GENERATED BUILDER
+
+	/**
+	 * Creates a new builder for this marshaller.
+	 *
+	 * <p>
+	 * The builder starts from the settings of this format's default serializer and parser, so building it unchanged
+	 * behaves like the static shortcuts.
+	 *
+	 * <h4 class='section'>Example:</h4>
+	 * <p class='bjava'>
+	 * 	HjsonC <jv>marshaller</jv> = HjsonC.<jsm>create</jsm>().build();
+	 * </p>
+	 *
+	 * @return A new builder.
+	 */
+	public static Builder create() {
+		return new Builder(HjsonSerializer.DEFAULT_COMPACT.copy(), HjsonParser.DEFAULT.copy());
+	}
+
+	/**
+	 * Creates a builder seeded from this marshaller's serializer and parser.
+	 *
+	 * <p>
+	 * Use it to derive a marshaller that is this one plus one or more changed settings.
+	 *
+	 * @return A new builder.
+	 */
+	public Builder copy() {
+		return new Builder(((HjsonSerializer)getSerializer()).copy(), ((HjsonParser)getParser()).copy());
+	}
+
+	/**
+	 * Constructor.
+	 *
+	 * @param s
+	 * 	The serializer to use for serializing output.
+	 * 	<br>Must not be <jk>null</jk>.
+	 * @param p
+	 * 	The parser to use for parsing input.
+	 * 	<br>Must not be <jk>null</jk>.
+	 */
+	public HjsonC(HjsonSerializer s, HjsonParser p) {
+		super(s, p);
+	}
+
+	/**
+	 * Builder for {@link HjsonC}.
+	 *
+	 * <p>
+	 * One builder carries both the serializer settings and the parser settings; {@link #build()} returns a reusable
+	 * {@link HjsonC}.
+	 *
+	 * <p>
+	 * This builder is a subtype of {@link Hjson.Builder} and re-declares every chained method so that a chain
+	 * stays a HjsonC.Builder.
+	 */
+	public static class Builder extends Hjson.Builder {
+
+		/**
+		 * Constructor.
+		 *
+		 * @param s The serializer builder to configure.  Must not be <jk>null</jk>.
+		 * @param p The parser builder to configure.  Must not be <jk>null</jk>.
+		 */
+		protected Builder(HjsonSerializer.Builder s, HjsonParser.Builder p) {
+			super(s, p);
+		}
+
+		@Override
+		public HjsonC build() {
+			return new HjsonC(sb.build(), pb.build());
+		}
+
+		@Override public Builder serializer(Consumer<? super HjsonSerializer.Builder> c) { super.serializer(c); return this; }
+		@Override public Builder parser(Consumer<? super HjsonParser.Builder> c) { super.parser(c); return this; }
+		@Override public Builder shared(Consumer<? super MarshallingContextable.Builder<?>> c) { super.shared(c); return this; }
+		@Override public Builder addBeanTypes() { super.addBeanTypes(); return this; }
+		@Override public Builder addBeanTypes(boolean value) { super.addBeanTypes(value); return this; }
+		@Override public Builder keepNullProperties() { super.keepNullProperties(); return this; }
+		@Override public Builder keepNullProperties(boolean value) { super.keepNullProperties(value); return this; }
+		@Override public Builder sortCollections() { super.sortCollections(); return this; }
+		@Override public Builder sortCollections(boolean value) { super.sortCollections(value); return this; }
+		@Override public Builder sortMaps() { super.sortMaps(); return this; }
+		@Override public Builder sortMaps(boolean value) { super.sortMaps(value); return this; }
+		@Override public Builder trimEmptyCollections() { super.trimEmptyCollections(); return this; }
+		@Override public Builder trimEmptyCollections(boolean value) { super.trimEmptyCollections(value); return this; }
+		@Override public Builder trimEmptyMaps() { super.trimEmptyMaps(); return this; }
+		@Override public Builder trimEmptyMaps(boolean value) { super.trimEmptyMaps(value); return this; }
+		@Override public Builder trimStrings() { super.trimStrings(); return this; }
+		@Override public Builder trimStrings(boolean value) { super.trimStrings(value); return this; }
+		@Override public Builder unsortedProperties() { super.unsortedProperties(); return this; }
+		@Override public Builder streamCharset(Charset value) { super.streamCharset(value); return this; }
+		@Override public Builder ws() { super.ws(); return this; }
+		@Override public Builder useWhitespace() { super.useWhitespace(); return this; }
+		@Override public Builder useWhitespace(boolean value) { super.useWhitespace(value); return this; }
+		@Override public Builder sq() { super.sq(); return this; }
+		@Override public Builder quoteChar(char value) { super.quoteChar(value); return this; }
+		@Override public Builder quoteCharOverride(char value) { super.quoteCharOverride(value); return this; }
+		@Override public Builder maxIndent(int value) { super.maxIndent(value); return this; }
+		@Override public Builder useQuotelessKeys(boolean value) { super.useQuotelessKeys(value); return this; }
+		@Override public Builder useQuotelessStrings(boolean value) { super.useQuotelessStrings(value); return this; }
+		@Override public Builder compact() { super.compact(); return this; }
+	}
+
+	// END GENERATED BUILDER
 }

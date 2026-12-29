@@ -37,7 +37,7 @@ import org.apache.juneau.marshall.xml.*;
  *
  * <h2 class='section'>Examples:</h2>
  * <p class='bcode w800'>
- * 	<jk>import static</jk> org.apache.juneau.bean.html5.HtmlBuilder.*;
+ * 	<jk>import static</jk> org.apache.juneau.bean.html5.HtmlDsl.*;
  *
  * 	<jc>// Simple preformatted text</jc>
  * 	Pre <jv>simple</jv> = <jsm>pre</jsm>(<js>"This text preserves\n  all formatting\n    and spacing."</js>);
@@ -89,10 +89,10 @@ import org.apache.juneau.marshall.xml.*;
  * <p>
  * The following convenience methods are provided for constructing instances of this bean:
  * <ul class='javatree'>
- * 	<li class='jc'>{@link HtmlBuilder}
+ * 	<li class='jc'>{@link HtmlDsl}
  * 	<ul class='javatree'>
- * 		<li class='jm'>{@link HtmlBuilder#pre() pre()}
- * 		<li class='jm'>{@link HtmlBuilder#pre(Object...) pre(Object...)}
+ * 		<li class='jm'>{@link HtmlDsl#pre() pre()}
+ * 		<li class='jm'>{@link HtmlDsl#pre(Object...) pre(Object...)}
  * 	</ul>
  * </ul>
  *

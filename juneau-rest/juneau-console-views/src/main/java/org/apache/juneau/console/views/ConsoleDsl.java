@@ -52,7 +52,7 @@ import org.apache.juneau.terminal.report.*;
  *
  * <p>
  * <b>Disjointness invariant:</b> no alias name equals a public static method name of {@code Shorts} or
- * {@code HtmlBuilder}, so this facade can be wildcard-imported next to either with no collision.  A test enforces
+ * {@code HtmlDsl}, so this facade can be wildcard-imported next to either with no collision.  A test enforces
  * it.
  *
  * <p>

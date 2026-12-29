@@ -225,4 +225,63 @@ public class PlainText extends CharMarshaller {
 	public PlainText(PlainTextSerializer s, PlainTextParser p) {
 		super(s, p);
 	}
+
+	// BEGIN GENERATED BUILDER
+
+	/**
+	 * Creates a new builder for this marshaller.
+	 *
+	 * <p>
+	 * The builder starts from the settings of this format's default serializer and parser, so building it unchanged
+	 * behaves like the static shortcuts.
+	 *
+	 * <h4 class='section'>Example:</h4>
+	 * <p class='bjava'>
+	 * 	PlainText <jv>marshaller</jv> = PlainText.<jsm>create</jsm>().build();
+	 * </p>
+	 *
+	 * @return A new builder.
+	 */
+	public static Builder create() {
+		return new Builder(PlainTextSerializer.DEFAULT.copy(), PlainTextParser.DEFAULT.copy());
+	}
+
+	/**
+	 * Creates a builder seeded from this marshaller's serializer and parser.
+	 *
+	 * <p>
+	 * Use it to derive a marshaller that is this one plus one or more changed settings.
+	 *
+	 * @return A new builder.
+	 */
+	public Builder copy() {
+		return new Builder(((PlainTextSerializer)getSerializer()).copy(), ((PlainTextParser)getParser()).copy());
+	}
+
+	/**
+	 * Builder for {@link PlainText}.
+	 *
+	 * <p>
+	 * One builder carries both the serializer settings and the parser settings; {@link #build()} returns a reusable
+	 * {@link PlainText}.
+	 */
+	public static class Builder extends CharMarshaller.FormattedBuilder<Builder, PlainText, PlainTextSerializer.Builder, PlainTextParser.Builder> {
+
+		/**
+		 * Constructor.
+		 *
+		 * @param s The serializer builder to configure.  Must not be <jk>null</jk>.
+		 * @param p The parser builder to configure.  Must not be <jk>null</jk>.
+		 */
+		protected Builder(PlainTextSerializer.Builder s, PlainTextParser.Builder p) {
+			super(s, p);
+		}
+
+		@Override
+		public PlainText build() {
+			return new PlainText(sb.build(), pb.build());
+		}
+	}
+
+	// END GENERATED BUILDER
 }

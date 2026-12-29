@@ -65,12 +65,8 @@ public final class CsvCellSerializer {
 	private String writeValue(Object value, CsvSerializerSession session) {
 		if (value == null)
 			return nullMarker;
-		if (value instanceof Map<?,?> value2)
-			return writeMap(value2, session);
-		if (value instanceof Collection<?> value2)
-			return writeCollection(value2, session);
-		if (value instanceof Object[] value2)
-			return writeObjectArray(value2, session);
+		if (value instanceof Map || value instanceof Collection || value instanceof Object[])
+			return writeContainer(value, session);
 		if (value instanceof byte[] value2)
 			return byteArrayFormat == CsvByteArrayCellFormat.SEMICOLON_DELIMITED ? formatByteArraySemicolon(value2) : base64Encode(value2);
 		if (value instanceof int[] value2) return formatIntArray(value2);
@@ -82,10 +78,23 @@ public final class CsvCellSerializer {
 		if (value instanceof char[] value2) return formatCharArray(value2);
 		// Bean or simple: use session to convert/format
 		var prepared = session.prepareForInlineValue(value);
-		if (prepared instanceof Map) return writeMap((Map<?,?>) prepared, session);
-		if (prepared instanceof Collection) return writeCollection((Collection<?>) prepared, session);
-		if (prepared instanceof Object[] prepared2) return writeObjectArray(prepared2, session);
+		if (prepared instanceof Map || prepared instanceof Collection || prepared instanceof Object[])
+			return writeContainer(prepared, session);
 		return escapeIfNeeded(prepared.toString());
+	}
+
+	private String writeContainer(Object value, CsvSerializerSession session) {
+		if (! session.enterInline(value))
+			return nullMarker;
+		try {
+			if (value instanceof Map<?,?> m)
+				return writeMap(m, session);
+			if (value instanceof Collection<?> c)
+				return writeCollection(c, session);
+			return writeObjectArray((Object[])value, session);
+		} finally {
+			session.exitInline();
+		}
 	}
 
 	private String writeMap(Map<?,?> m, CsvSerializerSession session) {

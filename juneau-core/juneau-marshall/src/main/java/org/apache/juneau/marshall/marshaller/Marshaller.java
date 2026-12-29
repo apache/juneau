@@ -19,6 +19,7 @@ package org.apache.juneau.marshall.marshaller;
 import java.io.*;
 import java.lang.reflect.*;
 import java.nio.charset.*;
+import java.util.function.*;
 
 import org.apache.juneau.marshall.*;
 import org.apache.juneau.marshall.parser.*;
@@ -374,5 +375,343 @@ public abstract class Marshaller {
 	 */
 	public RecordWriter writeArrayRecords(Object output) throws IOException {
 		return ((ArrayRecordWritable) getSerializer()).writeArrayRecords(output);
+	}
+
+	/**
+	 * Builder for a marshaller facade.
+	 *
+	 * <p>
+	 * One builder carries both the serializer settings and the parser settings of a facade, and {@link #build()} returns a
+	 * reusable facade instance.
+	 * Every concrete facade declares its own nested <c>Builder</c> and a static <c>create()</c> that returns it.
+	 *
+	 * <h2 class='section'>Which side a setting reaches:</h2>
+	 * <ul>
+	 * 	<li class='note'>Serializer-only methods ({@link #addBeanTypes()}, {@link #keepNullProperties()}, {@link #sortCollections()},
+	 * 		{@link #sortMaps()}, {@link #trimEmptyCollections()}, {@link #trimEmptyMaps()}) configure the serializer builder only.
+	 * 	<li class='note'>Methods that exist on both sides ({@link #trimStrings()}, {@link #unsortedProperties()}) configure both.
+	 * 	<li class='note'>Everything else is reached through {@link #serializer(Consumer)}, {@link #parser(Consumer)} or
+	 * 		{@link #shared(Consumer)}.
+	 * </ul>
+	 *
+	 * <h2 class='figure'>Examples:</h2>
+	 * <p class='bjava'>
+	 * 	Json <jv>json</jv> = Json.<jsm>create</jsm>()
+	 * 		.keepNullProperties()
+	 * 		.shared(<jv>b</jv> -&gt; <jv>b</jv>.beanDictionary(Dog.<jk>class</jk>))
+	 * 		.build();
+	 * </p>
+	 *
+	 * <h2 class='section'>Notes:</h2><ul>
+	 * 	<li class='note'>The builder is not thread safe.
+	 * 	<li class='note'>{@link #build()} may be called repeatedly; each call reflects the current state of the builders.
+	 * </ul>
+	 *
+	 * @param <SELF> The concrete builder type, returned from every chained method.
+	 * @param <M> The facade type returned from {@link #build()}.
+	 * @param <SB> The serializer builder type.
+	 * @param <PB> The parser builder type.
+	 */
+	@SuppressWarnings({
+		"java:S119" // 'SELF', 'SB' and 'PB' are intentional CRTP and builder-pairing type parameter names, clearer than single letters.
+	})
+	public abstract static class Builder<SELF extends Builder<SELF,M,SB,PB>, M extends Marshaller, SB extends Serializer.Builder<?>, PB extends Parser.Builder<?>> {
+
+		/** The live serializer builder. */
+		protected final SB sb;
+
+		/** The live parser builder. */
+		protected final PB pb;
+
+		/**
+		 * Constructor.
+		 *
+		 * @param sb The serializer builder to configure.  Must not be <jk>null</jk>.
+		 * @param pb The parser builder to configure.  Must not be <jk>null</jk>.
+		 */
+		protected Builder(SB sb, PB pb) {
+			this.sb = sb;
+			this.pb = pb;
+		}
+
+		/**
+		 * Returns this builder as its concrete type.
+		 *
+		 * @return This object.
+		 */
+		@SuppressWarnings("unchecked")
+		protected final SELF self() {
+			return (SELF)this;
+		}
+
+		/**
+		 * Configures the serializer builder directly.
+		 *
+		 * <p>
+		 * Use this for any serializer setting that has no direct method on this builder.
+		 *
+		 * <h4 class='section'>Example:</h4>
+		 * <p class='bjava'>
+		 * 	Json.<jsm>create</jsm>().serializer(<jv>s</jv> -&gt; <jv>s</jv>.maxDepth(10)).build();
+		 * </p>
+		 *
+		 * @param c The consumer that configures the serializer builder.  Must not be <jk>null</jk>.
+		 * @return This object.
+		 */
+		public SELF serializer(Consumer<? super SB> c) {
+			c.accept(sb);
+			return self();
+		}
+
+		/**
+		 * Configures the parser builder directly.
+		 *
+		 * <p>
+		 * Use this for any parser setting that has no direct method on this builder.
+		 *
+		 * <h4 class='section'>Example:</h4>
+		 * <p class='bjava'>
+		 * 	Json.<jsm>create</jsm>().parser(<jv>p</jv> -&gt; <jv>p</jv>.unbuffered()).build();
+		 * </p>
+		 *
+		 * @param c The consumer that configures the parser builder.  Must not be <jk>null</jk>.
+		 * @return This object.
+		 */
+		public SELF parser(Consumer<? super PB> c) {
+			c.accept(pb);
+			return self();
+		}
+
+		/**
+		 * Applies a bean-context setting to both the serializer builder and the parser builder.
+		 *
+		 * <p>
+		 * The consumer is invoked exactly once per side: first with the serializer builder, then with the parser builder.
+		 *
+		 * <h4 class='section'>Example:</h4>
+		 * <p class='bjava'>
+		 * 	Json.<jsm>create</jsm>().addBeanTypes().shared(<jv>b</jv> -&gt; <jv>b</jv>.beanDictionary(Dog.<jk>class</jk>)).build();
+		 * </p>
+		 *
+		 * <h4 class='section'>Notes:</h4><ul>
+		 * 	<li class='note'>The consumer runs once per side, so avoid side effects such as counters or list additions.
+		 * 	<li class='note'>A mutable object captured by the consumer (a swap instance, a list of classes) is handed to both
+		 * 		builders.  Use immutable or stateless instances.
+		 * 	<li class='note'>The setting is additive on each side, as it is on the underlying builders.  Do not combine a
+		 * 		<c>shared</c> registration with a serializer-only registration of the same swap.
+		 * 	<li class='note'>{@link #addBeanTypes()} is serializer-only.  Reading typed beans back needs the dictionary on the
+		 * 		parser too, so use <c>shared(b -&gt; b.beanDictionary(...))</c>.
+		 * </ul>
+		 *
+		 * @param c The consumer that configures one side's builder.  Must not be <jk>null</jk>.
+		 * @return This object.
+		 */
+		public SELF shared(Consumer<? super MarshallingContextable.Builder<?>> c) {
+			c.accept(sb);
+			c.accept(pb);
+			return self();
+		}
+
+		/**
+		 * Adds the bean type name (<c>_type</c>) to serialized beans whose runtime type differs from the declared type.
+		 *
+		 * <p>
+		 * Serializer only.
+		 *
+		 * @return This object.
+		 * @see Serializer.Builder#addBeanTypes()
+		 */
+		public SELF addBeanTypes() {
+			sb.addBeanTypes();
+			return self();
+		}
+
+		/**
+		 * Same as {@link #addBeanTypes()} but with an explicit value.
+		 *
+		 * @param value The new value.
+		 * @return This object.
+		 * @see Serializer.Builder#addBeanTypes(boolean)
+		 */
+		public SELF addBeanTypes(boolean value) {
+			sb.addBeanTypes(value);
+			return self();
+		}
+
+		/**
+		 * Serializes bean properties whose value is <jk>null</jk>.
+		 *
+		 * <p>
+		 * Serializer only.
+		 *
+		 * @return This object.
+		 * @see Serializer.Builder#keepNullProperties()
+		 */
+		public SELF keepNullProperties() {
+			sb.keepNullProperties();
+			return self();
+		}
+
+		/**
+		 * Same as {@link #keepNullProperties()} but with an explicit value.
+		 *
+		 * @param value The new value.
+		 * @return This object.
+		 * @see Serializer.Builder#keepNullProperties(boolean)
+		 */
+		public SELF keepNullProperties(boolean value) {
+			sb.keepNullProperties(value);
+			return self();
+		}
+
+		/**
+		 * Sorts arrays and collections alphabetically on output.
+		 *
+		 * <p>
+		 * Serializer only.
+		 *
+		 * @return This object.
+		 * @see Serializer.Builder#sortCollections()
+		 */
+		public SELF sortCollections() {
+			sb.sortCollections();
+			return self();
+		}
+
+		/**
+		 * Same as {@link #sortCollections()} but with an explicit value.
+		 *
+		 * @param value The new value.
+		 * @return This object.
+		 * @see Serializer.Builder#sortCollections(boolean)
+		 */
+		public SELF sortCollections(boolean value) {
+			sb.sortCollections(value);
+			return self();
+		}
+
+		/**
+		 * Sorts maps alphabetically by key on output.
+		 *
+		 * <p>
+		 * Serializer only.
+		 *
+		 * @return This object.
+		 * @see Serializer.Builder#sortMaps()
+		 */
+		public SELF sortMaps() {
+			sb.sortMaps();
+			return self();
+		}
+
+		/**
+		 * Same as {@link #sortMaps()} but with an explicit value.
+		 *
+		 * @param value The new value.
+		 * @return This object.
+		 * @see Serializer.Builder#sortMaps(boolean)
+		 */
+		public SELF sortMaps(boolean value) {
+			sb.sortMaps(value);
+			return self();
+		}
+
+		/**
+		 * Omits empty arrays and collections from the output.
+		 *
+		 * <p>
+		 * Serializer only.
+		 *
+		 * @return This object.
+		 * @see Serializer.Builder#trimEmptyCollections()
+		 */
+		public SELF trimEmptyCollections() {
+			sb.trimEmptyCollections();
+			return self();
+		}
+
+		/**
+		 * Same as {@link #trimEmptyCollections()} but with an explicit value.
+		 *
+		 * @param value The new value.
+		 * @return This object.
+		 * @see Serializer.Builder#trimEmptyCollections(boolean)
+		 */
+		public SELF trimEmptyCollections(boolean value) {
+			sb.trimEmptyCollections(value);
+			return self();
+		}
+
+		/**
+		 * Omits empty maps from the output.
+		 *
+		 * <p>
+		 * Serializer only.
+		 *
+		 * @return This object.
+		 * @see Serializer.Builder#trimEmptyMaps()
+		 */
+		public SELF trimEmptyMaps() {
+			sb.trimEmptyMaps();
+			return self();
+		}
+
+		/**
+		 * Same as {@link #trimEmptyMaps()} but with an explicit value.
+		 *
+		 * @param value The new value.
+		 * @return This object.
+		 * @see Serializer.Builder#trimEmptyMaps(boolean)
+		 */
+		public SELF trimEmptyMaps(boolean value) {
+			sb.trimEmptyMaps(value);
+			return self();
+		}
+
+		/**
+		 * Trims strings of leading and trailing whitespace on both the serializer and the parser.
+		 *
+		 * @return This object.
+		 * @see Serializer.Builder#trimStrings()
+		 * @see Parser.Builder#trimStrings()
+		 */
+		public SELF trimStrings() {
+			sb.trimStrings();
+			pb.trimStrings();
+			return self();
+		}
+
+		/**
+		 * Same as {@link #trimStrings()} but with an explicit value.
+		 *
+		 * @param value The new value.
+		 * @return This object.
+		 * @see Serializer.Builder#trimStrings(boolean)
+		 * @see Parser.Builder#trimStrings(boolean)
+		 */
+		public SELF trimStrings(boolean value) {
+			sb.trimStrings(value);
+			pb.trimStrings(value);
+			return self();
+		}
+
+		/**
+		 * Keeps bean properties in their declared order instead of sorting them, on both the serializer and the parser.
+		 *
+		 * @return This object.
+		 * @see MarshallingContextable.Builder#unsortedProperties()
+		 */
+		public SELF unsortedProperties() {
+			sb.unsortedProperties();
+			pb.unsortedProperties();
+			return self();
+		}
+
+		/**
+		 * Builds the facade from the current state of the serializer and parser builders.
+		 *
+		 * @return A new facade instance.
+		 */
+		public abstract M build();
 	}
 }

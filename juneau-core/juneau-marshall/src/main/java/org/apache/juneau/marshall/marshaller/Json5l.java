@@ -284,4 +284,73 @@ public class Json5l extends CharMarshaller {
 	public Json5l(Json5lSerializer s, Json5lParser p) {
 		super(s, p);
 	}
+
+	// BEGIN GENERATED BUILDER
+
+	/**
+	 * Creates a new builder for this marshaller.
+	 *
+	 * <p>
+	 * The builder starts from the settings of this format's default serializer and parser, so building it unchanged
+	 * behaves like the static shortcuts.
+	 *
+	 * <h4 class='section'>Example:</h4>
+	 * <p class='bjava'>
+	 * 	Json5l <jv>marshaller</jv> = Json5l.<jsm>create</jsm>().build();
+	 * </p>
+	 *
+	 * @return A new builder.
+	 */
+	public static Builder create() {
+		return new Builder(Json5lSerializer.DEFAULT.copy(), Json5lParser.DEFAULT.copy());
+	}
+
+	/**
+	 * Creates a builder seeded from this marshaller's serializer and parser.
+	 *
+	 * <p>
+	 * Use it to derive a marshaller that is this one plus one or more changed settings.
+	 *
+	 * @return A new builder.
+	 */
+	public Builder copy() {
+		return new Builder(((Json5lSerializer)getSerializer()).copy(), ((Json5lParser)getParser()).copy());
+	}
+
+	/**
+	 * Builder for {@link Json5l}.
+	 *
+	 * <p>
+	 * One builder carries both the serializer settings and the parser settings; {@link #build()} returns a reusable
+	 * {@link Json5l}.
+	 */
+	public static class Builder extends CharMarshaller.Builder<Builder, Json5l, Json5lSerializer.Builder, Json5lParser.Builder> {
+
+		/**
+		 * Constructor.
+		 *
+		 * @param s The serializer builder to configure.  Must not be <jk>null</jk>.
+		 * @param p The parser builder to configure.  Must not be <jk>null</jk>.
+		 */
+		protected Builder(Json5lSerializer.Builder s, Json5lParser.Builder p) {
+			super(s, p);
+		}
+
+		/**
+		 * Uses single quotes instead of double quotes in the output.
+		 *
+		 * @return This object.
+		 */
+		public Builder sq() {
+			sb.sq();
+			return self();
+		}
+
+		@Override
+		public Json5l build() {
+			return new Json5l(sb.build(), pb.build());
+		}
+	}
+
+	// END GENERATED BUILDER
 }

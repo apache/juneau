@@ -29,7 +29,7 @@ import org.apache.juneau.marshall.*;
  *
  * <h2 class='section'>Examples:</h2>
  * <p class='bcode w800'>
- * 	<jk>import static</jk> org.apache.juneau.bean.html5.HtmlBuilder.*;
+ * 	<jk>import static</jk> org.apache.juneau.bean.html5.HtmlDsl.*;
  *
  * 	<jc>// Basic keygen with RSA key type</jc>
  * 	Keygen <jv>keygen1</jv> = <jsm>keygen</jsm>()
@@ -58,9 +58,9 @@ import org.apache.juneau.marshall.*;
  * <p>
  * The following convenience methods are provided for constructing instances of this bean:
  * <ul class='javatree'>
- * 	<li class='jc'>{@link HtmlBuilder}
+ * 	<li class='jc'>{@link HtmlDsl}
  * 	<ul class='javatree'>
- * 		<li class='jm'>{@link HtmlBuilder#keygen() keygen()}
+ * 		<li class='jm'>{@link HtmlDsl#keygen() keygen()}
  * 	</ul>
  * </ul>
  *

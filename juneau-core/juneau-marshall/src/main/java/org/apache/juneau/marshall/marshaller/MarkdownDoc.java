@@ -243,4 +243,63 @@ public class MarkdownDoc extends CharMarshaller {
 	public MarkdownDoc(MarkdownDocSerializer s, MarkdownDocParser p) {
 		super(s, p);
 	}
+
+	// BEGIN GENERATED BUILDER
+
+	/**
+	 * Creates a new builder for this marshaller.
+	 *
+	 * <p>
+	 * The builder starts from the settings of this format's default serializer and parser, so building it unchanged
+	 * behaves like the static shortcuts.
+	 *
+	 * <h4 class='section'>Example:</h4>
+	 * <p class='bjava'>
+	 * 	MarkdownDoc <jv>marshaller</jv> = MarkdownDoc.<jsm>create</jsm>().build();
+	 * </p>
+	 *
+	 * @return A new builder.
+	 */
+	public static Builder create() {
+		return new Builder(MarkdownDocSerializer.DEFAULT.copy(), MarkdownDocParser.DEFAULT.copy());
+	}
+
+	/**
+	 * Creates a builder seeded from this marshaller's serializer and parser.
+	 *
+	 * <p>
+	 * Use it to derive a marshaller that is this one plus one or more changed settings.
+	 *
+	 * @return A new builder.
+	 */
+	public Builder copy() {
+		return new Builder(((MarkdownDocSerializer)getSerializer()).copy(), ((MarkdownDocParser)getParser()).copy());
+	}
+
+	/**
+	 * Builder for {@link MarkdownDoc}.
+	 *
+	 * <p>
+	 * One builder carries both the serializer settings and the parser settings; {@link #build()} returns a reusable
+	 * {@link MarkdownDoc}.
+	 */
+	public static class Builder extends CharMarshaller.FormattedBuilder<Builder, MarkdownDoc, MarkdownDocSerializer.Builder, MarkdownDocParser.Builder> {
+
+		/**
+		 * Constructor.
+		 *
+		 * @param s The serializer builder to configure.  Must not be <jk>null</jk>.
+		 * @param p The parser builder to configure.  Must not be <jk>null</jk>.
+		 */
+		protected Builder(MarkdownDocSerializer.Builder s, MarkdownDocParser.Builder p) {
+			super(s, p);
+		}
+
+		@Override
+		public MarkdownDoc build() {
+			return new MarkdownDoc(sb.build(), pb.build());
+		}
+	}
+
+	// END GENERATED BUILDER
 }

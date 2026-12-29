@@ -16,7 +16,7 @@
  */
 package org.apache.juneau.bean.html5;
 
-import static org.apache.juneau.bean.html5.HtmlBuilder.*;
+import static org.apache.juneau.bean.html5.HtmlDsl.*;
 import static org.apache.juneau.bct.BctAssertions.*;
 import static org.junit.jupiter.api.Assertions.*;
 
@@ -256,7 +256,7 @@ class HtmlElement_Attr_Test extends TestBase {
 		assertNotNull(x.getChild(0, 0));
 	}
 
-	// HtmlBuilder missing factory methods with children args
+	// HtmlDsl missing factory methods with children args
 	@Test void b06_htmlBuilder_missingFactoryMethods() {
 		assertNotNull(object("child1"));
 		assertNotNull(progress("child1"));

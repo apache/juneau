@@ -32,7 +32,7 @@ import org.apache.juneau.marshall.*;
  *
  * <h2 class='section'>Examples:</h2>
  * <p class='bcode w800'>
- * 	<jk>import static</jk> org.apache.juneau.bean.html5.HtmlBuilder.*;
+ * 	<jk>import static</jk> org.apache.juneau.bean.html5.HtmlDsl.*;
  *
  * 	<jc>// Simple citation</jc>
  * 	Cite <jv>simple</jv> = <jsm>cite</jsm>(<js>"The Great Gatsby"</js>);
@@ -77,10 +77,10 @@ import org.apache.juneau.marshall.*;
  * <p>
  * The following convenience methods are provided for constructing instances of this bean:
  * <ul class='javatree'>
- * 	<li class='jc'>{@link HtmlBuilder}
+ * 	<li class='jc'>{@link HtmlDsl}
  * 	<ul class='javatree'>
- * 		<li class='jm'>{@link HtmlBuilder#cite() cite()}
- * 		<li class='jm'>{@link HtmlBuilder#cite(Object...) cite(Object...)}
+ * 		<li class='jm'>{@link HtmlDsl#cite() cite()}
+ * 		<li class='jm'>{@link HtmlDsl#cite(Object...) cite(Object...)}
  * 	</ul>
  * </ul>
  *

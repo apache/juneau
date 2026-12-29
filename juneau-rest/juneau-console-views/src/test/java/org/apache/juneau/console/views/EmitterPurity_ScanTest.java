@@ -138,7 +138,7 @@ class EmitterPurity_ScanTest extends TestBase {
 		// inflate the floor and manufacture phantom violations.
 		var found = RawContentSinkScanner.scanRawText("X.java", """
 			class X {
-				/** Writes via {@link HtmlBuilder#rawText(String) rawText} verbatim. */
+				/** Writes via {@link HtmlDsl#rawText(String) rawText} verbatim. */
 				// rawText(t.content) mentioned here
 				void f() {}
 			}

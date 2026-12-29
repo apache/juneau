@@ -30,7 +30,7 @@ import org.apache.juneau.marshall.*;
  *
  * <h2 class='section'>Examples:</h2>
  * <p class='bcode w800'>
- * 	<jk>import static</jk> org.apache.juneau.bean.html5.HtmlBuilder.*;
+ * 	<jk>import static</jk> org.apache.juneau.bean.html5.HtmlDsl.*;
  *
  * 	<jc>// Simple blog post article</jc>
  * 	Article <jv>blogPost</jv> = <jsm>article</jsm>(
@@ -108,10 +108,10 @@ import org.apache.juneau.marshall.*;
  * <p>
  * The following convenience methods are provided for constructing instances of this bean:
  * <ul class='javatree'>
- * 	<li class='jc'>{@link HtmlBuilder}
+ * 	<li class='jc'>{@link HtmlDsl}
  * 	<ul class='javatree'>
- * 		<li class='jm'>{@link HtmlBuilder#article() article()}
- * 		<li class='jm'>{@link HtmlBuilder#article(Object...) article(Object...)}
+ * 		<li class='jm'>{@link HtmlDsl#article() article()}
+ * 		<li class='jm'>{@link HtmlDsl#article(Object...) article(Object...)}
  * 	</ul>
  * </ul>
  *
@@ -143,7 +143,7 @@ public class Article extends HtmlElementMixed<Article> {
 	 * @return This object.
 	 */
 	public Article footer(Object...children) {
-		super.child(HtmlBuilder.footer(children));
+		super.child(HtmlDsl.footer(children));
 		return this;
 	}
 
@@ -154,7 +154,7 @@ public class Article extends HtmlElementMixed<Article> {
 	 * @return This object.
 	 */
 	public Article header(Object...children) {
-		super.child(HtmlBuilder.header(children));
+		super.child(HtmlDsl.header(children));
 		return this;
 	}
 

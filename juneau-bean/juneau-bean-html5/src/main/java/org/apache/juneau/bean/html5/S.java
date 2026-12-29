@@ -31,7 +31,7 @@ import org.apache.juneau.marshall.*;
  *
  * <h2 class='section'>Examples:</h2>
  * <p class='bcode w800'>
- * 	<jk>import static</jk> org.apache.juneau.bean.html5.HtmlBuilder.*;
+ * 	<jk>import static</jk> org.apache.juneau.bean.html5.HtmlDsl.*;
  *
  * 	<jc>// Simple strikethrough text</jc>
  * 	S <jv>simple</jv> = <jsm>s</jsm>(<js>"This text is no longer accurate"</js>);

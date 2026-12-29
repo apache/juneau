@@ -113,10 +113,11 @@ public class SseSerializerSession extends WriterSerializerSession implements Rec
 		} else if (o instanceof SseEvent[] o2) {
 			for (var e : o2)
 				writeEvent(w, e);
-		} else if (o.getClass().isArray()) {
-			var arr = (Object[]) o;
+		} else if (o instanceof Object[] arr) {
 			for (var item : arr)
 				writeIfEvent(w, item);
+		} else if (o.getClass().isArray()) {
+			throw new SerializeException("SseSerializer cannot serialize objects of type '%s'. Only SseEvent objects and collections or arrays of them are supported.", o.getClass().getSimpleName());
 		} else {
 			throw new SerializeException("SseSerializer cannot serialize objects of type '%s'.", cn(o));
 		}

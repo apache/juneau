@@ -45,7 +45,7 @@ import org.apache.juneau.marshall.xml.*;
  * to the JS/CSS unicode escape <js>"\\u003c"</js> before wrapping.
  *
  * <h2 class='section'>See Also:</h2><ul>
- * 	<li class='jm'>{@link HtmlBuilder#rawText(String)}
+ * 	<li class='jm'>{@link HtmlDsl#rawText(String)}
  * 	<li class='jic'>{@link RawContent}
  * </ul>
  */

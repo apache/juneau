@@ -30,7 +30,7 @@ import org.apache.juneau.marshall.*;
  *
  * <h2 class='section'>Examples:</h2>
  * <p class='bcode w800'>
- * 	<jk>import static</jk> org.apache.juneau.bean.html5.HtmlBuilder.*;
+ * 	<jk>import static</jk> org.apache.juneau.bean.html5.HtmlDsl.*;
  *
  * 	<jc>// Simple description list</jc>
  * 	Dl <jv>simple</jv> = <jsm>dl</jsm>(
@@ -94,10 +94,10 @@ import org.apache.juneau.marshall.*;
  * <p>
  * The following convenience methods are provided for constructing instances of this bean:
  * <ul class='javatree'>
- * 	<li class='jc'>{@link HtmlBuilder}
+ * 	<li class='jc'>{@link HtmlDsl}
  * 	<ul class='javatree'>
- * 		<li class='jm'>{@link HtmlBuilder#dl() dl()}
- * 		<li class='jm'>{@link HtmlBuilder#dl(Object...) dl(Object...)}
+ * 		<li class='jm'>{@link HtmlDsl#dl() dl()}
+ * 		<li class='jm'>{@link HtmlDsl#dl(Object...) dl(Object...)}
  * 	</ul>
  * </ul>
  *

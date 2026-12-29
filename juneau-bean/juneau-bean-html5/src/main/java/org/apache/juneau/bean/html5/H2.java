@@ -31,7 +31,7 @@ import org.apache.juneau.marshall.*;
  *
  * <h2 class='section'>Examples:</h2>
  * <p class='bcode w800'>
- * 	<jk>import static</jk> org.apache.juneau.bean.html5.HtmlBuilder.*;
+ * 	<jk>import static</jk> org.apache.juneau.bean.html5.HtmlDsl.*;
  *
  * 	<jc>// Simple section heading</jc>
  * 	H2 <jv>simple</jv> = <jsm>h2</jsm>(<js>"Getting Started"</js>);
@@ -75,10 +75,10 @@ import org.apache.juneau.marshall.*;
  * <p>
  * The following convenience methods are provided for constructing instances of this bean:
  * <ul class='javatree'>
- * 	<li class='jc'>{@link HtmlBuilder}
+ * 	<li class='jc'>{@link HtmlDsl}
  * 	<ul class='javatree'>
- * 		<li class='jm'>{@link HtmlBuilder#h2() h2()}
- * 		<li class='jm'>{@link HtmlBuilder#h2(Object...) h2(Object...)}
+ * 		<li class='jm'>{@link HtmlDsl#h2() h2()}
+ * 		<li class='jm'>{@link HtmlDsl#h2(Object...) h2(Object...)}
  * 	</ul>
  * </ul>
  *

@@ -93,6 +93,9 @@ public class TomlSerializerSession extends WriterSerializerSession implements Re
 
 	@Override
 	protected void doWrite(SerializerPipe out, Object o) throws IOException, SerializeException {
+		// A root Optional is unwrapped first; an empty Optional is written like a null root.
+		if (o instanceof Optional<?> opt)
+			o = opt.orElse(null);
 		if (o == null)
 			return;
 		TomlWriter w = getTomlWriter(out);

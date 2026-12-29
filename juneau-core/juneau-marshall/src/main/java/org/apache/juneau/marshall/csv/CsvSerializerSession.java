@@ -54,7 +54,6 @@ import org.apache.juneau.marshall.swap.spi.*;
 public class CsvSerializerSession extends WriterSerializerSession implements RecordWritable {
 
 	private final CsvByteArrayCellFormat byteArrayFormat;
-	private final boolean allowNestedStructures;
 	private final boolean neutralizeFormulas;
 	private final String nullValue;
 
@@ -174,7 +173,6 @@ public class CsvSerializerSession extends WriterSerializerSession implements Rec
 	protected CsvSerializerSession(Builder builder) {
 		super(builder);
 		byteArrayFormat = builder.byteArrayFormat;
-		allowNestedStructures = builder.allowNestedStructures;
 		neutralizeFormulas = builder.neutralizeFormulas;
 		nullValue = or(builder.nullValue, "<NULL>");
 	}
@@ -281,6 +279,7 @@ public class CsvSerializerSession extends WriterSerializerSession implements Rec
 				var bm = entryType.isBean() ? entryType.getBeanMeta() : null;
 
 				if (bm != null) {
+					var headerClass = entryType.inner();
 					// Bean or DynaBean path: header row = property names + optional _type
 					var addComma = Flag.create();
 					bm.getProperties().values().stream().filter(BeanPropertyMeta::canRead).forEach(x -> {
@@ -312,11 +311,17 @@ public class CsvSerializerSession extends WriterSerializerSession implements Rec
 							var aType = getClassMetaForObject(swapped);
 							// When swap yields non-bean (e.g. String), use raw object for property extraction
 							var objForBean = aType.isBean() ? swapped : x;
+							// CSV has one header row, so every row must be an instance of the first row's bean type.
+							if (! headerClass.isInstance(objForBean) && getClassMetaForObject(objForBean).isBean())
+								throw rex(new SerializeException(this,
+									"CSV rows must all be of the same bean type because the header row comes from the first row. First row is %s but found %s with different columns. Serialize each type separately or use a format that supports mixed types.",
+									headerClass.getName(), objForBean.getClass().getName()));
 							BeanMap<?> bean = toBeanMap(objForBean);
 							readableProps.forEach(y -> {
 								addComma2.ifSet(() -> w.w(',')).set();
 								var value = y.get(bean, y.getName());
 								value = formatIfDateOrDuration(value);
+								value = applyPropertySwap(value);
 								value = formatForCsvCell(value);
 								// Use toString() to respect trimStrings setting on String values
 								if (value instanceof String value2) value = toString(value2);
@@ -406,6 +411,15 @@ public class CsvSerializerSession extends WriterSerializerSession implements Rec
 	}
 
 
+	/**
+	 * Applies a registered swap to a bean property value that has not been formatted yet.
+	 */
+	private Object applyPropertySwap(Object value) {
+		if (value == null || value instanceof CharSequence || value instanceof Number || value instanceof Boolean)
+			return value;
+		return applySwap(value, getClassMetaForObject(value));
+	}
+
 	private Object formatIfDateOrDuration(Object value) {
 		if (value == null)
 			return null;
@@ -427,12 +441,12 @@ public class CsvSerializerSession extends WriterSerializerSession implements Rec
 	private Object formatForCsvCell(Object value) {
 		if (value == null)
 			return null;
-		if (allowNestedStructures) {
-			var type = getClassMetaForObject(value);
-			if (value instanceof Map || value instanceof Collection || value instanceof Object[]
-					|| (type.isBean() && !(value instanceof Map)))
-				return new CsvCellSerializer(byteArrayFormat, nullValue).write(value, this);
-		}
+		// Nested values always use the inline cell notation; Object.toString() text is never written.
+		// allowNestedStructures only controls whether the parser reads that notation back.
+		var type = getClassMetaForObject(value);
+		if (value instanceof Map || value instanceof Collection || value instanceof Object[]
+				|| (type.isBean() && !(value instanceof Map)))
+			return new CsvCellSerializer(byteArrayFormat, nullValue).write(value, this);
 		if (value instanceof byte[] value2) {
 			return byteArrayFormat == CsvByteArrayCellFormat.SEMICOLON_DELIMITED
 				? formatByteArraySemicolon(value2)
@@ -540,6 +554,27 @@ public class CsvSerializerSession extends WriterSerializerSession implements Rec
 		if (swapped instanceof Duration)
 			return swapped.toString();
 		return swapped;
+	}
+
+	/**
+	 * Registers a container being written inline so that recursion detection applies.
+	 *
+	 * @param value The container.
+	 * @return <jk>false</jk> if the value is an ignored recursion and must be skipped (no {@link #exitInline()} call needed).
+	 */
+	boolean enterInline(Object value) {
+		try {
+			var ok = push2("inline", value, getClassMetaForObject(value)) != null;
+			if (! ok)
+				pop();   // A push is always paired with a pop, even when it returns null.
+			return ok;
+		} catch (SerializeException e) {
+			throw rex(e);
+		}
+	}
+
+	void exitInline() {
+		pop();
 	}
 
 	CsvWriter getCsvWriter(SerializerPipe out) {

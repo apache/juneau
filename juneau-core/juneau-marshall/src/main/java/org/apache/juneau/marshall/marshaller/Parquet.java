@@ -254,4 +254,63 @@ public class Parquet extends StreamMarshaller {
 	public Parquet(ParquetSerializer s, ParquetParser p) {
 		super(s, p);
 	}
+
+	// BEGIN GENERATED BUILDER
+
+	/**
+	 * Creates a new builder for this marshaller.
+	 *
+	 * <p>
+	 * The builder starts from the settings of this format's default serializer and parser, so building it unchanged
+	 * behaves like the static shortcuts.
+	 *
+	 * <h4 class='section'>Example:</h4>
+	 * <p class='bjava'>
+	 * 	Parquet <jv>marshaller</jv> = Parquet.<jsm>create</jsm>().build();
+	 * </p>
+	 *
+	 * @return A new builder.
+	 */
+	public static Builder create() {
+		return new Builder(ParquetSerializer.DEFAULT.copy(), ParquetParser.DEFAULT.copy());
+	}
+
+	/**
+	 * Creates a builder seeded from this marshaller's serializer and parser.
+	 *
+	 * <p>
+	 * Use it to derive a marshaller that is this one plus one or more changed settings.
+	 *
+	 * @return A new builder.
+	 */
+	public Builder copy() {
+		return new Builder(((ParquetSerializer)getSerializer()).copy(), ((ParquetParser)getParser()).copy());
+	}
+
+	/**
+	 * Builder for {@link Parquet}.
+	 *
+	 * <p>
+	 * One builder carries both the serializer settings and the parser settings; {@link #build()} returns a reusable
+	 * {@link Parquet}.
+	 */
+	public static class Builder extends StreamMarshaller.Builder<Builder, Parquet, ParquetSerializer.Builder, ParquetParser.Builder> {
+
+		/**
+		 * Constructor.
+		 *
+		 * @param s The serializer builder to configure.  Must not be <jk>null</jk>.
+		 * @param p The parser builder to configure.  Must not be <jk>null</jk>.
+		 */
+		protected Builder(ParquetSerializer.Builder s, ParquetParser.Builder p) {
+			super(s, p);
+		}
+
+		@Override
+		public Parquet build() {
+			return new Parquet(sb.build(), pb.build());
+		}
+	}
+
+	// END GENERATED BUILDER
 }

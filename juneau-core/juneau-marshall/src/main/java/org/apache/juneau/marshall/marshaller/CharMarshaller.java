@@ -17,6 +17,7 @@
 package org.apache.juneau.marshall.marshaller;
 
 import java.lang.reflect.*;
+import java.nio.charset.*;
 
 import org.apache.juneau.marshall.*;
 import org.apache.juneau.marshall.parser.*;
@@ -115,5 +116,161 @@ public class CharMarshaller extends Marshaller {
 	 */
 	public final String write(Object object) throws SerializeException {
 		return s.writeToString(object);
+	}
+
+	/**
+	 * Builder for a character-based marshaller facade whose format controls its own layout.
+	 *
+	 * <p>
+	 * Adds {@link #streamCharset(Charset)} to the common {@link Marshaller.Builder} surface.
+	 * Facades whose format has a fixed layout use this builder directly; facades whose layout is configurable use
+	 * {@link FormattedBuilder}.
+	 *
+	 * @param <SELF> The concrete builder type, returned from every chained method.
+	 * @param <M> The facade type returned from {@link #build()}.
+	 * @param <SB> The serializer builder type.
+	 * @param <PB> The parser builder type.
+	 */
+	@SuppressWarnings({
+		"java:S119" // 'SELF', 'SB' and 'PB' are intentional CRTP and builder-pairing type parameter names, clearer than single letters.
+	})
+	public abstract static class Builder<SELF extends Builder<SELF,M,SB,PB>, M extends CharMarshaller, SB extends WriterSerializer.Builder<?>, PB extends ReaderParser.Builder<?>> extends Marshaller.Builder<SELF,M,SB,PB> {
+
+		/**
+		 * Constructor.
+		 *
+		 * @param sb The serializer builder to configure.  Must not be <jk>null</jk>.
+		 * @param pb The parser builder to configure.  Must not be <jk>null</jk>.
+		 */
+		protected Builder(SB sb, PB pb) {
+			super(sb, pb);
+		}
+
+		/**
+		 * Sets the charset used to convert between bytes and characters on both the serializer and the parser.
+		 *
+		 * @param value The new value.  Must not be <jk>null</jk>.
+		 * @return This object.
+		 * @see WriterSerializer.Builder#streamCharset(Charset)
+		 * @see ReaderParser.Builder#streamCharset(Charset)
+		 */
+		public SELF streamCharset(Charset value) {
+			sb.streamCharset(value);
+			pb.streamCharset(value);
+			return self();
+		}
+	}
+
+	/**
+	 * Builder for a character-based marshaller facade whose layout is configurable.
+	 *
+	 * <p>
+	 * Adds the serializer layout methods ({@link #ws()}, {@link #useWhitespace()}, {@link #sq()},
+	 * {@link #quoteChar(char)}, {@link #quoteCharOverride(char)}, {@link #maxIndent(int)}) to {@link Builder}.
+	 * All of them configure the serializer only.
+	 *
+	 * @param <SELF> The concrete builder type, returned from every chained method.
+	 * @param <M> The facade type returned from {@link #build()}.
+	 * @param <SB> The serializer builder type.
+	 * @param <PB> The parser builder type.
+	 */
+	@SuppressWarnings({
+		"java:S119" // 'SELF', 'SB' and 'PB' are intentional CRTP and builder-pairing type parameter names, clearer than single letters.
+	})
+	public abstract static class FormattedBuilder<SELF extends FormattedBuilder<SELF,M,SB,PB>, M extends CharMarshaller, SB extends WriterSerializer.Builder<?>, PB extends ReaderParser.Builder<?>> extends Builder<SELF,M,SB,PB> {
+
+		/**
+		 * Constructor.
+		 *
+		 * @param sb The serializer builder to configure.  Must not be <jk>null</jk>.
+		 * @param pb The parser builder to configure.  Must not be <jk>null</jk>.
+		 */
+		protected FormattedBuilder(SB sb, PB pb) {
+			super(sb, pb);
+		}
+
+		/**
+		 * Enables whitespace (indentation and newlines) in the output.
+		 *
+		 * <p>
+		 * Same as {@link #useWhitespace()}.
+		 *
+		 * @return This object.
+		 * @see WriterSerializer.Builder#ws()
+		 */
+		public SELF ws() {
+			sb.ws();
+			return self();
+		}
+
+		/**
+		 * Enables whitespace (indentation and newlines) in the output.
+		 *
+		 * @return This object.
+		 * @see WriterSerializer.Builder#useWhitespace()
+		 */
+		public SELF useWhitespace() {
+			sb.useWhitespace();
+			return self();
+		}
+
+		/**
+		 * Same as {@link #useWhitespace()} but with an explicit value.
+		 *
+		 * @param value The new value.
+		 * @return This object.
+		 * @see WriterSerializer.Builder#useWhitespace(boolean)
+		 */
+		public SELF useWhitespace(boolean value) {
+			sb.useWhitespace(value);
+			return self();
+		}
+
+		/**
+		 * Uses single quotes instead of double quotes in the output.
+		 *
+		 * @return This object.
+		 * @see WriterSerializer.Builder#sq()
+		 */
+		public SELF sq() {
+			sb.sq();
+			return self();
+		}
+
+		/**
+		 * Sets the quote character used in the output.
+		 *
+		 * @param value The new value.
+		 * @return This object.
+		 * @see WriterSerializer.Builder#quoteChar(char)
+		 */
+		public SELF quoteChar(char value) {
+			sb.quoteChar(value);
+			return self();
+		}
+
+		/**
+		 * Sets the quote character used in the output, overriding any format default.
+		 *
+		 * @param value The new value.
+		 * @return This object.
+		 * @see WriterSerializer.Builder#quoteCharOverride(char)
+		 */
+		public SELF quoteCharOverride(char value) {
+			sb.quoteCharOverride(value);
+			return self();
+		}
+
+		/**
+		 * Sets the maximum indentation level in the output.
+		 *
+		 * @param value The new value.
+		 * @return This object.
+		 * @see WriterSerializer.Builder#maxIndent(int)
+		 */
+		public SELF maxIndent(int value) {
+			sb.maxIndent(value);
+			return self();
+		}
 	}
 }

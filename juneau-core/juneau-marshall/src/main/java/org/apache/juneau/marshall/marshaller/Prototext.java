@@ -233,4 +233,63 @@ public class Prototext extends CharMarshaller {
 	public Prototext(PrototextSerializer s, PrototextParser p) {
 		super(s, p);
 	}
+
+	// BEGIN GENERATED BUILDER
+
+	/**
+	 * Creates a new builder for this marshaller.
+	 *
+	 * <p>
+	 * The builder starts from the settings of this format's default serializer and parser, so building it unchanged
+	 * behaves like the static shortcuts.
+	 *
+	 * <h4 class='section'>Example:</h4>
+	 * <p class='bjava'>
+	 * 	Prototext <jv>marshaller</jv> = Prototext.<jsm>create</jsm>().build();
+	 * </p>
+	 *
+	 * @return A new builder.
+	 */
+	public static Builder create() {
+		return new Builder(PrototextSerializer.DEFAULT.copy(), PrototextParser.DEFAULT.copy());
+	}
+
+	/**
+	 * Creates a builder seeded from this marshaller's serializer and parser.
+	 *
+	 * <p>
+	 * Use it to derive a marshaller that is this one plus one or more changed settings.
+	 *
+	 * @return A new builder.
+	 */
+	public Builder copy() {
+		return new Builder(((PrototextSerializer)getSerializer()).copy(), ((PrototextParser)getParser()).copy());
+	}
+
+	/**
+	 * Builder for {@link Prototext}.
+	 *
+	 * <p>
+	 * One builder carries both the serializer settings and the parser settings; {@link #build()} returns a reusable
+	 * {@link Prototext}.
+	 */
+	public static class Builder extends CharMarshaller.FormattedBuilder<Builder, Prototext, PrototextSerializer.Builder, PrototextParser.Builder> {
+
+		/**
+		 * Constructor.
+		 *
+		 * @param s The serializer builder to configure.  Must not be <jk>null</jk>.
+		 * @param p The parser builder to configure.  Must not be <jk>null</jk>.
+		 */
+		protected Builder(PrototextSerializer.Builder s, PrototextParser.Builder p) {
+			super(s, p);
+		}
+
+		@Override
+		public Prototext build() {
+			return new Prototext(sb.build(), pb.build());
+		}
+	}
+
+	// END GENERATED BUILDER
 }

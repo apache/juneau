@@ -100,10 +100,10 @@ import org.apache.juneau.marshall.*;
  * <p>
  * The following convenience methods are provided for constructing instances of this bean:
  * <ul class='javatree'>
- * 	<li class='jc'>{@link HtmlBuilder}
+ * 	<li class='jc'>{@link HtmlDsl}
  * 	<ul class='javatree'>
- * 		<li class='jm'>{@link HtmlBuilder#nav() nav()}
- * 		<li class='jm'>{@link HtmlBuilder#nav(Object...) nav(Object...)}
+ * 		<li class='jm'>{@link HtmlDsl#nav() nav()}
+ * 		<li class='jm'>{@link HtmlDsl#nav(Object...) nav(Object...)}
  * 	</ul>
  * </ul>
  *

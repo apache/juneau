@@ -35,7 +35,7 @@ import java.util.regex.*;
  * <h5 class='section'>What counts as a sink</h5>
  * <p>
  * The framework's single mechanism for inserting <i>verbatim</i> (non-entity-encoded) content into HTML output is the
- * {@code juneau-bean-html5} raw-text primitive &mdash; {@link org.apache.juneau.bean.html5.HtmlBuilder#rawText(String)}
+ * {@code juneau-bean-html5} raw-text primitive &mdash; {@link org.apache.juneau.bean.html5.HtmlDsl#rawText(String)}
  * and {@code new RawText(...)}. A {@code <script type="application/json">} sidecar's body is exactly such content.
  * A <b>sink</b> is therefore a statement that builds a {@code script(...)} element <i>and</i> inserts a
  * {@code rawText(...)} / {@code new RawText(...)} payload &mdash; which is precisely the shape

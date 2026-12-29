@@ -46,6 +46,7 @@ public final class ParquetSchemaBuilder {
 	private final ParquetCycleHandling cycleHandling;
 	private final int maxRecursionDepth;
 	private final boolean nativeLogicalTypes;
+	private MarshallingSession session;
 
 	/** Fixed scale/precision for INT64-backed native DECIMAL emission (GAP-9). 9 fractional digits, 18 total. */
 	static final int DECIMAL_SCALE = 9;
@@ -90,6 +91,18 @@ public final class ParquetSchemaBuilder {
 		this.cycleHandling = or(cycleHandling, ParquetCycleHandling.NULL);
 		this.maxRecursionDepth = Math.max(1, maxRecursionDepth);
 		this.nativeLogicalTypes = nativeLogicalTypes;
+	}
+
+	/**
+	 * Sets the session used to resolve class-level swaps (e.g. a {@link org.apache.juneau.marshall.swap.spi.StringSwap}
+	 * on a bean type), so a swapped bean type gets the column layout of its swapped form instead of its bean properties.
+	 *
+	 * @param session The session.  Can be <jk>null</jk> (swaps are not resolved).
+	 * @return This object.
+	 */
+	ParquetSchemaBuilder session(MarshallingSession session) {
+		this.session = session;
+		return this;
 	}
 
 	/**
@@ -173,7 +186,30 @@ public final class ParquetSchemaBuilder {
 		return elements;
 	}
 
+	/**
+	 * Returns the class meta describing how a bean type is written when it has a class-level swap to a scalar
+	 * (e.g. a bean swapped to a String), or the type itself otherwise.
+	 *
+	 * <p>
+	 * Swaps to a structure (bean, map, collection, array) or to <c>Object</c> keep the bean's own column layout.
+	 */
+	private ClassMeta<?> resolveSwappedBean(ClassMeta<?> cm) {
+		if (session == null || !cm.isBean())
+			return cm;
+		var swap = cm.getSwap(session);
+		if (swap == null)
+			return cm;
+		var swapped = swap.getSwapClassMeta(session);
+		return isScalarForm(swapped) ? swapped : cm;
+	}
+
+	/** Returns <jk>true</jk> if the class meta is a scalar form (string, number, boolean, etc.) and not a structure or <c>Object</c>. */
+	static boolean isScalarForm(ClassMeta<?> cm) {
+		return !(cm.isObject() || cm.isBean() || cm.isMap() || cm.isCollection() || cm.isArray() || cm.isOptional());
+	}
+
 	private void addSchemaElements(List<ParquetSchemaElement> elements, ClassMeta<?> cm, String name, String parentPath, boolean isRoot, Object sampleBean, Map<Class<?>,Integer> typesInProgress) {
+		cm = resolveSwappedBean(cm);
 		if (cm.isOptional()) {
 			addOptionalSchema(elements, cm, name, parentPath, isRoot, sampleBean, typesInProgress);
 		} else if (cm.isBean()) {

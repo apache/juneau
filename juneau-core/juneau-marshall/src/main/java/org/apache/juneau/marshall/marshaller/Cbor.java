@@ -277,4 +277,63 @@ public class Cbor extends StreamMarshaller {
 	public Cbor(CborSerializer s, CborParser p) {
 		super(s, p);
 	}
+
+	// BEGIN GENERATED BUILDER
+
+	/**
+	 * Creates a new builder for this marshaller.
+	 *
+	 * <p>
+	 * The builder starts from the settings of this format's default serializer and parser, so building it unchanged
+	 * behaves like the static shortcuts.
+	 *
+	 * <h4 class='section'>Example:</h4>
+	 * <p class='bjava'>
+	 * 	Cbor <jv>marshaller</jv> = Cbor.<jsm>create</jsm>().build();
+	 * </p>
+	 *
+	 * @return A new builder.
+	 */
+	public static Builder create() {
+		return new Builder(CborSerializer.DEFAULT.copy(), CborParser.DEFAULT.copy());
+	}
+
+	/**
+	 * Creates a builder seeded from this marshaller's serializer and parser.
+	 *
+	 * <p>
+	 * Use it to derive a marshaller that is this one plus one or more changed settings.
+	 *
+	 * @return A new builder.
+	 */
+	public Builder copy() {
+		return new Builder(((CborSerializer)getSerializer()).copy(), ((CborParser)getParser()).copy());
+	}
+
+	/**
+	 * Builder for {@link Cbor}.
+	 *
+	 * <p>
+	 * One builder carries both the serializer settings and the parser settings; {@link #build()} returns a reusable
+	 * {@link Cbor}.
+	 */
+	public static class Builder extends StreamMarshaller.Builder<Builder, Cbor, CborSerializer.Builder, CborParser.Builder> {
+
+		/**
+		 * Constructor.
+		 *
+		 * @param s The serializer builder to configure.  Must not be <jk>null</jk>.
+		 * @param p The parser builder to configure.  Must not be <jk>null</jk>.
+		 */
+		protected Builder(CborSerializer.Builder s, CborParser.Builder p) {
+			super(s, p);
+		}
+
+		@Override
+		public Cbor build() {
+			return new Cbor(sb.build(), pb.build());
+		}
+	}
+
+	// END GENERATED BUILDER
 }

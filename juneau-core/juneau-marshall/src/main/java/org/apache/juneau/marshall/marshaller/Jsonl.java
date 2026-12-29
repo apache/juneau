@@ -22,6 +22,7 @@ import java.lang.reflect.*;
 import org.apache.juneau.marshall.parser.*;
 import org.apache.juneau.marshall.serializer.*;
 import org.apache.juneau.marshall.stream.*;
+import org.apache.juneau.marshall.json.*;
 
 /**
  * Pairs {@link JsonlSerializer} and {@link JsonlParser} into a single class with convenience
@@ -291,4 +292,73 @@ public class Jsonl extends CharMarshaller {
 	public Jsonl(JsonlSerializer s, JsonlParser p) {
 		super(s, p);
 	}
+
+	// BEGIN GENERATED BUILDER
+
+	/**
+	 * Creates a new builder for this marshaller.
+	 *
+	 * <p>
+	 * The builder starts from the settings of this format's default serializer and parser, so building it unchanged
+	 * behaves like the static shortcuts.
+	 *
+	 * <h4 class='section'>Example:</h4>
+	 * <p class='bjava'>
+	 * 	Jsonl <jv>marshaller</jv> = Jsonl.<jsm>create</jsm>().build();
+	 * </p>
+	 *
+	 * @return A new builder.
+	 */
+	public static Builder create() {
+		return new Builder(JsonlSerializer.DEFAULT.copy(), JsonlParser.DEFAULT.copy());
+	}
+
+	/**
+	 * Creates a builder seeded from this marshaller's serializer and parser.
+	 *
+	 * <p>
+	 * Use it to derive a marshaller that is this one plus one or more changed settings.
+	 *
+	 * @return A new builder.
+	 */
+	public Builder copy() {
+		return new Builder(((JsonlSerializer)getSerializer()).copy(), ((JsonlParser)getParser()).copy());
+	}
+
+	/**
+	 * Builder for {@link Jsonl}.
+	 *
+	 * <p>
+	 * One builder carries both the serializer settings and the parser settings; {@link #build()} returns a reusable
+	 * {@link Jsonl}.
+	 */
+	public static class Builder extends CharMarshaller.Builder<Builder, Jsonl, JsonSerializer.Builder<?>, JsonParser.Builder<?>> {
+
+		/**
+		 * Constructor.
+		 *
+		 * @param s The serializer builder to configure.  Must not be <jk>null</jk>.
+		 * @param p The parser builder to configure.  Must not be <jk>null</jk>.
+		 */
+		protected Builder(JsonSerializer.Builder<?> s, JsonParser.Builder<?> p) {
+			super(s, p);
+		}
+
+		/**
+		 * Uses single quotes instead of double quotes in the output.
+		 *
+		 * @return This object.
+		 */
+		public Builder sq() {
+			sb.sq();
+			return self();
+		}
+
+		@Override
+		public Jsonl build() {
+			return new Jsonl(new JsonlSerializer(sb), new JsonlParser(pb));
+		}
+	}
+
+	// END GENERATED BUILDER
 }

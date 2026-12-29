@@ -63,4 +63,36 @@ class TomlSerializer_Test {
 		assertTrue(toml.contains("port = 5432"));
 	}
 
+	public static class OptionalBean {
+		public String host = "localhost";
+		public int port = 8080;
+	}
+
+	@Test
+	void a04_rootOptionalBean() {
+		var toml = TomlSerializer.DEFAULT.write(Optional.of(new OptionalBean()));
+		assertFalse(toml.contains("Optional["), toml);
+		assertFalse(toml.contains("@"), toml);
+		assertTrue(toml.contains("host = \"localhost\""), toml);
+		assertTrue(toml.contains("port = 8080"), toml);
+		assertEquals(TomlSerializer.DEFAULT.write(new OptionalBean()), toml);
+	}
+
+	@Test
+	void a05_rootOptionalScalar() {
+		var toml = TomlSerializer.DEFAULT.write(Optional.of("abc"));
+		assertEquals(TomlSerializer.DEFAULT.write("abc"), toml);
+	}
+
+	@Test
+	void a06_rootOptionalList() {
+		var toml = TomlSerializer.DEFAULT.write(Optional.of(List.of("a", "b")));
+		assertEquals(TomlSerializer.DEFAULT.write(List.of("a", "b")), toml);
+	}
+
+	@Test
+	void a07_rootOptionalEmpty() {
+		assertEquals(TomlSerializer.DEFAULT.write(null), TomlSerializer.DEFAULT.write(Optional.empty()));
+	}
+
 }

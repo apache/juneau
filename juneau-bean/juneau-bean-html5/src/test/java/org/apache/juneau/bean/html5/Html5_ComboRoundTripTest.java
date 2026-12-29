@@ -15,9 +15,9 @@
  * limitations under the License.
  */
 package org.apache.juneau.bean.html5;
-import static org.apache.juneau.bean.html5.HtmlBuilder.*;
-import static org.apache.juneau.bean.html5.HtmlBuilder.tr;
-import static org.apache.juneau.bean.html5.HtmlBuilder.u;
+import static org.apache.juneau.bean.html5.HtmlDsl.*;
+import static org.apache.juneau.bean.html5.HtmlDsl.tr;
+import static org.apache.juneau.bean.html5.HtmlDsl.u;
 import static org.apache.juneau.commons.utils.Shorts.*;
 import static org.apache.juneau.commons.utils.Shorts.a;
 import static org.apache.juneau.bct.assertions.Verify.*;
@@ -32,10 +32,10 @@ import org.apache.juneau.*;
  */
 class Html5_ComboRoundTripTest extends ComboRoundTripTest_Base {
 
-	private static final B btag = HtmlBuilder.b("bbb");
+	private static final B btag = HtmlDsl.b("bbb");
 
 	private static A a2(Object ref, Object...children) {
-		return HtmlBuilder.a(ref, children);
+		return HtmlDsl.a(ref, children);
 	}
 
 	private static <T> ComboRoundTrip_Tester.Builder<T> tester(int index, String label, Type type, T bean) {
@@ -1638,7 +1638,7 @@ class Html5_ComboRoundTripTest extends ComboRoundTripTest_Base {
 			.verify(x -> verify(x.getChild(3)).isType(Rtc.class))
 			.verify(x -> verify(x.getChild(3,1)).isType(Rp.class))
 			.build(),
-		tester(62, "S", P.class, p("foo",HtmlBuilder.s("bar"),"baz"))
+		tester(62, "S", P.class, p("foo",HtmlDsl.s("bar"),"baz"))
 			.json5("{_type:'p',c:['foo',{_type:'s',c:['bar']},'baz']}")
 			.json5T("{t:'p',c:['foo',{t:'s',c:['bar']},'baz']}")
 			.json5R("{\n\t_type: 'p',\n\tc: [\n\t\t'foo',\n\t\t{\n\t\t\t_type: 's',\n\t\t\tc: [\n\t\t\t\t'bar'\n\t\t\t]\n\t\t},\n\t\t'baz'\n\t]\n}")
