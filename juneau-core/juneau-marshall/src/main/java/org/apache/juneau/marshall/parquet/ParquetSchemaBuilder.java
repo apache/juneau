@@ -375,7 +375,10 @@ public final class ParquetSchemaBuilder {
 		var mapPath = parentPath != null ? parentPath + "." + name : name;
 		// A map value that is itself a repeated column (collection or array, other than byte[]) would need two
 		// repetition levels; that layout isn't supported, so fail clearly instead of writing a file that cannot be read.
-		if (vt.isCollection() || (vt.isArray() && !vt.isByteArray()))
+		var inner = vt;
+		while (inner.isOptional())
+			inner = inner.getElementType();
+		if (inner.isCollection() || (inner.isArray() && !inner.isByteArray()))
 			throw new SerializeException("Parquet does not support map values of collection or array type at '%s'. Wrap the values in a bean or use another format.", mapPath);
 		elements.add(new ParquetSchemaElement(name, null, null, isRoot ? null : OPTIONAL, 1, CONVERTED_MAP, null, null, null, null));
 		elements.add(new ParquetSchemaElement("key_value", null, null, REPEATED, 2, null, null, null, null, null));

@@ -56,6 +56,19 @@ public class ParquetLeftovers_Test extends TestBase {
 		assertTrue(e.getMessage().contains("map values of collection or array type"), e.getMessage());
 	}
 
+	public static class OptionalListMapHolder {
+		public Map<String,Optional<List<String>>> m;
+	}
+
+	@Test
+	void b02_mapOfOptionalListsPropertyFailsClearly() {
+		var in = new OptionalListMapHolder();
+		in.m = new LinkedHashMap<>();
+		in.m.put("a", Optional.of(new ArrayList<>(List.of("x", "y"))));
+		var e = assertThrows(SerializeException.class, () -> ParquetSerializer.DEFAULT.write(in));
+		assertTrue(e.getMessage().contains("map values of collection or array type"), e.getMessage());
+	}
+
 	@Test
 	void c01_nullFirstMapValue() throws Exception {
 		var in = new ValueMapHolder();
