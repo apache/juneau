@@ -26,7 +26,7 @@ import org.apache.juneau.commons.bean.*;
 import org.junit.jupiter.api.*;
 
 /**
- * Cluster A external-read interop tests (GAP-1/2/3 + Snappy): multi-page column chunks, multi-row-group
+ * Cluster A external-read interop tests: multi-page column chunks, multi-row-group
  * files, dictionary-encoded pages, and Snappy-compressed pages.
  *
  * <p>
@@ -60,7 +60,7 @@ class ParquetExternalRead_Test extends TestBase {
 	}
 
 	// =================================================================================
-	// A. Multi-page column chunks (GAP-1) — small pageSize forces several data pages.
+	// A. Multi-page column chunks — small pageSize forces several data pages.
 	// =================================================================================
 
 	@Test
@@ -77,7 +77,7 @@ class ParquetExternalRead_Test extends TestBase {
 	}
 
 	// =================================================================================
-	// B. Multi-row-group files (GAP-2) — small rowGroupSize forces several row groups.
+	// B. Multi-row-group files — small rowGroupSize forces several row groups.
 	// =================================================================================
 
 	@Test
@@ -208,7 +208,7 @@ class ParquetExternalRead_Test extends TestBase {
 	}
 
 	// =================================================================================
-	// D. Dictionary-encoded data page decode (GAP-3) — REQUIRED column, no def levels.
+	// D. Dictionary-encoded data page decode — REQUIRED column, no def levels.
 	// =================================================================================
 
 	@Test

@@ -27,7 +27,7 @@ import org.apache.juneau.*;
 import org.junit.jupiter.api.*;
 
 /**
- * Phase-2 conformance regression tests guarding the Parquet codec audit fixes (GAP-4/5/12/13/14).
+ * Phase-2 conformance regression tests guarding the Parquet codec audit fixes (bit-packed BOOLEAN, compressed pages, INT64 number default, recursion depth limit, multi-level OPTIONAL nesting).
  */
 @SuppressWarnings({
 	"unchecked" // Parser returns raw types; explicit casts required for typed assertions
@@ -35,7 +35,7 @@ import org.junit.jupiter.api.*;
 class ParquetConformance_Test extends TestBase {
 
 	//-----------------------------------------------------------------------------------------------------------------
-	// GAP-12: a statically-typed Number leaf must not be silently narrowed to INT32.
+	// INT64 number default: a statically-typed Number leaf must not be silently narrowed to INT32.
 	//-----------------------------------------------------------------------------------------------------------------
 
 	public static class NumBean {
@@ -67,7 +67,7 @@ class ParquetConformance_Test extends TestBase {
 	}
 
 	//-----------------------------------------------------------------------------------------------------------------
-	// GAP-13: acyclic data flowing through a recursive *type* must round-trip as nested beans, not toString garbage.
+	// Recursion depth limit: acyclic data flowing through a recursive *type* must round-trip as nested beans, not toString garbage.
 	//-----------------------------------------------------------------------------------------------------------------
 
 	public static class Node {
@@ -119,7 +119,7 @@ class ParquetConformance_Test extends TestBase {
 	}
 
 	//-----------------------------------------------------------------------------------------------------------------
-	// GAP-14: multi-level optional nesting must distinguish a null intermediate group from a present group with a
+	// Multi-level OPTIONAL nesting must distinguish a null intermediate group from a present group with a
 	// null leaf.
 	//-----------------------------------------------------------------------------------------------------------------
 
@@ -152,7 +152,7 @@ class ParquetConformance_Test extends TestBase {
 	}
 
 	//-----------------------------------------------------------------------------------------------------------------
-	// GAP-4: PLAIN BOOLEAN must be bit-packed 1 bit/value (LSB-first), not 1 byte/value.
+	// Bit-packed BOOLEAN: PLAIN BOOLEAN must be bit-packed 1 bit/value (LSB-first), not 1 byte/value.
 	//-----------------------------------------------------------------------------------------------------------------
 
 	private static ParquetSchemaElement boolColumn() {
@@ -200,7 +200,7 @@ class ParquetConformance_Test extends TestBase {
 	}
 
 	//-----------------------------------------------------------------------------------------------------------------
-	// GAP-5: an unsupported compression codec must be a hard error, never a silent fallback to UNCOMPRESSED.
+	// Compressed pages: an unsupported compression codec must be a hard error, never a silent fallback to UNCOMPRESSED.
 	//-----------------------------------------------------------------------------------------------------------------
 
 	@Test

@@ -220,6 +220,7 @@ public class UrlEncodingPlain extends UrlEncoding {
 	 *
 	 * @return A new builder.
 	 */
+	@Override /* UrlEncoding */
 	public Builder copy() {
 		return new Builder(((UrlEncodingSerializer)getSerializer()).copy(), ((UrlEncodingParser)getParser()).copy());
 	}

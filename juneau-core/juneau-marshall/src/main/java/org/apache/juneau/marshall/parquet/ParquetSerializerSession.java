@@ -156,7 +156,7 @@ public class ParquetSerializerSession extends OutputStreamSerializerSession impl
 			var mapFirst = (Map<?,?>) first;
 			if (!(((Map<?,?>) o).keySet().iterator().next() instanceof String)) {
 				schema = new ParquetSchemaBuilder(ctx.getMarshallingContext(), ctx.writeDatesAsTimestamp, ctx.cycleHandling, ctx.maxRecursionDepth, ctx.nativeLogicalTypes).session(this)
-					.buildSchemaForKeyValuePairs(mapFirst.get("key"), mapFirst.get("value"));
+					.buildSchemaForKeyValuePairs(firstNonNull(rows, "key"), firstNonNull(rows, "value"));
 			} else {
 				schema = new ParquetSchemaBuilder(ctx.getMarshallingContext(), ctx.writeDatesAsTimestamp, ctx.cycleHandling, ctx.maxRecursionDepth, ctx.nativeLogicalTypes).session(this).buildSchemaFromMap(mapFirst);
 			}
@@ -166,7 +166,7 @@ public class ParquetSerializerSession extends OutputStreamSerializerSession impl
 		long dataStart = 4;
 		var rowGroups = new ArrayList<RowGroupMeta>();
 		long fileOffset = dataStart;
-		// Multi-row-group write (GAP-2 round-trip): split rows into batches of rowsPerRowGroup and emit one
+		// Multi-row-group write (round-trip): split rows into batches of rowsPerRowGroup and emit one
 		// row group per batch.  Defaults keep the historical single-row-group output (the cap is huge), but a
 		// small rowGroupSize produces multiple groups for interop/round-trip coverage.
 		int rowsPerRowGroup = rowsPerRowGroup(leafColumns.size());
@@ -191,6 +191,16 @@ public class ParquetSerializerSession extends OutputStreamSerializerSession impl
 		out.write(footerBytes);
 		writeLe4(out, footerBytes.length);
 		out.write(MAGIC);
+	}
+
+	/** Returns the first non-null value of the named entry across the key/value rows, so a leading null does not hide the column type. */
+	private static Object firstNonNull(List<?> rows, String name) {
+		for (var row : rows) {
+			var v = ((Map<?,?>) row).get(name);
+			if (v != null)
+				return v;
+		}
+		return null;
 	}
 
 	/**
@@ -363,13 +373,13 @@ public class ParquetSerializerSession extends OutputStreamSerializerSession impl
 		if (isMapKeyValueColumnPath(path) || isMapValueSubColumn(path))
 			return writeMapColumnChunk(out, rows, col, path, chunkStart);
 		// Definition-level handling for non-list/non-map columns.
-		// A leaf nested under N OPTIONAL groups needs a max def level of N (GAP-14) so the reader can tell
+		// A leaf nested under N OPTIONAL groups needs a max def level of N so the reader can tell
 		// a null intermediate group apart from a present group with a null leaf.  Single-segment columns
 		// (maxDef==1) use the original 1-bit scheme unchanged.
 		int maxDef = path.split("\\.").length;
 		int numRows = rows.size();
 
-		// Multi-page write (GAP-1 round-trip): split the column's rows into page batches of rowsPerPage.
+		// Multi-page write (round-trip): split the column's rows into page batches of rowsPerPage.
 		// Defaults keep a single page (huge cap); a small pageSize produces several data pages in one chunk,
 		// which the page-loop reader concatenates.
 		int rowsPerPage = rowsPerPage();
@@ -446,7 +456,7 @@ public class ParquetSerializerSession extends OutputStreamSerializerSession impl
 
 	/**
 	 * Walks {@code path} from {@code row}, returning the definition level (count of leading present OPTIONAL
-	 * nodes) and the leaf value.  Used by multi-level OPTIONAL columns (GAP-14): {@code def == maxDef} means
+	 * nodes) and the leaf value.  Used by multi-level OPTIONAL columns: {@code def == maxDef} means
 	 * the leaf is present; {@code def == maxDef-1} means the deepest group is present but the leaf is null;
 	 * {@code def < maxDef-1} means an intermediate group is null at level {@code def}.
 	 */
@@ -807,14 +817,14 @@ public class ParquetSerializerSession extends OutputStreamSerializerSession impl
 				w.writeBoolean(v instanceof Boolean v2 ? v2 : Boolean.parseBoolean(String.valueOf(v)));
 				break;
 			case TYPE_INT32:
-				// Native DATE (GAP-10): days since epoch.
+				// Native DATE: days since epoch.
 				if (col.convertedType == CONVERTED_DATE)
 					w.writeInt32((int) toEpochDay(v));
 				else
 					w.writeInt32(toInt32(v));
 				break;
 			case TYPE_INT64:
-				// Native logical INT64 encodings (GAP-9/10): DECIMAL unscaled, TIME/TIMESTAMP in micros.
+				// Native logical INT64 encodings: DECIMAL unscaled, TIME/TIMESTAMP in micros.
 				if (col.convertedType == CONVERTED_DECIMAL)
 					w.writeInt64(toDecimalUnscaled(v));
 				else if (col.convertedType == CONVERTED_TIME_MICROS)
@@ -882,7 +892,7 @@ public class ParquetSerializerSession extends OutputStreamSerializerSession impl
 		return Long.parseLong(String.valueOf(v));
 	}
 
-	/** Native DATE (GAP-10): epoch-day from a date-like temporal. */
+	/** Native DATE: epoch-day from a date-like temporal. */
 	private static long toEpochDay(Object v) throws SerializeException {
 		if (v instanceof LocalDate v2)
 			return v2.toEpochDay();
@@ -899,7 +909,7 @@ public class ParquetSerializerSession extends OutputStreamSerializerSession impl
 		return LocalDate.parse(String.valueOf(v)).toEpochDay();
 	}
 
-	/** Native TIME_MICROS (GAP-10): micros since midnight. */
+	/** Native TIME_MICROS: micros since midnight. */
 	private static long toTimeMicros(Object v) {
 		if (v instanceof LocalTime v2)
 			return v2.toNanoOfDay() / 1_000L;
@@ -910,7 +920,7 @@ public class ParquetSerializerSession extends OutputStreamSerializerSession impl
 		return LocalTime.parse(String.valueOf(v)).toNanoOfDay() / 1_000L;
 	}
 
-	/** Native TIMESTAMP_MICROS (GAP-10): micros since epoch, sub-millisecond precise. */
+	/** Native TIMESTAMP_MICROS: micros since epoch, sub-millisecond precise. */
 	private static long toTimestampMicros(Object v) throws SerializeException {
 		Instant i = toInstant(v);
 		return Math.multiplyExact(i.getEpochSecond(), 1_000_000L) + i.getNano() / 1_000L;
@@ -945,7 +955,7 @@ public class ParquetSerializerSession extends OutputStreamSerializerSession impl
 		}
 	}
 
-	/** Native DECIMAL (GAP-9): unscaled INT64 at the fixed schema scale; over-precise values are rounded. */
+	/** Native DECIMAL: unscaled INT64 at the fixed schema scale; over-precise values are rounded. */
 	private static long toDecimalUnscaled(Object v) throws SerializeException {
 		java.math.BigDecimal bd;
 		if (v instanceof java.math.BigDecimal v2)

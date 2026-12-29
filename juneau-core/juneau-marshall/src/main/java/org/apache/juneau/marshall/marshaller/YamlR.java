@@ -242,6 +242,7 @@ public class YamlR extends Yaml {
 	 *
 	 * @return A new builder.
 	 */
+	@Override /* Yaml */
 	public Builder copy() {
 		return new Builder(((YamlSerializer)getSerializer()).copy(), ((YamlParser)getParser()).copy());
 	}

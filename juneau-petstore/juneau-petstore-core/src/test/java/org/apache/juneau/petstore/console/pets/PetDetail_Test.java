@@ -291,11 +291,11 @@ class PetDetail_Test extends TestBase {
 		var c = client();
 		var id = create(c, "Chronicled");
 		c.put("/console/pets/" + id, "{\"name\":\"Chronicled\",\"price\":40}").contentType("application/json").run().assertStatus(200);
-		assertPage(page(c, "/console/pets/" + id + "/history")).isValid().hasActiveNav("pets", "p" + id, "history")
-			.hasCardKey("history", "/table/dataUrl", "/console/pets/" + id + "/history/rows");
-		var list = jsonList(c, "/console/pets/" + id + "/history/rows");
-		assertSize(2, list);
-		for (var row : list.elements(JsonMap.class))
-			assertBean(row, "entity,entityId", "Pet," + id);
+		assertPage(page(c, "/console/pets/" + id + "/history")).isValid().hasActiveNav("pets", "p" + id, "history").hasCard("history", "html");
+		assertContains("data-juneau-timeline", page(c, "/console/pets/" + id + "/history"));
+		assertContains("/console/pets/" + id + "/history/timeline", page(c, "/console/pets/" + id + "/history"));
+		var page = new JsonMap(c.get("/console/pets/" + id + "/history/timeline").accept("application/json").run().assertStatus(200).getContent().asString());
+		assertEquals(2, page.getInt("total"));
+		assertEquals(2, page.getList("entries").size());
 	}
 }

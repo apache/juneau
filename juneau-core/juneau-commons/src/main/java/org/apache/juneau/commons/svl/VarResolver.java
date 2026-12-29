@@ -621,8 +621,12 @@ public class VarResolver {
 		this.deniedNames = u(denied);
 
 		var bs = new BasicBeanStore(builder.beanStore());
-		builder.userBeans.forEach((c, v) -> bs.addBean((Class) c, v));
+		builder.userBeans.forEach((c, v) -> addUserBean(bs, c, v));
 		this.beanStore = bs;
+	}
+
+	private static <T> void addUserBean(BasicBeanStore bs, Class<T> c, Object v) {
+		bs.addBean(c, c.cast(v));
 	}
 
 	/**

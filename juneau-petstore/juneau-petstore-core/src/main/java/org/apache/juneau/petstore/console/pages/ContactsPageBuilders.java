@@ -94,7 +94,7 @@ public final class ContactsPageBuilders {
 			.filterPreset(filterPreset("primary").filter("primary", "$eq(true)").sort("lastName", Sort.ASC))
 			.filterPreset(filterPreset("all").sort("lastName", Sort.ASC))
 			.defaultFilter("active")
-			.detail(RowDetails.contact(labels))
+			.detail(RowDetails.contact(roles, labels))
 			.columns(
 				column("accountId").searchType(SearchType.NUMERIC).defaultVisible(false),
 				column("firstName").searchType(SearchType.TEXT),
@@ -110,7 +110,7 @@ public final class ContactsPageBuilders {
 			.ribbon(ribbon.build());
 		if (writer)
 			t.rowActions(
-				inlineEdit("edit-status", labels), inlineEdit("edit-owner", labels),
+				inlineEdit("edit-status"), inlineEdit("edit-owner"),
 				rowAction("edit").form("/console/contacts/form?id={id}").present(Present.DIALOG)
 					.endpoint("/console/contacts/{id}").method(Method.PUT).onSuccess(OnSuccess.MERGE_ROW)
 					.visibleWhen(VisibilityRule.when("canEdit").eq(true)),
@@ -130,7 +130,7 @@ public final class ContactsPageBuilders {
 		return writer ? Render.editSelect("edit-status", "status").options("ACTIVE", "INACTIVE") : PillRenders.contactStatus();
 	}
 
-	private static RowAction inlineEdit(String id, Labels labels) {
+	private static RowAction inlineEdit(String id) {
 		return rowAction(id).labelKey("edit").endpoint("/console/contacts/{id}").method(Method.PUT).noConfirm()
 			.present(Present.INLINE).onSuccess(OnSuccess.MERGE_ROW).visibleWhen(VisibilityRule.when("canEdit").eq(true));
 	}

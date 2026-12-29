@@ -576,7 +576,7 @@
 			let value = raw;
 			if (input === "select" && Array.isArray(meta?.options)) {
 				const hit = meta.options.find(function (o) { return o != null && typeof o === "object" && String(o.value) === raw; });
-				if (hit && hit.label != null) value = String(hit.label);
+				if (hit?.label != null) value = String(hit.label);
 			}
 			const optionsField = input === "select" && meta?.optionsField ? String(meta.optionsField) : "";
 			return '<span class="juneau-edit-cell"><span class="juneau-edit-value">' + escHtml(value) + "</span>"

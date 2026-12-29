@@ -101,7 +101,7 @@ class MarshallerBuilder_Test extends TestBase {
 		assertSame(b.pb, seen.get(1));
 	}
 
-	@Test void a02_sharedDictionaryRoundTrips() throws Exception {
+	@Test void a02_sharedDictionaryRoundTrips() {
 		var m = new TestBuilder().addBeanTypes().shared(x -> x.beanDictionary(Dog.class)).build();
 		var h = new Holder();
 		h.pet = new Dog();
@@ -110,7 +110,7 @@ class MarshallerBuilder_Test extends TestBase {
 		assertInstanceOf(Dog.class, m.read(json, Holder.class).pet);
 	}
 
-	@Test void a02b_sharedSwapRoundTrips() throws Exception {
+	@Test void a02b_sharedSwapRoundTrips() {
 		var m = new TestBuilder().shared(x -> x.swaps(PointSwap.class)).build();
 		var h = new PointHolder();
 		h.p = new Point(1, 2);
@@ -126,7 +126,7 @@ class MarshallerBuilder_Test extends TestBase {
 	 * <c>Point</c> has no string constructor or creator, so the parser cannot rebuild it from the swapped string, which
 	 * makes the failure deterministic.
 	 */
-	@Test void a03_serializerOnlySwapFailsToParse() throws Exception {
+	@Test void a03_serializerOnlySwapFailsToParse() {
 		var m = new TestBuilder().serializer(s -> s.swaps(PointSwap.class)).build();
 		var h = new PointHolder();
 		h.p = new Point(1, 2);
@@ -158,7 +158,7 @@ class MarshallerBuilder_Test extends TestBase {
 	// Json and JsonR
 	//------------------------------------------------------------------------------------------------------------------
 
-	@Test void a10_json_createBuildEqualsDefaultOutput() throws Exception {
+	@Test void a10_json_createBuildEqualsDefaultOutput() {
 		var sample = Map.of("a", 1);
 		assertTrue(eq(Json.of(sample), Json.create().build().write(sample)));
 	}
@@ -169,19 +169,19 @@ class MarshallerBuilder_Test extends TestBase {
 		assertEquals(JsonR.Builder.class, JsonR.create().ws().sq().getClass());
 	}
 
-	@Test void a12_json_wsChangesOutput() throws Exception {
+	@Test void a12_json_wsChangesOutput() {
 		var sample = Map.of("a", 1);
 		assertTrue(neq(Json.of(sample), Json.create().ws().build().write(sample)));
 	}
 
-	@Test void a13_json_copyBuildsFromInstance() throws Exception {
+	@Test void a13_json_copyBuildsFromInstance() {
 		var sample = Map.of("a", 1);
 		assertTrue(neq(Json.DEFAULT.write(sample), Json.DEFAULT.copy().ws().build().write(sample)));
 		assertEquals(JsonR.class, JsonR.DEFAULT.copy().build().getClass());
 		assertTrue(eq(JsonR.of(sample), JsonR.DEFAULT.copy().build().write(sample)));
 	}
 
-	@Test void a14_json_addBeanTypes_roundTrip() throws Exception {
+	@Test void a14_json_addBeanTypes_roundTrip() {
 		var m = Json.create().addBeanTypes().shared(x -> x.beanDictionary(Dog.class)).build();
 		var h = new Holder();
 		h.pet = new Dog();
@@ -205,7 +205,7 @@ class MarshallerBuilder_Test extends TestBase {
 	}
 
 	/** The facade's serializer output for the sample, or the exception class when the format cannot write it. */
-	private static String outputOf(Object facade) throws Exception {
+	private static String outputOf(Object facade) {
 		try {
 			var o = ((Marshaller)facade).getSerializer().write(SAMPLE);
 			// Avro container files carry a random sync marker, so only their size is comparable.
@@ -243,21 +243,21 @@ class MarshallerBuilder_Test extends TestBase {
 		assertEquals(outputOf(defaultOf(c)), outputOf(built));
 	}
 
-	@Test void a22_xml_nsMatchesXmlNsOutput() throws Exception {
+	@Test void a22_xml_nsMatchesXmlNsOutput() {
 		assertEquals(outputOf(XmlNs.DEFAULT), outputOf(Xml.create().ns().build()));
 	}
 
-	@Test void a23_hoconAndHjson_compactMatchesCompactVariant() throws Exception {
+	@Test void a23_hoconAndHjson_compactMatchesCompactVariant() {
 		assertEquals(outputOf(HoconC.DEFAULT), outputOf(Hocon.create().useWhitespace(false).compact().build()));
 		assertEquals(outputOf(HjsonC.DEFAULT), outputOf(Hjson.create().useWhitespace(false).compact().build()));
 	}
 
-	@Test void a24_jsonlAndJson5l_sqUsesSingleQuotes() throws Exception {
+	@Test void a24_jsonlAndJson5l_sqUsesSingleQuotes() {
 		assertTrue(Jsonl.create().sq().build().write(Map.of("a", "b")).contains("'"));
 		assertTrue(Json5l.create().sq().build().write(Map.of("a", "b")).contains("'"));
 	}
 
-	@Test void a25_uon_quoteCharUonChains() throws Exception {
+	@Test void a25_uon_quoteCharUonChains() {
 		assertEquals(Uon.class, Uon.create().quoteCharUon('\'').build().getClass());
 	}
 

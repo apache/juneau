@@ -114,6 +114,7 @@ public final class ConsoleTemplateValidator {
 		m.add(TopicDirectiveModel.NAME, TopicDirectiveModel.ATTRS);
 		m.add(BridgeDirectiveModel.NAME, BridgeDirectiveModel.ATTRS);
 		m.add(BadgeDirectiveModel.NAME, BadgeDirectiveModel.ATTRS);
+		m.add(SearchDirectiveModel.NAME, SearchDirectiveModel.ATTRS);
 		m.add(FactsDirectiveModel.NAME, Set.of());
 		for (var s : ConsoleSlotDirectiveModel.SLOT_NAMES)
 			m.add(s, new ConsoleSlotDirectiveModel(s).attrs());

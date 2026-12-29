@@ -99,12 +99,16 @@ public class ChangesRest extends PetstoreConsolePage {
 	/**
 	 * The header badge source: pending changes, flagged {@code mine} for the caller.
 	 *
+	 * <p>
+	 * A read: it needs no token even when writes do; a request without one is the {@code anonymous} author.
+	 *
 	 * @param req The request.
 	 * @return {@code {total, mine, items:[{id,label,href,mine,kind}]}}.
+	 * @throws Unauthorized If the request carries a bearer token that is not known.
 	 */
 	@RestGet(path="/pending")
 	public JsonMap pending(RestRequest req) {
-		var me = ConsoleWrites.author(ConsoleWrites.actor(req));
+		var me = Objects.requireNonNullElse(ConsoleWrites.currentUser(req), "anonymous");
 		var items = new JsonList();
 		var mine = 0;
 		for (var c : store().pendingChanges().pending()) {

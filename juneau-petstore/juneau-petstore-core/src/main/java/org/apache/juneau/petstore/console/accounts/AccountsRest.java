@@ -30,6 +30,7 @@ import org.apache.juneau.http.*;
 import org.apache.juneau.http.response.*;
 import org.apache.juneau.petstore.auth.*;
 import org.apache.juneau.petstore.console.*;
+import org.apache.juneau.petstore.console.activities.*;
 import org.apache.juneau.petstore.console.pages.*;
 import org.apache.juneau.petstore.dto.*;
 import org.apache.juneau.petstore.dto.Contact;
@@ -155,18 +156,6 @@ public class AccountsRest extends PetstoreConsolePage implements RowDetailMixin 
 	}
 
 	/**
-	 * The Activity tab of the account row detail.
-	 *
-	 * @param accountId The account id.
-	 * @return The account's activities, newest first.
-	 * @throws NotFound If {@code accountId} is missing or names no account.
-	 */
-	@RestGet(path="/activities/rows")
-	public List<Activity> scopedActivityRows(@Query("accountId") Long accountId) {
-		return activityRows(requireScope(accountId));
-	}
-
-	/**
 	 * @param id The account id.
 	 * @return The account's contacts, by id.
 	 * @throws NotFound If the account does not exist.
@@ -190,15 +179,20 @@ public class AccountsRest extends PetstoreConsolePage implements RowDetailMixin 
 	}
 
 	/**
+	 * One page of the account's activity timeline, newest first.
+	 *
+	 * @param req The request; the repeated {@code kind} parameter filters the kinds.
 	 * @param id The account id.
-	 * @return The account's activities, newest first.
+	 * @param before The exclusive cursor: the {@code at} of the last entry of the previous page.
+	 * @param limit The page size.
+	 * @return The page.
 	 * @throws NotFound If the account does not exist.
+	 * @throws BadRequest If the cursor is malformed.
 	 */
-	@RestGet(path="/{id}/activities/rows")
-	public List<Activity> activityRows(@Path("id") long id) {
+	@RestGet(path="/{id}/activities/timeline")
+	public TimelinePage activityTimeline(RestRequest req, @Path("id") long id, @Query("before") String before, @Query("limit") Integer limit) {
 		require(id);
-		return store().activitiesByAccount(id).stream()
-			.sorted(Comparator.comparing(Activity::getAt, Comparator.nullsFirst(Comparator.naturalOrder())).thenComparingLong(Activity::getId).reversed()).toList();
+		return ActivityTimeline.feed(req, store().activitiesByAccount(id), ActivityTimeline.Scope.ACCOUNT, store(), labels(req), before, limit);
 	}
 
 	/**

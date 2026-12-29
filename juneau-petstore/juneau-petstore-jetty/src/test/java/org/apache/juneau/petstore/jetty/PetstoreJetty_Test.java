@@ -219,10 +219,13 @@ class PetstoreJetty_Test extends TestBase {
 	}
 
 	@Test void b05_deletePet_removes() throws Exception {
-		// Seed has pet id=2; delete then verify 404.
-		var del = delete("/petstore/pets/2");
+		// Delete a pet created here: seed pets can be on a deal, and a pet on a deal answers 409.
+		var post = post("/petstore/pets", "application/json", "{\"name\":\"Doomed\",\"species\":\"RABBIT\",\"price\":5.00,\"status\":\"AVAILABLE\"}");
+		assertEquals(200, post.statusCode(), "post body: " + post.body());
+		var id = extractLong(post.body(), "\"id\":");
+		var del = delete("/petstore/pets/" + id);
 		assertEquals(200, del.statusCode(), "delete body: " + del.body());
-		var get = get("/petstore/pets/2", "application/json");
+		var get = get("/petstore/pets/" + id, "application/json");
 		assertEquals(404, get.statusCode());
 	}
 

@@ -221,6 +221,7 @@ public class UonE extends Uon {
 	 *
 	 * @return A new builder.
 	 */
+	@Override /* Uon */
 	public Builder copy() {
 		return new Builder(((UonSerializer)getSerializer()).copy(), ((UonParser)getParser()).copy());
 	}

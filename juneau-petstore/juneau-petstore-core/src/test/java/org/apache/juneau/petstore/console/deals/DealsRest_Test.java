@@ -319,9 +319,9 @@ class DealsRest_Test extends TestBase {
 		var lines = new JsonList(c.get("/console/deals/lines/rows?dealId=" + d.getId()).run().assertStatus(200).getContent().asString());
 		assertEquals(store().linesByDeal(d.getId()).size(), lines.size());
 		assertEquals(lines.size(), new JsonList(c.get("/console/deals/" + d.getId() + "/lines/rows").run().assertStatus(200).getContent().asString()).size());
-		var acts = new JsonList(c.get("/console/deals/activities/rows?dealId=" + d.getId()).run().assertStatus(200).getContent().asString());
-		assertEquals(store().activitiesByDeal(d.getId()).size(), acts.size());
-		for (var p : new String[] {"/console/deals/lines/rows?dealId=999999", "/console/deals/lines/rows", "/console/deals/999999/activities/rows"})
+		var acts = new JsonMap(c.get("/console/deals/" + d.getId() + "/activities/timeline").run().assertStatus(200).getContent().asString());
+		assertEquals(store().activitiesByDeal(d.getId()).size(), acts.getInt("total"));
+		for (var p : new String[] {"/console/deals/lines/rows?dealId=999999", "/console/deals/lines/rows", "/console/deals/999999/activities/timeline"})
 			c.get(p).run().assertStatus(404);
 	}
 

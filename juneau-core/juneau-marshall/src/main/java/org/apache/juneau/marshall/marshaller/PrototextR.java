@@ -221,6 +221,7 @@ public class PrototextR extends Prototext {
 	 *
 	 * @return A new builder.
 	 */
+	@Override /* Prototext */
 	public Builder copy() {
 		return new Builder(((PrototextSerializer)getSerializer()).copy(), ((PrototextParser)getParser()).copy());
 	}

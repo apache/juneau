@@ -293,7 +293,7 @@ public final class ServerBus implements AutoCloseable {
 		if (! denied.isEmpty())
 			throw BusRefusal.topicDenied(echoable(denied));
 
-		var principal = req.getUserPrincipal();
+		var principal = policy.principal().apply(req);
 		var attributes = policy.sessionAttributes().apply(req);
 		synchronized (lock) {
 			if (closed)
@@ -307,6 +307,17 @@ public final class ServerBus implements AutoCloseable {
 			sessions.put(s.id, s);
 			return s;
 		}
+	}
+
+	/**
+	 * Transport SPI: finds a live session by its capability id, for the caller the policy resolves from a request.
+	 *
+	 * @param id The session id from the request path.  Can be <jk>null</jk>.
+	 * @param req The request; its caller is resolved with {@link BusPolicy#principal()}.
+	 * @return As {@link #session(String, Principal)}.
+	 */
+	public Optional<BusSession> sessionFor(String id, HttpServletRequest req) {
+		return session(id, policy.principal().apply(req));
 	}
 
 	/**

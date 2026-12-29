@@ -66,7 +66,8 @@ class PageSpec_Calendar_Test extends TestBase {
 
 	@Test void a05_calendar_consumerSettingSrc_rejected() {
 		var target = PageSpec.create();
-		assertThrows(IllegalArgumentException.class, () -> target.calendar(def(), c -> c.src("/x")));
+		var valid = def();
+		assertThrows(IllegalArgumentException.class, () -> target.calendar(valid, c -> c.src("/x")));
 	}
 
 	@Test void a06_calendar_nullDefinition_rejected() {

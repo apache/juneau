@@ -232,6 +232,7 @@ public class XmlNsSqR extends Xml {
 	 *
 	 * @return A new builder.
 	 */
+	@Override /* Xml */
 	public Builder copy() {
 		return new Builder(((XmlSerializer)getSerializer()).copy(), ((XmlParser)getParser()).copy());
 	}

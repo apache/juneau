@@ -67,6 +67,9 @@ public class ActivitiesRest extends PetstoreConsolePage implements AsyncJobsMixi
 	/** The query context over the activity rows the table shows. */
 	private static final InMemoryBeanQueryContext<ActivityView> VIEW_QUERY = InMemoryBeanQueryContext.create(ActivityView.class).build();
 
+	/** The longest body a timeline note may have, in characters. */
+	static final int MAX_BODY = 8000;
+
 	private final transient AtomicReference<AsyncJobRegistry> jobs = new AtomicReference<>();
 
 	private final transient ExportLimiter exportLimiter = new ExportLimiter();
@@ -154,25 +157,41 @@ public class ActivitiesRest extends PetstoreConsolePage implements AsyncJobsMixi
 	/**
 	 * The add dialog form.
 	 *
+	 * <p>
+	 * The timeline composer opens it with {@code scoped=true}, which leaves out the account field (the record the
+	 * timeline belongs to supplies it) and with {@code kind} to preselect the kind.
+	 *
 	 * @param req The request.
+	 * @param kindName The kind to preselect, or <jk>null</jk> for a note.
+	 * @param scoped Whether the activity belongs to the record a timeline is open on.
 	 * @return The modal.
 	 * @throws Forbidden If the caller may not add activities.
+	 * @throws BadRequest If {@code kindName} is not a kind that can be added.
 	 */
 	@RestGet(path="/form")
-	public ModalDef form(RestRequest req) {
+	public ModalDef form(RestRequest req, @Query("kind") String kindName, @Query("scoped") Boolean scoped) {
 		ConsoleWrites.requireEdit(req, ConsoleWrites.author(ConsoleWrites.actor(req)));
+		var preset = kindOf(kindName);
 		var kind = FormDef.Input.of("kind", "Kind", "select");
 		for (var v : ActivityKind.values())
 			if (v != ActivityKind.CHANGE)
 				kind.option(v.name(), v.name().charAt(0) + v.name().substring(1).toLowerCase());
-		kind.value(ActivityKind.NOTE.name());
-		var form = FormDef.create()
-			.field(FormDef.Input.of("accountId", "Account id", "text").required())
-			.field(kind)
+		kind.value(preset.name());
+		var form = FormDef.create();
+		var inTimeline = Boolean.TRUE.equals(scoped);
+		if (! inTimeline)
+			form.field(FormDef.Input.of("accountId", "Account id", "text").required());
+		form.field(kind)
 			.field(FormDef.Input.of("subject", "Subject", "text").required())
-			.field(FormDef.Input.of("body", "Details", "textarea"))
+			.field(FormDef.Input.of("body", "Details", "textarea").maxLength(MAX_BODY))
 			.field(FormDef.Input.of("dueAt", "Due date (tasks)", "date"));
-		return ModalDef.create(labels(req).text("petstore.activities.dialog.add")).form(form);
+		var l = labels(req);
+		var title = inTimeline ? l.text(switch (preset) {
+			case CALL -> "petstore.timeline.logCall";
+			case TASK -> "petstore.timeline.addTask";
+			default -> "petstore.timeline.addNote";
+		}) : l.text("petstore.activities.dialog.add");
+		return ModalDef.create(title).form(form);
 	}
 
 	/**
@@ -188,20 +207,70 @@ public class ActivitiesRest extends PetstoreConsolePage implements AsyncJobsMixi
 	 */
 	@RestPost(path="/")
 	public ActionResult create(RestRequest req, @Content JsonMap body) {
-		var actor = ConsoleWrites.actor(req);
-		ConsoleWrites.requireEdit(req, ConsoleWrites.author(actor));
 		var f = fields(body);
-		var a = new Activity().setSubject(text(f, "subject")).setBody(text(f, "body"));
-		if (ib(a.getSubject()))
-			throw new BadRequest("Subject is required");
 		var account = text(f, "accountId");
 		if (ib(account))
 			throw new BadRequest("Account id is required");
+		long accountId;
 		try {
-			a.setAccountId(Long.parseLong(account.trim()));
+			accountId = Long.parseLong(account.trim());
 		} catch (NumberFormatException e) {
 			throw new BadRequest("Invalid account id '%s'", account);
 		}
+		return save(req, body, accountId, null, null, ActivityTimeline.Scope.ACCOUNT);
+	}
+
+	/**
+	 * Records an activity on a record a timeline is open on: a deal, a contact or an account.
+	 *
+	 * <p>
+	 * The record supplies the account (and, for a deal or contact, itself).  The body is the plain fields or the dialog
+	 * envelope; when it carries {@code timeline: true} the stored row is the timeline entry.
+	 *
+	 * @param req The request (role check, audit actor).
+	 * @param scope {@code deal}, {@code contact} or {@code account}.
+	 * @param id The record id.
+	 * @param body The new activity.
+	 * @return The result toast, carrying the stored row.
+	 * @throws Unauthorized If the gate is on and the request has no bearer token.
+	 * @throws Forbidden If the caller may not add activities.
+	 * @throws BadRequest On a missing subject, a bad kind or due date, an over-long body or the change-log kind.
+	 * @throws NotFound If the record does not exist.
+	 */
+	@RestPost(path="/for/{scope}/{id}")
+	public ActionResult createFor(RestRequest req, @Path("scope") String scope, @Path("id") long id, @Content JsonMap body) {
+		var store = store();
+		switch (scope) {
+			case "deal" -> {
+				var d = store.getDeal(id);
+				if (d == null)
+					throw new NotFound("Unknown deal '%s'", id);
+				return save(req, body, d.getAccountId(), id, null, ActivityTimeline.Scope.DEAL);
+			}
+			case "contact" -> {
+				var c = store.getContact(id);
+				if (c == null)
+					throw new NotFound("Unknown contact '%s'", id);
+				return save(req, body, c.getAccountId(), null, id, ActivityTimeline.Scope.CONTACT);
+			}
+			case "account" -> {
+				if (store.getAccount(id) == null)
+					throw new NotFound("Unknown account '%s'", id);
+				return save(req, body, id, null, null, ActivityTimeline.Scope.ACCOUNT);
+			}
+			default -> throw new NotFound("Unknown scope '%s'", scope);
+		}
+	}
+
+	private ActionResult save(RestRequest req, JsonMap body, long accountId, Long dealId, Long contactId, ActivityTimeline.Scope scope) {
+		var actor = ConsoleWrites.actor(req);
+		ConsoleWrites.requireEdit(req, ConsoleWrites.author(actor));
+		var f = fields(body);
+		var a = new Activity().setSubject(text(f, "subject")).setBody(text(f, "body")).setAccountId(accountId).setDealId(dealId).setContactId(contactId);
+		if (ib(a.getSubject()))
+			throw new BadRequest("Subject is required");
+		if (a.getBody() != null && a.getBody().length() > MAX_BODY)
+			throw new BadRequest("Note is too long: at most %s characters", MAX_BODY);
 		var kind = text(f, "kind");
 		try {
 			a.setKind(ib(kind) ? ActivityKind.NOTE : ActivityKind.valueOf(kind.trim().toUpperCase(Locale.ROOT)));
@@ -213,10 +282,25 @@ public class ActivitiesRest extends PetstoreConsolePage implements AsyncJobsMixi
 		a.setDueAt(dueAt(text(f, "dueAt")));
 		try {
 			var stored = store().addActivity(a, actor);
-			return ActionResult.success(view(req, stored)).message(f("Added '%s'", stored.getSubject()));
+			var ctx = new ActivityTimeline.Context(store(), ConsoleWrites.roles(req), ConsoleWrites.currentUser(req), labels(req));
+			var asEntry = Boolean.TRUE.equals(body.get("timeline"));
+			return ActionResult.success(asEntry ? ActivityTimeline.entry(stored, scope, ctx) : view(req, stored)).message(f("Added '%s'", stored.getSubject()));
 		} catch (PetstoreNotFoundException e) {
 			throw new NotFound(e.getMessage());
 		}
+	}
+
+	private static ActivityKind kindOf(String name) {
+		if (ib(name))
+			return ActivityKind.NOTE;
+		try {
+			var k = ActivityKind.valueOf(name.trim().toUpperCase(Locale.ROOT));
+			if (k != ActivityKind.CHANGE)
+				return k;
+		} catch (@SuppressWarnings("unused") IllegalArgumentException e) {
+			// falls through to the refusal below
+		}
+		throw new BadRequest("Invalid kind '%s'", name);
 	}
 
 	/**

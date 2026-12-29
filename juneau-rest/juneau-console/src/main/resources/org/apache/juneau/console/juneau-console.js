@@ -650,7 +650,65 @@
 
 	function hasHeader(h) {
 		const s = h.slots || {};
-		return !!(h.title || h.subtitle || h.logo || (h.links && h.links.length) || h.userMenu || s.brand || s.actions || s.replace);
+		return !!(h.title || h.subtitle || h.logo || (h.links && h.links.length) || h.userMenu || s.brand || s.actions || s.replace || h.search);
+	}
+
+	function paletteApi() {
+		const w = typeof window !== "undefined" ? window : null;
+		return w?.JuneauViews?.palette || null;
+	}
+
+	// The header's search trigger: a button that opens the views command palette.  Its visible text is also its
+	// accessible name (the key hint is hidden from assistive technology, which hears the shortcut from
+	// aria-keyshortcuts).  The palette script may load after this one, so while the page is still parsing the check
+	// is deferred; with no palette the trigger is removed and one warning is logged.
+	function buildSearchTrigger(doc) {
+		const btn = el(doc, "button", "jc-header-search");
+		btn.setAttribute("type", "button");
+		btn.setAttribute("aria-haspopup", "dialog");
+		btn.setAttribute("aria-keyshortcuts", "Control+K Meta+K");
+		const icon = el(doc, "span", "jc-header-search-icon");
+		icon.setAttribute("aria-hidden", "true");
+		const svg = doc.createElementNS("http://www.w3.org/2000/svg", "svg");
+		svg.setAttribute("viewBox", "0 0 24 24");
+		svg.setAttribute("fill", "none");
+		svg.setAttribute("stroke", "currentColor");
+		svg.setAttribute("stroke-width", "2");
+		svg.setAttribute("stroke-linecap", "round");
+		const circle = doc.createElementNS("http://www.w3.org/2000/svg", "circle");
+		circle.setAttribute("cx", "11");
+		circle.setAttribute("cy", "11");
+		circle.setAttribute("r", "7");
+		const stem = doc.createElementNS("http://www.w3.org/2000/svg", "path");
+		stem.setAttribute("d", "m20 20-3.5-3.5");
+		svg.appendChild(circle);
+		svg.appendChild(stem);
+		icon.appendChild(svg);
+		const label = el(doc, "span", "jc-header-search-label");
+		label.textContent = t("juneau.palette.open", "Search");
+		const kbd = el(doc, "kbd", "jc-header-search-kbd");
+		kbd.setAttribute("aria-hidden", "true");
+		kbd.setAttribute("dir", "ltr");
+		const plat = (typeof navigator !== "undefined" && (navigator.userAgentData?.platform || navigator.platform)) || "";
+		kbd.textContent = /Mac|iPhone|iPad/i.test(plat) ? "\u2318K" : "Ctrl K";
+		btn.appendChild(icon);
+		btn.appendChild(label);
+		btn.appendChild(kbd);
+		btn.addEventListener("click", () => { paletteApi()?.open({ returnFocusTo: btn }); });
+		return btn;
+	}
+
+	function attachSearchTrigger(doc, actions, before) {
+		const btn = buildSearchTrigger(doc);
+		actions.insertBefore(btn, before || null);
+		const check = () => {
+			if (paletteApi()) return;
+			if (btn.parentNode) btn.parentNode.removeChild(btn);
+			console.warn("[juneau-console] header.search not drawn: juneau-views.js (the command palette) is not on the page");
+		};
+		if (paletteApi()) return;
+		if (doc.readyState === "loading") onReady(doc, check);
+		else check();
 	}
 
 	function renderHeader(doc, c, tpl) {
@@ -735,13 +793,14 @@
 		}
 		const schemeToggle = doc.documentElement.hasAttribute("data-jc-scheme-toggle");
 		const themeSelector = doc.documentElement.hasAttribute("data-jc-theme-selector") && !!themeLink(doc);
-		if ((h.links && h.links.length) || s.actions || h.userMenu || schemeToggle || themeSelector) {
+		if ((h.links && h.links.length) || s.actions || h.userMenu || schemeToggle || themeSelector || h.search) {
 			const actions = el(doc, "div", "jc-header-actions");
 			for (const l of h.links || []) {
 				const a = link(doc, l, "jc-header-link", "header link");
 				if (a) actions.appendChild(a);
 			}
 			if (s.actions) actions.appendChild(clone(doc, tpl.bySlot.get(s.actions)));
+			if (h.search) attachSearchTrigger(doc, actions, null);
 			if (themeSelector) actions.appendChild(buildThemeControl(doc));
 			if (schemeToggle) actions.appendChild(buildSchemeControl(doc));
 			if (h.userMenu) actions.appendChild(renderUserMenu(doc, h.userMenu));
@@ -914,10 +973,13 @@
 	// Starts any widget runtime whose markup an html card just inserted (scanned from the document, since a bare card's
 	// content sits between anchors rather than under the card element).  Today that is the calendar: its emitted
 	// markup is inert until JuneauCalendar.initAll(scope) runs over it, and initAll is idempotent per calendar.  A page
-	// that did not load the calendar toolkit simply keeps the inert markup.
+	// that did not load the calendar toolkit simply keeps the inert markup.  The timeline card works the same way
+	// through JuneauViews.init.initTimelines.
 	function initWidgets(scope) {
 		const cal = window.JuneauCalendar;
 		if (cal && typeof cal.initAll === "function") cal.initAll(scope);
+		const views = window.JuneauViews?.init;
+		if (views && typeof views.initTimelines === "function") views.initTimelines(scope);
 	}
 
 	// Whether a fetched response's final URL is on the page's own origin.

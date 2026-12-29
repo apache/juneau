@@ -87,7 +87,17 @@
  * here, inside {@code juneau-views.js}: after the move a widgets-module bean is driven by a views-module script,
  * which is deliberate rather than accidental (splitting that monolith is a separate concern).
  *
- * <h2 class='section'>Follow-ons (not in this cut):</h2>
+ * <h2 class='section'>Keyboard shortcuts, the command palette and global search</h2>
+ * <p>
+ * {@code juneau-views.js} keeps one shortcut registry ({@code JuneauViews.shortcuts.register/unregister/list}) and a
+ * command palette ({@code JuneauViews.palette.open/close/registerCommand/unregisterCommand}).  The palette lists the
+ * page's navigation, its enabled ribbon actions, registered commands and recent items, and, once the contract carries
+ * {@code header.search}, matching records from the search endpoint.  A resource serves that endpoint by implementing
+ * {@link org.apache.juneau.console.views.SearchMixin SearchMixin} over a {@link org.apache.juneau.console.views.SearchDef SearchDef}
+ * whose {@link org.apache.juneau.console.views.SearchSource SearchSource}s each apply the visibility of their own table;
+ * a template turns the palette on with the {@code <@search>} directive.
+ *
+  * <h2 class='section'>Follow-ons (not in this cut):</h2>
  * <ul>
  * 	<li>A second in-tree dialog-form consumer is a 10.0-destination follow-on.
  * 	<li>Richer controls (cron editor, rich text) are deferred.

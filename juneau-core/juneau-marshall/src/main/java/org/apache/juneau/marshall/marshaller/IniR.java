@@ -220,6 +220,7 @@ public class IniR extends Ini {
 	 *
 	 * @return A new builder.
 	 */
+	@Override /* Ini */
 	public Builder copy() {
 		return new Builder(((IniSerializer)getSerializer()).copy(), ((IniParser)getParser()).copy());
 	}

@@ -341,6 +341,27 @@ class ServerBus_Test extends TestBase {
 		assertTrue(bus.session(ServerBus.idOf(anon), JB).isEmpty());
 	}
 
+	@Test void c02_policyPrincipalNamesTheSessionAndMatchesTheLookup() throws Exception {
+		var bus = bus(policy().principal(r -> r.getHeader("X-User") == null ? null : (Principal)() -> r.getHeader("X-User")).build());
+		var s = bus.openSession(headerReq("bob"), JsonMap.of("v", 1, "bridge", "ops", "transport", "sse", "downstream", List.of("ops.jobs"), "upstream", List.of()));
+		assertEquals("bob", s.principalName());
+		var id = ServerBus.idOf(s);
+		assertSame(s, bus.sessionFor(id, headerReq("bob")).orElseThrow());
+		assertTrue(bus.sessionFor(id, headerReq("eve")).isEmpty(), "a different caller");
+		assertTrue(bus.sessionFor(id, headerReq(null)).isEmpty(), "an anonymous caller");
+	}
+
+	private static HttpServletRequest headerReq(String user) {
+		return (HttpServletRequest)Proxy.newProxyInstance(HttpServletRequest.class.getClassLoader(), new Class<?>[]{HttpServletRequest.class},
+			(proxy, method, args) -> switch (method.getName()) {
+				case "getHeader" -> user;
+				case "toString" -> "FakeRequest[" + user + "]";
+				case "hashCode" -> System.identityHashCode(proxy);
+				case "equals" -> proxy == args[0];
+				default -> method.getReturnType() == boolean.class ? (Object)false : method.getReturnType() == int.class ? (Object)0 : null;
+			});
+	}
+
 	//------------------------------------------------------------------------------------------------------------------
 	// d) connect: resync, seq, live delivery, replace, slow consumer, publishTo, close
 	//------------------------------------------------------------------------------------------------------------------

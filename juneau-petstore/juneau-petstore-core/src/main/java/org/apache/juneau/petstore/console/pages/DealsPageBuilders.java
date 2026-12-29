@@ -31,6 +31,7 @@ import org.apache.juneau.console.views.*;
 import org.apache.juneau.console.views.RowAction.*;
 import org.apache.juneau.console.views.TableSpec.*;
 import org.apache.juneau.petstore.console.data.*;
+import org.apache.juneau.petstore.console.activities.*;
 import org.apache.juneau.petstore.dto.*;
 
 /**
@@ -239,9 +240,9 @@ public final class DealsPageBuilders {
 		if (! writer)
 			return t;
 		var actions = new ArrayList<RowAction>();
-		actions.add(inlineLineEdit("edit-quantity", labels));
-		actions.add(inlineLineEdit("edit-price", labels));
-		actions.add(inlineLineEdit("edit-discount", labels));
+		actions.add(inlineLineEdit("edit-quantity"));
+		actions.add(inlineLineEdit("edit-price"));
+		actions.add(inlineLineEdit("edit-discount"));
 		if (manager)
 			actions.add(rowAction("approve").endpoint("/console/deals/{dealId}/lines/{id}/approve").method(Method.PUT)
 				.confirm(labels.text("petstore.lines.action.approveConfirm")).confirmLabel(labels.text("petstore.lines.action.confirmApprove")).onSuccess(OnSuccess.REFRESH_DETAIL)
@@ -259,7 +260,7 @@ public final class DealsPageBuilders {
 		return t.rowActions(actions);
 	}
 
-	private static RowAction inlineLineEdit(String id, Labels labels) {
+	private static RowAction inlineLineEdit(String id) {
 		return rowAction(id).labelKey("edit").endpoint("/console/deals/{dealId}/lines/{id}").method(Method.PUT).noConfirm().present(Present.INLINE)
 			.onSuccess(OnSuccess.REFRESH_DETAIL).visibleWhen(VisibilityRule.when("canEdit").eq(true));
 	}
@@ -287,7 +288,8 @@ public final class DealsPageBuilders {
 		var writer = isManager(roles) || roles.contains(REP);
 		switch (tab) {
 			case "lines" -> p.table(linesTable(roles, d.getId(), labels), labels.text("petstore.deals.tab.lines"));
-			case "activity" -> p.table(RowDetails.activityView("deal-activity", href + "/activities/rows", labels), labels.text("petstore.deals.tab.activity"));
+			case "activity" -> p.timeline("deal-activity", labels.text("petstore.deals.tab.activity"),
+				ActivityTimeline.def(labels, ActivityTimeline.Scope.DEAL, String.valueOf(d.getId()), href + "/activities/timeline", roles));
 			default -> {
 				var t = tableSpec("deal").labels(labels, "petstore.deals").rowType("Deal").dataMode(DataMode.CLIENT).dataUrl(href + "/row")
 					.columns(

@@ -262,7 +262,7 @@ def test_push_test_only_rejects_flags_that_commit_or_gate(push_mod, gates, monke
 
 
 def test_push_markers_off_prints_no_markers_and_reaches_the_commit(push_mod, gates, monkeypatch, capsys):
-    monkeypatch.setattr(sys, "argv", ["push.py", "a message"])
+    monkeypatch.setattr(sys, "argv", ["push.py", "--direct", "a message"])
     assert push_mod.main() == 0
     assert "##terminal" not in capsys.readouterr().out
     assert "identity" in gates.calls
@@ -271,7 +271,7 @@ def test_push_markers_off_prints_no_markers_and_reaches_the_commit(push_mod, gat
 
 def test_push_full_run_emits_push_mode_and_done_ok(push_mod, gates, monkeypatch, capsys):
     monkeypatch.setenv("TERMINAL_MARKERS", "1")
-    monkeypatch.setattr(sys, "argv", ["push.py", "a message"])
+    monkeypatch.setattr(sys, "argv", ["push.py", "--direct", "a message"])
     assert push_mod.main() == 0
     events = markers(capsys.readouterr().out)
     assert events[0]["mode"] == "push"
@@ -447,7 +447,7 @@ def test_push_skips_the_install_after_an_installing_test_py(push_mod, gates, mon
 
 def test_push_installs_with_skip_tests(push_mod, gates, monkeypatch):
     commands = recorded_commands(push_mod, monkeypatch)
-    monkeypatch.setattr(sys, "argv", ["push.py", "Quick fix", "--skip-tests"])
+    monkeypatch.setattr(sys, "argv", ["push.py", "--direct", "Quick fix", "--skip-tests"])
     assert push_mod.main() == 0
     assert INSTALL in commands
 
@@ -619,7 +619,7 @@ def docs_tree(push_mod, monkeypatch, tmp_path):
 
 def test_a_dry_run_under_a_console_still_says_so(push_mod, docs_tree, monkeypatch, capsys):
     monkeypatch.setenv("JUNEAU_TERMINAL_CONSOLE", "board")
-    monkeypatch.setattr(sys, "argv", ["push.py", "--dry-run", "a message"])
+    monkeypatch.setattr(sys, "argv", ["push.py", "--direct", "--dry-run", "a message"])
     assert push_mod.main() == 0
     assert "DRY RUN MODE" in capsys.readouterr().out
 
@@ -767,7 +767,7 @@ def test_run_marked_passes_the_label_to_its_fallback(push_mod, monkeypatch):
 
 def test_a_gate_that_could_not_run_still_points_above_without_a_console(push_mod, gates, monkeypatch, capsys):
     monkeypatch.setattr(push_mod, "run_tracker_audit_gate", lambda root, n: "error")
-    monkeypatch.setattr(sys, "argv", ["push.py", "msg", "--tracker-audit"])
+    monkeypatch.setattr(sys, "argv", ["push.py", "--direct", "msg", "--tracker-audit"])
     assert push_mod.main() == 1
     assert "Fix the issue reported above" in capsys.readouterr().out
 
@@ -871,7 +871,7 @@ def test_push_plan_puts_the_opt_in_gates_first_and_forced_browser_tests_after_te
     for name in ("test.py", "check-bom-completeness.py", "push-timings.py"):
         (script_dir / name).touch()
     (tmp_path / "juneau-docs").mkdir()
-    args = argparse.Namespace(tracker_audit=True, skip_tests=False, js_tests=True, test_only=False)
+    args = argparse.Namespace(tracker_audit=True, skip_tests=False, js_tests=True, test_only=False, direct=True)
     assert [step_id for step_id, _ in push_mod.push_plan(args, script_dir, False)] == [
         "prechecks", "tracker", "bom", "build", "tests", "perf", "py-tests", "js-tests", "traces", "install", "commit", "push"]
 

@@ -81,7 +81,7 @@ public final class AccountsPageBuilders {
 			.filterPreset(filterPreset("gold").filter("tier", "$eq(GOLD)").sort("name", Sort.ASC))
 			.filterPreset(filterPreset("dormant").filter("status", "$eq(DORMANT)").sort("name", Sort.ASC))
 			.defaultFilter("all")
-			.detail(RowDetails.account(labels))
+			.detail(RowDetails.account(roles, labels))
 			.columns(
 				column("name").searchType(SearchType.TEXT),
 				column("industry").render(Render.pill().categorical()).searchType(SearchType.ENUM),

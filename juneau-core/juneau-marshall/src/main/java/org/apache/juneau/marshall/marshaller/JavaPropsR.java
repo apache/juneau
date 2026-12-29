@@ -196,6 +196,7 @@ public class JavaPropsR extends JavaProps {
 	 *
 	 * @return A new builder.
 	 */
+	@Override /* JavaProps */
 	public Builder copy() {
 		return new Builder(((JavaPropsSerializer)getSerializer()).copy(), ((JavaPropsParser)getParser()).copy());
 	}

@@ -29,6 +29,7 @@ import java.util.stream.*;
 import org.apache.juneau.commons.http.*;
 import org.apache.juneau.marshall.collections.*;
 import org.apache.juneau.marshall.marshaller.Html;
+import org.apache.juneau.marshall.marshaller.Json;
 import org.apache.juneau.rest.server.*;
 import org.apache.juneau.console.*;
 import org.apache.juneau.rest.server.view.freemarker.*;
@@ -605,6 +606,42 @@ public final class PageSpec implements Handled<PageSpec> {
 		for (var pack : List.of(ToolkitPackRegistry.PACK_VIEWS, ToolkitPackRegistry.PACK_CALENDAR))
 			if (! toolkits.contains(pack))
 				toolkits.add(pack);
+		return this;
+	}
+
+	/**
+	 * Adds a timeline card: a page-level activity feed for one record.
+	 *
+	 * <p>
+	 * The card is an html card holding a {@code juneau-view-timeline} element that carries the definition; the
+	 * {@code juneau-views.js} runtime paints the feed, its filter chips and its composer once the page inserts the card.
+	 * The {@code views} toolkit pack is added when the page does not list it already.  The definition's endpoints are
+	 * the record's own, so none of them may carry an {@code {id}} placeholder.
+	 *
+	 * <h4 class='section'>Example:</h4>
+	 * <p class='bjava'>
+	 * 	<jc>// A deal's activity feed.</jc>
+	 * 	PageSpec.<jsm>create</jsm>().timeline(<js>"deal-activity"</js>, <js>"Activity"</js>, TimelineDef.<jsm>of</jsm>(<js>"/console/deals/12/activities/timeline"</js>));
+	 * </p>
+	 *
+	 * @param id The card id.  Must not be blank.
+	 * @param title The card title.  Can be <jk>null</jk> for none.
+	 * @param def The timeline definition.  Must not be <jk>null</jk> and must pass {@link TimelineDef#validate()}.
+	 * @return This object.
+	 * @throws IllegalArgumentException If the id is blank, the definition is <jk>null</jk> or invalid, or an endpoint carries {@code {id}}.
+	 */
+	public PageSpec timeline(String id, String title, TimelineDef def) {
+		if (ib(id))
+			throw iaex("PageSpec.timeline requires a non-blank id.");
+		if (def == null)
+			throw iaex("PageSpec.timeline id '%s' requires a non-null definition.", id);
+		def.validate();
+		var json = Json.of(def.toMap());
+		if (json.contains("{id}"))
+			throw iaex("PageSpec.timeline id '%s' must not use an {id} placeholder; a page timeline belongs to one record.", id);
+		html0(id, title, "<div class=\"juneau-view-timeline\" data-juneau-timeline=\"" + attrEscape(json) + "\"></div>", null);
+		if (! toolkits.contains(ToolkitPackRegistry.PACK_VIEWS))
+			toolkits.add(ToolkitPackRegistry.PACK_VIEWS);
 		return this;
 	}
 

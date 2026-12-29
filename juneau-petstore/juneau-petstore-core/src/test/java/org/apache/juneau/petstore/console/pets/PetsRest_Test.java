@@ -248,10 +248,10 @@ class PetsRest_Test extends TestBase {
 	@Test void c06_historyFeedHasThisPetsAudit() throws Exception {
 		var c = client();
 		var id = create(c, "Historic");
-		var rows = new JsonList(c.get("/console/pets/" + id + "/history/rows").run().assertStatus(200).getContent().asString());
-		assertSize(1, rows);
-		assertBean(rows.getMap(0), "entity,entityId,action,detail", "Pet," + id + ",CREATE,Historic");
-		c.get("/console/pets/99999/history/rows").run().assertStatus(404);
+		var page = new JsonMap(c.get("/console/pets/" + id + "/history/timeline").run().assertStatus(200).getContent().asString());
+		assertEquals(1, page.getList("entries").size());
+		assertEquals("CREATE", page.getList("entries").getMap(0).getString("kind"));
+		c.get("/console/pets/99999/history/timeline").run().assertStatus(404);
 	}
 
 	@Test void c07_dealsFeed() throws Exception {

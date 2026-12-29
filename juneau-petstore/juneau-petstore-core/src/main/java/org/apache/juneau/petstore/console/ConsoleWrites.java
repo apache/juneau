@@ -16,6 +16,7 @@
  */
 package org.apache.juneau.petstore.console;
 
+import java.security.*;
 import java.util.*;
 
 import org.apache.juneau.commons.beanquery.*;
@@ -24,7 +25,11 @@ import org.apache.juneau.console.datatables.*;
 import org.apache.juneau.console.datatables.adapter.*;
 import org.apache.juneau.http.response.*;
 import org.apache.juneau.petstore.auth.*;
+import org.apache.juneau.petstore.console.pages.*;
 import org.apache.juneau.rest.server.*;
+import org.apache.juneau.rest.server.auth.*;
+
+import jakarta.servlet.http.*;
 
 /**
  * The console's write gate.  Console writes are open by default; with {@code -Dpetstore.secure=true} each one
@@ -75,6 +80,30 @@ public final class ConsoleWrites {
 		if (token == null)
 			return null;
 		return VALIDATOR.validate(token).getName();
+	}
+
+	/**
+	 * The caller of a live-row session request, so the bus filters rows for the same user the page's row endpoint does.
+	 *
+	 * <p>
+	 * The container principal when there is one, else the user named by a known bearer token.  A request with no token,
+	 * or a token that is not known, is anonymous here.
+	 *
+	 * @param req The servlet request.
+	 * @return The caller, or <jk>null</jk> when anonymous.
+	 */
+	public static Principal principalOf(HttpServletRequest req) {
+		var p = req.getUserPrincipal();
+		if (p != null)
+			return p;
+		var auth = req.getHeader("Authorization");
+		if (auth == null || ! auth.regionMatches(true, 0, "Bearer ", 0, 7))
+			return null;
+		try {
+			return VALIDATOR.validate(auth.substring(7).trim());
+		} catch (@SuppressWarnings("unused") AuthenticationException e) {
+			return null;
+		}
 	}
 
 	/**
@@ -137,7 +166,7 @@ public final class ConsoleWrites {
 		var user = currentUser(req);
 		requireUser(user);
 		if (! PetstoreRoles.canEdit(PetstoreRoles.forUser(user, secure()), user, owner))
-			throw new Forbidden("%s cannot edit a deal owned by %s", who(user), owner);
+			throw new Forbidden(Labels.root().text("petstore.write.cannotEdit"), who(user), owner);
 	}
 
 	/**

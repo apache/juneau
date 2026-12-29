@@ -232,6 +232,7 @@ public class HtmlSq extends Html {
 	 *
 	 * @return A new builder.
 	 */
+	@Override /* Html */
 	public Builder copy() {
 		return new Builder(((HtmlSerializer)getSerializer()).copy(), ((HtmlParser)getParser()).copy());
 	}

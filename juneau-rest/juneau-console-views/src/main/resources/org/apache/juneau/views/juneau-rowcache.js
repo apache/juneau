@@ -181,8 +181,11 @@
 						rowMap.set(k, r);
 				}
 			},
+			/** Adds the row, or merges it into the row already held for the key so a field the frame omits keeps its value. */
 			upsert: function (key, row) {
-				rowMap.set(String(key), row);
+				const k = String(key);
+				const prev = rowMap.get(k);
+				rowMap.set(k, prev && typeof prev === "object" && row && typeof row === "object" ? Object.assign({}, prev, row) : row);
 				cached = null;
 			},
 			remove: function (key) {

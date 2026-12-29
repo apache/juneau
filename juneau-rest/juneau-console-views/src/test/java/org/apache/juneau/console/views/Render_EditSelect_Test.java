@@ -74,14 +74,18 @@ class Render_EditSelect_Test extends TestBase {
 
 	@Test void b02_emptyOrNullOptionsRejected() {
 		var r = Render.editSelect("a", "c");
-		assertThrows(IllegalArgumentException.class, () -> r.options(new String[0]));
+		var noOptions = new String[0];
+		var noMap = Map.<String,String>of();
+		assertThrows(IllegalArgumentException.class, () -> r.options(noOptions));
 		assertThrows(IllegalArgumentException.class, () -> r.options("a", null));
-		assertThrows(IllegalArgumentException.class, () -> r.options(Map.<String,String>of()));
+		assertThrows(IllegalArgumentException.class, () -> r.options(noMap));
 		assertThrows(IllegalArgumentException.class, () -> r.optionsField(""));
 	}
 
 	@Test void b03_optionsOnANonEditRenderRejected() {
-		assertThrows(IllegalStateException.class, () -> Render.pill().options("a"));
-		assertThrows(IllegalStateException.class, () -> Render.of("date").optionsField("f"));
+		var pill = Render.pill();
+		var date = Render.of("date");
+		assertThrows(IllegalStateException.class, () -> pill.options("a"));
+		assertThrows(IllegalStateException.class, () -> date.optionsField("f"));
 	}
 }

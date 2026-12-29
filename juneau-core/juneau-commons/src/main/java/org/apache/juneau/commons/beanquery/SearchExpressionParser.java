@@ -111,6 +111,9 @@ public final class SearchExpressionParser {
 	 * @throws BeanQuerySyntaxException With {@link BeanQuerySyntaxException.Code#UNKNOWN_VIEWER} if the expression uses
 	 * 	{@code $me} and {@code viewer} is <jk>null</jk> or blank.
 	 */
+	@SuppressWarnings({
+		"java:S3776" // Cognitive complexity acceptable for the quote-aware token scan.
+	})
 	public static String resolveViewer(String raw, String viewer) {
 		if (raw == null || raw.indexOf("$me") < 0)
 			return raw;

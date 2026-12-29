@@ -63,7 +63,6 @@ public class CsvSerializerSession extends WriterSerializerSession implements Rec
 	public static class Builder extends WriterSerializerSession.Builder<Builder> {
 
 		private CsvByteArrayCellFormat byteArrayFormat;
-		private boolean allowNestedStructures;
 		private boolean neutralizeFormulas;
 		private String nullValue;
 
@@ -76,7 +75,6 @@ public class CsvSerializerSession extends WriterSerializerSession implements Rec
 		protected Builder(CsvSerializer ctx) {
 			super(reqnn("ctx", ctx));
 			byteArrayFormat = ctx.getByteArrayFormat();
-			allowNestedStructures = ctx.isAllowNestedStructures();
 			neutralizeFormulas = ctx.isNeutralizeFormulas();
 			nullValue = ctx.getNullValue();
 		}
@@ -84,11 +82,17 @@ public class CsvSerializerSession extends WriterSerializerSession implements Rec
 		/**
 		 * Allow nested structures.
 		 *
+		 * <p>
+		 * Accepted for symmetry with the parser; the serializer always writes nested values in the inline cell notation,
+		 * so this setting has no effect on output.
+		 *
 		 * @param value The new value for this property.
 		 * @return This object.
 		 */
+		@SuppressWarnings({
+			"java:S1172" // Kept for API and property-name compatibility; the serializer ignores this setting.
+		})
 		public Builder allowNestedStructures(boolean value) {
-			allowNestedStructures = value;
 			return this;
 		}
 

@@ -219,6 +219,18 @@ function bannerOf(x) { const b = x.table.__juneauPendingBanner; return b ? { tex
 	advance(500);
 	out.serverPatch = { data: J(t.store[0].data), invalidates: t.dt.log.invalidates, draws: t.dt.log.draws.length, reloads: t.dt.log.reloads.length };
 
+	// a frame that omits a field keeps that field's earlier value (on screen and when held off page)
+	t = makeTable('server');
+	t.store[0].data.canEdit = true;
+	TB.rowsRole(t.table, t.ctx, up('1', 'merged'));
+	advance(500);
+	out.mergeOnScreen = J(t.store[0].data);
+	TB.rowsRole(t.table, t.ctx, up('7', 'held', { canEdit: true }));
+	advance(500);
+	TB.rowsRole(t.table, t.ctx, up('7', 'held2'));
+	advance(500);
+	out.mergeHeld = J(t.ctx._rowFeed.pending.get('7').row);
+
 	// ---- ghost ----
 	t = makeTable('client');
 	t.ctx.selectionState.selected.add('1');

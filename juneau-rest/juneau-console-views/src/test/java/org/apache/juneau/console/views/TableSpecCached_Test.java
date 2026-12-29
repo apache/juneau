@@ -47,7 +47,8 @@ class TableSpecCached_Test extends TestBase {
 	}
 
 	@Test void a03_cacheOnNonCachedTableRejected() {
-		var e = assertThrows(IllegalStateException.class, () -> base().dataMode(TableSpec.DataMode.SERVER).cache(CacheDef.create()).validate());
+		var serverWithCache = base().dataMode(TableSpec.DataMode.SERVER).cache(CacheDef.create());
+		var e = assertThrows(IllegalStateException.class, serverWithCache::validate);
 		assertTrue(e.getMessage().contains("cache"), e.getMessage());
 	}
 
@@ -57,9 +58,12 @@ class TableSpecCached_Test extends TestBase {
 	}
 
 	@Test void a05_badCacheValuesRejected() {
-		assertThrows(IllegalStateException.class, () -> base().dataMode(TableSpec.DataMode.CACHED).cache(CacheDef.create().maxRows(0)).validate());
-		assertThrows(IllegalStateException.class, () -> base().dataMode(TableSpec.DataMode.CACHED).cache(CacheDef.create().ttl(Duration.ZERO)).validate());
-		assertThrows(IllegalStateException.class, () -> base().dataMode(TableSpec.DataMode.CACHED).cache(CacheDef.create().syncTopic(" ")).validate());
+		var noRows = base().dataMode(TableSpec.DataMode.CACHED).cache(CacheDef.create().maxRows(0));
+		var noTtl = base().dataMode(TableSpec.DataMode.CACHED).cache(CacheDef.create().ttl(Duration.ZERO));
+		var blankTopic = base().dataMode(TableSpec.DataMode.CACHED).cache(CacheDef.create().syncTopic(" "));
+		assertThrows(IllegalStateException.class, noRows::validate);
+		assertThrows(IllegalStateException.class, noTtl::validate);
+		assertThrows(IllegalStateException.class, blankTopic::validate);
 	}
 
 	@Test void a06_cardBodyCarriesCacheDefaults() {

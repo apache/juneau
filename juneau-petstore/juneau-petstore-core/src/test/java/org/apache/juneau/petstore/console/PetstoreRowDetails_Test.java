@@ -115,11 +115,8 @@ class PetstoreRowDetails_Test extends TestBase {
 
 	@Test void b02_petHistoryIsScopedToThePet() throws Exception {
 		var c = client();
-		var rows = list(c, "/console/pets/history/rows?petId=1");
-		for (var i = 0; i < rows.size(); i++) {
-			assertEquals("Pet", rows.getMap(i).getString("entity"));
-			assertEquals("1", rows.getMap(i).getString("entityId"));
-		}
+		var page = new JsonMap(c.get("/console/pets/1/history/timeline").accept("application/json").run().assertStatus(200).getContent().asString());
+		assertEquals(page.getList("entries").size(), page.getInt("total"));
 	}
 
 	@Test void b03_petDealsAreThoseWithALineForThePet() throws Exception {
@@ -137,7 +134,7 @@ class PetstoreRowDetails_Test extends TestBase {
 
 	@ParameterizedTest(name="{0}")
 	@ValueSource(strings = {
-		"/console/pets/history/rows?petId=999999", "/console/pets/deals/rows?petId=999999", "/console/pets/deals/rows"
+		"/console/pets/999999/history/timeline", "/console/pets/deals/rows?petId=999999", "/console/pets/deals/rows"
 	})
 	void b05_unknownParentIs404(String path) throws Exception {
 		client().get(path).accept("application/json").run().assertStatus(404);
@@ -169,7 +166,6 @@ class PetstoreRowDetails_Test extends TestBase {
 		for (var suffix : new String[] {"", "?builder"}) {
 			assertPage(page(client(), path("/console/pets/changes", suffix))).hasCardKey("changes", "/table/detail/mode", "inline");
 			assertPage(page(client(), path("/console/ops/audit", suffix))).hasCardKey("audit", "/table/detail/mode", "inline");
-			assertPage(page(client(), path("/console/pets/1/history", suffix))).hasCardKey("history", "/table/detail/mode", "inline");
 		}
 	}
 

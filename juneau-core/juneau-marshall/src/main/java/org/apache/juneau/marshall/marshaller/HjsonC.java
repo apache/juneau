@@ -221,6 +221,7 @@ public class HjsonC extends Hjson {
 	 *
 	 * @return A new builder.
 	 */
+	@Override /* Hjson */
 	public Builder copy() {
 		return new Builder(((HjsonSerializer)getSerializer()).copy(), ((HjsonParser)getParser()).copy());
 	}

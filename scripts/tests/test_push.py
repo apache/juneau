@@ -108,6 +108,13 @@ def packaging_tools_on_path(monkeypatch):
 
 
 @pytest.fixture(autouse=True)
+def gh_ready(push_module):
+    """Report `gh` as installed and logged in, so PR mode (the default) does not refuse on a machine without it.
+    TestPrModeRefusals exercises the real detection."""
+    push_module.gh_problem = lambda: None
+
+
+@pytest.fixture(autouse=True)
 def uv_cache_primed(request, push_module):
     """Report the uv cache as primed, so the Prechecks row's `uv cache` check passes where the uv faked on PATH above
     has nothing to prime (the GitHub runner).  TestUvCacheCheck exercises the real helper."""
@@ -1180,7 +1187,7 @@ class TestPrechecks:
     def test_fetch_error_fails_closed(self, flow, repo, remote_repo, capsys):
         _run(repo, "git", "remote", "set-url", "origin", str(remote_repo) + "-missing")
 
-        assert flow("message") == 1
+        assert flow("message", "--direct") == 1
         assert flow.gates == []
         assert "✗ upstream: could not check upstream" in capsys.readouterr().out
 
@@ -1851,7 +1858,7 @@ class TestCoverageSummaryNeverFails:
         ids = [i for i, _ in push_module.push_plan(args, tmp_path, console)]
         assert ("coverage" in ids) is expected
         if expected:
-            assert ids[-2:] == ["push", "coverage"]
+            assert ids[-3:] == ["push", "pr", "coverage"]    # PR mode: the PR row sits between Push and Coverage
 
 
 def test_no_coverage_flag_is_wired(push_module, monkeypatch):
@@ -1877,3 +1884,322 @@ class TestDefaultKeep:
         args = argparse.Namespace(keep=None)
         push_module.default_keep(args, {"JUNEAU_TERMINAL_KEEP": "fail"})
         assert args.keep is None
+
+
+# ---------------------------------------------------------------------------------------
+# PR mode (the default): jb<N> branch, explicit-refspec push, `gh pr create`; --direct is the old path.
+# ---------------------------------------------------------------------------------------
+def _remote_branch(remote_repo: Path, name: str) -> None:
+    """Make `name` exist on origin (pointing at master's commit)."""
+    _run(remote_repo, "git", "branch", name, "master")
+
+
+def _fake_gh(push_module, monkeypatch, *, code=0, out="https://github.com/apache/juneau/pull/5\n", err=""):
+    """Replace only `gh` calls (recording their argv); everything else, git included, still runs for real."""
+    calls = []
+    real_run = subprocess.run
+
+    def fake(cmd, *a, **k):
+        if cmd and cmd[0] == "gh":
+            calls.append(list(cmd))
+            return subprocess.CompletedProcess(cmd, code, out, err)
+        return real_run(cmd, *a, **k)
+
+    monkeypatch.setattr(push_module.subprocess, "run", fake)
+    return calls
+
+
+def _stage_file(repo_dir: Path, name: str = "feature.txt") -> None:
+    (repo_dir / name).write_text("new work\n", encoding="utf-8")
+    _run(repo_dir, "git", "add", name)
+
+
+class TestNextBranchName:
+    def test_none_starts_at_one(self, push_module, repo):
+        assert push_module.next_branch_name(repo) == "jb1"
+
+    def test_one_past_the_highest_across_gaps(self, push_module, repo):
+        _run(repo, "git", "branch", "jb1")
+        _run(repo, "git", "branch", "jb5")
+        assert push_module.next_branch_name(repo) == "jb6"
+
+    def test_names_with_a_suffix_or_no_digits_are_ignored(self, push_module, repo):
+        _run(repo, "git", "branch", "jb12-foo")
+        _run(repo, "git", "branch", "jbx")
+        _run(repo, "git", "branch", "jb2")
+        assert push_module.next_branch_name(repo) == "jb3"
+
+    def test_a_local_only_highest_counts(self, push_module, repo, remote_repo):
+        _remote_branch(remote_repo, "jb2")
+        _run(repo, "git", "branch", "jb7")
+        assert push_module.next_branch_name(repo) == "jb8"
+
+    def test_a_remote_only_highest_counts(self, push_module, repo, remote_repo):
+        _run(repo, "git", "branch", "jb2")
+        _remote_branch(remote_repo, "jb9")
+        assert push_module.next_branch_name(repo) == "jb10"
+
+    def test_an_unreachable_origin_is_a_refusal_not_jb1(self, push_module, repo, remote_repo):
+        _run(repo, "git", "remote", "set-url", "origin", str(remote_repo) + "-missing")
+        with pytest.raises(push_module.PrModeError):
+            push_module.next_branch_name(repo)
+
+
+class TestPrModeRefusals:
+    def test_an_existing_branch_name_is_refused_before_anything_runs(self, flow, repo, capsys):
+        _run(repo, "git", "branch", "taken")
+        assert flow("msg", "--branch", "taken") == 2
+        assert flow.gates == []
+        assert "branch taken already exists" in capsys.readouterr().err
+
+    def test_a_name_that_exists_only_on_origin_is_refused(self, flow, remote_repo):
+        _remote_branch(remote_repo, "taken")
+        assert flow("msg", "--branch", "taken") == 2
+        assert flow.gates == []
+
+    def test_a_free_branch_name_proceeds(self, flow, repo):
+        assert flow("msg", "--branch", "mine") == 0
+        assert "gate" in flow.gates
+        assert _run(repo, "git", "branch", "--list", "mine") == ""
+
+    def test_an_invalid_branch_name_is_refused(self, flow):
+        assert flow("msg", "--branch", "bad..name") == 2
+
+    def test_not_on_master_is_refused_and_mentions_pr_mode(self, flow, push_module, monkeypatch, capsys):
+        monkeypatch.setattr(push_module, "current_branch", lambda root: "jb3")
+        assert flow("msg") == 2
+        assert flow.gates == []
+        err = capsys.readouterr().err
+        assert "PR mode starts from master" in err
+        assert "--direct" in err
+
+    def test_direct_does_not_need_master(self, flow, push_module, monkeypatch):
+        monkeypatch.setattr(push_module, "current_branch", lambda root: "hotfix")
+        assert flow("msg", "--direct") == 0
+
+    def test_gh_missing_is_refused_before_anything_runs(self, flow, push_module, monkeypatch, capsys):
+        monkeypatch.setattr(push_module, "gh_problem", lambda: "the GitHub CLI (`gh`) is not on PATH.")
+        assert flow("msg") == 2
+        assert flow.gates == []
+        assert "cannot open a pull request" in capsys.readouterr().err
+
+    @pytest.mark.parametrize("flag", ["--no-pr", "--direct"])
+    def test_gh_is_not_needed_with_no_pr_or_direct(self, flow, push_module, monkeypatch, flag):
+        monkeypatch.setattr(push_module, "gh_problem", lambda: "gone")
+        assert flow("msg", flag) == 0
+
+    def test_direct_with_branch_or_no_pr_is_an_argument_error(self, push_module):
+        for extra in (["--no-pr"], ["--branch", "x"]):
+            with pytest.raises(SystemExit) as e:
+                push_module.parse_args(["msg", "--direct", *extra])
+            assert e.value.code == 2
+
+    def test_gh_detection_checks_the_path_then_the_login(self, push_module, monkeypatch):
+        push_module = _load_push_module()    # the real gh_problem, not the autouse stand-in
+        monkeypatch.setattr(push_module.shutil, "which", lambda tool, *a, **k: None)
+        assert "not on PATH" in push_module.gh_problem()
+        monkeypatch.setattr(push_module.shutil, "which", lambda tool, *a, **k: "/bin/gh")
+        seen = []
+
+        def fake(cmd, *a, **k):
+            seen.append(list(cmd))
+            return subprocess.CompletedProcess(cmd, 1, "", "not logged in")
+
+        monkeypatch.setattr(push_module.subprocess, "run", fake)
+        assert "not logged in" in push_module.gh_problem()
+        assert seen == [["gh", "auth", "status"]]
+        monkeypatch.setattr(push_module.subprocess, "run", lambda cmd, *a, **k: subprocess.CompletedProcess(cmd, 0, "", ""))
+        assert push_module.gh_problem() is None
+
+
+class TestDryRunPlansThePr:
+    def test_prints_the_branch_refspec_and_title_and_changes_nothing(self, flow, repo, capsys):
+        head = _run(repo, "git", "rev-parse", "HEAD")
+        assert flow("Fix the cap\n\nLonger body", "--dry-run") == 0
+        out = capsys.readouterr().out
+        assert "branch jb1" in out
+        assert "push origin jb1:jb1" in out
+        assert "PR title: Fix the cap" in out
+        assert "git checkout -b jb1 --no-track" in out
+        assert "gh pr create --base master --head jb1 --title 'Fix the cap' --body 'Longer body'" in out
+        assert _run(repo, "git", "branch", "--list", "jb*") == ""
+        assert _run(repo, "git", "rev-parse", "HEAD") == head
+        assert _run(repo, "git", "branch", "--show-current") == "master"
+
+    def test_the_planned_number_follows_the_existing_branches(self, flow, remote_repo, capsys):
+        _remote_branch(remote_repo, "jb4")
+        assert flow("msg", "--dry-run") == 0
+        assert "branch jb5" in capsys.readouterr().out
+
+    def test_no_pr_dry_run_says_so(self, flow, capsys):
+        assert flow("msg", "--dry-run", "--no-pr") == 0
+        out = capsys.readouterr().out
+        assert "no pull request (--no-pr)" in out
+        assert "skipped (--no-pr)" in out
+
+    def test_direct_dry_run_keeps_the_old_plan(self, flow, capsys):
+        assert flow("msg", "--dry-run", "--direct") == 0
+        out = capsys.readouterr().out
+        assert "DIRECT mode" in out
+        assert "Push to the tracked upstream" in out
+        assert "jb1" not in out
+        assert "gh pr create" not in out
+
+
+class TestPrArgv:
+    def test_title_is_the_first_line_and_body_the_rest(self, push_module):
+        assert push_module.split_message("Title line\n\nBody one\nBody two\n") == ("Title line", "Body one\nBody two")
+
+    def test_body_is_the_title_again_without_a_rest(self, push_module):
+        assert push_module.split_message("Only a title") == ("Only a title", "Only a title")
+        assert push_module.split_message("Title\n\n  \n") == ("Title", "Title")
+
+    def test_gh_argv_has_title_and_body_as_separate_items(self, push_module):
+        assert push_module.pr_create_command("jb4", "T it", "B\nody") == [
+            "gh", "pr", "create", "--base", "master", "--head", "jb4", "--title", "T it", "--body", "B\nody"]
+
+    def test_push_uses_an_explicit_refspec_never_a_bare_push(self, push_module):
+        assert push_module.push_branch_command("jb4") == ["git", "push", "origin", "jb4:jb4"]
+
+    def test_compare_url(self, push_module):
+        assert push_module.compare_url("git@github.com:apache/juneau.git", "jb2") == \
+            "https://github.com/apache/juneau/compare/master...jb2?expand=1"
+        assert push_module.compare_url("https://github.com/apache/juneau", "jb2").endswith("apache/juneau/compare/master...jb2?expand=1")
+        assert push_module.compare_url("/tmp/some/remote.git", "jb2") == ""
+
+    def test_the_plan_has_branch_and_pr_rows_and_labels_the_branch_push(self, push_module, tmp_path):
+        base = dict(test_only=False, tracker_audit=False, skip_tests=True, no_coverage=True, dry_run=False)
+        plan = push_module.push_plan(argparse.Namespace(direct=False, no_pr=False, **base), tmp_path, False)
+        assert [i for i, _ in plan][-4:] == ["branch", "commit", "push", "pr"]
+        assert dict(plan)["push"] == "Push branch"
+        assert dict(plan)["pr"] == "Open PR"
+        no_pr = push_module.push_plan(argparse.Namespace(direct=False, no_pr=True, **base), tmp_path, False)
+        assert [i for i, _ in no_pr][-3:] == ["branch", "commit", "push"]
+        direct = push_module.push_plan(argparse.Namespace(direct=True, no_pr=False, **base), tmp_path, False)
+        assert [i for i, _ in direct][-2:] == ["commit", "push"]
+        assert dict(direct)["push"] == "Push"
+
+
+class TestPrBranchFlow:
+    def test_branch_commit_and_push_leave_master_alone(self, push_module, repo, remote_repo):
+        master_before = _run(remote_repo, "git", "rev-parse", "master")
+        _stage_file(repo)
+        progress = []
+        status, _ = push_module.commit_and_push(repo, "Add feature", 1, branch="jb1", progress=progress)
+        assert status == "ok"
+        assert progress == ["branch", "commit", "push"]
+        assert _run(repo, "git", "branch", "--show-current") == "jb1"
+        assert _run(remote_repo, "git", "rev-parse", "jb1") == _run(repo, "git", "rev-parse", "HEAD")
+        assert _run(remote_repo, "git", "rev-parse", "master") == master_before
+        # --no-track: the branch has no upstream, so a bare `git push` could never reach master through it
+        assert subprocess.run(["git", "rev-parse", "--abbrev-ref", "jb1@{upstream}"], cwd=repo,
+                              capture_output=True, check=False).returncode != 0
+
+    def test_nothing_staged_with_unpushed_master_commits_is_refused(self, push_module, repo, remote_repo):
+        _local_only_commit(repo)
+        status, _ = push_module.commit_and_push(repo, "x", 1, branch="jb1")
+        assert status == "error"
+        assert _run(repo, "git", "branch", "--list", "jb*") == ""
+
+    def test_nothing_staged_and_nothing_ahead_is_a_no_op(self, push_module, repo):
+        assert push_module.commit_and_push(repo, "x", 1, branch="jb1")[0] == "nothing_to_do"
+
+    def test_the_guards_still_run_in_pr_mode(self, push_module, repo):
+        _stage_file(repo)
+        (repo / "stray.txt").write_text("unreviewed\n", encoding="utf-8")
+        progress = []
+        assert push_module.commit_and_push(repo, "x", 1, branch="jb1", progress=progress)[0] == "error"
+        assert progress == []
+        assert _run(repo, "git", "branch", "--show-current") == "master"
+
+    def test_finish_opens_the_pr_with_the_exact_argv_and_returns_to_master(self, push_module, repo, monkeypatch, capsys):
+        _stage_file(repo)
+        push_module.commit_and_push(repo, "Add feature\n\nWhy it matters", 1, branch="jb1")
+        calls = _fake_gh(push_module, monkeypatch)
+        args = argparse.Namespace(pr_branch="jb1", message="Add feature\n\nWhy it matters", no_pr=False)
+        assert push_module.finish_pr(repo, args, 4) == 0
+        assert calls == [["gh", "pr", "create", "--base", "master", "--head", "jb1",
+                          "--title", "Add feature", "--body", "Why it matters"]]
+        assert "https://github.com/apache/juneau/pull/5" in capsys.readouterr().out
+        assert _run(repo, "git", "branch", "--show-current") == "master"
+        assert _run(repo, "git", "status", "--porcelain") == ""
+
+    def test_no_pr_skips_gh_and_still_returns_to_master(self, push_module, repo, monkeypatch):
+        _stage_file(repo)
+        push_module.commit_and_push(repo, "Add feature", 1, branch="jb1")
+        calls = _fake_gh(push_module, monkeypatch)
+        args = argparse.Namespace(pr_branch="jb1", message="Add feature", no_pr=True)
+        assert push_module.finish_pr(repo, args, 4) == 0
+        assert calls == []
+        assert _run(repo, "git", "branch", "--show-current") == "master"
+
+    def test_a_failed_gh_leaves_the_branch_and_prints_the_recovery(self, push_module, repo, remote_repo, monkeypatch, capsys):
+        _stage_file(repo)
+        progress = []
+        push_module.commit_and_push(repo, "Add feature", 1, branch="jb1", progress=progress)
+        _fake_gh(push_module, monkeypatch, code=1, out="", err="boom")
+        args = argparse.Namespace(pr_branch="jb1", message="Add feature", no_pr=False)
+        assert push_module.finish_pr(repo, args, 4) == 1
+        out = capsys.readouterr().out
+        assert "The work is on branch jb1" in out
+        assert "gh pr create --base master --head jb1 --title 'Add feature' --body 'Add feature'" in out
+        assert "git push origin jb1:jb1" not in out.split("The work is on branch")[1]    # already pushed; only the PR is left
+        assert _run(repo, "git", "branch", "--list", "jb1") != ""
+        assert _run(remote_repo, "git", "rev-parse", "jb1") == _run(repo, "git", "rev-parse", "jb1")
+        assert _run(repo, "git", "branch", "--show-current") == "master"    # clean tree: safe to switch back
+
+    def test_a_failed_push_prints_the_push_and_pr_commands(self, push_module, repo, monkeypatch, capsys):
+        _stage_file(repo)
+        hook = repo / ".git" / "hooks" / "pre-push"
+        hook.write_text("#!/bin/sh\nexit 1\n", encoding="utf-8")
+        hook.chmod(0o755)
+        progress = []
+        status, _ = push_module.commit_and_push(repo, "Add feature", 1, branch="jb1", progress=progress)
+        assert status == "error"
+        assert progress == ["branch", "commit"]
+        push_module.say_recovery(repo, "jb1", "Add feature", "Add feature", progress, False)
+        out = capsys.readouterr().out
+        assert "git push origin jb1:jb1" in out
+        assert "gh pr create" in out
+        assert _run(repo, "git", "branch", "--list", "jb1") != ""
+
+    def test_recovery_lines_by_stage(self, push_module):
+        lines = push_module.recovery_lines("jb2", "T", "B", ["branch"], False)
+        assert lines[0].startswith("Branch jb2 exists and holds your staged (uncommitted) work")
+        assert "  git commit -m T" in lines
+        assert "  git push origin jb2:jb2" in lines
+        assert any(l.startswith("  gh pr create") for l in lines)
+        done = push_module.recovery_lines("jb2", "T", "B", ["branch", "commit", "push"], True)
+        assert done == ["Branch jb2 holds the work (committed).", "  git checkout master"]
+        assert "nothing was committed" in push_module.recovery_lines("jb2", "T", "B", [], False)[0]
+
+    def test_a_dirty_tree_is_not_switched_away_from_the_branch(self, push_module, repo, capsys):
+        _stage_file(repo)
+        push_module.commit_and_push(repo, "Add feature", 1, branch="jb1")
+        (repo / "README.md").write_text("edited\n", encoding="utf-8")
+        push_module.say_recovery(repo, "jb1", "Add feature", "Add feature", ["branch", "commit", "push"], False)
+        assert _run(repo, "git", "branch", "--show-current") == "jb1"
+
+    def test_ensure_free_branch_renumbers_an_auto_name_but_never_a_chosen_one(self, push_module, repo, remote_repo):
+        _remote_branch(remote_repo, "jb1")
+        auto = argparse.Namespace(pr_branch="jb1", branch=None)
+        push_module.ensure_free_branch(repo, auto)
+        assert auto.pr_branch == "jb2"
+        chosen = argparse.Namespace(pr_branch="jb1", branch="jb1")
+        with pytest.raises(push_module.PrModeError):
+            push_module.ensure_free_branch(repo, chosen)
+
+
+class TestDirectKeepsTheOldPath:
+    def test_commit_and_push_without_a_branch_pushes_master_to_its_upstream(self, push_module, repo, remote_repo):
+        _stage_file(repo)
+        status, _ = push_module.commit_and_push(repo, "Hot fix", 1)
+        assert status == "ok"
+        assert _run(repo, "git", "branch", "--show-current") == "master"
+        assert _run(remote_repo, "git", "rev-parse", "master") == _run(repo, "git", "rev-parse", "HEAD")
+        assert _run(repo, "git", "branch", "--list", "jb*") == ""
+
+    def test_direct_sets_no_pr_branch(self, push_module):
+        args = push_module.parse_args(["msg", "--direct"])
+        assert args.direct
+        assert args.pr_branch is None

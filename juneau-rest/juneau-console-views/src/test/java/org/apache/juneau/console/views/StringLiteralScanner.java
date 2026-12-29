@@ -85,7 +85,7 @@ final class StringLiteralScanner {
 
 	private static final Pattern LETTERS = Pattern.compile("[A-Za-z]{2,}");
 
-	private static final Pattern TWO_WORDS = Pattern.compile("[A-Za-z]{2,}+\\s++[A-Za-z]|[A-Za-z]++\\s++[A-Za-z]{2}");
+	private static final Pattern TWO_WORDS = Pattern.compile("(?<![A-Za-z])(?:[A-Za-z]{2,}+\\s++[A-Za-z]|[A-Za-z]++\\s++[A-Za-z]{2})");
 
 	private static final Pattern ERROR_CODE = Pattern.compile("E-[A-Z]++-\\d++.*+");
 

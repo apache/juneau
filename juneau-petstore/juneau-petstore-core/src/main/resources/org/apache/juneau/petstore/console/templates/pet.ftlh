@@ -85,21 +85,8 @@
 </@card>
 </#if>
 <#else>
-<@card type="datatables" id="history" title="History">
-{
-  rowType: 'AuditEntry',
-  dataMode: 'client',
-  dataUrl: '/console/pets/${pet.id?c}/history/rows',
-  defaultOrder: [ { key: 'at', dir: 'desc' } ],
-  detail: {"mode":"inline","title":"{action}","labels":{"id":"Id","at":"When","actor":"Actor","action":"Action","detail":"Detail"},"tabs":[{"id":"details","kind":"fields","title":"Details","fields":["id","at","actor","action","detail"]}]},
-  columns: [
-    { key: 'id', label: 'Id', defaultVisible: false },
-    { key: 'at', label: 'When', render: { id: 'timestamp' } },
-    { key: 'actor', label: 'Actor' },
-    { key: 'action', label: 'Action', render: { id: 'pill', meta: { tones: { CREATE: 'success', UPDATE: 'info', DELETE: 'error', DISCARD: 'warning', RESTOCK: 'info' } } } },
-    { key: 'detail', label: 'Detail' }
-  ]
-}
+<@card type="html" id="history" title="History">
+<div class="juneau-view-timeline" data-juneau-timeline="{&quot;endpoint&quot;:&quot;/console/pets/${pet.id?c}/history/timeline&quot;,&quot;pageSize&quot;:25,&quot;filterChips&quot;:false,&quot;kinds&quot;:[{&quot;id&quot;:&quot;CREATE&quot;,&quot;icon&quot;:&quot;plus&quot;,&quot;tone&quot;:&quot;success&quot;,&quot;label&quot;:&quot;Created&quot;,&quot;compact&quot;:true},{&quot;id&quot;:&quot;UPDATE&quot;,&quot;icon&quot;:&quot;edit&quot;,&quot;tone&quot;:&quot;info&quot;,&quot;label&quot;:&quot;Updated&quot;,&quot;compact&quot;:true},{&quot;id&quot;:&quot;DELETE&quot;,&quot;icon&quot;:&quot;trash&quot;,&quot;tone&quot;:&quot;error&quot;,&quot;label&quot;:&quot;Deleted&quot;,&quot;compact&quot;:true}],&quot;emptyText&quot;:&quot;No history yet.&quot;}"></div>
 </@card>
 </#if>
 </@page>

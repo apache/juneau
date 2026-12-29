@@ -277,6 +277,12 @@ public class ParquetParserSession extends InputStreamParserSession implements Re
 				|| inner == Character.class || Number.class.isAssignableFrom(inner)))
 				elementType = ctx.getMarshallingContext().getClassMeta(Map.class);
 		}
+		// A root bean with a scalar-form swap (e.g. swapped to a String) was written as a single wrapped value, so keep raw rows.
+		if (effectiveType.isBean()) {
+			var swap = effectiveType.getSwap(this);
+			if (nn(swap) && ParquetSchemaBuilder.isScalarForm(swap.getSwapClassMeta(this)))
+				elementType = ctx.getMarshallingContext().getClassMeta(Map.class);
+		}
 		List<?> rows;
 		try {
 			rows = readAllRows(bytes, meta, elementType, meta.schemaRepetition(), meta.rawByteArrayPaths(), meta.uuidPaths(), meta.columnLogical());
@@ -301,6 +307,12 @@ public class ParquetParserSession extends InputStreamParserSession implements Re
 					coll = l();
 				((Collection<Object>)coll).add(convertToType(prepareMapForBean(inner, type.getElementType()), type.getElementType()));
 				return (T)coll;
+			}
+			if (!(inner instanceof Map<?,?>)) {
+				// A root bean with a scalar-form swap was written as a single wrapped value; reverse the swap.
+				var swap = type.getSwap(this);
+				if (nn(swap) && nn(inner))
+					return (T)unswap(swap, inner, type);
 			}
 			return (T)convertToType(prepareMapForBean(inner, type), type);
 		}
@@ -481,7 +493,7 @@ public class ParquetParserSession extends InputStreamParserSession implements Re
 		return len;
 	}
 
-	/** Sentinel for a null intermediate OPTIONAL group at the given def level (GAP-14 multi-level nesting). */
+	/** Sentinel for a null intermediate OPTIONAL group at the given def level (multi-level nesting). */
 	private record GroupNull(int defLevel) {}
 
 	/**
@@ -645,7 +657,7 @@ public class ParquetParserSession extends InputStreamParserSession implements Re
 
 	/**
 	 * Per-leaf logical-type metadata captured from the schema, used to decode native logical-type columns
-	 * (GAP-9/10): the {@code convertedType} (parquet.thrift ConvertedType), DECIMAL {@code scale}/{@code precision},
+	 * (native logical types): the {@code convertedType} (parquet.thrift ConvertedType), DECIMAL {@code scale}/{@code precision},
 	 * and the physical {@code type}.  All fields are best-effort: {@code convertedType} is null when absent.
 	 */
 	record ColumnLogical(Integer convertedType, int scale, int precision) {}
@@ -729,7 +741,7 @@ public class ParquetParserSession extends InputStreamParserSession implements Re
 				// Leaf element: record it and decrement parent's child count
 				int rep = or(repetitionType, OPTIONAL);
 				result.put(path, rep);
-				// Capture logical-type metadata for native-type decode (GAP-9/10).  Only the DECIMAL and
+				// Capture logical-type metadata for native-type decode.  Only the DECIMAL and
 				// temporal converted types matter to the decoder; the UUID/string paths are handled separately.
 				if (convertedType != null)
 					columnLogical.put(path, new ColumnLogical(convertedType, scale, precision));
@@ -875,7 +887,7 @@ public class ParquetParserSession extends InputStreamParserSession implements Re
 	private List<?> readAllRows(byte[] fileBytes, FileMeta meta, ClassMeta<?> elementType, Map<String,Integer> schemaRepetition, Set<String> rawByteArrayPaths, Set<String> uuidPaths, Map<String,ColumnLogical> columnLogical) throws ParseException {
 		if (meta.numRows() == 0 || meta.rowGroups().isEmpty())
 			return List.of();
-		// Multi-row-group (GAP-2): read every row group and concatenate its reassembled rows in order.
+		// Multi-row-group files: read every row group and concatenate its reassembled rows in order.
 		// Each group declares its own num_rows; fall back to the file total only for a lone group whose
 		// per-group count wasn't recorded (older Juneau-written files).
 		var maxCount = effectiveMaxCount();
@@ -1256,7 +1268,7 @@ public class ParquetParserSession extends InputStreamParserSession implements Re
 			boolean isUnderListRoot = path.startsWith("root.list.element.");
 			boolean isPrimitiveType = cc.type() == TYPE_INT32 || cc.type() == TYPE_INT64 || cc.type() == TYPE_FLOAT || cc.type() == TYPE_DOUBLE || cc.type() == TYPE_BOOLEAN;
 			// Max def level for a non-list/non-map leaf is the number of OPTIONAL groups enclosing it, i.e. the
-			// rowRelative path segment count (GAP-14).  Single-segment columns keep the historical max=1.
+			// rowRelative path segment count for multi-level nesting.  Single-segment columns keep the historical max=1.
 			int rowRelSeg = rowRelativePath(path).split("\\.").length;
 			int maxDefLevel = (rep == REQUIRED || (isUnderListRoot && isPrimitiveType)) ? 0 : rowRelSeg;
 			int defBitWidth = maxDefLevel <= 0 ? 1 : 32 - Integer.numberOfLeadingZeros(maxDefLevel);
@@ -1269,7 +1281,7 @@ public class ParquetParserSession extends InputStreamParserSession implements Re
 				+ " isPrimitive=" + isPrimitiveType + " isRawByteArrayColumn=" + isRawByteArrayColumn
 				+ " isUuidColumn=" + isUuidColumn + " logical=" + logical);
 
-			// Page loop (GAP-1): a column chunk may hold a leading dictionary page (GAP-3) followed by
+			// Page loop (multi-page columns): a column chunk may hold a leading dictionary page followed by
 			// one or more data pages.  Walk pages from dataPageOffset until the chunk's numValues
 			// level/value entries are consumed.
 			int valuesToRead = (int)Math.min(cc.numValues(), numRows);
@@ -1309,13 +1321,13 @@ public class ParquetParserSession extends InputStreamParserSession implements Re
 
 	/**
 	 * Decodes one PLAIN-or-dictionary-encoded data page into {@code values}, appending {@link GroupNull}
-	 * sentinels for null intermediate OPTIONAL groups (GAP-14).
+	 * sentinels for null intermediate OPTIONAL groups.
 	 */
 	static void readDataPageValues(byte[] decompressed, int pageValues, int maxDefLevel, int defBitWidth,
 			int type, boolean trimStrings, boolean isRawByteArrayColumn, boolean isUuidColumn, ColumnLogical logical,
 			boolean dictEncoded, List<Object> dictionary, List<Object> values) throws IOException, ParseException {
 		if (dictEncoded) {
-			// Dictionary-encoded data page (GAP-3): def levels (if any) then a 1-byte bit-width followed by
+			// Dictionary-encoded data page: def levels (if any) then a 1-byte bit-width followed by
 			// RLE/bit-packed dictionary indices.  Nulls consume a def level but no index.
 			readDictionaryEncodedPage(decompressed, pageValues, maxDefLevel, defBitWidth, dictionary, values);
 			return;
@@ -1332,7 +1344,7 @@ public class ParquetParserSession extends InputStreamParserSession implements Re
 
 	/**
 	 * Decodes a {@code DICTIONARY_PAGE} body (PLAIN-encoded values, no def/rep levels) into an indexable
-	 * dictionary (GAP-3).
+	 * dictionary.
 	 *
 	 * @return The dictionary entries in index order.
 	 */
@@ -1347,11 +1359,11 @@ public class ParquetParserSession extends InputStreamParserSession implements Re
 	}
 
 	/**
-	 * Decodes a dictionary-encoded data page (GAP-3): optional RLE definition levels, then a leading
+	 * Decodes a dictionary-encoded data page: optional RLE definition levels, then a leading
 	 * 1-byte bit-width followed by RLE/bit-packed dictionary indices.  Present values map their index
 	 * back through {@code dictionary}; nulls consume a definition level but no index.
 	 */
-	// Package-private for focused unit testing of the dictionary-index decode path (GAP-3).
+	// Package-private for focused unit testing of the dictionary-index decode path.
 	static void readDictionaryEncodedPage(byte[] decompressed, int pageValues, int maxDefLevel, int defBitWidth,
 			List<Object> dictionary, List<Object> values) throws ParseException {
 		if (dictionary == null)
@@ -1402,7 +1414,7 @@ public class ParquetParserSession extends InputStreamParserSession implements Re
 		reader.advance();
 		if (reader.isNull())
 			return null;
-		// Native logical-type decode (GAP-9/10): when a column carries a DECIMAL/DATE/TIME/TIMESTAMP-micros
+		// Native logical-type decode: when a column carries a DECIMAL/DATE/TIME/TIMESTAMP-micros
 		// convertedType, decode to the matching value and surface a form the framework's coercion understands.
 		// Read-side decode is always on; absent a logical convertedType the physical-type switch below applies.
 		if (logical != null) {
@@ -1414,7 +1426,7 @@ public class ParquetParserSession extends InputStreamParserSession implements Re
 			case TYPE_BOOLEAN -> reader.readBoolean();
 			case TYPE_INT32 -> reader.readInt32();
 			case TYPE_INT64 -> reader.readInt64();
-			// INT96 (GAP-8): legacy 12-byte timestamp (Impala/Hive/older Spark).  Decode to an Instant and
+			// INT96: legacy 12-byte timestamp (Impala/Hive/older Spark).  Decode to an Instant and
 			// surface its ISO-8601 string so the framework's temporal coercion reconstructs the target type.
 			// Read-only — Juneau never writes INT96.
 			case TYPE_INT96 -> reader.readInt96AsInstant().toString();
@@ -1457,7 +1469,7 @@ public class ParquetParserSession extends InputStreamParserSession implements Re
 	private static final Object NOT_LOGICAL = new Object();
 
 	/**
-	 * Decodes a native logical-type value (GAP-9/10) based on the column's {@code convertedType} and physical
+	 * Decodes a native logical-type value based on the column's {@code convertedType} and physical
 	 * type.  Returns {@link #NOT_LOGICAL} if the convertedType is not one this decoder handles (so the caller
 	 * falls back to the physical-type switch).  The reader has already been advanced and confirmed non-null.
 	 *
@@ -1468,7 +1480,7 @@ public class ParquetParserSession extends InputStreamParserSession implements Re
 	 * 	<li>TIMESTAMP_MICROS (INT64 micros-since-epoch) → {@link java.time.Instant} ISO string.
 	 * </ul>
 	 */
-	// Package-private for focused unit testing of the native logical-type decode paths (GAP-9/10).
+	// Package-private for focused unit testing of the native logical-type decode paths.
 	static Object readLogicalValue(ParquetColumnReader reader, int type, ColumnLogical logical) throws IOException {
 		int ct = logical.convertedType();
 		switch (ct) {
@@ -1555,7 +1567,7 @@ public class ParquetParserSession extends InputStreamParserSession implements Re
 				var v = values.get(i);
 				if (v instanceof GroupNull v2) {
 					// Null intermediate group: set the prefix path (up to the null level) to null without
-					// synthesizing the deeper map structure (GAP-14).
+					// synthesizing the deeper map structure.
 					var parts = rowRelPath.split("\\.");
 					var lvl = Math.min(v2.defLevel(), parts.length - 1);
 					var prefix = String.join(".", Arrays.copyOfRange(parts, 0, lvl + 1));

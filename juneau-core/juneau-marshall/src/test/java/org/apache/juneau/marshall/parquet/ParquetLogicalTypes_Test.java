@@ -30,7 +30,7 @@ import org.junit.jupiter.params.*;
 import org.junit.jupiter.params.provider.*;
 
 /**
- * Cluster B binary-native logical-type tests (GAP-8/9/10): INT96 read, DECIMAL, and
+ * Cluster B binary-native logical-type tests: INT96 read, DECIMAL, and
  * TIME/DATE/TIMESTAMP(micros|nanos).  Read-side decode is always on; write-side native emission is
  * behind the {@code nativeLogicalTypes()} opt-in (default output unchanged).
  */
@@ -40,7 +40,7 @@ import org.junit.jupiter.params.provider.*;
 class ParquetLogicalTypes_Test extends TestBase {
 
 	// =================================================================================
-	// B1. INT96 read (GAP-8) — 12-byte little-endian: nanos-of-day (int64) + Julian day (int32).
+	// B1. INT96 read — 12-byte little-endian: nanos-of-day (int64) + Julian day (int32).
 	// =================================================================================
 
 	/** Builds a 12-byte INT96 page body (REQUIRED, single value) for the given instant. */
@@ -72,7 +72,7 @@ class ParquetLogicalTypes_Test extends TestBase {
 	}
 
 	// =================================================================================
-	// B2. DECIMAL write→read round-trip behind nativeLogicalTypes() (GAP-9).
+	// B2. DECIMAL write→read round-trip behind nativeLogicalTypes().
 	// =================================================================================
 
 	@BeanType(properties = "amount")
@@ -93,7 +93,7 @@ class ParquetLogicalTypes_Test extends TestBase {
 	}
 
 	// =================================================================================
-	// B3. DATE / TIME / TIMESTAMP-micros write→read round-trip (GAP-10).
+	// B3. DATE / TIME / TIMESTAMP-micros write→read round-trip.
 	// =================================================================================
 
 	@BeanType(properties = "d,t,ts")

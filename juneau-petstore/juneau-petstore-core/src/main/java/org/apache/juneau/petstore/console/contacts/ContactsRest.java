@@ -31,6 +31,7 @@ import org.apache.juneau.http.*;
 import org.apache.juneau.http.response.*;
 import org.apache.juneau.marshall.collections.*;
 import org.apache.juneau.petstore.console.*;
+import org.apache.juneau.petstore.console.activities.*;
 import org.apache.juneau.petstore.console.pages.*;
 import org.apache.juneau.petstore.dto.*;
 import org.apache.juneau.petstore.dto.Contact;
@@ -76,7 +77,7 @@ public class ContactsRest extends PetstoreConsolePage implements RowDetailMixin,
 		"resource" // The bus lives as long as the application; nothing closes it before the JVM exits.
 	})
 	// The console's own boundary already guards every /console path, so any caller that reaches the bus may read contact rows.
-	private static final ServerBus BUS = ServerBus.create(BusPolicy.create().anyCaller().downstream(ROWS_TOPIC, false).build());
+	private static final ServerBus BUS = ServerBus.create(BusPolicy.create().anyCaller().principal(ConsoleWrites::principalOf).downstream(ROWS_TOPIC, false).build());
 
 	private static final RowFrames ROWS = RowFrames.create(BUS, ROWS_TOPIC);
 
@@ -225,18 +226,6 @@ public class ContactsRest extends PetstoreConsolePage implements RowDetailMixin,
 	}
 
 	/**
-	 * The Activity tab of the contact row detail.
-	 *
-	 * @param contactId The contact id.
-	 * @return The contact's activities, newest first.
-	 * @throws NotFound If {@code contactId} is missing or names no contact.
-	 */
-	@RestGet(path="/activities/rows")
-	public List<Activity> scopedActivityRows(@Query("contactId") Long contactId) {
-		return activityRows(requireScope(contactId));
-	}
-
-	/**
 	 * @param id The contact id.
 	 * @return The contact's deals, by id.
 	 * @throws NotFound If the contact does not exist.
@@ -248,15 +237,20 @@ public class ContactsRest extends PetstoreConsolePage implements RowDetailMixin,
 	}
 
 	/**
+	 * One page of the contact's activity timeline, newest first.
+	 *
+	 * @param req The request; the repeated {@code kind} parameter filters the kinds.
 	 * @param id The contact id.
-	 * @return The contact's activities, newest first.
+	 * @param before The exclusive cursor: the {@code at} of the last entry of the previous page.
+	 * @param limit The page size.
+	 * @return The page.
 	 * @throws NotFound If the contact does not exist.
+	 * @throws BadRequest If the cursor is malformed.
 	 */
-	@RestGet(path="/{id}/activities/rows")
-	public List<Activity> activityRows(@Path("id") long id) {
+	@RestGet(path="/{id}/activities/timeline")
+	public TimelinePage activityTimeline(RestRequest req, @Path("id") long id, @Query("before") String before, @Query("limit") Integer limit) {
 		require(id);
-		return store().activitiesByContact(id).stream()
-			.sorted(Comparator.comparing(Activity::getAt, Comparator.nullsFirst(Comparator.naturalOrder())).thenComparingLong(Activity::getId).reversed()).toList();
+		return ActivityTimeline.feed(req, store().activitiesByContact(id), ActivityTimeline.Scope.CONTACT, store(), labels(req), before, limit);
 	}
 
 	/**

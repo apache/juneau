@@ -187,6 +187,7 @@ public class AvroSpacedHex extends Avro {
 	 *
 	 * @return A new builder.
 	 */
+	@Override /* Avro */
 	public Builder copy() {
 		return new Builder(((AvroSerializer)getSerializer()).copy(), ((AvroParser)getParser()).copy());
 	}

@@ -1048,7 +1048,7 @@
 	 * @param rowId The id of the owning row, or null.
 	 * @return The calendar root element, not yet initialised.
 	 */
-	function build(spec, rowId) {
+	function build(spec, rowId) { // NOSONAR javascript:S3776 -- assembles the whole calendar shell in one pass; complexity is inherent
 		const def = spec || {};
 		const root = document.createElement("div");
 		root.setAttribute("class", "jc-cal");
@@ -1088,7 +1088,7 @@
 		grid.appendChild(weekdays);
 
 		const legend = mk("ul", "jc-cal-legend");
-		legend.setAttribute("data-juneau-calendar-legend", "1");
+		legend.dataset.juneauCalendarLegend = "1";
 		for (const c of def.categories || []) {
 			const swatch = mk("span", "jc-cal-legend-swatch");
 			const label = mk("span", "jc-cal-legend-label", null, c.label);
@@ -1113,8 +1113,16 @@
 
 		const seed = { contractVersion: JUNEAU_CALENDAR_CONTRACT_VERSION, events: Array.isArray(def.events) ? def.events : [] };
 		const tk = civilKey(today);
-		const year = def.initialYear > 0 ? def.initialYear : (tk ? Number.parseInt(tk.slice(0, 4), 10) : null);
-		const month = def.initialMonth > 0 ? def.initialMonth : (tk ? Number.parseInt(tk.slice(5, 7), 10) : null);
+		let year = null;
+		if (def.initialYear > 0)
+			year = def.initialYear;
+		else if (tk)
+			year = Number.parseInt(tk.slice(0, 4), 10);
+		let month = null;
+		if (def.initialMonth > 0)
+			month = def.initialMonth;
+		else if (tk)
+			month = Number.parseInt(tk.slice(5, 7), 10);
 		if (year != null && month != null) {
 			seed.year = year;
 			seed.month = month;

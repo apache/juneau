@@ -4474,7 +4474,7 @@ class MavenParser(Parser):
     MAVEN_PROGRAMS = ("mvn", "mvnw", "mvn.cmd", "mvnw.cmd")
     CLASS_LINE = re.compile(      # searched, not anchored: a verbose test run elsewhere can leave a line open for this one to land on
         r"(?:\[(?:INFO|WARNING|ERROR)\] )?Tests run: (\d+), Failures: (\d+), Errors: (\d+), Skipped: (\d+), "
-        r"Time elapsed: [\d.,]+ s(?: <<< (?:FAILURE|ERROR)!)? -- in (.+)$")    # a @DisplayName can hold spaces
+        r"Time elapsed: [\d.,]+ s(?: <<< (?:FAILURE|ERROR)!)? -- in (.+)$")    # NOSONAR python:S8786 - one bounded surefire line; the class name is the free-text tail after the marker. A @DisplayName can hold spaces
     CLASS_TIME = re.compile(r"Time elapsed: ([\d.,]+) s")      # kept apart from CLASS_LINE so its group numbers stay put
     FAILED_TEST = re.compile(r"^(?:\[(?:ERROR|WARNING)\] )?\S.+ <<< (?:FAILURE|ERROR)!\s*$")  # NOSONAR python:S8786 - one bounded surefire line; the marker must be the last one on the line
     COMPILE_ERROR = re.compile(r"^\[ERROR\] \S+\.java:\[\d+,\d+\] .+")
@@ -4780,7 +4780,7 @@ class MavenParser(Parser):
             events.append(("unit_bar", sub))
         return events
 
-    def _concurrent_events(self, line):
+    def _concurrent_events(self, line):  # NOSONAR python:S3776 - one prefixed-line dispatcher; each branch maps to one reactor event kind
         """A command that runs one `mvn -f <module>/pom.xml` per module at once, each line prefixed `[<module>] `
         (scripts/test.py's Browser Tests): the prefix hides the reactor lines, so each module is a sub-row of the row,
         opened with the row and closed by its own BUILD line, with a dot per finished test class like a reactor's
@@ -5209,8 +5209,8 @@ class PytestParser(Parser):
 
     name = "pytest"
     BARS = ("files", "tests")
-    SUMMARY = re.compile(r"^(?:=+ )?(\d+ [a-z]+(?:, \d+ [a-z]+)*) in [\d.]+s(?: \(\d+:\d+:\d+\))?(?: =+)?\s*$")  # NOSONAR python:S5843 - one pytest summary line; splitting the pattern would hide its shape
-    ITEM = re.compile(r"(?<!\d)(\d+) (passed|failed|skipped|errors?|xfailed|xpassed|deselected|warnings?)")
+    SUMMARY = re.compile(r"^(?:=+ )?(\d+ [a-z]+(?:, \d+ [a-z]+)*) in [\d.]+s(?: \(\d+:\d+:\d+\))?(?: =+)?\s*$")  # NOSONAR python:S5843 python:S8786 - one pytest summary line; splitting the pattern would hide its shape
+    ITEM = re.compile(r"(?<!\d)(\d+) (passed|failed|skipped|errors?|xfailed|xpassed|deselected|warnings?)")  # NOSONAR python:S8786 - one bounded summary line; the counts are scanned with finditer
     SHORT = re.compile(r"^=+ short test summary info =+\s*$")
     # "test_f.py ..F.s  [ 43%]" or "[60/70]"; a wrapped line has no file name, and xdist never has one.
     PROGRESS = re.compile(r"^(?:((?![.FEsxX]+ )\S+) +)?([.FEsxX]+) +\[ *(?:(\d+%)|(\d+/\d+))\] *$")  # NOSONAR python:S5843 python:S8786 - one pytest progress line; splitting the pattern would hide its shape
@@ -5218,7 +5218,7 @@ class PytestParser(Parser):
     COLLECTED = re.compile(r"^collected (\d+) items?")
     WORKERS = re.compile(r"workers \[(\d+) items?\]")
     VERBOSE = re.compile(r"^(?:\[gw\d+\] \[\s*\d+%\] (PASSED|FAILED|ERROR|SKIPPED|XFAIL|XPASS) (\S+::\S+)"  # NOSONAR python:S8786 - one pytest result line; the node id must split at the "::" marker
-                         r"|(\S+::\S+) (PASSED|FAILED|ERROR|SKIPPED|XFAIL|XPASS))")
+                         r"|(\S+::\S+) (PASSED|FAILED|ERROR|SKIPPED|XFAIL|XPASS))")  # NOSONAR python:S8786 - second alternative of the same pytest result line; the node id must split at the "::" marker
     COUNT = re.compile(r"\[ *(\d+)/(\d+)\]\s*$")
     BARE_PERCENT = re.compile(r"^\s*\[ *(\d+)%\]\s*$")
     OUTCOME = {"passed": "pass", "xpassed": "pass", "failed": "fail", "error": "fail", "skipped": "skip", "xfailed": "skip",

@@ -20,7 +20,6 @@ import static org.apache.juneau.console.views.ConsoleDsl.*;
 import static org.junit.jupiter.api.Assertions.*;
 
 import java.util.*;
-import java.util.function.*;
 
 import org.apache.juneau.*;
 import org.apache.juneau.console.views.*;

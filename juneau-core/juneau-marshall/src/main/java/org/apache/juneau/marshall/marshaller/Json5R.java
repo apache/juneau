@@ -266,6 +266,7 @@ public class Json5R extends Json5 {
 	 *
 	 * @return A new builder.
 	 */
+	@Override /* Json5 */
 	public Builder copy() {
 		return new Builder(((Json5Serializer)getSerializer()).copy(), ((Json5Parser)getParser()).copy());
 	}

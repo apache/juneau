@@ -96,8 +96,16 @@ class PetStoreResource_Test extends TestBase {
 
 	@Test void a07_deletePet_removes() throws Exception {
 		var c = client();
-		c.delete("/pets/2").run().assertStatus(200);
-		c.get("/pets/2").run().assertStatus(404);
+		var created = c.post("/pets", new Pet().setName("Temp").setSpecies(Species.RABBIT).setPrice(5f).setStatus(PetStatus.AVAILABLE))
+			.run().assertStatus(200).getContent().as(Pet.class);
+		c.delete("/pets/" + created.getId()).run().assertStatus(200);
+		c.get("/pets/" + created.getId()).run().assertStatus(404);
+	}
+
+	@Test void a07b_deletePet_onADeal_409() throws Exception {
+		var c = client();
+		c.delete("/pets/2").run().assertStatus(409);
+		c.get("/pets/2").run().assertStatus(200);
 	}
 
 	@Test void a08_deletePet_unknownId_404() throws Exception {

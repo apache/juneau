@@ -92,6 +92,11 @@ class ViewsJs_TableLiveRows_Test extends TestBase {
 		assertEquals(true, report.get("highlightRestartEnd"));
 	}
 
+	@Test void a06b_omittedFieldsKeepPreviousValues() {
+		assertEquals("{\"id\":\"1\",\"name\":\"merged\",\"canEdit\":true}", report.get("mergeOnScreen"));
+		assertEquals("{\"id\":\"7\",\"name\":\"held2\",\"canEdit\":true}", report.get("mergeHeld"));
+	}
+
 	@Test void a07_serverModePatchesWithoutRedraw() {
 		var s = m("serverPatch");
 		assertEquals("{\"id\":\"1\",\"name\":\"srv\"}", s.get("data"));

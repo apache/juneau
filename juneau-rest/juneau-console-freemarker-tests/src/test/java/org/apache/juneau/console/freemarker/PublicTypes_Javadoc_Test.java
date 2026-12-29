@@ -55,7 +55,7 @@ class PublicTypes_Javadoc_Test {
 
 	private static final List<String> NEW_PUBLIC_TYPE_FILES = List.of(
 		VIEWS + "RibbonItem.java", VIEWS + "RowDetail.java", VIEWS + "QuickStat.java", VIEWS + "TableSpec.java",
-		CUIF + "PageSpec.java", CUIF + "BadgeDirectiveModel.java", CUIF + "FactsDirectiveModel.java",
+		CUIF + "PageSpec.java", CUIF + "BadgeDirectiveModel.java", CUIF + "FactsDirectiveModel.java", CUIF + "SearchDirectiveModel.java",
 		CUIF + "ChartCardType.java", CUIF + "ChartDef.java", CUIF + "JobLogCardType.java",
 		CUIF + "Decorator.java", CUIF + "Fn.java", CUIF + "Markers.java", CUIF + "Bands.java", CUIF + "Thresholds.java", CUIF + "Annotations.java",
 		CUIF + "DataSourceDef.java", CUIF + "Derived.java", CD + "SeriesSource.java", CD + "SeriesAggregator.java",

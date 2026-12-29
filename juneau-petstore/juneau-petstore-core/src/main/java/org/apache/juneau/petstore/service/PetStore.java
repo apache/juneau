@@ -353,6 +353,16 @@ public class PetStore {
 	}
 
 	/**
+	 * Whether any deal line names a pet.
+	 *
+	 * @param id The pet ID.
+	 * @return <jk>true</jk> if at least one deal line refers to the pet.
+	 */
+	public boolean isPetOnDeals(long id) {
+		return ! idxGet(linesByPetIdx, id).isEmpty();
+	}
+
+	/**
 	 * Deletes a pet by ID.
 	 *
 	 * @param id The pet ID.
@@ -785,14 +795,24 @@ public class PetStore {
 		synchronized (this) {
 			var d = requireDeal(id);
 			var newContact = patch.getContactId() != 0 && patch.getContactId() != d.getContactId() ? requireContact(patch.getContactId()) : null;
-			if (! ib(patch.getName()))
+			var changed = new ArrayList<String>();
+			if (! ib(patch.getName()) && ! eq(d.getName(), patch.getName())) {
 				d.setName(patch.getName());
+				changed.add("name");
+			}
 			if (newContact != null) {
 				idxRemove(dealsByContactIdx, d.getContactId(), d);
 				d.setContactId(newContact.getId());
 				idxAdd(dealsByContactIdx, d.getContactId(), d);
+				changed.add("contact");
 			}
+			if (! eq(d.getExpectedClose(), patch.getExpectedClose()))
+				changed.add("expected close");
+			if (d.isPriority() != patch.isPriority())
+				changed.add("priority");
 			d.setExpectedClose(patch.getExpectedClose()).setPriority(patch.isPriority());
+			if (! changed.isEmpty())
+				logActivity(ActivityKind.CHANGE, "Deal updated (" + String.join(", ", changed) + ") by " + actor, actor, d.getAccountId(), d.getContactId(), d.getId());
 			recordAudit(actor, ENTITY_DEAL, String.valueOf(id), ACTION_UPDATE, d.getName());
 			return d;
 		}

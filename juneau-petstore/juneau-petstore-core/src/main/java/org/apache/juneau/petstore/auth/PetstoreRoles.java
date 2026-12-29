@@ -19,6 +19,7 @@ package org.apache.juneau.petstore.auth;
 import static org.apache.juneau.commons.utils.Shorts.*;
 
 import java.util.*;
+import java.util.regex.*;
 
 import org.apache.juneau.petstore.dto.*;
 
@@ -49,11 +50,11 @@ public final class PetstoreRoles {
 	/** The administrator role.  An administrator also holds {@link #MANAGER}. */
 	public static final String ADMIN = "admin";
 
-	/** The principal-name prefix of a manager user ({@code mgrNN}). */
-	private static final String MANAGER_PREFIX = "mgr";
+	/** The principal-name pattern of a manager user ({@code mgrNN}). */
+	private static final Pattern MANAGER_USER = Pattern.compile("mgr\\d+");
 
-	/** The principal-name prefix of a sales-rep user ({@code repNN}). */
-	private static final String REP_PREFIX = "rep";
+	/** The principal-name pattern of a sales-rep user ({@code repNN}). */
+	private static final Pattern REP_USER = Pattern.compile("rep\\d+");
 
 	private PetstoreRoles() {}
 
@@ -69,9 +70,9 @@ public final class PetstoreRoles {
 			return List.of(secure ? VIEWER : MANAGER);
 		if (eq(user, ADMIN))
 			return List.of(ADMIN, MANAGER);
-		if (user.startsWith(MANAGER_PREFIX))
+		if (MANAGER_USER.matcher(user).matches())
 			return List.of(MANAGER);
-		if (user.startsWith(REP_PREFIX))
+		if (REP_USER.matcher(user).matches())
 			return List.of(REP);
 		return List.of(VIEWER);
 	}

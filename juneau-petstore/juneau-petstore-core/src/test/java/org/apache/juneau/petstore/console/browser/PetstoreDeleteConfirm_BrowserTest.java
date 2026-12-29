@@ -61,6 +61,11 @@ class PetstoreDeleteConfirm_BrowserTest extends TestBase {
 	 * then clicks {@code button} ({@code cancel} or {@code confirm}).
 	 */
 	private static Map<String,Object> theCase(String name, String page, String button) {
+		return theCase(name, page, "/console/" + page, button);
+	}
+
+	/** As above, but loads {@code path} (e.g. a state link that narrows the table) instead of the bare page. */
+	private static Map<String,Object> theCase(String name, String page, String path, String button) {
 		var body = "#" + page + "-body";
 		List<Map<String,Object>> actions = list(
 			wait("document.querySelector('" + body + " .juneau-view-action-trigger')"),
@@ -74,7 +79,7 @@ class PetstoreDeleteConfirm_BrowserTest extends TestBase {
 		actions.add(wait(NO_DLG));
 		if (button.equals("confirm"))
 			actions.add(wait("!" + rowWithName(body)));
-		return Map.of("name", name, "path", "/console/" + page, "capture", "/console/" + page + "/", "actions", actions,
+		return Map.of("name", name, "path", path, "capture", "/console/" + page + "/", "actions", actions,
 			"queries", Map.of("title", "window.__title", "name", "window.__name",
 				"rowStill", rowWithName(body)));
 	}
@@ -84,11 +89,15 @@ class PetstoreDeleteConfirm_BrowserTest extends TestBase {
 		var base = PetstoreTestServer.awaitReady(server);
 		// An account with no contacts or deals, first by name, so the first row's delete goes through.
 		PetstoreTestServer.consoleCall(base, "POST", "/console/accounts", "{\"name\":\"AAA Deletable account\"}", null);
+		// Likewise a pet on no deal line; a pet on a deal answers 409 'Pet is on a deal'.  The ids state link narrows
+		// the Pets table to just that pet, so it is the first row whatever the order of the seed pets.
+		var petId = PetstoreTestServer.consoleCall(base, "POST", "/console/pets", "{\"name\":\"Deletable pet\",\"species\":\"DOG\",\"price\":3}", null).getMap("row").getLong("id");
+		var petPath = "/console/pets?state=ids(" + petId + ")";
 		report = run("delete-confirm", base, List.of(
 			theCase("accountsCancel", "accounts", "cancel"),
 			theCase("accountsConfirm", "accounts", "confirm"),
-			theCase("petsCancel", "pets", "cancel"),
-			theCase("petsConfirm", "pets", "confirm")));
+			theCase("petsCancel", "pets", petPath, "cancel"),
+			theCase("petsConfirm", "pets", petPath, "confirm")));
 	}
 
 	@SuppressWarnings({

@@ -38,6 +38,7 @@ import org.apache.juneau.marshall.collections.*;
 import org.apache.juneau.petstore.auth.*;
 import org.apache.juneau.petstore.console.*;
 import org.apache.juneau.petstore.console.data.*;
+import org.apache.juneau.petstore.console.activities.*;
 import org.apache.juneau.petstore.console.pages.*;
 import org.apache.juneau.petstore.dto.*;
 import org.apache.juneau.petstore.dto.Contact;
@@ -92,7 +93,7 @@ public class DealsRest extends PetstoreConsolePage implements RowDetailMixin, Bu
 		"resource" // The bus lives as long as the application; nothing closes it before the JVM exits.
 	})
 	// The console's own boundary already guards every /console path, so any caller that reaches the bus may read deal rows.
-	private static final ServerBus BUS = ServerBus.create(BusPolicy.create().anyCaller().downstream(ROWS_TOPIC, false).build());
+	private static final ServerBus BUS = ServerBus.create(BusPolicy.create().anyCaller().principal(ConsoleWrites::principalOf).downstream(ROWS_TOPIC, false).build());
 
 	private static final RowFrames ROWS = RowFrames.create(BUS, ROWS_TOPIC);
 
@@ -680,18 +681,6 @@ public class DealsRest extends PetstoreConsolePage implements RowDetailMixin, Bu
 	}
 
 	/**
-	 * The Activity tab of the deal row detail.
-	 *
-	 * @param dealId The deal id.
-	 * @return The deal's activities, newest first.
-	 * @throws NotFound If {@code dealId} is missing or names no deal.
-	 */
-	@RestGet(path="/activities/rows")
-	public List<Activity> scopedActivityRows(@Query("dealId") Long dealId) {
-		return activityRows(requireScope(dealId));
-	}
-
-	/**
 	 * @param req The request (viewer roles).
 	 * @param id The deal id.
 	 * @return The deal's lines, by id.
@@ -834,15 +823,20 @@ public class DealsRest extends PetstoreConsolePage implements RowDetailMixin, Bu
 	}
 
 	/**
+	 * One page of the deal's activity timeline, newest first.
+	 *
+	 * @param req The request; the repeated {@code kind} parameter filters the kinds.
 	 * @param id The deal id.
-	 * @return The deal's activities, newest first.
+	 * @param before The exclusive cursor: the {@code at} of the last entry of the previous page.
+	 * @param limit The page size.
+	 * @return The page.
 	 * @throws NotFound If the deal does not exist.
+	 * @throws BadRequest If the cursor is malformed.
 	 */
-	@RestGet(path="/{id}/activities/rows")
-	public List<Activity> activityRows(@Path("id") long id) {
+	@RestGet(path="/{id}/activities/timeline")
+	public TimelinePage activityTimeline(RestRequest req, @Path("id") long id, @Query("before") String before, @Query("limit") Integer limit) {
 		require(id);
-		return store().activitiesByDeal(id).stream()
-			.sorted(Comparator.comparing(Activity::getAt, Comparator.nullsFirst(Comparator.naturalOrder())).thenComparingLong(Activity::getId).reversed()).toList();
+		return ActivityTimeline.feed(req, store().activitiesByDeal(id), ActivityTimeline.Scope.DEAL, store(), labels(req), before, limit);
 	}
 
 	// ------------------------------------------------------------------------------------------------------------

@@ -266,6 +266,7 @@ public class JsonR extends Json {
 	 *
 	 * @return A new builder.
 	 */
+	@Override /* Json */
 	public Builder copy() {
 		return new Builder(((JsonSerializer)getSerializer()).copy(), ((JsonParser)getParser()).copy());
 	}

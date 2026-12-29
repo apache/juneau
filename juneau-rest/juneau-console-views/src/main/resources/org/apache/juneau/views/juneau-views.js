@@ -1278,7 +1278,7 @@
 	 * param `applyNestedScope` wraps on).  Wiring `ribbon.ribbonColumnSearches` (or any per-column value) into the URL
 	 * reintroduces the exact bug this split fixes - a column-scoped filter silently dropped by a body-only endpoint.
 	 */
-	function buildServerAjax(opts, viewDef, deps) {
+	function buildServerAjax(opts, viewDef, deps) { // NOSONAR javascript:S3776 - one flat decision pass; splitting it would scatter the branches that read best together
 		const dt = window.JuneauDataTables;
 		const ribbon = NS.ribbon;
 		if ((viewDef.ribbon || []).length && !ribbon && deps?.warn) {
@@ -1293,9 +1293,10 @@
 			// page, so there is no POST/JSON wiring available.  opts.ajax is left unset deliberately - DataTables
 			// itself then fails loudly on this serverSide table instead of quietly falling back to a GET the
 			// POST-only endpoint would reject.
-			if (deps?.warn)
+			if (deps?.warn) {
 				deps.warn("Juneau view '" + viewDef.id + "': server-mode table requires juneau-datatables.js "
 					+ "(window.JuneauDataTables) to load before juneau-views.js on this page.");
+			}
 			return;
 		}
 		const activeState = function () { return deps?.ribbonActiveState ? deps.ribbonActiveState() : {}; };
@@ -1344,9 +1345,10 @@
 		if (!serverCfg || typeof serverCfg !== "object" || deps?.nestedScope)
 			return;
 		if (!RC || typeof RC.createController !== "function" || !NS.search?.compile) {
-			if (deps?.warn)
+			if (deps?.warn) {
 				deps.warn("Juneau view '" + viewDef.id + "': a cached table requires juneau-rowcache.js and juneau-search.js; "
 					+ "serving it from the server.");
+			}
 			return;
 		}
 		const cache = viewDef.cache || {};
@@ -1664,7 +1666,7 @@
 	 * toolbar-row DOM insertion in one place).  There is no native ".dataTables_info"/".dt-info" node to move -
 	 * buildOptions(...) sets `info: false`, so DataTables never creates that node in the first place.
 	 */
-	function buildPagingPill(viewDef, ctx) {
+	function buildPagingPill(_viewDef, ctx) {
 		const pill = document.createElement("div");
 		pill.className = "juneau-view-pagingpill";
 		pill.dataset.testid = "paging";
@@ -2186,7 +2188,7 @@
 	 * registry and the column's own `$regex` allowance.  A `custom:true` operator the column advertises
 	 * with no registered client predicate is rejected, and warned about once per name.
 	 */
-	function compileColumnExpr(ctx, info, raw) {
+	function compileColumnExpr(_ctx, info, raw) {
 		const c = NS.search.compile(raw, info.type, { column: info.data, allowRegex: columnAllowsRegex(info.meta), viewer: viewerId() });
 		if (!c.ok && c.error?.code === "UNKNOWN_OPERATOR") warnUnregisteredCustoms(info.meta);
 		return c;
@@ -5481,16 +5483,17 @@
 	 */
 	function reportRegionsWithoutRuntime(nodes) {
 		for (const el of nodes) {
-			if (window.console?.error)
+			if (window.console?.error) {
 				console.error("juneau-views.js: juneau-regions.js is not loaded; the region '"
 					+ (el.getAttribute(REGION_MARKER) || "") + "' cannot populate.");
+			}
 			el.dataset.juneauRegionState = "error";
 			renderAsyncStatus(el, "error", t("juneau.views.region.notPopulated", "This region could not be populated: juneau-regions.js is not loaded."));
 		}
 	}
 
 	// NOSONAR javascript:S3776 -- encodes a views/widgets state machine; complexity is inherent.
-	function expandDetailRow(table, ctx, viewDef, tpl, dt, tr, row, initialTabId) { // NOSONAR javascript:S3776 - one expand sequence sharing the detail context, which also makes S107 inherent
+	function expandDetailRow(table, ctx, viewDef, tpl, _dt, tr, row, initialTabId) { // NOSONAR javascript:S3776 - one expand sequence sharing the detail context, which also makes S107 inherent
 		const gen = (ctx._detailGeneration.get(tr) || 0) + 1;
 		ctx._detailGeneration.set(tr, gen);
 		const rowId = tr.getAttribute(ROW_ID_ATTR);
@@ -5769,7 +5772,7 @@
 		function onFailed(e) { if (e && e.target !== table) { return; } ctx._pollDrawPending = false; state.busy = false; state.failed = true; render(); }
 		dt.on("error.dt", onFailed);
 		dt.on("dt-error.dt", onFailed);
-		dt.on("xhr.dt", function (e, settings, json) { if (json == null) onFailed(e); });
+		dt.on("xhr.dt", function (e, _settings, json) { if (json == null) onFailed(e); });
 
 		/**
 		 * Whether a draw that is ALREADY on its way back must be thrown away instead of painted.
@@ -6008,7 +6011,7 @@
 	 * live `Set` of currently-selected stable row ids, so a redraw always paints each row's checkbox from the
 	 * CURRENT selection, never a stale snapshot.
 	 */
-	function buildSelectionColumnDef(selectionState, ctx) { // NOSONAR javascript:S1172 -- ctx kept for call-site symmetry
+	function buildSelectionColumnDef(selectionState, _ctx) { // NOSONAR javascript:S1172 -- ctx kept for call-site symmetry
 		return {
 			data: null,
 			orderable: false,
@@ -6016,7 +6019,7 @@
 			className: "juneau-view-select-cell",
 			defaultContent: "",
 			title: "",
-			render: function (data, type, rowData) {
+			render: function (_data, type, rowData) {
 				if (type && type !== "display") return "";
 				const id = rowIdOf(rowData, selectionState.rowIdField);
 				const checked = id != null && selectionState.selected.has(String(id));
@@ -6432,7 +6435,7 @@
 	 * The built-in confirm modal (a real layer on the popup stack: focus-trapped, Esc-dismissable, restored focus).
 	 * Lists up to 20 selected rows by `labelField` (falling back to the row id) and summarises the remainder.
 	 */
-	function buildFallbackConfirmModal(opts, table, selectionState) { // NOSONAR javascript:S1172 -- table kept for call-site symmetry with the dialogs.confirm path.
+	function buildFallbackConfirmModal(opts, _table, selectionState) { // NOSONAR javascript:S1172 -- table kept for call-site symmetry with the dialogs.confirm path.
 		return new Promise(function (resolve) {
 			let settled = false;
 			function settle(ok) { if (!settled) { settled = true; resolve(ok); } }
@@ -6549,7 +6552,7 @@
 	}
 
 	/** Reports a whole-run bulk failure (E-JS-26 / E-JS-27): a console error carrying the message plus a sticky alert toast, never a page banner. */
-	function reportBulkFailure(code, message, table) {
+	function reportBulkFailure(_code, message, table) {
 		error(message);
 		showBulkSummaryToast(message, true);
 		announce(table, message);
@@ -6914,7 +6917,7 @@
 	 * received, so the request reached the server and the server answered - the write is not provably absent and
 	 * Confirm must not re-enable.  Unheld, it falls back to today's honest non-optimistic `unknown` render.
 	 */
-	function settleBodyReadFailure(action, table, tr, ctx) {
+	function settleBodyReadFailure(_action, _table, tr, ctx) {
 		recordRunOutcome(ctx, { outcome: "unknown", message: BODY_UNREADABLE_NOTICE() });
 		if (settleDialogResultHold(ctx, "terminal")) renderHeldResultNotice(ctx, BODY_UNREADABLE_NOTICE());
 		else renderActionOutcomeFor(tr, { outcome: "unknown", message: BODY_UNREADABLE_NOTICE() }, ctx);
@@ -6944,7 +6947,7 @@
 	 * caller with no other place to show it can fall back to a toast.  `handled` says the behavior already redrew or
 	 * moved the page, so a caller that would otherwise reload the table must not fetch it a second time.
 	 */
-	function applySuccessBehavior(action, table, tr, ctx, result, quiet) { // NOSONAR javascript:S3776 - success-behavior dispatch: one branch per action result kind
+	function applySuccessBehavior(action, _table, tr, ctx, result, quiet) { // NOSONAR javascript:S3776 - success-behavior dispatch: one branch per action result kind
 		const refreshing = action.onSuccess === "refreshDetail";
 		let painted = false;
 		if (! quiet && result?.message) {
@@ -8479,7 +8482,7 @@
 	 *
 	 * <p>`hostOrTr` is a job host, or - the older three-argument form - a row element, which is wrapped.
 	 */
-	function cancelJob(started, table, hostOrTr, action, quiet) {
+	function cancelJob(started, table, hostOrTr, _action, quiet) {
 		const host = typeof hostOrTr?.container === "function" ? hostOrTr : jobHostFor(hostOrTr, null);
 		const cancelAction = { id: "cancel", label: t("juneau.views.cancel", "Cancel") };
 		const req = buildJobCancelRequest(started?.cancelUrl, resolveCsrfToken(table), resolveCsrfHeaderName(table));
@@ -9023,7 +9026,7 @@
 		if (f.pattern != null) control.dataset.juneauPattern = String(f.pattern);
 	}
 
-	function paintFormControl(row, f, id, table, tr, ctx, childCatalog) {
+	function paintFormControl(row, f, id, table, tr, ctx, childCatalog) { // NOSONAR javascript:S3776 - one flat decision pass; splitting it would scatter the branches that read best together
 		const type = (f.type == null || f.type === "") ? "text" : String(f.type);
 		if (! isTypedFormInputType(type)) return null;
 		// `action` has no shared id/name/value tail below - it wires its own name/dataset and returns early.
@@ -9343,7 +9346,7 @@
 	}
 
 	/** Wires per-control blur/input revalidation (advisory, non-alert): keeps the error sibling fresh as the user types. */
-	function bindControlValidation(dialog, control) {
+	function bindControlValidation(_dialog, control) {
 		if (! control || typeof control.addEventListener !== "function") return;
 		const revalidate = function () { applyControlValidity(control, validateOneControl(control), false); };
 		control.addEventListener("blur", revalidate);
@@ -9552,7 +9555,7 @@
 	 * own step.  A script drives dynamic flows through `setStep` / `setConfirmLabel` / `onConfirm`.
 	 */
 	// NOSONAR javascript:S3776 -- encodes a views/widgets state machine; complexity is inherent.
-	function wireDialogHandle(ui, modal, action, table, tr, ctx) { // NOSONAR javascript:S107 -- dialog-build context threaded through unchanged
+	function wireDialogHandle(ui, modal, action, _table, _tr, ctx) { // NOSONAR javascript:S107 -- dialog-build context threaded through unchanged
 		const steps = dialogSteps(modal);
 		// The last step's label: the dialog's own confirm label when the modal or action names one, else "Finish".
 		const finalLabel = (modal?.confirmLabel || action?.confirmLabel || action?.label) ? ui.confirmBtn.textContent : "Finish";
@@ -10218,7 +10221,7 @@
 	 * <p>No automatic teardown here: every arm ends with the dialog OPEN, and the Close row's listener is the
 	 * operator's exit rather than a terminal closing the stack behind their back.
 	 */
-	function fetchResultForm(url, action, table, tr, ctx) {
+	function fetchResultForm(url, _action, _table, _tr, ctx) {
 		const dialog = ctx?._resultHold?.dialog ?? null;
 		function resultFormTerminal(text) {
 			teardownCommittedWriteBody(dialog);   // post-commit surface: the submitted inputs come out
@@ -11266,7 +11269,7 @@
 	}
 
 	/** Pages the table; the draw hook then lands the cursor on the first body row, same column, and announces it. */
-	function gridChangePage(table, ctx, dir) {
+	function gridChangePage(_table, ctx, dir) {
 		const info = gridPageInfo(ctx);
 		if (!info || info.pages <= 1) {
 			return;
@@ -11285,7 +11288,7 @@
 		ctx.dataTable.page(target).draw("page");
 	}
 
-	function gridDescribe(table, ctx, model, pos, cell, shift) {
+	function gridDescribe(_table, _ctx, model, pos, cell, shift) {
 		const tr = model.all[pos.r];
 		const header = pos.r < model.head.length;
 		const pencil = header ? null : cell.querySelector("[data-juneau-edit]");
@@ -11312,7 +11315,7 @@
 	}
 
 	/** Enter on a cell: the cell's one obvious action (see NS.grid.primaryAction). */
-	function gridPrimary(table, ctx, model, pos, cell, shift) {
+	function gridPrimary(table, ctx, model, pos, cell, shift) { // NOSONAR javascript:S3776 - one flat decision pass; splitting it would scatter the branches that read best together
 		const tr = model.all[pos.r];
 		if (gridIsGroupRow(tr)) {
 			tr.querySelector("button.juneau-view-group-toggle")?.click();
@@ -11345,7 +11348,7 @@
 	}
 
 	/** Space / Shift+Space / Shift+Arrow on a body row: toggle the row, or grow a page-scoped range from the anchor. */
-	function gridSelect(table, ctx, model, pos, cell, toR) {
+	function gridSelect(_table, ctx, model, pos, cell, toR) {
 		const g = ctx._grid;
 		const headRows = model.head.length;
 		if (pos.r < headRows) {
@@ -11465,7 +11468,7 @@
 	}
 
 	/** Keys pressed while a control inside a cell has focus ("cell mode"): Escape leaves it, Tab cycles several. */
-	function gridControlKeydown(table, ctx, cell, target, e) {
+	function gridControlKeydown(_table, ctx, cell, target, e) {
 		if (e.key === "Escape") {
 			e.preventDefault();
 			ctx._grid.cellMode = null;
@@ -11756,7 +11759,7 @@
 	}
 
 	/** The visible DataTables columns in display order, each with its key, kind, header cell and catalog entry. */
-	function layoutModel(table, ctx) {
+	function layoutModel(_table, ctx) {
 		const dt = ctx.dataTable;
 		const catalog = {};
 		(ctx.effectiveColumns || ctx.viewDef?.columns || []).forEach(function (c) {
@@ -12275,7 +12278,7 @@
 		layoutSetWidth(table, ctx, key, NS.colayout.autoFitWidth(layoutContentWidth(table, ctx, entry) + 2, layoutMin(entry), max), true);
 	}
 
-	function layoutBeginDrag(table, ctx, handle, e) {
+	function layoutBeginDrag(table, ctx, handle, e) { // NOSONAR javascript:S3776 - one flat decision pass; splitting it would scatter the branches that read best together
 		const st = ctx._layout;
 		if (!st || e.button !== 0 || st.drag) {
 			return;
@@ -12488,7 +12491,7 @@
 	}
 
 	/** An open fold-only row whose child row a redraw discarded no longer reads as open. */
-	function layoutSyncFoldToggles(table, ctx, rows) {
+	function layoutSyncFoldToggles(table, _ctx, rows) {
 		if (findRowDetailTemplate(table)) {
 			return;
 		}
@@ -12618,7 +12621,7 @@
 		toolbarRow.parentNode?.insertBefore(ctx.bulkToolbar.el, toolbarRow);
 	}
 
-	function wireRowCacheChip(table, ctx, toolbarRow) {
+	function wireRowCacheChip(_table, ctx, toolbarRow) {
 		const controller = ctx.rowCache;
 		const RC = NS.rowCache;
 		if (!controller || !RC || typeof RC.mountChip !== "function" || !toolbarRow) return;
@@ -12829,7 +12832,7 @@
 	}
 
 	/** Collects the live shareable facets (tab / primary-table filters / primary-table sort) — never View Settings. */
-	function collectLiveUrlState(table, ctx) {
+	function collectLiveUrlState(_table, ctx) {
 		const filters = [];
 		const cols = ctx?.optsColumns || [];
 		const dt = ctx?.dataTable;
@@ -13017,7 +13020,7 @@
 	 * DSL column it must also pass the strict server-parity gate, which skips a `$regex` the column
 	 * does not offer or one over the server's pattern-length cap, so a crafted link cannot hang the tab.
 	 */
-	function applyShareableOpenState(table, ctx, state) { // NOSONAR javascript:S3776 -- encodes a views/widgets state machine; complexity is inherent.
+	function applyShareableOpenState(_table, ctx, state) { // NOSONAR javascript:S3776 -- encodes a views/widgets state machine; complexity is inherent.
 		if (!state || !ctx?.dataTable) return;
 		const U = NS.urlState;
 		if (U && typeof U.isEmptyState === "function" && U.isEmptyState(state)) return;
@@ -13299,7 +13302,7 @@
 			const merged = NS.ribbon.mergeColumnSearches({}, NS.ribbon.ribbonColumnSearches(viewDef, ctx.activeState, ctx.optsColumns));
 			ctx._ribbonRowFilter = NS.ribbon.clientRowFilter(merged, typedColumns(), NS.search.createEngine);
 		};
-		const filter = function (settings, searchData, dataIndex, rowData) {
+		const filter = function (settings, _searchData, _dataIndex, rowData) {
 			if (settings.nTable !== table) return true;
 			return ctx._ribbonRowFilter ? ctx._ribbonRowFilter(rowData) : true;
 		};
@@ -14532,7 +14535,7 @@
 		return div;
 	}
 
-	function buildDetailTemplate(detail, parentTable) { // NOSONAR javascript:S3776 - one template builder; splitting it would scatter the tab wiring
+	function buildDetailTemplate(detail, _parentTable) { // NOSONAR javascript:S3776 - one template builder; splitting it would scatter the tab wiring
 		const tpl = document.createElement("template");
 		tpl.dataset.juneauRowDetail = "1";
 		tpl.dataset.juneauDetailContract = detail.contractVersion || JUNEAU_ROW_DETAIL_CONTRACT_VERSION;
@@ -14654,7 +14657,7 @@
 	 */
 	function relatedCreateAction(related, parentId) {
 		const fk = related.foreignKey, token = "{" + fk + "}", id = encodeURIComponent(String(parentId));
-		const a = Object.assign({}, related.create);
+		const a = { ...related.create };
 		const hadToken = typeof a.form === "string" && a.form.includes(token);
 		for (const k of ["form", "endpoint"])
 			if (typeof a[k] === "string") a[k] = a[k].split(token).join(id);
@@ -14694,7 +14697,7 @@
 			a.textContent = t("juneau.views.related.viewAll", "View all");
 			bar.appendChild(a);
 		}
-		pane.insertBefore(bar, wrap);
+		wrap.before(bar);
 	}
 
 	/** Splits a camelCase / snake_case property name into capitalised words. */
@@ -14736,7 +14739,7 @@
 	 * the shared row-action dispatch against the parent table captured at expand time.  Handler entries are painted
 	 * by the model layer.
 	 */
-	function paintDetailHeaderActions(panel, detail, table, tr, ctx, rowData, rowId) {
+	function paintDetailHeaderActions(panel, detail, table, tr, ctx, rowData, rowId) { // NOSONAR javascript:S3776 - one flat decision pass; splitting it would scatter the branches that read best together
 		let header = panel.querySelector(".juneau-view-detail-header");
 		const list = Array.isArray(detail.actions) ? detail.actions : [];
 		if (!list.length) return;
@@ -14823,7 +14826,7 @@
 		const catalog = ctx?.viewDef?.columns || [];
 		function describe(name) {
 			const field = { data: name, label: Object.hasOwn(labels, name) ? labels[name] : null };
-			const col = catalog.find(function (c) { return c && c.data === name; });
+			const col = catalog.find(function (c) { return c?.data === name; });
 			if (field.label == null) field.label = col?.title != null && col.title !== "" ? col.title : humaniseFieldName(name);
 			if (col?.render) field.render = col.render;
 			if (col?.href) field.href = col.href;
@@ -14860,7 +14863,7 @@
 		}
 	}
 
-	function fetchTabFields(panel, detail, tab, rowId, signal) {
+	function fetchTabFields(_panel, detail, tab, rowId, signal) {
 		const base = substituteDetailUrl(detail.endpoint, rowId);
 		if (!base) return Promise.reject(new Error("detail URL is not a same-origin path template"));
 		return fetch(base + "/tab/" + encodeURIComponent(tab.id), { method: "GET", credentials: "same-origin", headers: { "Accept": "application/json" }, signal: signal })
@@ -14914,7 +14917,7 @@
 		});
 	}
 
-	function runClientTab(panel, ctx, table, tab, pane, tabCtx, rowId) {
+	function runClientTab(panel, _ctx, table, tab, pane, tabCtx, rowId) {
 		const name = tab.renderer || tab.id;
 		const fn = detailRenderers.get(name);
 		clearElementChildren(pane);
@@ -14949,7 +14952,7 @@
 	}
 
 	/** The tab kinds a row detail understands; pinned against the Java enum by a parity test. */
-	const JUNEAU_DETAIL_TAB_KINDS = Object.freeze(["fields", "table", "chart", "client", "calendar"]);
+	const JUNEAU_DETAIL_TAB_KINDS = Object.freeze(["fields", "table", "chart", "client", "calendar", "timeline"]);
 
 	function populateTab(panel, ctx, table, detail, tab, pane, tabCtx, rowId, body) { // NOSONAR javascript:S3776 - one switch over the tab kinds sharing the detail paint context, which also makes S107 inherent
 		switch (tab.kind) {
@@ -14982,7 +14985,7 @@
 				initNestedTablesInVisiblePanes(pane, rowId);
 				if (tab.count === "rows" && window.jQuery) {
 					const nt = pane.querySelector("table");
-					if (nt) window.jQuery(nt).on("xhr.dt", function (e, settings, json) {
+					if (nt) window.jQuery(nt).on("xhr.dt", function (_e, _settings, json) {
 						if (json == null || !panel._juneauStrip) return;
 						let total = json.recordsTotal;
 						if (total == null) total = Array.isArray(json.data) ? json.data.length : null;
@@ -15003,6 +15006,8 @@
 				return runClientTab(panel, ctx, table, tab, pane, tabCtx, rowId);
 			case "calendar":
 				return paintCalendarTab(tab, pane, rowId);
+			case "timeline":
+				return paintTimelineTab(panel, tab, pane, tabCtx, rowId);
 			default:
 				clearElementChildren(pane);
 				renderAsyncStatus(pane, "error", t("juneau.views.detail.unknownTabKind", "Unknown tab kind '{kind}'.", {kind: tab.kind}));
@@ -15022,6 +15027,518 @@
 		pane.appendChild(root);
 		cal.initInstance(root);
 		return undefined;
+	}
+
+	// ==================================================================================================================
+	// TIMELINE: a newest-first activity feed grouped by day, with kind chips, "Load older" paging and a composer
+	// ==================================================================================================================
+
+	/** The closed tone palette a timeline entry may carry (the same five tokens as StatusTone). */
+	const TIMELINE_TONES = Object.freeze(["info", "success", "warning", "error", "neutral"]);
+
+	/** The same-origin URL of a timeline template: `{id}` substituted for a row, refused when still present without one. */
+	function timelineUrl(template, rowId) {
+		if (template == null) return null;
+		if (rowId != null) return substituteDetailUrl(template, rowId);
+		const s = String(template);
+		return !s.includes("{id}") && isSafeDetailUrl(s) ? s : null;
+	}
+
+	/** Where a timeline reads its CSRF token: the nearest stamped element, else any on the page, else the meta tag. */
+	function timelineCsrf(host) {
+		let el = host?.closest ? host.closest("[data-juneau-csrf]") : null;
+		if (!el && typeof document !== "undefined") el = document.querySelector("[data-juneau-csrf]");
+		let token = el?.dataset?.juneauCsrf ?? null;
+		let headerName = el?.dataset?.juneauCsrfHeader;
+		if (isBlankToken(token) && typeof document !== "undefined") {
+			const meta = document.querySelector('meta[name="csrf-token"]');
+			token = meta ? meta.getAttribute("content") : null;
+		}
+		if (isBlankToken(token)) return null;
+		return { token: token, headerName: isBlankToken(headerName) ? DEFAULT_CSRF_HEADER : headerName.trim() };
+	}
+
+	/** A JSON request for the timeline: `{ok, status, body}` once answered; rejects on a network failure. */
+	function timelineRequest(url, method, host, payload, signal) {
+		const headers = { "Accept": "application/json" };
+		if (method !== "GET") {
+			const csrf = timelineCsrf(host);
+			if (!csrf) return Promise.reject(new Error(t("juneau.views.refusal.missingToken", "no CSRF token available - the page did not supply one, so the request was not sent")));
+			headers["Content-Type"] = "application/json";
+			headers[csrf.headerName] = csrf.token;
+		}
+		const init = { method: method, credentials: "same-origin", headers: headers };
+		if (payload != null) init.body = JSON.stringify(payload);
+		if (signal) init.signal = signal;
+		return fetch(url, init).then(function (resp) {
+			return readBodyText(resp).then(function (text) {
+				return { ok: resp.ok, status: resp.status, body: parseJsonSafe(text) };
+			});
+		});
+	}
+
+	function timelineDayKey(d) { return d.getFullYear() + "-" + (d.getMonth() + 1) + "-" + d.getDate(); }
+
+	function timelineDayLabel(d) {
+		const now = new Date();
+		if (timelineDayKey(d) === timelineDayKey(now)) return t("juneau.views.timeline.today", "Today");
+		const y = new Date(now.getFullYear(), now.getMonth(), now.getDate() - 1);
+		if (timelineDayKey(d) === timelineDayKey(y)) return t("juneau.views.timeline.yesterday", "Yesterday");
+		return d.toLocaleDateString(undefined, { weekday: "long", year: "numeric", month: "long", day: "numeric" });
+	}
+
+	/** "3 hours ago" within a week, else a short date. */
+	function timelineRelative(d) {
+		const diff = d.getTime() - Date.now();
+		const abs = Math.abs(diff);
+		const units = [["day", 86400000], ["hour", 3600000], ["minute", 60000]];
+		if (abs < 7 * 86400000 && typeof Intl !== "undefined" && Intl.RelativeTimeFormat) {
+			const rtf = new Intl.RelativeTimeFormat(undefined, { numeric: "auto" });
+			for (const u of units) if (abs >= u[1]) return rtf.format(Math.trunc(diff / u[1]), u[0]);
+			return rtf.format(0, "second");
+		}
+		return d.toLocaleDateString(undefined, { year: "numeric", month: "short", day: "numeric" });
+	}
+
+	function timelineTime(iso, prefix) {
+		const d = new Date(iso);
+		if (Number.isNaN(d.getTime())) return null;
+		const el = document.createElement("time");
+		el.setAttribute("datetime", d.toISOString());
+		el.title = d.toLocaleString();
+		el.textContent = (prefix ? prefix + " " : "") + timelineRelative(d);
+		return el;
+	}
+
+	function timelineSafeHref(href) {
+		return typeof href === "string" && href.startsWith("/") && !href.startsWith("//") && isSafeDetailUrl(href) && isSameOriginUrl(href);
+	}
+
+	function timelineLink(text, href, className) {
+		const safe = timelineSafeHref(href);
+		const el = document.createElement(safe ? "a" : "span");
+		el.className = className;
+		el.textContent = String(text);
+		if (safe) el.setAttribute("href", href);
+		return el;
+	}
+
+	/** Paints a body through the markdown allowlist copier, then hardens its links. */
+	function paintTimelineBody(host, html) {
+		fillMarkdownSlot(host, html);
+		for (const a of host.querySelectorAll("a")) {
+			a.setAttribute("rel", "noopener noreferrer");
+			const href = a.getAttribute("href") || "";
+			if (!href.startsWith("/") && !href.startsWith("#")) a.setAttribute("target", "_blank");
+		}
+	}
+
+	/** A decorative icon span for a registry glyph name; an unknown or missing name leaves it empty. */
+	function timelineIcon(name, className) {
+		const icon = document.createElement("span");
+		icon.className = className;
+		icon.setAttribute("aria-hidden", "true");
+		const markup = name && NS.icons?.resolveIcon ? NS.icons.resolveIcon(name) : null;
+		if (markup) icon.innerHTML = markup;  // trusted icon-registry sprite markup only - never user data
+		return icon;
+	}
+
+	function timelineToneOf(entry, kindDef) {
+		if (TIMELINE_TONES.includes(entry.tone)) return entry.tone;
+		return kindDef && TIMELINE_TONES.includes(kindDef.tone) ? kindDef.tone : null;
+	}
+
+	/** Builds one entry's list item.  Titles, labels and actors go through textContent; only bodyHtml is markup. */
+	function buildTimelineEntry(st, entry) {
+		const kindDef = st.kindMap.get(entry.kind) || null;
+		const compact = !!kindDef?.compact;
+		const li = document.createElement("li");
+		li.className = "juneau-view-timeline-entry";
+		li.dataset.kind = String(entry.kind ?? "");
+		li.dataset.entryId = String(entry.id ?? "");
+		li.tabIndex = -1;
+		if (compact) li.classList.add("is-compact");
+		const tone = timelineToneOf(entry, kindDef);
+		if (tone) li.classList.add("is-" + tone);
+		if (entry.done === true) li.classList.add("is-done");
+		li.appendChild(timelineIcon(kindDef?.icon, "juneau-view-timeline-icon"));
+		const main = document.createElement("div");
+		main.className = "juneau-view-timeline-main";
+		const head = document.createElement("div");
+		head.className = "juneau-view-timeline-head";
+		head.appendChild(timelineLink(entry.title ?? "", entry.href, "juneau-view-timeline-title"));
+		if (entry.source?.label) {
+			const tag = timelineLink(t("juneau.views.timeline.fromSource", "from {label}", { label: String(entry.source.label) }), entry.source.href, "juneau-view-timeline-source");
+			head.appendChild(tag);
+		}
+		main.appendChild(head);
+		const meta = document.createElement("div");
+		meta.className = "juneau-view-timeline-meta";
+		if (entry.actor) {
+			const who = document.createElement("span");
+			who.className = "juneau-view-timeline-actor";
+			who.textContent = String(entry.actor);
+			meta.appendChild(who);
+		}
+		const when = timelineTime(entry.at);
+		if (when) meta.appendChild(when);
+		main.appendChild(meta);
+		if (entry.dueAt) appendTimelineDue(meta, entry);
+		if (!compact && entry.bodyHtml) main.appendChild(buildTimelineBody(entry.bodyHtml));
+		if (Array.isArray(entry.actions) && entry.actions.length && entry.done !== true) main.appendChild(buildTimelineActions(st, entry));
+		li.appendChild(main);
+		return li;
+	}
+
+	function appendTimelineDue(meta, entry) {
+		const due = timelineTime(entry.dueAt, t("juneau.views.timeline.due", "Due"));
+		if (due) meta.appendChild(due);
+		const d = new Date(entry.dueAt);
+		if (entry.done !== true && !Number.isNaN(d.getTime()) && d.getTime() < Date.now()) {
+			const pill = document.createElement("span");
+			pill.className = "juneau-view-timeline-overdue";
+			pill.textContent = t("juneau.views.timeline.overdue", "Overdue");
+			meta.appendChild(pill);
+		}
+	}
+
+	function buildTimelineBody(html) {
+		const wrap = document.createElement("div");
+		wrap.className = "juneau-view-timeline-bodywrap";
+		const body = document.createElement("div");
+		body.className = "juneau-view-timeline-body is-collapsed";
+		paintTimelineBody(body, html);
+		wrap.appendChild(body);
+		wrap._juneauBody = body;
+		return wrap;
+	}
+
+	/** Adds the Show more toggle to every collapsed body that really overflows (run once the entries are attached). */
+	function armTimelineBodies(root) {
+		for (const body of root.querySelectorAll(".juneau-view-timeline-body.is-collapsed")) {
+			const wrap = body.parentNode;
+			if (wrap.querySelector(".juneau-view-timeline-more")) continue;
+			const overflow = body.clientHeight > 0 ? body.scrollHeight > body.clientHeight + 1 : (body.textContent || "").length > 240;
+			if (!overflow) { body.classList.remove("is-collapsed"); continue; }
+			const btn = document.createElement("button");
+			btn.type = "button";
+			btn.className = "juneau-view-timeline-more";
+			let open = false;
+			const paint = function () {
+				body.classList.toggle("is-collapsed", !open);
+				btn.setAttribute("aria-expanded", String(open));
+				btn.textContent = open ? t("juneau.views.timeline.showLess", "Show less") : t("juneau.views.timeline.showMore", "Show more");
+			};
+			btn.addEventListener("click", function () {
+				open = !open;
+				paint();
+			});
+			paint();
+			wrap.appendChild(btn);
+		}
+	}
+
+	function buildTimelineActions(st, entry) {
+		const bar = document.createElement("div");
+		bar.className = "juneau-view-timeline-actions";
+		for (const a of entry.actions) {
+			if (!a?.id || !a.label || !a.endpoint || !isSafeDetailUrl(a.endpoint) || !a.method || isSafeMethod(a.method)) continue;
+			const btn = document.createElement("button");
+			btn.type = "button";
+			btn.className = "juneau-view-timeline-action";
+			btn.dataset.actionId = String(a.id);
+			btn.textContent = String(a.label);
+			btn.addEventListener("click", function () {
+				btn.disabled = true;
+				timelineRequest(a.endpoint, String(a.method).toUpperCase(), st.root, {}, st.signal).then(function (r) {
+					if (!r.ok) throw new Error(timelineMessage(r.body, r.status));
+					return st.load(true);
+				}).catch(function (err) {
+					btn.disabled = false;
+					renderAsyncStatus(st.status, "error", err?.message || t("juneau.views.timeline.loadFailed", "The timeline could not be loaded."));
+				});
+			});
+			bar.appendChild(btn);
+		}
+		return bar;
+	}
+
+	function timelineMessage(body, status) {
+		const text = body ? body.message : null;
+		if (text && typeof text === "string") return text;
+		return t("juneau.views.timeline.requestFailed", "The request was refused ({status}).", { status: status });
+	}
+
+	/** The day group a new entry belongs in: the last (or, for a prepend, the first) group when the day matches, else a new one. */
+	function timelineGroupFor(st, d, atTop) {
+		const key = timelineDayKey(d);
+		const edge = atTop ? st.feed.firstElementChild : st.feed.lastElementChild;
+		if (edge?.dataset.day === key) return edge.querySelector("ol");
+		const li = document.createElement("li");
+		li.className = "juneau-view-timeline-day";
+		li.dataset.day = key;
+		const h = document.createElement("h3");
+		h.className = "juneau-view-timeline-dayhead";
+		h.textContent = timelineDayLabel(d);
+		const ol = document.createElement("ol");
+		ol.className = "juneau-view-timeline-entries";
+		li.appendChild(h);
+		li.appendChild(ol);
+		if (atTop) st.feed.insertBefore(li, st.feed.firstChild);
+		else st.feed.appendChild(li);
+		return ol;
+	}
+
+	function appendTimelineEntries(st, entries) {
+		let first = null;
+		for (const e of entries) {
+			if (!e || e.id == null || e.at == null) continue;
+			const d = new Date(e.at);
+			if (Number.isNaN(d.getTime())) continue;
+			const li = buildTimelineEntry(st, e);
+			timelineGroupFor(st, d, false).appendChild(li);
+			first = first || li;
+			st.count++;
+			st.cursor = e.at;
+		}
+		armTimelineBodies(st.feed);
+		return first;
+	}
+
+	function prependTimelineEntry(st, e) {
+		const d = new Date(e.at);
+		if (Number.isNaN(d.getTime())) return null;
+		const li = buildTimelineEntry(st, e);
+		const ol = timelineGroupFor(st, d, true);
+		ol.insertBefore(li, ol.firstChild);
+		st.count++;
+		if (st.total != null) { st.total++; st.onTotal?.(st.total); }
+		armTimelineBodies(st.feed);
+		renderAsyncStatus(st.empty, "ok");
+		st.empty.hidden = true;
+		return li;
+	}
+
+	function syncTimelineMore(st, hasMore) {
+		st.hasMore = hasMore === true;
+		st.more.hidden = !st.hasMore;
+		st.more.disabled = false;
+	}
+
+	function buildTimelineChips(st) {
+		const group = document.createElement("div");
+		group.className = "juneau-view-timeline-chips";
+		group.setAttribute("role", "group");
+		group.setAttribute("aria-label", t("juneau.views.timeline.filter", "Filter by kind"));
+		const chips = [];
+		function sync() {
+			for (const c of chips) c.btn.setAttribute("aria-pressed", c.kind === null ? String(st.kinds.size === 0) : String(st.kinds.has(c.kind)));
+		}
+		function add(kind, label) {
+			const btn = document.createElement("button");
+			btn.type = "button";
+			btn.className = "juneau-view-timeline-chip";
+			btn.textContent = label;
+			btn.addEventListener("click", function () {
+				if (kind === null) st.kinds.clear();
+				else if (st.kinds.has(kind)) st.kinds.delete(kind);
+				else st.kinds.add(kind);
+				sync();
+				st.load(true);
+			});
+			chips.push({ kind: kind, btn: btn });
+			group.appendChild(btn);
+		}
+		add(null, t("juneau.views.timeline.all", "All"));
+		for (const k of st.kindMap.keys()) add(k, st.kindLabels[k] || k);
+		sync();
+		return group;
+	}
+
+	function openTimelineComposer(st, action) {
+		const formUrl = timelineUrl(action.form, st.rowId);
+		if (!formUrl) return;
+		const opener = document.activeElement;
+		timelineRequest(formUrl, "GET", st.root, null, st.signal).then(function (r) {
+			const payload = r.body;
+			if (!r.ok || !payload?.form || payload.contractVersion !== JUNEAU_DIALOG_FORM_CONTRACT_VERSION
+				|| payload.form.contractVersion !== JUNEAU_DIALOG_FORM_CONTRACT_VERSION)
+				throw new Error(timelineMessage(payload, r.status));
+			showTimelineComposer(st, action, payload, opener);
+		}).catch(function (err) {
+			renderAsyncStatus(st.status, "error", err?.message || t("juneau.views.timeline.loadFailed", "The timeline could not be loaded."));
+		});
+	}
+
+	function showTimelineComposer(st, action, payload, opener) {
+		const seq = ++dialogSeq;
+		const modal = { title: payload.title || action.label, form: payload.form, confirmLabel: action.label };
+		const ui = buildDialogOverlay(modal, action, null, null, null, seq);
+		const err = document.createElement("p");
+		err.className = "juneau-view-dialog-error";
+		err.setAttribute("role", "alert");
+		err.hidden = true;
+		ui.dialog.insertBefore(err, ui.dialog.querySelector(".juneau-view-dialog-actions"));
+		function close() { popLayer(ui.backdrop); }
+		ui.cancelBtn.addEventListener("click", close);
+		ui.dismissBtn.addEventListener("click", close);
+		ui.confirmBtn.addEventListener("click", function () {
+			if (!validateDialogForm(ui.dialog, true)) return;
+			const fields = collectDialogFormFields(ui.dialog);
+			const url = timelineUrl(action.endpoint, st.rowId);
+			if (!url) return;
+			ui.confirmBtn.disabled = true;
+			err.hidden = true;
+			timelineRequest(url, String(action.method || "POST").toUpperCase(), st.root, { ...fields, timeline: true }, st.signal).then(function (r) {
+				if (!r.ok) throw new Error(timelineMessage(r.body, r.status));
+				const row = r.body?.row;
+				close();
+				if (row?.id != null && row.at != null && st.kinds.size === 0) {
+					const li = prependTimelineEntry(st, row);
+					if (li) li.focus();
+				} else {
+					st.load(true);
+				}
+				opener?.focus?.();
+			}).catch(function (e) {
+				ui.confirmBtn.disabled = false;
+				err.textContent = e?.message || t("juneau.views.refusal.requestFailed", "the request could not be completed");
+				err.hidden = false;
+			});
+		});
+		pushLayer(ui.backdrop, { kind: "dialog", portal: true, trapFocus: true, lightDismiss: false, detachOnPop: true });
+	}
+
+	/**
+	 * Paints a timeline into `host`.  `spec` is the TimelineDef wire map; `rowId` the parent row id, or null for a
+	 * page-level timeline (whose URLs then carry no `{id}`).  `opts.signal` aborts in-flight requests and `opts.onTotal`
+	 * hears the total count of the first page.  Returns a promise of the first load (it never rejects).
+	 */
+	function paintTimeline(host, spec, rowId, opts) {
+		clearElementChildren(host);
+		const root = document.createElement("div");
+		root.className = "juneau-view-timeline";
+		host.appendChild(root);
+		const st = {
+			root: root, spec: spec, rowId: rowId, signal: opts?.signal || null, onTotal: opts?.onTotal || null,
+			kinds: new Set(), kindMap: new Map(), kindLabels: {}, cursor: null, count: 0, total: null, hasMore: false,
+			loading: false, token: 0
+		};
+		for (const k of Array.isArray(spec?.kinds) ? spec.kinds : []) {
+			if (k?.id) {
+				st.kindMap.set(String(k.id), k);
+				st.kindLabels[k.id] = k.label || String(k.id);
+			}
+		}
+		const pageSize = Number.isInteger(spec?.pageSize) && spec.pageSize > 0 ? spec.pageSize : 25;
+		const compose = Array.isArray(spec?.compose) ? spec.compose : [];
+		if (compose.length) {
+			const bar = document.createElement("div");
+			bar.className = "juneau-view-timeline-compose";
+			for (const a of compose) {
+				const btn = document.createElement("button");
+				btn.type = "button";
+				btn.className = "juneau-view-timeline-composebtn";
+				btn.dataset.actionId = String(a.id);
+				if (a.icon) btn.appendChild(timelineIcon(a.icon, "juneau-view-timeline-composeicon"));
+				const txt = document.createElement("span");
+				txt.textContent = String(a.label);
+				btn.appendChild(txt);
+				btn.addEventListener("click", function () { openTimelineComposer(st, a); });
+				bar.appendChild(btn);
+			}
+			root.appendChild(bar);
+		}
+		if (spec?.filterChips === true && st.kindMap.size) root.appendChild(buildTimelineChips(st));
+		st.feed = document.createElement("ol");
+		st.feed.className = "juneau-view-timeline-feed";
+		root.appendChild(st.feed);
+		st.empty = document.createElement("div");
+		st.empty.className = "juneau-view-timeline-empty";
+		st.empty.hidden = true;
+		st.empty.textContent = spec?.emptyText || t("juneau.views.timeline.empty", "No activity yet.");
+		root.appendChild(st.empty);
+		st.more = document.createElement("button");
+		st.more.type = "button";
+		st.more.className = "juneau-view-timeline-older";
+		st.more.hidden = true;
+		st.more.textContent = t("juneau.views.timeline.loadOlder", "Load older");
+		root.appendChild(st.more);
+		st.status = document.createElement("div");
+		st.status.className = "juneau-view-timeline-status";
+		root.appendChild(st.status);
+		function url(reset) {
+			const base = timelineUrl(spec?.endpoint, rowId);
+			if (!base) return null;
+			const q = ["limit=" + pageSize];
+			if (!reset && st.cursor) q.push("before=" + encodeURIComponent(st.cursor));
+			for (const k of st.kinds) q.push("kind=" + encodeURIComponent(k));
+			return base + (base.includes("?") ? "&" : "?") + q.join("&");
+		}
+		st.load = function (reset) {
+			const target = url(reset);
+			if (!target) {
+				renderAsyncStatus(st.status, "error", t("juneau.views.timeline.loadFailed", "The timeline could not be loaded."));
+				return Promise.resolve();
+			}
+			if (reset) {
+				st.token++;
+				clearElementChildren(st.feed);
+				st.cursor = null;
+				st.count = 0;
+				st.empty.hidden = true;
+				syncTimelineMore(st, false);
+			} else if (st.loading) {
+				return Promise.resolve();
+			}
+			const mine = st.token;
+			st.loading = true;
+			st.more.disabled = true;
+			renderAsyncStatus(st.status, "loading");
+			return timelineRequest(target, "GET", root, null, st.signal).then(function (r) {
+				if (mine !== st.token || st.signal?.aborted) return;
+				if (!r.ok || !Array.isArray(r.body?.entries)) throw new Error("E-TIMELINE-001 bad response");
+				const before = st.count;
+				const first = appendTimelineEntries(st, r.body.entries);
+				if (r.body.total != null) { st.total = r.body.total; st.onTotal?.(st.total); }
+				syncTimelineMore(st, r.body.hasMore);
+				renderAsyncStatus(st.status, "ok");
+				st.empty.hidden = st.count !== 0;
+				if (!reset && before > 0 && first) first.focus();
+			}).catch(function (e) {
+				if (mine !== st.token || st.signal?.aborted || e?.name === "AbortError") return;
+				renderAsyncStatus(st.status, "error", t("juneau.views.timeline.loadFailed", "The timeline could not be loaded."));
+				st.more.disabled = false;
+			}).finally(function () {
+				if (mine === st.token) st.loading = false;
+			});
+		};
+		st.more.addEventListener("click", function () { st.load(false); });
+		return st.load(true);
+	}
+
+	/** Paints a timeline tab; the tab label's count follows the feed's total when the tab asks for `count: "rows"`. */
+	function paintTimelineTab(panel, tab, pane, tabCtx, rowId) {
+		clearElementChildren(pane);
+		if (!tab.timeline) {
+			renderAsyncStatus(pane, "error", t("juneau.views.timeline.loadFailed", "The timeline could not be loaded."));
+			return undefined;
+		}
+		const onTotal = tab.count === "rows" ? function (n) {
+			if (panel._juneauStrip) panel._juneauStrip.setLabel(tab.id, tab.title + " (" + n + ")");
+		} : null;
+		return paintTimeline(pane, tab.timeline, rowId, { signal: tabCtx.signal, onTotal: onTotal });
+	}
+
+	/** Paints every not-yet-painted page-level timeline card under `scope` from its `data-juneau-timeline` definition. */
+	function initTimelines(scope) {
+		const root = scope || document;
+		for (const el of root.querySelectorAll("[data-juneau-timeline]")) {
+			if (el.dataset.juneauTimelineWired === "1") continue;
+			el.dataset.juneauTimelineWired = "1";
+			const def = parseJsonSafe(el.dataset.juneauTimeline ?? null);
+			if (def && typeof def === "object") paintTimeline(el, def, null, null);
+		}
 	}
 
 	/** The model RowDetail handle of a row, or null when the object model is not loaded or the row has none. */
@@ -15110,7 +15627,7 @@
 		let wrapper = null;
 		wrapper = NS.helpers.tabStrip(tabs, {
 			mode: "tab", signal: ac.signal, active: active,
-			onReset: function (id, pane) { NS.regions?.teardownRegionsIn(pane); teardownNestedTables(pane); },
+			onReset: function (_id, pane) { NS.regions?.teardownRegionsIn(pane); teardownNestedTables(pane); },
 			onActivate: function (id) {
 				ctx._rememberedTab = id;
 				const dh = modelDetailHandle(table, rowId);
@@ -15494,7 +16011,7 @@
 
 	/** The cmd:<id> ops the datatables type handles.  The shell owns `refresh` for every type. */
 	const TABLE_OP_IMPLS = {
-		"reload": function (table, ctx, cmd) {
+		"reload": function (_table, ctx, cmd) {
 			const d = ctx.dataTable;
 			if (!d) return;
 			ctx._pollDrawPending = false;   // the operator's draw, not the poll timer's (see ctx.redraw)
@@ -15503,9 +16020,9 @@
 		"clear-selection": function (table, ctx) { setSelection(table, ctx, []); },
 		"select": function (table, ctx, cmd) { setSelection(table, ctx, Array.isArray(cmd.ids) ? cmd.ids : []); },
 		"set-filter": function (table, ctx, cmd) { applyFilterPatch(table, ctx, cmd); },
-		"pause-polling": function (table, ctx) { setPollPaused(ctx, true); },
-		"resume-polling": function (table, ctx) { setPollPaused(ctx, false); },
-		"collapse-all": function (table, ctx) {
+		"pause-polling": function (_table, ctx) { setPollPaused(ctx, true); },
+		"resume-polling": function (_table, ctx) { setPollPaused(ctx, false); },
+		"collapse-all": function (_table, ctx) {
 			if (typeof ctx.collapseAllDetailRows === "function") ctx.collapseAllDetailRows();
 		}
 	};
@@ -15743,7 +16260,7 @@
 	 * <p>{@code quiet} skips an option or column this table lacks without logging (the filter role, whose source
 	 * payload is foreign and expected to carry extras).  Returns the option ids and column keys it applied.
 	 */
-	function applyFilterPatch(table, ctx, patch, quiet) {
+	function applyFilterPatch(_table, ctx, patch, quiet) {
 		const viewDef = ctx.viewDef;
 		const dt = ctx.dataTable;
 		const applied = { options: [], columns: [] };
@@ -15941,7 +16458,7 @@
 				}
 			});
 			dt.on("preXhr.dt", function (e) { if (!e || e.target === table) noteFetchStart(ctx); });
-			dt.on("xhr.dt", function (e, settings, json) { if ((!e || e.target === table) && json != null) noteFetchDone(table, ctx); });
+			dt.on("xhr.dt", function (e, _settings, json) { if ((!e || e.target === table) && json != null) noteFetchDone(table, ctx); });
 		}
 		if (isInlineRows(dt)) {
 			emitRedraw(ctx);
@@ -15981,7 +16498,7 @@
 		return out;
 	}
 
-	function cardFilterRole(payload, meta, card, el) {
+	function cardFilterRole(payload, _meta, _card, el) {
 		const table = el.querySelector("table[data-juneau-view]");
 		if (table?.__juneauCtx) {
 			filterRole(table, table.__juneauCtx, payload);
@@ -16180,7 +16697,7 @@
 			if (ctx.selectionState?.selected.has(f.key)) {
 				captureRowSnapshot(ctx.selectionState, f.key, f.row);
 			}
-			row.data(f.row);
+			row.data({ ...row.data(), ...f.row });
 			row.invalidate();
 			patched = true;
 			updated++;
@@ -16257,7 +16774,8 @@
 				return;
 			}
 		} else {
-			st.pending.set(f.key, { op: "upsert", row: f.row, at: Date.now() });
+			const held = st.pending.get(f.key);
+			st.pending.set(f.key, { op: "upsert", row: { ...held?.row, ...f.row }, at: Date.now() });
 		}
 		pendingBanner(table, ctx);
 	}
@@ -16283,7 +16801,7 @@
 			st.pending.forEach(function (op, key) {
 				const idx = dataIndexOf(ctx, key);
 				if (idx >= 0) {
-					dt.row(idx).data(op.row).invalidate();
+					dt.row(idx).data({ ...dt.row(idx).data(), ...op.row }).invalidate();
 				} else {
 					dt.row.add(op.row);
 				}
@@ -16654,6 +17172,10 @@
 		buildDetailTemplate: buildDetailTemplate,
 		appendNestedSidecar: appendNestedSidecar,
 		detailTabKinds: JUNEAU_DETAIL_TAB_KINDS,
+		paintTimeline: paintTimeline,
+		initTimelines: initTimelines,
+		paintTimelineTab: paintTimelineTab,
+		populateTab: populateTab,
 		idleStaleDetailTabs: idleStaleDetailTabs,
 		reopenDetailRows: reopenDetailRows,
 		teardownNestedTables: teardownNestedTables,
@@ -16804,7 +17326,9 @@
 		buildBulkSummaryMessage: buildBulkSummaryMessage,
 		showBulkSummaryToast: showBulkSummaryToast,
 		renderInlineError: renderInlineError,
-		renderAsyncStatus: renderAsyncStatus
+		renderAsyncStatus: renderAsyncStatus,
+		normalizeShortcutKey: normalizeShortcutKey,
+		shortcutKeyOfEvent: shortcutKeyOfEvent
 	};
 
 	// ==================================================================================================================
@@ -16908,7 +17432,7 @@
 	}
 
 	/** Re-opens, by row id, the detail panels that were open before a redraw; a row that is gone stays closed. */
-	function reopenDetailRows(table, ctx, mt, rows) {
+	function reopenDetailRows(table, ctx, _mt, rows) {
 		const list = ctx._reopenList || [];
 		ctx._reopenList = [];
 		const tpl = list.length ? findRowDetailTemplate(table) : null;
@@ -17158,7 +17682,7 @@
 	}
 
 	/** Writes every total cell from the stored results: the value, a dash and "no values" when there is none, an approximate or stale mark. */
-	function footPaint(table, ctx) {
+	function footPaint(_table, ctx) {
 		const f = ctx._foot;
 		const tfoot = f?.tfoot;
 		if (!tfoot) {
@@ -17336,7 +17860,7 @@
 		footBuild(table, ctx);
 		dt.on("column-visibility.dt", function (e) { if (own(e) && ctx._foot === f) footBuild(table, ctx); });
 		if (ctx.clientFiltered === false) {
-			dt.on("xhr.dt", function (e, settings, json) {
+			dt.on("xhr.dt", function (e, _settings, json) {
 				if (!own(e) || ctx._foot !== f) {
 					return;
 				}
@@ -17599,7 +18123,7 @@
 	}
 
 	/** The header's totals as text, "Title: value" pairs; the server supplies them for the deepest level only. */
-	function groupAggText(table, ctx, key, level) {
+	function groupAggText(_table, ctx, key, level) {
 		const g = ctx._group;
 		const cols = groupAggColumns(ctx);
 		if (cols.length === 0) {
@@ -17770,12 +18294,12 @@
 	function groupSpan(ctx) {
 		const dt = ctx.dataTable;
 		let n = 0;
-		(ctx.optsColumns || []).forEach(function (c, i) { if (dt.column(i).visible()) n++; });
+		(ctx.optsColumns || []).forEach(function (_c, i) { if (dt.column(i).visible()) n++; });
 		return Math.max(n, 1);
 	}
 
 	/** The key values of the row before the current page's first row, when they are known. */
-	function groupPreviousParts(table, ctx, info) {
+	function groupPreviousParts(_table, ctx, info) {
 		const g = ctx._group;
 		if (!info || info.start <= 0) {
 			return null;
@@ -17857,7 +18381,7 @@
 	}
 
 	/** Writes the grouping to this browser's page state. */
-	function groupPersist(table, ctx) {
+	function groupPersist(_table, ctx) {
 		const g = ctx._group;
 		if (!g?.store) {
 			return;
@@ -18014,7 +18538,7 @@
 	}
 
 	/** Brings the controls in line with the grouping. */
-	function groupSyncBar(table, ctx) {
+	function groupSyncBar(_table, ctx) {
 		const g = ctx._group;
 		const bar = g?.bar;
 		if (!bar) {
@@ -18160,7 +18684,7 @@
 		g.onClick = function (e) { groupOnClick(table, ctx, e); };
 		table.addEventListener("click", g.onClick);
 		if (ctx.clientFiltered === false) {
-			dt.on("xhr.dt", function (e, settings, json) {
+			dt.on("xhr.dt", function (e, _settings, json) {
 				if (!own(e) || ctx._group !== g || g.by.length === 0) {
 					return;
 				}
@@ -18270,7 +18794,7 @@
 			}
 			if (!loadedOnce && Array.isArray(table.__juneauRows)) { loadedOnce = true; mt._fire("loaded", { count: dt.rows().count() }); }
 		});
-		dt.on("xhr.dt", function (e, settings, json) {
+		dt.on("xhr.dt", function (e, _settings, json) {
 			if (!own(e) || json == null) return;
 			loadedOnce = true;
 			const mt = modelTable(table);
@@ -18838,6 +19362,632 @@
 		}
 	});
 
+	// ==================================================================================================================
+	// Keyboard shortcut registry.  ONE document keydown listener (bound on first registration) dispatches to the
+	// registered entries.  It never fires for an event that something nearer already handled (defaultPrevented: the
+	// table grid calls preventDefault for the keys it owns), for composition or key repeat, for a text-entry target
+	// (unless the entry opts in and its key carries a modifier), or while a modal layer other than the palette is open
+	// (unless the entry opts in).  First registration wins a key; a second claimant is refused with one console.warn.
+	// ==================================================================================================================
+
+	/** The registered shortcut entries, in registration order. */
+	const SHORTCUTS = [];
+	let _shortcutsBound = false;
+
+	function shortcutsIsMac() {
+		if (typeof navigator === "undefined" || ! navigator) return false;
+		const p = navigator.userAgentData?.platform || navigator.platform || "";
+		return /mac|iphone|ipad/i.test(String(p));
+	}
+
+	/** True for a single printable character that is not a letter or digit (where Shift only produces the character). */
+	function isShiftProducedChar(key) {
+		return key.length === 1 && ! /[\p{L}\p{N}]/u.test(key);
+	}
+
+	/** Joins a modifier set and a key into the canonical string; modifiers are always in alt, ctrl, meta, shift order. */
+	function shortcutCanon(mods, key) {
+		const out = [];
+		for (const m of ["alt", "ctrl", "meta", "shift"])
+			if (mods.has(m) && ! (m === "shift" && isShiftProducedChar(key))) out.push(m);
+		out.push(key);
+		return out.join("+");
+	}
+
+	/**
+	 * Normalizes a key spec ("mod+k", "Ctrl+Shift+P", "/", "?") to its canonical string, or null for an invalid spec.
+	 * {@code mod} is Meta on macOS and Ctrl elsewhere.  The key is lowercased; {@code esc} and {@code space} are aliases.
+	 */
+	function normalizeShortcutKey(spec) {
+		if (typeof spec !== "string" || ! spec.length) return null;
+		const mods = new Set();
+		// A trailing "+" is the plus key itself ("ctrl++"); otherwise the last "+" splits modifiers from the key.
+		const plus = spec === "+" || spec.endsWith("++");
+		const cut = plus ? spec.length - 1 : spec.lastIndexOf("+");
+		let key = plus ? "+" : spec.slice(cut + 1);
+		if (cut > 0) {
+			for (const raw of spec.slice(0, plus ? cut - 1 : cut).split("+")) {
+				const m = raw.trim().toLowerCase();
+				if (m === "mod") mods.add(shortcutsIsMac() ? "meta" : "ctrl");
+				else if (m === "ctrl" || m === "control") mods.add("ctrl");
+				else if (m === "alt" || m === "option") mods.add("alt");
+				else if (m === "meta" || m === "cmd" || m === "command") mods.add("meta");
+				else if (m === "shift") mods.add("shift");
+				else return null;
+			}
+		}
+		key = key.trim().toLowerCase();
+		if (key === "esc") key = "escape";
+		else if (key === "space") key = " ";
+		if (! key.length) return null;
+		return shortcutCanon(mods, key);
+	}
+
+	/** The canonical string of a keydown event, in the same form as {@link normalizeShortcutKey}. */
+	function shortcutKeyOfEvent(e) {
+		if (typeof e?.key !== "string" || ! e.key.length) return null;
+		const mods = new Set();
+		if (e.altKey) mods.add("alt");
+		if (e.ctrlKey) mods.add("ctrl");
+		if (e.metaKey) mods.add("meta");
+		if (e.shiftKey) mods.add("shift");
+		return shortcutCanon(mods, e.key.toLowerCase());
+	}
+
+	function isTextEntryTarget(el) {
+		if (! el) return false;
+		const tag = String(el.tagName || "").toLowerCase();
+		return tag === "input" || tag === "textarea" || tag === "select" || el.isContentEditable === true;
+	}
+
+	/** True when a modal layer other than the palette is on the shared layer stack. */
+	function modalLayerBlocksShortcuts() {
+		for (const layer of popupLayerStack)
+			if (layer.trapFocus && layer.kind !== "palette") return true;
+		return false;
+	}
+
+	function onShortcutKeydown(e) {
+		if (e.defaultPrevented || e.isComposing || e.repeat) return;
+		const key = shortcutKeyOfEvent(e);
+		if (key === null) return;
+		const hasModifier = !! (e.ctrlKey || e.altKey || e.metaKey);
+		const inText = isTextEntryTarget(e.target);
+		const modal = modalLayerBlocksShortcuts();
+		for (const entry of SHORTCUTS) {
+			if (! entry.canon.includes(key)) continue;
+			if (inText && ! (entry.allowInInput && hasModifier)) continue;
+			if (modal && ! entry.allowInLayer) continue;
+			if (entry.when) {
+				let ok = true;
+				try { ok = entry.when(); } catch (err) { ok = false; } // NOSONAR javascript:S2486 -- a throwing gate means "not now"
+				if (! ok) continue;
+			}
+			let handled = true;
+			try { handled = entry.run(e) !== false; } catch (err) { console.warn("juneau shortcut '" + entry.id + "' failed", err); } // NOSONAR javascript:S2486 -- one failing entry must not break the page's keyboard
+			if (! handled) continue;
+			e.preventDefault();
+			return;
+		}
+	}
+
+	function bindShortcutListener() {
+		if (_shortcutsBound) return;
+		if (typeof document === "undefined" || typeof document.addEventListener !== "function") return;
+		_shortcutsBound = true;
+		document.addEventListener("keydown", onShortcutKeydown);
+	}
+
+	function unregisterShortcut(id) {
+		const i = SHORTCUTS.findIndex(function (s) { return s.id === id; });
+		if (i < 0) return false;
+		SHORTCUTS.splice(i, 1);
+		return true;
+	}
+
+	function registerShortcut(def) {
+		if (typeof def?.id !== "string" || ! def.id.length || typeof def.run !== "function") throw new Error("E-JS-138");
+		const raw = Array.isArray(def.keys) ? def.keys.slice() : [def.keys];
+		const canon = raw.map(normalizeShortcutKey);
+		if (! canon.length || canon.includes(null)) throw new Error("E-JS-138");
+		unregisterShortcut(def.id);
+		for (const other of SHORTCUTS) {
+			const clash = canon.find(function (k) { return other.canon.includes(k); });
+			if (clash !== undefined) {
+				console.warn("juneau shortcut '" + def.id + "' not registered: key '" + clash + "' already belongs to '" + other.id + "'");
+				return false;
+			}
+		}
+		SHORTCUTS.push({
+			id: def.id, keys: raw, canon: canon, descriptionKey: def.descriptionKey || null,
+			allowInInput: def.allowInInput === true, allowInLayer: def.allowInLayer === true,
+			when: typeof def.when === "function" ? def.when : null, run: def.run
+		});
+		bindShortcutListener();
+		return true;
+	}
+
+	NS.shortcuts = Object.freeze({
+		/**
+		 * Registers a shortcut: {@code {id, keys, descriptionKey, allowInInput, allowInLayer, when, run}}.  Registering an
+		 * id again replaces that entry.  Returns false (and warns once) when a key already belongs to another entry;
+		 * throws {@code E-JS-138} for a missing id, a missing {@code run} or an unparseable key.
+		 */
+		register: registerShortcut,
+		/** Removes the entry with this id; true if one was removed. */
+		unregister: unregisterShortcut,
+		/** The entries as {@code [{id, keys, descriptionKey}]}, in registration order. */
+		list: function () {
+			return SHORTCUTS.map(function (s) { return { id: s.id, keys: s.keys.slice(), descriptionKey: s.descriptionKey }; });
+		}
+	});
+
+	// ------------------------------------------------------------------------------------------------
+	// Command palette
+	// ------------------------------------------------------------------------------------------------
+
+	const PALETTE_RECENT_KEY = "juneau.palette.recent";
+	const PALETTE_RECENT_MAX = 8;
+	const PALETTE_LOCAL_MAX = 8;
+	const PALETTE_DEBOUNCE_MS = 200;
+	const PALETTE_SEARCHING_MS = 300;
+	const PALETTE_ANNOUNCE_MS = 400;
+	const PALETTE_COMMANDS = new Map();
+	let paletteState = null;
+	let paletteIdSeq = 0;
+	let paletteFetchImpl = function (url, signal) {
+		return fetch(url, { headers: { Accept: "application/json" }, credentials: "same-origin", signal: signal })
+			.then(function (r) { if (! r.ok) throw new Error("E-JS-139: search failed " + r.status); return r.json(); });
+	};
+	let paletteNavigateImpl = function (href) { window.location.assign(href); };
+
+	/**
+	 * Ranks a row against a query: 0 title prefix, 1 word prefix in the title, 2 title contains, 3 subtitle contains;
+	 * -1 when nothing matches.  An empty query ranks everything 0.  Matches the order the server applies to records.
+	 */
+	function paletteRank(title, subtitle, q) {
+		const needle = String(q || "").trim().toLowerCase();
+		if (! needle) return 0;
+		const ti = String(title || "").toLowerCase();
+		if (ti.startsWith(needle)) return 0;
+		if (ti.split(/[^\p{L}\p{N}]+/u).some(function (w) { return w.startsWith(needle); })) return 1;
+		if (ti.includes(needle)) return 2;
+		return String(subtitle || "").toLowerCase().includes(needle) ? 3 : -1;
+	}
+
+	/** A same-origin relative path: no scheme, no protocol-relative form, no backslash or control character. */
+	function paletteSafeNav(href, requireSlash) {
+		if (typeof href !== "string" || ! href) return false;
+		if (href.startsWith("//") || href.includes("\\")) return false;
+		if (/[\u0000-\u001f\u007f]/.test(href)) return false;
+		if (/^[A-Za-z][A-Za-z0-9+.-]*:/.test(href)) return false;
+		return ! requireSlash || href.startsWith("/");
+	}
+
+	/** Flattens the contract's {@code nav} tree to {@code [{title, subtitle, href}]}; the subtitle is the parent chain. */
+	function paletteNavEntries(nav) {
+		const out = [];
+		(function walk(nodes, parents) {
+			if (! Array.isArray(nodes)) return;
+			nodes.forEach(function (n) {
+				if (! n || typeof n.label !== "string") return;
+				if (typeof n.href === "string" && paletteSafeNav(n.href)) {
+					out.push({ type: "nav", title: n.label, subtitle: parents.join(" / "), href: n.href });
+				}
+				walk(n.children, parents.concat([n.label]));
+			});
+		})(nav, []);
+		return out;
+	}
+
+	function paletteRecentRead() {
+		try {
+			const raw = window.sessionStorage?.getItem(PALETTE_RECENT_KEY);
+			const arr = raw ? JSON.parse(raw) : [];
+			return (Array.isArray(arr) ? arr : []).filter(function (e) {
+				return e && typeof e.title === "string" && paletteSafeNav(e.href);
+			}).slice(0, PALETTE_RECENT_MAX);
+		} catch (e) { return []; } // NOSONAR javascript:S2486 -- storage may be blocked; recents are optional
+	}
+
+	function paletteRecentAdd(item) {
+		if (! item?.href || ! paletteSafeNav(item.href)) return;
+		const next = [{ type: item.type === "record" ? "record" : "nav", title: item.title, subtitle: item.subtitle || "", href: item.href }]
+			.concat(paletteRecentRead().filter(function (e) { return e.href !== item.href; })).slice(0, PALETTE_RECENT_MAX);
+		try { window.sessionStorage?.setItem(PALETTE_RECENT_KEY, JSON.stringify(next)); } catch (e) { /* ignore */ } // NOSONAR javascript:S2486 -- storage may be blocked; recents are optional
+	}
+
+	/** Reads {@code header.search} from the contract island; null when the page has none or it is unusable. */
+	function paletteContract() {
+		try {
+			const node = document.getElementById("juneau-page");
+			return node ? JSON.parse(node.textContent || "null") : null;
+		} catch (e) { return null; } // NOSONAR javascript:S2486 -- a missing or malformed island means no config
+	}
+
+	/** Keeps an integer in 1..10, else the default. */
+	function clamp(v, d) { return Number.isInteger(v) && v >= 1 && v <= 10 ? v : d; }
+
+	function paletteConfig(contract) {
+		const s = (contract === undefined ? paletteContract() : contract)?.header?.search;
+		if (! s || ! paletteSafeNav(s.endpoint, true)) return null;
+		return { endpoint: s.endpoint, minChars: clamp(s.minChars, 2), limit: clamp(s.limit, 5) };
+	}
+
+	function paletteRecordsUrl(cfg, q) {
+		return cfg.endpoint + (cfg.endpoint.includes("?") ? "&" : "?") + "q=" + encodeURIComponent(q) + "&limit=" + cfg.limit;
+	}
+
+	/** Validates the server's {@code {groups:[...]}} and returns only well-formed groups and hits. */
+	function paletteParseGroups(json) {
+		const out = [];
+		if (! Array.isArray(json?.groups)) return out;
+		json.groups.forEach(function (g) {
+			if (! g || typeof g.id !== "string" || typeof g.label !== "string") return;
+			const hits = [];
+			(Array.isArray(g.hits) ? g.hits : []).forEach(function (h) {
+				if (h && typeof h.id === "string" && typeof h.title === "string" && paletteSafeNav(h.href, true)) {
+					hits.push({ type: "record", title: h.title, subtitle: typeof h.subtitle === "string" ? h.subtitle : "", href: h.href });
+				}
+			});
+			out.push({ id: g.id, label: g.label, hits: hits, more: g.more === true, error: g.error === true });
+		});
+		return out;
+	}
+
+	function paletteLocalGroup(items, q) {
+		const ranked = [];
+		items.forEach(function (it, i) {
+			const r = paletteRank(it.title, it.subtitle, q);
+			if (r >= 0) ranked.push({ it: it, r: r, i: i });
+		});
+		ranked.sort(function (a, b) { return a.r - b.r || a.i - b.i; });
+		return ranked.slice(0, PALETTE_LOCAL_MAX).map(function (x) { return x.it; });
+	}
+
+	/**
+	 * Builds the visible groups for a model {@code {query, nav, actions, recent, records}} in the order Recent, Go to,
+	 * Actions, Records.  An empty query shows Recent, or the first Go to entries when there are none.
+	 */
+	function paletteBuildGroups(model) {
+		const q = String(model.query || "").trim();
+		const groups = [];
+		if (! q) {
+			if (model.recent.length) groups.push({ id: "recent", label: t("juneau.palette.group.recent", "Recent"), items: model.recent.slice(0, PALETTE_RECENT_MAX) });
+			else if (model.nav.length) groups.push({ id: "goto", label: t("juneau.palette.group.goto", "Go to"), items: model.nav.slice(0, PALETTE_LOCAL_MAX) });
+			return groups;
+		}
+		const nav = paletteLocalGroup(model.nav, q);
+		if (nav.length) groups.push({ id: "goto", label: t("juneau.palette.group.goto", "Go to"), items: nav });
+		const act = paletteLocalGroup(model.actions, q);
+		if (act.length) groups.push({ id: "actions", label: t("juneau.palette.group.actions", "Actions"), items: act });
+		(model.records || []).forEach(function (g) {
+			if (g.hits.length || g.error) groups.push({ id: "rec-" + g.id, label: g.label, items: g.hits, more: g.more, error: g.error });
+		});
+		return groups;
+	}
+
+	function paletteRegisterCommand(def) {
+		const title = def && (typeof def.title === "string" ? def.title : null);
+		const titleKey = def && typeof def.titleKey === "string" ? def.titleKey : null;
+		if (! def || typeof def.id !== "string" || ! def.id || typeof def.run !== "function" || (! title && ! titleKey)) {
+			throw new Error("E-JS-140: palette command needs id, run and title or titleKey");
+		}
+		PALETTE_COMMANDS.set(def.id, { id: def.id, title: title, titleKey: titleKey, when: typeof def.when === "function" ? def.when : null, run: def.run });
+		return true;
+	}
+
+	/** Actions available now: enabled, visible ribbon buttons that are not toggles, then registered commands. */
+	function paletteActionEntries() {
+		const out = [];
+		const seen = new Set();
+		Array.prototype.forEach.call(document.querySelectorAll(".juneau-view-ribbon-btn[data-juneau-ribbon-id]"), function (btn) {
+			if (btn.disabled || btn.hidden || btn.getAttribute("aria-disabled") === "true" || btn.hasAttribute("aria-pressed")) return;
+			if (btn.closest("[hidden]")) return;
+			const title = (btn.getAttribute("aria-label") || btn.dataset?.jcTip || btn.textContent || "").trim();
+			if (! title || seen.has(title)) return;
+			seen.add(title);
+			out.push({ type: "action", title: title, subtitle: "", run: function () { btn.click(); } });
+		});
+		PALETTE_COMMANDS.forEach(function (c) {
+			let ok = true;
+			if (c.when) { try { ok = c.when() !== false; } catch (e) { ok = false; } } // NOSONAR javascript:S2486 -- a throwing gate hides the command
+			if (! ok) return;
+			const title = c.titleKey ? t(c.titleKey, c.title || c.id) : c.title;
+			if (seen.has(title)) return;
+			seen.add(title);
+			out.push({ type: "action", title: title, subtitle: "", run: c.run });
+		});
+		return out;
+	}
+
+	function pe(tag, cls, text) {
+		const e = document.createElement(tag);
+		if (cls) e.className = cls;
+		if (text != null) e.textContent = text;
+		return e;
+	}
+
+	function paletteAbort(st) {
+		if (st.abort) { try { st.abort.abort(); } catch (e) { /* ignore */ } st.abort = null; } // NOSONAR javascript:S2486 -- abort is best-effort
+		st.seq++;
+	}
+
+	function paletteClearTimers(st) {
+		clearTimeout(st.timers.debounce);
+		clearTimeout(st.timers.searching);
+		clearTimeout(st.timers.announce);
+	}
+
+	function paletteScheduleRecords(st) {
+		clearTimeout(st.timers.debounce);
+		clearTimeout(st.timers.searching);
+		paletteAbort(st);
+		const q = st.query.trim();
+		st.searching = false;
+		if (! st.cfg || q.length < st.cfg.minChars) { st.records = { status: "idle", groups: [] }; return; }
+		st.records = { status: "wait", groups: [] };
+		st.timers.debounce = setTimeout(function () { paletteFetchRecords(st, q); }, PALETTE_DEBOUNCE_MS);
+	}
+
+	function paletteFetchRecords(st, q) {
+		if (paletteState !== st) return;
+		const seq = ++st.seq;
+		st.records = { status: "loading", groups: [] };
+		st.timers.searching = setTimeout(function () {
+			if (paletteState === st && seq === st.seq && st.records.status === "loading") { st.searching = true; paletteRender(st); }
+		}, PALETTE_SEARCHING_MS);
+		const ac = typeof AbortController === "function" ? new AbortController() : null;
+		st.abort = ac;
+		let p;
+		try { p = Promise.resolve(paletteFetchImpl(paletteRecordsUrl(st.cfg, q), ac ? ac.signal : undefined)); }
+		catch (e) { p = Promise.reject(e); }
+		p.then(function (json) {
+			if (paletteState !== st || seq !== st.seq) return;
+			clearTimeout(st.timers.searching);
+			st.searching = false;
+			st.records = { status: "ok", groups: paletteParseGroups(json) };
+			paletteRender(st);
+		}, function (err) {
+			if (paletteState !== st || seq !== st.seq || err?.name === "AbortError") return;
+			clearTimeout(st.timers.searching);
+			st.searching = false;
+			st.records = { status: "error", groups: [] };
+			paletteRender(st);
+		});
+	}
+
+	function paletteItemKey(it) { return it ? (it.type + "|" + (it.href || it.title)) : null; }
+
+	function paletteSetActive(st, idx, scroll) {
+		const prev = st.items[st.active];
+		if (prev?.el) { prev.el.setAttribute("aria-selected", "false"); prev.el.classList.remove("juneau-palette-active"); }
+		st.active = idx;
+		const cur = st.items[idx];
+		if (cur?.el) {
+			cur.el.setAttribute("aria-selected", "true");
+			cur.el.classList.add("juneau-palette-active");
+			st.input.setAttribute("aria-activedescendant", cur.el.id);
+			if (scroll && typeof cur.el.scrollIntoView === "function") cur.el.scrollIntoView({ block: "nearest" });
+		} else st.input.removeAttribute("aria-activedescendant");
+	}
+
+	function paletteRender(st) {
+		if (paletteState !== st) return;
+		const keep = paletteItemKey(st.items[st.active]?.item);
+		const groups = paletteBuildGroups({ query: st.query, nav: st.nav, actions: st.actions, recent: paletteRecentRead(), records: st.records.groups });
+		const list = st.list;
+		while (list.firstChild) list.firstChild.remove();
+		st.items = [];
+		groups.forEach(function (g, gi) {
+			const grp = pe("div", "juneau-palette-group");
+			grp.setAttribute("role", "group");
+			const hid = "juneau-palette-grp-" + st.uid + "-" + gi;
+			const label = g.label;
+			const head = pe("div", "juneau-palette-group-label", label);
+			head.id = hid;
+			grp.setAttribute("aria-labelledby", hid);
+			grp.appendChild(head);
+			g.items.forEach(function (it) {
+				const row = pe("div", "juneau-palette-option");
+				row.id = "juneau-palette-opt-" + st.uid + "-" + st.items.length;
+				row.setAttribute("role", "option");
+				row.setAttribute("aria-selected", "false");
+				row.appendChild(pe("span", "juneau-palette-title", it.title));
+				if (it.subtitle) row.appendChild(pe("span", "juneau-palette-sub", it.subtitle));
+				const entry = { item: it, el: row };
+				row.addEventListener("mousemove", function () { const i = st.items.indexOf(entry); if (i >= 0 && i !== st.active) paletteSetActive(st, i, false); });
+				row.addEventListener("click", function () { paletteRun(st, it); });
+				grp.appendChild(row);
+				st.items.push(entry);
+			});
+			if (g.error) grp.appendChild(pe("div", "juneau-palette-note", t("juneau.palette.unavailable", "Search is unavailable")));
+			if (g.more) grp.appendChild(pe("div", "juneau-palette-note", t("juneau.palette.moreIn", "More in {label}", { label: g.label })));
+			list.appendChild(grp);
+		});
+		const q = st.query.trim();
+		const settled = st.records.status === "idle" || st.records.status === "ok" || st.records.status === "error";
+		if (q && st.records.status === "error") list.appendChild(pe("div", "juneau-palette-note juneau-palette-note-error", t("juneau.palette.unavailable", "Search is unavailable")));
+		if (q && st.searching && st.records.status === "loading") list.appendChild(pe("div", "juneau-palette-note", t("juneau.palette.searching", "Searching\u2026")));
+		if (q && ! st.items.length && settled && st.records.status !== "error") list.appendChild(pe("div", "juneau-palette-note", t("juneau.palette.noResults", "No results")));
+		let idx = -1;
+		if (keep) idx = st.items.findIndex(function (e) { return paletteItemKey(e.item) === keep; });
+		if (idx < 0 && st.items.length) idx = 0;
+		st.active = -1;
+		paletteSetActive(st, idx, false);
+		// Only in the DOM while there is text to clear, so an empty palette has the input as its single tab stop.
+		if (st.query && ! st.clear.parentNode) st.input.parentNode.appendChild(st.clear);
+		else if (! st.query && st.clear.parentNode) st.clear.remove();
+		if (q && settled) paletteAnnounce(st);
+	}
+
+	function paletteAnnounce(st) {
+		clearTimeout(st.timers.announce);
+		st.timers.announce = setTimeout(function () {
+			if (paletteState !== st) return;
+			const n = st.items.length;
+			st.live.textContent = n ? tn("juneau.palette.resultsCount", n, { one: "{count} result", other: "{count} results" }) : t("juneau.palette.noResults", "No results");
+		}, PALETTE_ANNOUNCE_MS);
+	}
+
+	function paletteRun(st, item) {
+		if (paletteState !== st) return;
+		closePalette();
+		if (item.type !== "action") paletteRecentAdd(item);
+		if (item.href) { paletteNavigateImpl(item.href); return; }
+		try { item.run(); } catch (e) { console.warn("E-JS-141: palette action failed", e); }
+	}
+
+	function paletteMove(st, delta) {
+		const n = st.items.length;
+		if (! n) return;
+		let base = st.active;
+		if (base < 0) {
+			base = delta > 0 ? -1 : 0;
+		}
+		paletteSetActive(st, (base + delta + n) % n, true);
+	}
+
+	function paletteOnKeydown(st, e) {
+		if (e.isComposing) return;
+		switch (e.key) {
+			case "ArrowDown": e.preventDefault(); paletteMove(st, 1); break;
+			case "ArrowUp": e.preventDefault(); paletteMove(st, -1); break;
+			case "Home": if (st.items.length) { e.preventDefault(); paletteSetActive(st, 0, true); } break;
+			case "End": if (st.items.length) { e.preventDefault(); paletteSetActive(st, st.items.length - 1, true); } break;
+			case "Enter": {
+				e.preventDefault();
+				const cur = st.items[st.active];
+				if (cur) paletteRun(st, cur.item);
+				break;
+			}
+			default: break;
+		}
+	}
+
+	function closePalette() {
+		const st = paletteState;
+		if (! st) return false;
+		popLayer(st.backdrop);
+		return true;
+	}
+
+	function paletteCleanup(st) {
+		paletteClearTimers(st);
+		paletteAbort(st);
+		if (st.backdrop.parentNode) st.backdrop.remove();
+		if (paletteState === st) paletteState = null;
+	}
+
+	function openPalette(opts) {
+		if (paletteState || typeof document === "undefined" || ! document.body) return false;
+		const contract = paletteContract();
+		const uid = ++paletteIdSeq;
+		const backdrop = pe("div", "juneau-view-dialog-backdrop juneau-palette-backdrop");
+		const dlg = pe("div", "juneau-view-dialog juneau-palette");
+		dlg.setAttribute("role", "dialog");
+		dlg.setAttribute("aria-modal", "true");
+		const titleId = "juneau-palette-title-" + uid;
+		dlg.setAttribute("aria-labelledby", titleId);
+		const title = pe("h2", "juneau-sr-only", t("juneau.palette.title", "Search and commands"));
+		title.id = titleId;
+		const field = pe("div", "juneau-palette-field");
+		const glyph = pe("span", "juneau-palette-glyph");
+		glyph.setAttribute("aria-hidden", "true");
+		const markup = NS.icons?.resolveIcon?.("search");
+		if (markup) glyph.innerHTML = markup; // NOSONAR -- trusted icon markup from the bundled resolver
+		const listId = "juneau-palette-list-" + uid;
+		const input = pe("input", "juneau-palette-input");
+		input.type = "text";
+		input.setAttribute("role", "combobox");
+		input.setAttribute("aria-expanded", "true");
+		input.setAttribute("aria-controls", listId);
+		input.setAttribute("aria-autocomplete", "list");
+		input.setAttribute("aria-labelledby", titleId);
+		input.setAttribute("autocomplete", "off");
+		input.setAttribute("spellcheck", "false");
+		input.placeholder = t("juneau.palette.placeholder", "Search or type a command");
+		const clear = pe("button", "juneau-palette-clear", "\u00d7");
+		clear.type = "button";
+		clear.setAttribute("aria-label", t("juneau.palette.clear", "Clear search"));
+		field.appendChild(glyph);
+		field.appendChild(input);
+		const list = pe("div", "juneau-palette-list");
+		list.id = listId;
+		list.setAttribute("role", "listbox");
+		list.setAttribute("aria-labelledby", titleId);
+		const foot = pe("div", "juneau-palette-footer");
+		[["\u2191\u2193", t("juneau.palette.hint.move", "to move")], ["\u21b5", t("juneau.palette.hint.open", "to open")], ["Esc", t("juneau.palette.hint.close", "to close")]].forEach(function (h) {
+			const span = pe("span", "juneau-palette-hint");
+			const kbd = pe("kbd", null, h[0]);
+			kbd.setAttribute("dir", "ltr");
+			span.appendChild(kbd);
+			span.appendChild(document.createTextNode(" " + h[1]));
+			foot.appendChild(span);
+		});
+		const live = pe("div", "juneau-sr-only");
+		live.setAttribute("role", "status");
+		live.setAttribute("aria-live", "polite");
+		dlg.appendChild(title);
+		dlg.appendChild(field);
+		dlg.appendChild(list);
+		dlg.appendChild(foot);
+		dlg.appendChild(live);
+		backdrop.appendChild(dlg);
+		const st = {
+			uid: uid, backdrop: backdrop, input: input, list: list, clear: clear, live: live, query: "", active: -1, items: [],
+			cfg: paletteConfig(contract), nav: paletteNavEntries(contract?.nav), actions: paletteActionEntries(),
+			records: { status: "idle", groups: [] }, searching: false, abort: null, seq: 0, timers: {}
+		};
+		paletteState = st;
+		document.body.appendChild(backdrop);
+		pushLayer(backdrop, {
+			kind: "palette", trapFocus: true, lightDismiss: true, portal: false,
+			returnFocusTo: opts?.returnFocusTo || (typeof document !== "undefined" ? document.activeElement : null),
+			onDismiss: function () { paletteCleanup(st); }
+		});
+		backdrop.addEventListener("click", function (e) { if (e.target === backdrop) closePalette(); });
+		input.addEventListener("input", function () { st.query = input.value; paletteScheduleRecords(st); paletteRender(st); });
+		input.addEventListener("keydown", function (e) { paletteOnKeydown(st, e); });
+		clear.addEventListener("mousedown", function (e) { e.preventDefault(); });
+		clear.addEventListener("click", function () { input.value = ""; st.query = ""; paletteScheduleRecords(st); paletteRender(st); input.focus(); });
+		list.addEventListener("mousedown", function (e) { e.preventDefault(); });
+		paletteRender(st);
+		input.focus();
+		return true;
+	}
+
+	NS.shortcuts.register({
+		id: "palette.open.mod", keys: "mod+k", descriptionKey: "juneau.palette.open", allowInInput: true,
+		when: function () { return paletteConfig() !== null || paletteState !== null; },
+		run: function () { if (! closePalette()) openPalette(); }
+	});
+	NS.shortcuts.register({
+		id: "palette.open", keys: "/", descriptionKey: "juneau.palette.open",
+		when: function () { return paletteConfig() !== null; },
+		run: function () { openPalette(); }
+	});
+
+	NS.palette = Object.freeze({
+		/** Opens the palette; false when it is already open. {@code opts.returnFocusTo} names the element to refocus on close. */
+		open: openPalette,
+		/** Closes the palette; false when it is not open. */
+		close: closePalette,
+		/** Registers an extra command: {@code {id, title|titleKey, when, run}}.  Replaces the entry with the same id. */
+		registerCommand: paletteRegisterCommand,
+		/** Removes the command with this id; true if one was removed. */
+		unregisterCommand: function (id) { return PALETTE_COMMANDS.delete(id); }
+	});
+
+	Object.assign(NS.init, {
+		paletteRank: paletteRank, paletteSafeNav: paletteSafeNav, paletteNavEntries: paletteNavEntries,
+		paletteBuildGroups: paletteBuildGroups, paletteParseGroups: paletteParseGroups, paletteConfig: paletteConfig,
+		paletteRecordsUrl: paletteRecordsUrl, paletteRecentAdd: paletteRecentAdd, paletteRecentRead: paletteRecentRead,
+		paletteActionEntries: paletteActionEntries, paletteRecentKey: PALETTE_RECENT_KEY,
+		setPaletteFetch: function (fn) { paletteFetchImpl = fn; },
+		setPaletteNavigate: function (fn) { paletteNavigateImpl = fn; }
+	});
+
 	/**
 	 * The public hook namespaces this script assigns, in one frozen list: every frozen object namespace that
 	 * `juneau-views.js` itself puts on `JuneauViews` is listed here (constants such as the `*_CONTRACT_VERSION`
@@ -18846,7 +19996,7 @@
 	 * test fails when a frozen namespace is added or removed here without updating it.
 	 */
 	NS.HOOK_NAMESPACES = Object.freeze(["actions", "rowActions", "dialogs", "probeSelection", "tables", "status",
-		"csrf", "rules", "details", "html", "jobs", "detail", "trend"]);
+		"csrf", "rules", "details", "html", "jobs", "detail", "trend", "shortcuts", "palette"]);
 
 	initCursorTooltip();
 	if (document.readyState === "loading") {

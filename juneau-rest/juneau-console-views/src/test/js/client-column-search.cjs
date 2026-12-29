@@ -466,7 +466,7 @@ if (datesJsonPath) {
 	out.viewerStoredExpr = I.getColumnExpr(t.ctx, colByName(t, 'name'));   // the unresolved text, so a shared link follows the viewer
 	out.viewerNativeSearch = colByName(t, 'name').appliedValue();
 	const draft = I.evaluateColumnSearchDraft('$eqic($me)', { type: 'text', operators: TEXT_OPS }, NS.search, null);
-	out.viewerDraftComplete = draft && draft.incomplete === false && !draft.rejected;
+	out.viewerDraftComplete = draft?.incomplete === false && !draft.rejected;
 	win.JuneauConsole = { contract: function () { return { facts: { viewer: { id: 'beta' } } }; } };
 	t = makeTable('client');
 	setExpr(t, 'name', '$eqic($me)');
@@ -478,7 +478,7 @@ if (datesJsonPath) {
 	out.noViewerCode = r.error?.code;
 	out.noViewerRows = visible(t);                       // nothing is filtered: the expression was refused
 	const noDraft = I.evaluateColumnSearchDraft('$eqic($me)', { type: 'text', operators: TEXT_OPS }, NS.search, null);
-	out.noViewerDraftRejected = !!noDraft && noDraft.rejected === true;
+	out.noViewerDraftRejected = noDraft?.rejected === true;
 	delete win.JuneauConsole;
 })();
 

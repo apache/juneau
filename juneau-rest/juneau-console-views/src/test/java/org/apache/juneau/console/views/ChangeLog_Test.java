@@ -101,7 +101,9 @@ class ChangeLog_Test extends TestBase {
 	}
 
 	@Test void a08_badBuilderValues() {
-		assertThrows(IllegalArgumentException.class, () -> ChangeLog.create().maxEntries(0).build());
-		assertThrows(IllegalArgumentException.class, () -> ChangeLog.create().maxAge(Duration.ZERO).build());
+		var noEntries = ChangeLog.create().maxEntries(0);
+		var noAge = ChangeLog.create().maxAge(Duration.ZERO);
+		assertThrows(IllegalArgumentException.class, noEntries::build);
+		assertThrows(IllegalArgumentException.class, noAge::build);
 	}
 }

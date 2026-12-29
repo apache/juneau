@@ -48,6 +48,7 @@ import org.apache.juneau.console.widgets.*;
  */
 @BeanType(properties="id,meta,popover")
 @SuppressWarnings({
+	"java:S1192", // Repeated literals are wire-format property names; constants would obscure the shapes.
 	"java:S1845" // Fluent-builder setters intentionally mirror field names (Juneau DSL convention).
 })
 public class Render {

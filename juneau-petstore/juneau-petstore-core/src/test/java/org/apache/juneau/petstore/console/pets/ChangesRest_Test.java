@@ -69,6 +69,19 @@ class ChangesRest_Test extends TestBase {
 		assertTrue(admin);
 	}
 
+	@Test void a03_pendingBadgeIsReadableWhenWritesNeedAToken() throws Exception {
+		System.setProperty(ConsoleWrites.SECURE_PROPERTY, "true");
+		try {
+			var c = client();
+			var anon = json(c.get("/console/pets/changes/pending").run().assertStatus(200).getContent().asString());
+			assertTrue(anon.containsKey("total"));
+			c.get("/console/pets/changes/pending").header("Authorization", "Bearer petstore-admin").run().assertStatus(200);
+			c.get("/console/pets/changes/pending").header("Authorization", "Bearer not-a-token").run().assertStatus(401);
+		} finally {
+			System.clearProperty(ConsoleWrites.SECURE_PROPERTY);
+		}
+	}
+
 	private static boolean mineOf(JsonMap r, long id) {
 		for (var m : r.getList("items").elements(JsonMap.class))
 			if (String.valueOf(id).equals(m.getString("id")))

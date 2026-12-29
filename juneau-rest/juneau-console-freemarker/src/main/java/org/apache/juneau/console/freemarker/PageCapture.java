@@ -88,6 +88,9 @@ public final class PageCapture {
 		boolean chrome;
 		final List<Map<String,Object>> links = new ArrayList<>();
 		Map<String,Object> userMenu;
+		String searchEndpoint;
+		Integer searchMinChars;
+		Integer searchLimit;
 
 		/** @param v The header title. @return This object. */
 		public HeaderSpec title(String v) { title = v; return this; }
@@ -103,6 +106,27 @@ public final class PageCapture {
 		public HeaderSpec link(String label, String href) { links.add(link0(label, href)); return this; }
 		/** @param v A {@code $defs/userMenu} map. @return This object. */
 		public HeaderSpec userMenu(Map<String,Object> v) { userMenu = v; return this; }
+		/**
+		 * Declares the global search the command palette queries.
+		 *
+		 * @param endpoint Same-origin path of the search endpoint (see {@code SearchMixin}).
+		 * @param minChars Characters needed before a query is sent, 1 to 10, or <jk>null</jk> for the client default.
+		 * @param limit Hits asked for per group, 1 to 10, or <jk>null</jk> for the client default.
+		 * @return This object.
+		 * @throws IllegalArgumentException If the endpoint is not a same-origin path or a number is out of range.
+		 */
+		public HeaderSpec search(String endpoint, Integer minChars, Integer limit) {
+			if (! RegionDef.isSafeDetailEndpoint(endpoint) || ! endpoint.startsWith("/"))
+				throw new IllegalArgumentException("search endpoint must be a same-origin path starting with '/': " + endpoint);
+			if (nn(minChars) && (minChars < 1 || minChars > 10))
+				throw new IllegalArgumentException("search minChars must be 1 to 10: " + minChars);
+			if (nn(limit) && (limit < 1 || limit > 10))
+				throw new IllegalArgumentException("search limit must be 1 to 10: " + limit);
+			searchEndpoint = endpoint;
+			searchMinChars = minChars;
+			searchLimit = limit;
+			return this;
+		}
 	}
 
 	/**
@@ -928,6 +952,8 @@ public final class PageCapture {
 	void stringPrefixes(List<String> v) { stringPrefixes = List.copyOf(v); }
 	List<String> packs() { return packs; }
 	List<String> stringPrefixes() { return stringPrefixes; }
+	boolean hasSearch() { return nn(header.searchEndpoint); }
+
 	boolean hasBadges() { return ! badges.isEmpty(); }
 	StringWriter pageBuffer() { return pageBuffer; }
 	StringWriter consoleBuffer() { return consoleBuffer; }
@@ -1167,6 +1193,13 @@ public final class PageCapture {
 		}
 		if (! header.links.isEmpty()) m.put("links", header.links);
 		if (nn(header.userMenu)) m.put("userMenu", header.userMenu);
+		if (nn(header.searchEndpoint)) {
+			var sm = new LinkedHashMap<String,Object>();
+			sm.put("endpoint", header.searchEndpoint);
+			if (nn(header.searchMinChars)) sm.put("minChars", header.searchMinChars);
+			if (nn(header.searchLimit)) sm.put("limit", header.searchLimit);
+			m.put("search", sm);
+		}
 		if (header.chrome) m.put("chrome", true);
 		if (slots.containsKey("header")) m.put("slots", slots.get("header"));
 		if (! badges.isEmpty()) m.put("badges", badges.values().stream().map(BadgeDef::toContractMap).toList());

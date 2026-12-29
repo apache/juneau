@@ -55,6 +55,18 @@ class DealsLiveRows_Test extends TestBase {
 			});
 	}
 
+	/** A request with no container principal that presents a bearer token. */
+	private static HttpServletRequest bearerReq(String token) {
+		return (HttpServletRequest)Proxy.newProxyInstance(HttpServletRequest.class.getClassLoader(), new Class<?>[]{HttpServletRequest.class},
+			(proxy, method, args) -> switch (method.getName()) {
+				case "getHeader" -> eq("Authorization", args[0]) ? "Bearer " + token : null;
+				case "toString" -> "FakeRequest";
+				case "hashCode" -> System.identityHashCode(proxy);
+				case "equals" -> proxy == args[0];
+				default -> method.getReturnType() == boolean.class ? (Object)false : method.getReturnType() == int.class ? (Object)0 : null;
+			});
+	}
+
 	private static final class Sink implements FrameSink {
 		final List<String> frames = new ArrayList<>();
 		@Override public boolean offer(String frame) { return frames.add(frame); }
@@ -148,6 +160,20 @@ class DealsLiveRows_Test extends TestBase {
 		var row = stageFrameFor("rep01", id);
 		assertEquals(true, row.get("canEdit"));
 		assertEquals(true, row.get("canChangeStage"));
+	}
+
+	@Test void a05b_aBearerCallerGetsTheFramesOfItsUser() throws Exception {
+		var id = String.valueOf(newDeal("rep01", "Live Flags Bearer").getId());
+		var bus = new DealsRest().serverBus();
+		var session = bus.openSession(bearerReq("petstore-rep"), JsonMap.of("v", 1, "bridge", "deals-feed", "transport", "sse", "downstream", List.of(TOPIC), "upstream", List.of()));
+		assertEquals("rep01", session.principalName());
+		var sink = new Sink();
+		bus.connect(session, sink);
+		sink.frames.clear();
+		as("petstore-rep").put("/console/deals/" + id + "/stage", "{\"fields\":{\"stage\":\"QUALIFIED\"}}").contentType("application/json").run().assertStatus(200);
+		var ups = of(sink, "upsert", id);
+		assertEquals(1, ups.size());
+		assertEquals(true, ((Map<?,?>)ups.get(0).get("row")).get("canEdit"));
 	}
 
 	@Test void a06_anotherRepAndAViewerGetNoEditFlags() throws Exception {

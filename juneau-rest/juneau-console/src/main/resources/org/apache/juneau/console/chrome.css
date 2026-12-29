@@ -228,6 +228,62 @@ a:hover { text-decoration: underline; }
 
 .jc-icon-btn svg { width: 18px; height: 18px; fill: currentColor; }
 
+/* Header search trigger (opens the command palette): a quiet field-like button with a key hint. */
+.jc-header-search {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--jc-space-2);
+  min-height: 32px;
+  padding: 0 var(--jc-space-3);
+  border: 1px solid var(--jc-border);
+  border-radius: 16px;
+  background-color: transparent;
+  color: var(--jc-header-icon-text);
+  font: inherit;
+  cursor: pointer;
+}
+
+.jc-header-search:hover { background-color: var(--jc-hover-bg); }
+
+.jc-header-search:focus-visible {
+  outline: 2px solid var(--jc-focus);
+  outline-offset: 2px;
+}
+
+.jc-header-search-icon { display: inline-flex; }
+
+.jc-header-search-icon svg { width: 16px; height: 16px; }
+
+.jc-header-search-kbd {
+  font: inherit;
+  font-size: 0.85em;
+  padding: 0 var(--jc-space-1);
+  border: 1px solid var(--jc-border);
+  border-radius: 4px;
+  opacity: 0.8;
+  unicode-bidi: isolate;
+}
+
+/* Narrow screens keep the symbol only; the visible label and key hint go (the button keeps its name from a visually hidden label). */
+@media (max-width: 599px) {
+  .jc-header-search-label {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+
+  .jc-header-search-kbd { display: none; }
+
+  .jc-header-search { padding: 0 var(--jc-space-2); }
+}
+
+@media (pointer: coarse) {
+  .jc-header-search { min-height: 44px; min-width: 44px; justify-content: center; }
+}
+
 .jc-avatar {
   width: 30px;
   height: 30px;

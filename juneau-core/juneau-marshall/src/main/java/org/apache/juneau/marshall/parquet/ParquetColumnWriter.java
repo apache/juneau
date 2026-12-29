@@ -46,7 +46,7 @@ final class ParquetColumnWriter {
 
 	/**
 	 * Writes a boolean using PLAIN encoding: 1 bit per value, bit-packed LSB-first into successive bytes
-	 * (GAP-4).  Only present (non-null) booleans are written; the partial trailing byte is flushed by
+	 * (bit-packed BOOLEAN).  Only present (non-null) booleans are written; the partial trailing byte is flushed by
 	 * {@link #finalizePage()}.
 	 */
 	void writeBoolean(boolean value) {

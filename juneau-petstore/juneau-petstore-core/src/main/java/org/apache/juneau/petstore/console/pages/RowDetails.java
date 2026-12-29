@@ -25,6 +25,8 @@ import java.util.function.*;
 import org.apache.juneau.commons.beanquery.*;
 import org.apache.juneau.console.views.*;
 import org.apache.juneau.console.views.TableSpec.*;
+import org.apache.juneau.petstore.console.activities.*;
+import org.apache.juneau.petstore.console.pets.*;
 import org.apache.juneau.petstore.dto.*;
 import org.apache.juneau.petstore.service.*;
 
@@ -106,7 +108,7 @@ public final class RowDetails {
 			.label("price", "Price (USD)")
 			.tab(related("Deals", "deals", dealsView("pets-deals", "/console/pets/deals/rows", Labels.root()), "petId",
 				counter(store, (st, id) -> (int)st.linesByPet(id).stream().map(DealLine::getDealId).distinct().count())).limit(10))
-			.tab(DetailTab.table("History", historyView()).id("history").scopeParam("petId").countFromRows());
+			.tab(DetailTab.timeline("History", AuditTimeline.def(Labels.root(), "/console/pets/{id}/history/timeline")).id("history").countFromRows());
 	}
 
 	/** @return The Sold table detail, for building a page. */
@@ -133,7 +135,18 @@ public final class RowDetails {
 	 * @return A new detail.
 	 */
 	public static RowDetail account(Labels labels) {
-		return account(none(), labels);
+		return account(List.of(), labels);
+	}
+
+	/**
+	 * The Accounts table detail, for building a page, with the timeline composer the viewer's roles allow.
+	 *
+	 * @param roles The viewer's roles.
+	 * @param labels The label lookup for the request language.
+	 * @return A new detail.
+	 */
+	public static RowDetail account(List<String> roles, Labels labels) {
+		return account(none(), null, roles, labels);
 	}
 
 	/**
@@ -160,6 +173,19 @@ public final class RowDetails {
 	 * @return A new detail.
 	 */
 	public static RowDetail account(Function<String,Account> lookup, Supplier<PetStore> store, Labels labels) {
+		return account(lookup, store, List.of(), labels);
+	}
+
+	/**
+	 * The Accounts table detail, with the timeline composer the viewer's roles allow.
+	 *
+	 * @param lookup Finds an account by row id, or returns <jk>null</jk>.
+	 * @param store The store, or <jk>null</jk> to count the rows each tab loads.
+	 * @param roles The viewer's roles.
+	 * @param labels The label lookup for the request language.
+	 * @return A new detail.
+	 */
+	public static RowDetail account(Function<String,Account> lookup, Supplier<PetStore> store, List<String> roles, Labels labels) {
 		return RowDetail.fromBean(Account.class, lookup).basePath("/console/accounts").title("{name}").columns(3)
 			.section(labels.text("petstore.accounts.tab.details"), "id", "name", "industry", "tier", "city", "region", "owner", "status", "annualRevenue", "lastActivityAt")
 			.label("annualRevenue", labels.text("petstore.accounts.col.annualRevenue"))
@@ -168,7 +194,7 @@ public final class RowDetails {
 				counter(store, (st, id) -> st.contactsByAccount(id).size())).limit(10).viewAll("/console/contacts"))
 			.tab(related(labels.text("petstore.accounts.tab.openDeals"), "deals", dealsView("account-deals", "/console/accounts/deals/rows", labels), "accountId",
 				counter(store, (st, id) -> (int)st.dealsByAccount(id).stream().filter(RowDetails::isOpen).count())).filter("stage", OPEN_STAGES).limit(10).viewAll("/console/deals"))
-			.tab(DetailTab.table(labels.text("petstore.accounts.tab.activity"), activityView("account-activity", "/console/accounts/activities/rows", labels)).id("activity").scopeParam("accountId").countFromRows());
+			.tab(DetailTab.timeline(labels.text("petstore.accounts.tab.activity"), ActivityTimeline.def(labels, ActivityTimeline.Scope.ACCOUNT, "{id}", "/console/accounts/{id}/activities/timeline", roles)).id("activity").countFromRows());
 	}
 
 	/**
@@ -178,7 +204,18 @@ public final class RowDetails {
 	 * @return A new detail.
 	 */
 	public static RowDetail contact(Labels labels) {
-		return contact(none(), labels);
+		return contact(List.of(), labels);
+	}
+
+	/**
+	 * The Contacts table detail, for building a page, with the timeline composer the viewer's roles allow.
+	 *
+	 * @param roles The viewer's roles.
+	 * @param labels The label lookup for the request language.
+	 * @return A new detail.
+	 */
+	public static RowDetail contact(List<String> roles, Labels labels) {
+		return contact(none(), null, roles, labels);
 	}
 
 	/**
@@ -204,12 +241,25 @@ public final class RowDetails {
 	 * @return A new detail.
 	 */
 	public static RowDetail contact(Function<String,Contact> lookup, Supplier<PetStore> store, Labels labels) {
+		return contact(lookup, store, List.of(), labels);
+	}
+
+	/**
+	 * The Contacts table detail, with the timeline composer the viewer's roles allow.
+	 *
+	 * @param lookup Finds a contact by row id, or returns <jk>null</jk>.
+	 * @param store The store, or <jk>null</jk> to count the rows the tab loads.
+	 * @param roles The viewer's roles.
+	 * @param labels The label lookup for the request language.
+	 * @return A new detail.
+	 */
+	public static RowDetail contact(Function<String,Contact> lookup, Supplier<PetStore> store, List<String> roles, Labels labels) {
 		return RowDetail.fromBean(Contact.class, lookup).basePath("/console/contacts").title("{firstName} {lastName}").columns(2)
 			.section(labels.text("petstore.contacts.tab.details"), "id", "firstName", "lastName", "title", "primary", "owner", "status", "lastContactedAt")
 			.label("lastContactedAt", labels.text("petstore.contacts.col.lastContacted"))
 			.tab(related(labels.text("petstore.contacts.tab.deals"), "deals", dealsView("contact-deals", "/console/contacts/deals/rows", labels), "contactId",
 				counter(store, (st, id) -> st.dealsByContact(id).size())).limit(10).viewAll("/console/deals"))
-			.tab(DetailTab.table(labels.text("petstore.contacts.tab.activity"), activityView("contact-activity", "/console/contacts/activities/rows", labels)).id("activity").scopeParam("contactId").countFromRows());
+			.tab(DetailTab.timeline(labels.text("petstore.contacts.tab.activity"), ActivityTimeline.def(labels, ActivityTimeline.Scope.CONTACT, "{id}", "/console/contacts/{id}/activities/timeline", roles)).id("activity").countFromRows());
 	}
 
 	/**
@@ -266,7 +316,7 @@ public final class RowDetails {
 			.label("lineCount", labels.text("petstore.deals.col.lines"))
 			.label("expectedClose", labels.text("petstore.deals.col.expectedClose"))
 			.tab(linesTab(labels, store, roles))
-			.tab(DetailTab.table(labels.text("petstore.deals.tab.activity"), activityView("deal-activity", "/console/deals/activities/rows", labels)).id("activity").scopeParam("dealId").countFromRows());
+			.tab(DetailTab.timeline(labels.text("petstore.deals.tab.activity"), ActivityTimeline.def(labels, ActivityTimeline.Scope.DEAL, "{id}", "/console/deals/{id}/activities/timeline", roles)).id("activity").countFromRows());
 	}
 
 	/** The lines tab; writers get the child table's add-line dialog behind a "+ New" button, others see the lines read-only. */
@@ -309,24 +359,5 @@ public final class RowDetails {
 				column("primary").searchType(SearchType.BOOLEAN),
 				column("owner").searchType(SearchType.TEXT),
 				column("status").render(PillRenders.contactStatus()).searchType(SearchType.ENUM));
-	}
-
-	static TableSpec activityView(String id, String dataUrl, Labels labels) {
-		return tableSpec(id).labels(labels, "petstore.activities").rowType("Activity").dataMode(DataMode.CLIENT).dataUrl(dataUrl)
-			.columns(
-				column("at").labelKey("when").render("timestamp").searchType(SearchType.TEXT),
-				column("kind").render(PillRenders.activityKind()).searchType(SearchType.ENUM),
-				column("subject").searchType(SearchType.TEXT),
-				column("actor").searchType(SearchType.TEXT),
-				column("done").searchType(SearchType.BOOLEAN));
-	}
-
-	private static TableSpec historyView() {
-		return tableSpec("pets-history").rowType("AuditEntry").dataMode(DataMode.CLIENT).dataUrl("/console/pets/history/rows")
-			.columns(
-				column("at").label("When").render("timestamp").searchType(SearchType.TEXT),
-				column("actor").label("Actor").searchType(SearchType.TEXT),
-				column("action").label("Action").render(PillRenders.auditAction()).searchType(SearchType.ENUM),
-				column("detail").label("Detail").searchType(SearchType.TEXT));
 	}
 }

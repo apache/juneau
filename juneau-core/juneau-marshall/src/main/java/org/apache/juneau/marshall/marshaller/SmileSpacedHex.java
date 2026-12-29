@@ -187,6 +187,7 @@ public class SmileSpacedHex extends Smile {
 	 *
 	 * @return A new builder.
 	 */
+	@Override /* Smile */
 	public Builder copy() {
 		return new Builder(((SmileSerializer)getSerializer()).copy(), ((SmileParser)getParser()).copy());
 	}

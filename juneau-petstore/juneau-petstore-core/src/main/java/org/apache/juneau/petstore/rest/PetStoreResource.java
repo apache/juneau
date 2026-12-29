@@ -90,7 +90,8 @@ import org.apache.juneau.rest.server.servlet.*;
 	)
 )
 @SuppressWarnings({
-	"java:S110" // Inheritance depth acceptable for example/demo code
+	"java:S110", // Inheritance depth acceptable for example/demo code
+	"java:S2654" // synchronized guards the lazy standalone fallback, and run() wraps a void store call in a Runnable so errors map to HTTP status in one place.
 })
 public class PetStoreResource extends BasicRestServlet {
 
@@ -106,9 +107,6 @@ public class PetStoreResource extends BasicRestServlet {
 	@Bean
 	private transient PetStore store;
 
-	@SuppressWarnings({
-		"java:S2654" // synchronized guards the lazy standalone fallback, racing against the injected value.
-	})
 	private synchronized PetStore store() {
 		if (store == null)
 			store = new PetStore();
@@ -181,9 +179,12 @@ public class PetStoreResource extends BasicRestServlet {
 	 *
 	 * @param id The pet ID.
 	 * @throws NotFound If no pet with the given ID exists.
+	 * @throws Conflict If a deal still has a line for the pet.
 	 */
 	@RestDelete(path="/pets/{id}", swagger=@OpSwagger(tags="pet"))
 	public void deletePet(@Path("id") long id) {
+		if (store().isPetOnDeals(id))
+			throw new Conflict("Pet %s is on a deal; remove it from the deal first", id);
 		try {
 			store().deletePet(id);
 		} catch (PetstoreNotFoundException e) {

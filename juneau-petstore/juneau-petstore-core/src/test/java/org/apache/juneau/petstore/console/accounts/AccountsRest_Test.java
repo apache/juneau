@@ -108,7 +108,7 @@ class AccountsRest_Test extends TestBase {
 		for (var id : new long[] {1L, 2L, 3L}) {
 			assertEquals(store().contactsByAccount(id).size(), list(c, "/console/accounts/contacts/rows?accountId=" + id).size());
 			assertEquals(store().dealsByAccount(id).size(), list(c, "/console/accounts/deals/rows?accountId=" + id).size());
-			assertEquals(store().activitiesByAccount(id).size(), list(c, "/console/accounts/activities/rows?accountId=" + id).size());
+			assertEquals(store().activitiesByAccount(id).size(), new JsonMap(c.get("/console/accounts/" + id + "/activities/timeline").run().assertStatus(200).getContent().asString()).getInt("total"));
 			assertEquals(store().contactsByAccount(id).size(), list(c, "/console/accounts/" + id + "/contacts/rows").size());
 		}
 	}
@@ -122,7 +122,7 @@ class AccountsRest_Test extends TestBase {
 	}
 
 	@Test void b03_unknownAccountIs404() throws Exception {
-		for (var p : new String[] {"/console/accounts/contacts/rows?accountId=999999", "/console/accounts/deals/rows", "/console/accounts/999999/activities/rows"})
+		for (var p : new String[] {"/console/accounts/contacts/rows?accountId=999999", "/console/accounts/deals/rows", "/console/accounts/999999/activities/timeline"})
 			client().get(p).run().assertStatus(404);
 	}
 

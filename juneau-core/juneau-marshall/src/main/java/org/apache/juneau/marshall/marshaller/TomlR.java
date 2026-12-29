@@ -220,6 +220,7 @@ public class TomlR extends Toml {
 	 *
 	 * @return A new builder.
 	 */
+	@Override /* Toml */
 	public Builder copy() {
 		return new Builder(((TomlSerializer)getSerializer()).copy(), ((TomlParser)getParser()).copy());
 	}

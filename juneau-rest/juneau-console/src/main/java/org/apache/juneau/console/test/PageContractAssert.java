@@ -66,8 +66,8 @@ import org.apache.juneau.console.*;
 })
 public final class PageContractAssert {
 
-	private static final Pattern ISLAND = Pattern.compile(
-		"<script type=\"application/json\" id=\"juneau-page\">(.*?)</script>", Pattern.DOTALL);
+	private static final String ISLAND_OPEN = "<script type=\"application/json\" id=\"juneau-page\">";
+	private static final String ISLAND_CLOSE = "</script>";
 	private static final Pattern TEMPLATE_OPEN = Pattern.compile("<template data-(card|slot)=\"([^\"]+)\">");
 
 	private final String json;
@@ -77,10 +77,11 @@ public final class PageContractAssert {
 	private final Map<String,String> templateKinds;
 
 	private PageContractAssert(String html) {
-		var m = ISLAND.matcher(html);
-		if (! m.find())
+		var start = html.indexOf(ISLAND_OPEN);
+		var end = start < 0 ? -1 : html.indexOf(ISLAND_CLOSE, start + ISLAND_OPEN.length());
+		if (end < 0)
 			throw new AssertionError("no <script type=\"application/json\" id=\"juneau-page\"> in page");
-		json = m.group(1);
+		json = html.substring(start + ISLAND_OPEN.length(), end);
 		try {
 			contract = JsonMap.ofString(json);
 		} catch (Exception e) {

@@ -131,8 +131,9 @@ class ActionResult_Contract_Test extends TestBase {
 	}
 
 	@Test void a12_navigateTo_rejectsNonSameOriginPaths() {
+		var ok = ActionResult.success(null);
 		for (var bad : List.of("https://other.example/x", "//other.example/x", "javascript:alert(1)", "deals/7", ""))
-			assertThrows(IllegalArgumentException.class, () -> ActionResult.success(null).navigateTo(bad), bad);
+			assertThrows(IllegalArgumentException.class, () -> ok.navigateTo(bad), bad);
 	}
 
 	//------------------------------------------------------------------------------------------------------------------

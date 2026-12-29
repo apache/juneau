@@ -61,7 +61,10 @@ public final class DetailTab implements Handled<DetailTab> {
 		CLIENT("client"),
 
 		/** A month calendar of dated events. */
-		CALENDAR("calendar");
+		CALENDAR("calendar"),
+
+		/** A newest-first activity feed grouped by day. */
+		TIMELINE("timeline");
 
 		private final String wire;
 
@@ -131,6 +134,7 @@ public final class DetailTab implements Handled<DetailTab> {
 	private TableSpec view;
 	private RegionDef region;
 	private CalendarDef calendar;
+	private TimelineDef timeline;
 	private Function<String,Integer> counter;
 	private List<VisibilityRule> visibleWhen;
 	private final ModelBlock model;
@@ -254,6 +258,24 @@ public final class DetailTab implements Handled<DetailTab> {
 	public static DetailTab calendar(String title, CalendarDef def) {
 		var t = new DetailTab(Kind.CALENDAR, title);
 		t.calendar = def;
+		return t;
+	}
+
+	/**
+	 * Starts a timeline tab.
+	 *
+	 * <p>
+	 * The pane shows the definition's feed for the row: entries grouped by day, a "Load older" button, optional kind
+	 * filter chips and an optional composer.  The feed {@link TimelineDef#endpoint endpoint} may contain {@code {id}}
+	 * for the row id.  Combine it with {@link #countFromRows()} to show the entry count on the tab.
+	 *
+	 * @param title The tab title.  Must not be blank.
+	 * @param def The timeline definition.  Must not be <jk>null</jk>.
+	 * @return A new tab.
+	 */
+	public static DetailTab timeline(String title, TimelineDef def) {
+		var t = new DetailTab(Kind.TIMELINE, title);
+		t.timeline = def;
 		return t;
 	}
 
@@ -478,8 +500,8 @@ public final class DetailTab implements Handled<DetailTab> {
 			throw iaex("DetailTab '%s' limit, filter, viewAll and create apply to related tabs only.", rid);
 		if (related)
 			validateRelated(rid);
-		if (countFromRows && kind != Kind.TABLE)
-			throw iaex("DetailTab '%s' countFromRows applies to table tabs only.", rid);
+		if (countFromRows && kind != Kind.TABLE && kind != Kind.TIMELINE)
+			throw iaex("DetailTab '%s' countFromRows applies to table and timeline tabs only.", rid);
 		switch (kind) {
 			case FIELDS -> validateFields(rid);
 			case TABLE -> {
@@ -502,6 +524,13 @@ public final class DetailTab implements Handled<DetailTab> {
 				if (endpoint != null)
 					throw iaex("DetailTab '%s' takes its endpoint from the calendar definition, not the tab.", rid);
 				calendar.validate();
+			}
+			case TIMELINE -> {
+				if (timeline == null)
+					throw iaex("DetailTab '%s' needs a timeline definition.", rid);
+				if (endpoint != null)
+					throw iaex("DetailTab '%s' takes its endpoint from the timeline definition, not the tab.", rid);
+				timeline.validate();
 			}
 		}
 	}
@@ -668,6 +697,8 @@ public final class DetailTab implements Handled<DetailTab> {
 		}
 		if (kind == Kind.CALENDAR)
 			m.put("calendar", calendarMap(calendar));
+		if (kind == Kind.TIMELINE)
+			m.put("timeline", timeline.toMap());
 		if (visibleWhen != null && ! visibleWhen.isEmpty())
 			m.put("visibleWhen", VisibilityRule.toMaps(visibleWhen));
 		model.validate();
