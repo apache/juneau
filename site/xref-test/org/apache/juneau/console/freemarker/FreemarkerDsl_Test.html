@@ -66,7 +66,7 @@
 <a class="jxr_linenumber" name="L58" href="#L58">58</a>  	@Test <strong class="jxr_keyword">void</strong> a03_noCollisions() {
 <a class="jxr_linenumber" name="L59" href="#L59">59</a>  		<strong class="jxr_keyword">var</strong> own = staticNames(FreemarkerDsl.<strong class="jxr_keyword">class</strong>, <strong class="jxr_keyword">true</strong>);
 <a class="jxr_linenumber" name="L60" href="#L60">60</a>  		assertFalse(own.isEmpty());
-<a class="jxr_linenumber" name="L61" href="#L61">61</a>  		<strong class="jxr_keyword">for</strong> (<strong class="jxr_keyword">var</strong> f : List.of(Shorts.<strong class="jxr_keyword">class</strong>, HtmlBuilder.<strong class="jxr_keyword">class</strong>, ConsoleDsl.<strong class="jxr_keyword">class</strong>)) {
+<a class="jxr_linenumber" name="L61" href="#L61">61</a>  		<strong class="jxr_keyword">for</strong> (<strong class="jxr_keyword">var</strong> f : List.of(Shorts.<strong class="jxr_keyword">class</strong>, HtmlDsl.<strong class="jxr_keyword">class</strong>, ConsoleDsl.<strong class="jxr_keyword">class</strong>)) {
 <a class="jxr_linenumber" name="L62" href="#L62">62</a>  			<strong class="jxr_keyword">var</strong> clash = <strong class="jxr_keyword">new</strong> HashSet&lt;&gt;(own);
 <a class="jxr_linenumber" name="L63" href="#L63">63</a>  			clash.retainAll(staticNames(f, <strong class="jxr_keyword">true</strong>));
 <a class="jxr_linenumber" name="L64" href="#L64">64</a>  			assertTrue(clash.isEmpty(), <span class="jxr_string">"aliases that collide with "</span> + f.getSimpleName() + <span class="jxr_string">": "</span> + clash);

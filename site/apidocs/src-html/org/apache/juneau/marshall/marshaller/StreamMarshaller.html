@@ -138,7 +138,47 @@
 <span class="source-line-no">125</span><span id="line-125">   public final byte[] write(Object o) throws SerializeException {</span>
 <span class="source-line-no">126</span><span id="line-126">      return s.write(o);</span>
 <span class="source-line-no">127</span><span id="line-127">   }</span>
-<span class="source-line-no">128</span><span id="line-128">}</span>
+<span class="source-line-no">128</span><span id="line-128"></span>
+<span class="source-line-no">129</span><span id="line-129">   /**</span>
+<span class="source-line-no">130</span><span id="line-130">    * Builder for a stream-based marshaller facade.</span>
+<span class="source-line-no">131</span><span id="line-131">    *</span>
+<span class="source-line-no">132</span><span id="line-132">    * &lt;p&gt;</span>
+<span class="source-line-no">133</span><span id="line-133">    * Adds {@link #binaryFormat(BinaryFormat)} to the common {@link Marshaller.Builder} surface.</span>
+<span class="source-line-no">134</span><span id="line-134">    *</span>
+<span class="source-line-no">135</span><span id="line-135">    * @param &lt;SELF&gt; The concrete builder type, returned from every chained method.</span>
+<span class="source-line-no">136</span><span id="line-136">    * @param &lt;M&gt; The facade type returned from {@link #build()}.</span>
+<span class="source-line-no">137</span><span id="line-137">    * @param &lt;SB&gt; The serializer builder type.</span>
+<span class="source-line-no">138</span><span id="line-138">    * @param &lt;PB&gt; The parser builder type.</span>
+<span class="source-line-no">139</span><span id="line-139">    */</span>
+<span class="source-line-no">140</span><span id="line-140">   @SuppressWarnings({</span>
+<span class="source-line-no">141</span><span id="line-141">      "java:S119" // 'SELF', 'SB' and 'PB' are intentional CRTP and builder-pairing type parameter names, clearer than single letters.</span>
+<span class="source-line-no">142</span><span id="line-142">   })</span>
+<span class="source-line-no">143</span><span id="line-143">   public abstract static class Builder&lt;SELF extends Builder&lt;SELF,M,SB,PB&gt;, M extends StreamMarshaller, SB extends OutputStreamSerializer.Builder&lt;?&gt;, PB extends InputStreamParser.Builder&lt;?&gt;&gt; extends Marshaller.Builder&lt;SELF,M,SB,PB&gt; {</span>
+<span class="source-line-no">144</span><span id="line-144"></span>
+<span class="source-line-no">145</span><span id="line-145">      /**</span>
+<span class="source-line-no">146</span><span id="line-146">       * Constructor.</span>
+<span class="source-line-no">147</span><span id="line-147">       *</span>
+<span class="source-line-no">148</span><span id="line-148">       * @param sb The serializer builder to configure.  Must not be &lt;jk&gt;null&lt;/jk&gt;.</span>
+<span class="source-line-no">149</span><span id="line-149">       * @param pb The parser builder to configure.  Must not be &lt;jk&gt;null&lt;/jk&gt;.</span>
+<span class="source-line-no">150</span><span id="line-150">       */</span>
+<span class="source-line-no">151</span><span id="line-151">      protected Builder(SB sb, PB pb) {</span>
+<span class="source-line-no">152</span><span id="line-152">         super(sb, pb);</span>
+<span class="source-line-no">153</span><span id="line-153">      }</span>
+<span class="source-line-no">154</span><span id="line-154"></span>
+<span class="source-line-no">155</span><span id="line-155">      /**</span>
+<span class="source-line-no">156</span><span id="line-156">       * Sets how binary output is converted to and from a string, on both the serializer and the parser.</span>
+<span class="source-line-no">157</span><span id="line-157">       *</span>
+<span class="source-line-no">158</span><span id="line-158">       * @param value The new value.  Must not be &lt;jk&gt;null&lt;/jk&gt;.</span>
+<span class="source-line-no">159</span><span id="line-159">       * @return This object.</span>
+<span class="source-line-no">160</span><span id="line-160">       * @see MarshallingContextable.Builder#binaryFormat(BinaryFormat)</span>
+<span class="source-line-no">161</span><span id="line-161">       */</span>
+<span class="source-line-no">162</span><span id="line-162">      public SELF binaryFormat(BinaryFormat value) {</span>
+<span class="source-line-no">163</span><span id="line-163">         sb.binaryFormat(value);</span>
+<span class="source-line-no">164</span><span id="line-164">         pb.binaryFormat(value);</span>
+<span class="source-line-no">165</span><span id="line-165">         return self();</span>
+<span class="source-line-no">166</span><span id="line-166">      }</span>
+<span class="source-line-no">167</span><span id="line-167">   }</span>
+<span class="source-line-no">168</span><span id="line-168">}</span>
 
 
 

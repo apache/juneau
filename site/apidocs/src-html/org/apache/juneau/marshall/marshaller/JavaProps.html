@@ -215,7 +215,66 @@
 <span class="source-line-no">202</span><span id="line-202">   public JavaProps(JavaPropsSerializer s, JavaPropsParser p) {</span>
 <span class="source-line-no">203</span><span id="line-203">      super(s, p);</span>
 <span class="source-line-no">204</span><span id="line-204">   }</span>
-<span class="source-line-no">205</span><span id="line-205">}</span>
+<span class="source-line-no">205</span><span id="line-205"></span>
+<span class="source-line-no">206</span><span id="line-206">   // BEGIN GENERATED BUILDER</span>
+<span class="source-line-no">207</span><span id="line-207"></span>
+<span class="source-line-no">208</span><span id="line-208">   /**</span>
+<span class="source-line-no">209</span><span id="line-209">    * Creates a new builder for this marshaller.</span>
+<span class="source-line-no">210</span><span id="line-210">    *</span>
+<span class="source-line-no">211</span><span id="line-211">    * &lt;p&gt;</span>
+<span class="source-line-no">212</span><span id="line-212">    * The builder starts from the settings of this format's default serializer and parser, so building it unchanged</span>
+<span class="source-line-no">213</span><span id="line-213">    * behaves like the static shortcuts.</span>
+<span class="source-line-no">214</span><span id="line-214">    *</span>
+<span class="source-line-no">215</span><span id="line-215">    * &lt;h4 class='section'&gt;Example:&lt;/h4&gt;</span>
+<span class="source-line-no">216</span><span id="line-216">    * &lt;p class='bjava'&gt;</span>
+<span class="source-line-no">217</span><span id="line-217">    *    JavaProps &lt;jv&gt;marshaller&lt;/jv&gt; = JavaProps.&lt;jsm&gt;create&lt;/jsm&gt;().build();</span>
+<span class="source-line-no">218</span><span id="line-218">    * &lt;/p&gt;</span>
+<span class="source-line-no">219</span><span id="line-219">    *</span>
+<span class="source-line-no">220</span><span id="line-220">    * @return A new builder.</span>
+<span class="source-line-no">221</span><span id="line-221">    */</span>
+<span class="source-line-no">222</span><span id="line-222">   public static Builder create() {</span>
+<span class="source-line-no">223</span><span id="line-223">      return new Builder(JavaPropsSerializer.DEFAULT.copy(), JavaPropsParser.DEFAULT.copy());</span>
+<span class="source-line-no">224</span><span id="line-224">   }</span>
+<span class="source-line-no">225</span><span id="line-225"></span>
+<span class="source-line-no">226</span><span id="line-226">   /**</span>
+<span class="source-line-no">227</span><span id="line-227">    * Creates a builder seeded from this marshaller's serializer and parser.</span>
+<span class="source-line-no">228</span><span id="line-228">    *</span>
+<span class="source-line-no">229</span><span id="line-229">    * &lt;p&gt;</span>
+<span class="source-line-no">230</span><span id="line-230">    * Use it to derive a marshaller that is this one plus one or more changed settings.</span>
+<span class="source-line-no">231</span><span id="line-231">    *</span>
+<span class="source-line-no">232</span><span id="line-232">    * @return A new builder.</span>
+<span class="source-line-no">233</span><span id="line-233">    */</span>
+<span class="source-line-no">234</span><span id="line-234">   public Builder copy() {</span>
+<span class="source-line-no">235</span><span id="line-235">      return new Builder(((JavaPropsSerializer)getSerializer()).copy(), ((JavaPropsParser)getParser()).copy());</span>
+<span class="source-line-no">236</span><span id="line-236">   }</span>
+<span class="source-line-no">237</span><span id="line-237"></span>
+<span class="source-line-no">238</span><span id="line-238">   /**</span>
+<span class="source-line-no">239</span><span id="line-239">    * Builder for {@link JavaProps}.</span>
+<span class="source-line-no">240</span><span id="line-240">    *</span>
+<span class="source-line-no">241</span><span id="line-241">    * &lt;p&gt;</span>
+<span class="source-line-no">242</span><span id="line-242">    * One builder carries both the serializer settings and the parser settings; {@link #build()} returns a reusable</span>
+<span class="source-line-no">243</span><span id="line-243">    * {@link JavaProps}.</span>
+<span class="source-line-no">244</span><span id="line-244">    */</span>
+<span class="source-line-no">245</span><span id="line-245">   public static class Builder extends CharMarshaller.FormattedBuilder&lt;Builder, JavaProps, JavaPropsSerializer.Builder, JavaPropsParser.Builder&gt; {</span>
+<span class="source-line-no">246</span><span id="line-246"></span>
+<span class="source-line-no">247</span><span id="line-247">      /**</span>
+<span class="source-line-no">248</span><span id="line-248">       * Constructor.</span>
+<span class="source-line-no">249</span><span id="line-249">       *</span>
+<span class="source-line-no">250</span><span id="line-250">       * @param s The serializer builder to configure.  Must not be &lt;jk&gt;null&lt;/jk&gt;.</span>
+<span class="source-line-no">251</span><span id="line-251">       * @param p The parser builder to configure.  Must not be &lt;jk&gt;null&lt;/jk&gt;.</span>
+<span class="source-line-no">252</span><span id="line-252">       */</span>
+<span class="source-line-no">253</span><span id="line-253">      protected Builder(JavaPropsSerializer.Builder s, JavaPropsParser.Builder p) {</span>
+<span class="source-line-no">254</span><span id="line-254">         super(s, p);</span>
+<span class="source-line-no">255</span><span id="line-255">      }</span>
+<span class="source-line-no">256</span><span id="line-256"></span>
+<span class="source-line-no">257</span><span id="line-257">      @Override</span>
+<span class="source-line-no">258</span><span id="line-258">      public JavaProps build() {</span>
+<span class="source-line-no">259</span><span id="line-259">         return new JavaProps(sb.build(), pb.build());</span>
+<span class="source-line-no">260</span><span id="line-260">      }</span>
+<span class="source-line-no">261</span><span id="line-261">   }</span>
+<span class="source-line-no">262</span><span id="line-262"></span>
+<span class="source-line-no">263</span><span id="line-263">   // END GENERATED BUILDER</span>
+<span class="source-line-no">264</span><span id="line-264">}</span>
 
 
 

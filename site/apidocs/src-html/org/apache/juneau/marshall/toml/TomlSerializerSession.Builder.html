@@ -106,413 +106,416 @@
 <span class="source-line-no">093</span><span id="line-93"></span>
 <span class="source-line-no">094</span><span id="line-94">   @Override</span>
 <span class="source-line-no">095</span><span id="line-95">   protected void doWrite(SerializerPipe out, Object o) throws IOException, SerializeException {</span>
-<span class="source-line-no">096</span><span id="line-96">      if (o == null)</span>
-<span class="source-line-no">097</span><span id="line-97">         return;</span>
-<span class="source-line-no">098</span><span id="line-98">      TomlWriter w = getTomlWriter(out);</span>
-<span class="source-line-no">099</span><span id="line-99">      writeRoot(w, o);</span>
-<span class="source-line-no">100</span><span id="line-100">   }</span>
-<span class="source-line-no">101</span><span id="line-101"></span>
-<span class="source-line-no">102</span><span id="line-102">   protected final TomlWriter getTomlWriter(SerializerPipe out) {</span>
-<span class="source-line-no">103</span><span id="line-103">      var output = out.getRawOutput();</span>
-<span class="source-line-no">104</span><span id="line-104">      if (output instanceof TomlWriter output2)</span>
-<span class="source-line-no">105</span><span id="line-105">         return output2;</span>
-<span class="source-line-no">106</span><span id="line-106">      var w = new TomlWriter(out.getWriter(), isUseWhitespace(), getMaxIndent(), isTrimStrings(), getUriResolver());</span>
-<span class="source-line-no">107</span><span id="line-107">      out.setWriter(w);</span>
-<span class="source-line-no">108</span><span id="line-108">      return w;</span>
-<span class="source-line-no">109</span><span id="line-109">   }</span>
-<span class="source-line-no">110</span><span id="line-110"></span>
-<span class="source-line-no">111</span><span id="line-111">   private void writeRoot(TomlWriter w, Object o) throws SerializeException {</span>
-<span class="source-line-no">112</span><span id="line-112">      ClassMeta&lt;?&gt; eType = getExpectedRootType(o);</span>
-<span class="source-line-no">113</span><span id="line-113">      if (eType.isBean()) {</span>
-<span class="source-line-no">114</span><span id="line-114">         writeBean(w, toBeanMap(o), "");</span>
-<span class="source-line-no">115</span><span id="line-115">      } else if (eType.isMap()) {</span>
-<span class="source-line-no">116</span><span id="line-116">         writeMapAtRoot(w, (Map&lt;?,?&gt;)o, eType);</span>
-<span class="source-line-no">117</span><span id="line-117">      } else if (eType.isCollection() || eType.isArray()) {</span>
-<span class="source-line-no">118</span><span id="line-118">         Collection&lt;?&gt; c = eType.isArray() ? toList(eType.inner(), o) : (Collection&lt;?&gt;)o;</span>
-<span class="source-line-no">119</span><span id="line-119">         ClassMeta&lt;?&gt; elType = eType.getElementType();</span>
-<span class="source-line-no">120</span><span id="line-120">         if (elType.isBean() || elType.isMap()) {</span>
-<span class="source-line-no">121</span><span id="line-121">            // Array of tables at root - use "item" as table name</span>
-<span class="source-line-no">122</span><span id="line-122">            for (Object item : c) {</span>
-<span class="source-line-no">123</span><span id="line-123">               w.blankLine();</span>
-<span class="source-line-no">124</span><span id="line-124">               w.arrayOfTablesHeader("item");</span>
-<span class="source-line-no">125</span><span id="line-125">               if (elType.isBean())</span>
-<span class="source-line-no">126</span><span id="line-126">                  writeBean(w, toBeanMap(item), "item");</span>
-<span class="source-line-no">127</span><span id="line-127">               else</span>
-<span class="source-line-no">128</span><span id="line-128">                  writeMapAsTable(w, "item", (Map)item, elType);</span>
-<span class="source-line-no">129</span><span id="line-129">            }</span>
-<span class="source-line-no">130</span><span id="line-130">         } else {</span>
-<span class="source-line-no">131</span><span id="line-131">            // Root array of simples: wrap in _value</span>
-<span class="source-line-no">132</span><span id="line-132">            w.bareKey("_value");</span>
-<span class="source-line-no">133</span><span id="line-133">            w.w(" = ");</span>
-<span class="source-line-no">134</span><span id="line-134">            writeArray(w, c, eType);</span>
-<span class="source-line-no">135</span><span id="line-135">            w.w('\n');</span>
-<span class="source-line-no">136</span><span id="line-136">         }</span>
-<span class="source-line-no">137</span><span id="line-137">      } else {</span>
-<span class="source-line-no">138</span><span id="line-138">         // Root primitive: wrap in _value</span>
-<span class="source-line-no">139</span><span id="line-139">         w.bareKey("_value");</span>
-<span class="source-line-no">140</span><span id="line-140">         w.w(" = ");</span>
-<span class="source-line-no">141</span><span id="line-141">         writeValue(w, o, eType);</span>
-<span class="source-line-no">142</span><span id="line-142">         w.w('\n');</span>
-<span class="source-line-no">143</span><span id="line-143">      }</span>
-<span class="source-line-no">144</span><span id="line-144">   }</span>
-<span class="source-line-no">145</span><span id="line-145"></span>
-<span class="source-line-no">146</span><span id="line-146">   private void writeMapAtRoot(TomlWriter w, Map&lt;?,?&gt; map, ClassMeta&lt;?&gt; type) throws SerializeException {</span>
-<span class="source-line-no">147</span><span id="line-147">      Predicate&lt;Object&gt; checkNull = x -&gt; isKeepNullProperties() || nn(x);</span>
-<span class="source-line-no">148</span><span id="line-148">      forEachEntry(map, e -&gt; {</span>
-<span class="source-line-no">149</span><span id="line-149">         String k = e.getKey() == null ? "null" : toString(e.getKey());</span>
-<span class="source-line-no">150</span><span id="line-150">         Object v = e.getValue();</span>
-<span class="source-line-no">151</span><span id="line-151">         if (!checkNull.test(v))</span>
-<span class="source-line-no">152</span><span id="line-152">            return;</span>
-<span class="source-line-no">153</span><span id="line-153">         writeMapEntry(w, k, k, v, type);</span>
-<span class="source-line-no">154</span><span id="line-154">      });</span>
-<span class="source-line-no">155</span><span id="line-155">   }</span>
-<span class="source-line-no">156</span><span id="line-156"></span>
-<span class="source-line-no">157</span><span id="line-157">   private void writeBean(TomlWriter w, BeanMap&lt;?&gt; m, String tablePath) throws SerializeException {</span>
-<span class="source-line-no">158</span><span id="line-158">      Predicate&lt;Object&gt; checkNull = x -&gt; isKeepNullProperties() || nn(x);</span>
-<span class="source-line-no">159</span><span id="line-159">      List&lt;Map.Entry&lt;BeanPropertyMeta,Object&gt;&gt; simple = l();</span>
-<span class="source-line-no">160</span><span id="line-160">      List&lt;Map.Entry&lt;BeanPropertyMeta,Object&gt;&gt; complex = l();</span>
-<span class="source-line-no">161</span><span id="line-161"></span>
-<span class="source-line-no">162</span><span id="line-162">      m.forEachValue(checkNull, (pMeta, key, value, thrown) -&gt; {</span>
-<span class="source-line-no">163</span><span id="line-163">         if (nn(thrown))</span>
-<span class="source-line-no">164</span><span id="line-164">            onBeanGetterException(pMeta, thrown);</span>
-<span class="source-line-no">165</span><span id="line-165">         ClassMeta&lt;?&gt; cMeta = (ClassMeta&lt;?&gt;) pMeta.getBeanInfo();</span>
-<span class="source-line-no">166</span><span id="line-166">         if (canIgnoreValue(pMeta, key, value))</span>
-<span class="source-line-no">167</span><span id="line-167">            return;</span>
-<span class="source-line-no">168</span><span id="line-168">         ClassMeta&lt;?&gt; aType = value == null ? cMeta : getClassMetaForObject(value, cMeta);</span>
-<span class="source-line-no">169</span><span id="line-169">         if (isSimpleOrInlineTable(aType, value, pMeta)) {</span>
-<span class="source-line-no">170</span><span id="line-170">            simple.add(new AbstractMap.SimpleEntry&lt;&gt;(pMeta, value));</span>
-<span class="source-line-no">171</span><span id="line-171">         } else {</span>
-<span class="source-line-no">172</span><span id="line-172">            complex.add(new AbstractMap.SimpleEntry&lt;&gt;(pMeta, value));</span>
-<span class="source-line-no">173</span><span id="line-173">         }</span>
-<span class="source-line-no">174</span><span id="line-174">      });</span>
-<span class="source-line-no">175</span><span id="line-175"></span>
-<span class="source-line-no">176</span><span id="line-176">      if (ctx.sortKeys) {</span>
-<span class="source-line-no">177</span><span id="line-177">         simple.sort(Comparator.comparing(e -&gt; e.getKey().getName()));</span>
-<span class="source-line-no">178</span><span id="line-178">         complex.sort(Comparator.comparing(e -&gt; e.getKey().getName()));</span>
-<span class="source-line-no">179</span><span id="line-179">      }</span>
-<span class="source-line-no">180</span><span id="line-180"></span>
-<span class="source-line-no">181</span><span id="line-181">      // Pass 1: simple values and inline tables</span>
-<span class="source-line-no">182</span><span id="line-182">      for (var e : simple) {</span>
-<span class="source-line-no">183</span><span id="line-183">         String key = e.getKey().getName();</span>
-<span class="source-line-no">184</span><span id="line-184">         Object value = e.getValue();</span>
-<span class="source-line-no">185</span><span id="line-185">         BeanPropertyMeta pMeta = e.getKey();</span>
-<span class="source-line-no">186</span><span id="line-186">         writeKeyValue(w, key, value, pMeta);</span>
-<span class="source-line-no">187</span><span id="line-187">      }</span>
-<span class="source-line-no">188</span><span id="line-188"></span>
-<span class="source-line-no">189</span><span id="line-189">      // Pass 2: tables and array of tables</span>
-<span class="source-line-no">190</span><span id="line-190">      for (var e : complex) {</span>
-<span class="source-line-no">191</span><span id="line-191">         String key = e.getKey().getName();</span>
-<span class="source-line-no">192</span><span id="line-192">         Object value = e.getValue();</span>
-<span class="source-line-no">193</span><span id="line-193">         BeanPropertyMeta pMeta = e.getKey();</span>
-<span class="source-line-no">194</span><span id="line-194">         ClassMeta&lt;?&gt; cMeta = (ClassMeta&lt;?&gt;) pMeta.getBeanInfo();</span>
-<span class="source-line-no">195</span><span id="line-195">         String newPath = tablePath.isEmpty() ? w.pathSegment(key) : tablePath + "." + w.pathSegment(key);</span>
-<span class="source-line-no">196</span><span id="line-196"></span>
-<span class="source-line-no">197</span><span id="line-197">         if (nn(value)) {</span>
-<span class="source-line-no">198</span><span id="line-198">            w.blankLine();</span>
-<span class="source-line-no">199</span><span id="line-199">            ClassMeta&lt;?&gt; aType = getClassMetaForObject(value, cMeta);</span>
-<span class="source-line-no">200</span><span id="line-200">            if (aType.isBean()) {</span>
-<span class="source-line-no">201</span><span id="line-201">               w.tableHeader(newPath);</span>
-<span class="source-line-no">202</span><span id="line-202">               writeBean(w, toBeanMap(value), newPath);</span>
-<span class="source-line-no">203</span><span id="line-203">            } else if (aType.isMap()) {</span>
+<span class="source-line-no">096</span><span id="line-96">      // A root Optional is unwrapped first; an empty Optional is written like a null root.</span>
+<span class="source-line-no">097</span><span id="line-97">      if (o instanceof Optional&lt;?&gt; opt)</span>
+<span class="source-line-no">098</span><span id="line-98">         o = opt.orElse(null);</span>
+<span class="source-line-no">099</span><span id="line-99">      if (o == null)</span>
+<span class="source-line-no">100</span><span id="line-100">         return;</span>
+<span class="source-line-no">101</span><span id="line-101">      TomlWriter w = getTomlWriter(out);</span>
+<span class="source-line-no">102</span><span id="line-102">      writeRoot(w, o);</span>
+<span class="source-line-no">103</span><span id="line-103">   }</span>
+<span class="source-line-no">104</span><span id="line-104"></span>
+<span class="source-line-no">105</span><span id="line-105">   protected final TomlWriter getTomlWriter(SerializerPipe out) {</span>
+<span class="source-line-no">106</span><span id="line-106">      var output = out.getRawOutput();</span>
+<span class="source-line-no">107</span><span id="line-107">      if (output instanceof TomlWriter output2)</span>
+<span class="source-line-no">108</span><span id="line-108">         return output2;</span>
+<span class="source-line-no">109</span><span id="line-109">      var w = new TomlWriter(out.getWriter(), isUseWhitespace(), getMaxIndent(), isTrimStrings(), getUriResolver());</span>
+<span class="source-line-no">110</span><span id="line-110">      out.setWriter(w);</span>
+<span class="source-line-no">111</span><span id="line-111">      return w;</span>
+<span class="source-line-no">112</span><span id="line-112">   }</span>
+<span class="source-line-no">113</span><span id="line-113"></span>
+<span class="source-line-no">114</span><span id="line-114">   private void writeRoot(TomlWriter w, Object o) throws SerializeException {</span>
+<span class="source-line-no">115</span><span id="line-115">      ClassMeta&lt;?&gt; eType = getExpectedRootType(o);</span>
+<span class="source-line-no">116</span><span id="line-116">      if (eType.isBean()) {</span>
+<span class="source-line-no">117</span><span id="line-117">         writeBean(w, toBeanMap(o), "");</span>
+<span class="source-line-no">118</span><span id="line-118">      } else if (eType.isMap()) {</span>
+<span class="source-line-no">119</span><span id="line-119">         writeMapAtRoot(w, (Map&lt;?,?&gt;)o, eType);</span>
+<span class="source-line-no">120</span><span id="line-120">      } else if (eType.isCollection() || eType.isArray()) {</span>
+<span class="source-line-no">121</span><span id="line-121">         Collection&lt;?&gt; c = eType.isArray() ? toList(eType.inner(), o) : (Collection&lt;?&gt;)o;</span>
+<span class="source-line-no">122</span><span id="line-122">         ClassMeta&lt;?&gt; elType = eType.getElementType();</span>
+<span class="source-line-no">123</span><span id="line-123">         if (elType.isBean() || elType.isMap()) {</span>
+<span class="source-line-no">124</span><span id="line-124">            // Array of tables at root - use "item" as table name</span>
+<span class="source-line-no">125</span><span id="line-125">            for (Object item : c) {</span>
+<span class="source-line-no">126</span><span id="line-126">               w.blankLine();</span>
+<span class="source-line-no">127</span><span id="line-127">               w.arrayOfTablesHeader("item");</span>
+<span class="source-line-no">128</span><span id="line-128">               if (elType.isBean())</span>
+<span class="source-line-no">129</span><span id="line-129">                  writeBean(w, toBeanMap(item), "item");</span>
+<span class="source-line-no">130</span><span id="line-130">               else</span>
+<span class="source-line-no">131</span><span id="line-131">                  writeMapAsTable(w, "item", (Map)item, elType);</span>
+<span class="source-line-no">132</span><span id="line-132">            }</span>
+<span class="source-line-no">133</span><span id="line-133">         } else {</span>
+<span class="source-line-no">134</span><span id="line-134">            // Root array of simples: wrap in _value</span>
+<span class="source-line-no">135</span><span id="line-135">            w.bareKey("_value");</span>
+<span class="source-line-no">136</span><span id="line-136">            w.w(" = ");</span>
+<span class="source-line-no">137</span><span id="line-137">            writeArray(w, c, eType);</span>
+<span class="source-line-no">138</span><span id="line-138">            w.w('\n');</span>
+<span class="source-line-no">139</span><span id="line-139">         }</span>
+<span class="source-line-no">140</span><span id="line-140">      } else {</span>
+<span class="source-line-no">141</span><span id="line-141">         // Root primitive: wrap in _value</span>
+<span class="source-line-no">142</span><span id="line-142">         w.bareKey("_value");</span>
+<span class="source-line-no">143</span><span id="line-143">         w.w(" = ");</span>
+<span class="source-line-no">144</span><span id="line-144">         writeValue(w, o, eType);</span>
+<span class="source-line-no">145</span><span id="line-145">         w.w('\n');</span>
+<span class="source-line-no">146</span><span id="line-146">      }</span>
+<span class="source-line-no">147</span><span id="line-147">   }</span>
+<span class="source-line-no">148</span><span id="line-148"></span>
+<span class="source-line-no">149</span><span id="line-149">   private void writeMapAtRoot(TomlWriter w, Map&lt;?,?&gt; map, ClassMeta&lt;?&gt; type) throws SerializeException {</span>
+<span class="source-line-no">150</span><span id="line-150">      Predicate&lt;Object&gt; checkNull = x -&gt; isKeepNullProperties() || nn(x);</span>
+<span class="source-line-no">151</span><span id="line-151">      forEachEntry(map, e -&gt; {</span>
+<span class="source-line-no">152</span><span id="line-152">         String k = e.getKey() == null ? "null" : toString(e.getKey());</span>
+<span class="source-line-no">153</span><span id="line-153">         Object v = e.getValue();</span>
+<span class="source-line-no">154</span><span id="line-154">         if (!checkNull.test(v))</span>
+<span class="source-line-no">155</span><span id="line-155">            return;</span>
+<span class="source-line-no">156</span><span id="line-156">         writeMapEntry(w, k, k, v, type);</span>
+<span class="source-line-no">157</span><span id="line-157">      });</span>
+<span class="source-line-no">158</span><span id="line-158">   }</span>
+<span class="source-line-no">159</span><span id="line-159"></span>
+<span class="source-line-no">160</span><span id="line-160">   private void writeBean(TomlWriter w, BeanMap&lt;?&gt; m, String tablePath) throws SerializeException {</span>
+<span class="source-line-no">161</span><span id="line-161">      Predicate&lt;Object&gt; checkNull = x -&gt; isKeepNullProperties() || nn(x);</span>
+<span class="source-line-no">162</span><span id="line-162">      List&lt;Map.Entry&lt;BeanPropertyMeta,Object&gt;&gt; simple = l();</span>
+<span class="source-line-no">163</span><span id="line-163">      List&lt;Map.Entry&lt;BeanPropertyMeta,Object&gt;&gt; complex = l();</span>
+<span class="source-line-no">164</span><span id="line-164"></span>
+<span class="source-line-no">165</span><span id="line-165">      m.forEachValue(checkNull, (pMeta, key, value, thrown) -&gt; {</span>
+<span class="source-line-no">166</span><span id="line-166">         if (nn(thrown))</span>
+<span class="source-line-no">167</span><span id="line-167">            onBeanGetterException(pMeta, thrown);</span>
+<span class="source-line-no">168</span><span id="line-168">         ClassMeta&lt;?&gt; cMeta = (ClassMeta&lt;?&gt;) pMeta.getBeanInfo();</span>
+<span class="source-line-no">169</span><span id="line-169">         if (canIgnoreValue(pMeta, key, value))</span>
+<span class="source-line-no">170</span><span id="line-170">            return;</span>
+<span class="source-line-no">171</span><span id="line-171">         ClassMeta&lt;?&gt; aType = value == null ? cMeta : getClassMetaForObject(value, cMeta);</span>
+<span class="source-line-no">172</span><span id="line-172">         if (isSimpleOrInlineTable(aType, value, pMeta)) {</span>
+<span class="source-line-no">173</span><span id="line-173">            simple.add(new AbstractMap.SimpleEntry&lt;&gt;(pMeta, value));</span>
+<span class="source-line-no">174</span><span id="line-174">         } else {</span>
+<span class="source-line-no">175</span><span id="line-175">            complex.add(new AbstractMap.SimpleEntry&lt;&gt;(pMeta, value));</span>
+<span class="source-line-no">176</span><span id="line-176">         }</span>
+<span class="source-line-no">177</span><span id="line-177">      });</span>
+<span class="source-line-no">178</span><span id="line-178"></span>
+<span class="source-line-no">179</span><span id="line-179">      if (ctx.sortKeys) {</span>
+<span class="source-line-no">180</span><span id="line-180">         simple.sort(Comparator.comparing(e -&gt; e.getKey().getName()));</span>
+<span class="source-line-no">181</span><span id="line-181">         complex.sort(Comparator.comparing(e -&gt; e.getKey().getName()));</span>
+<span class="source-line-no">182</span><span id="line-182">      }</span>
+<span class="source-line-no">183</span><span id="line-183"></span>
+<span class="source-line-no">184</span><span id="line-184">      // Pass 1: simple values and inline tables</span>
+<span class="source-line-no">185</span><span id="line-185">      for (var e : simple) {</span>
+<span class="source-line-no">186</span><span id="line-186">         String key = e.getKey().getName();</span>
+<span class="source-line-no">187</span><span id="line-187">         Object value = e.getValue();</span>
+<span class="source-line-no">188</span><span id="line-188">         BeanPropertyMeta pMeta = e.getKey();</span>
+<span class="source-line-no">189</span><span id="line-189">         writeKeyValue(w, key, value, pMeta);</span>
+<span class="source-line-no">190</span><span id="line-190">      }</span>
+<span class="source-line-no">191</span><span id="line-191"></span>
+<span class="source-line-no">192</span><span id="line-192">      // Pass 2: tables and array of tables</span>
+<span class="source-line-no">193</span><span id="line-193">      for (var e : complex) {</span>
+<span class="source-line-no">194</span><span id="line-194">         String key = e.getKey().getName();</span>
+<span class="source-line-no">195</span><span id="line-195">         Object value = e.getValue();</span>
+<span class="source-line-no">196</span><span id="line-196">         BeanPropertyMeta pMeta = e.getKey();</span>
+<span class="source-line-no">197</span><span id="line-197">         ClassMeta&lt;?&gt; cMeta = (ClassMeta&lt;?&gt;) pMeta.getBeanInfo();</span>
+<span class="source-line-no">198</span><span id="line-198">         String newPath = tablePath.isEmpty() ? w.pathSegment(key) : tablePath + "." + w.pathSegment(key);</span>
+<span class="source-line-no">199</span><span id="line-199"></span>
+<span class="source-line-no">200</span><span id="line-200">         if (nn(value)) {</span>
+<span class="source-line-no">201</span><span id="line-201">            w.blankLine();</span>
+<span class="source-line-no">202</span><span id="line-202">            ClassMeta&lt;?&gt; aType = getClassMetaForObject(value, cMeta);</span>
+<span class="source-line-no">203</span><span id="line-203">            if (aType.isBean()) {</span>
 <span class="source-line-no">204</span><span id="line-204">               w.tableHeader(newPath);</span>
-<span class="source-line-no">205</span><span id="line-205">               writeMapAsTable(w, newPath, (Map)value, cMeta);</span>
-<span class="source-line-no">206</span><span id="line-206">            } else {</span>
-<span class="source-line-no">207</span><span id="line-207">               // Only table-worthy collections/arrays (non-empty, all bean/map elements) reach this bucket.</span>
-<span class="source-line-no">208</span><span id="line-208">               for (Object item : tableElements(value)) {</span>
-<span class="source-line-no">209</span><span id="line-209">                  w.blankLine();</span>
-<span class="source-line-no">210</span><span id="line-210">                  w.arrayOfTablesHeader(newPath);</span>
-<span class="source-line-no">211</span><span id="line-211">                  if (item instanceof Map&lt;?,?&gt; im)</span>
-<span class="source-line-no">212</span><span id="line-212">                     writeMapAsTable(w, newPath, im, getClassMetaForObject(item));</span>
-<span class="source-line-no">213</span><span id="line-213">                  else</span>
-<span class="source-line-no">214</span><span id="line-214">                     writeBean(w, toBeanMap(item), newPath);</span>
-<span class="source-line-no">215</span><span id="line-215">               }</span>
-<span class="source-line-no">216</span><span id="line-216">            }</span>
-<span class="source-line-no">217</span><span id="line-217">         } else if (isKeepNullProperties()) {</span>
-<span class="source-line-no">218</span><span id="line-218">            // The "complex" bucket is classified purely from the property's declared type (cMeta),</span>
-<span class="source-line-no">219</span><span id="line-219">            // before the value itself is known, so a null-valued Map/Collection-of-bean property lands</span>
-<span class="source-line-no">220</span><span id="line-220">            // here just like a populated one -- but this branch previously only handled the non-null</span>
-<span class="source-line-no">221</span><span id="line-221">            // case, silently dropping the property (regardless of keepNullProperties()) since there's</span>
-<span class="source-line-no">222</span><span id="line-222">            // no sub-structure to write a table header for. Fall back to a plain key = &lt;NULL&gt; line,</span>
-<span class="source-line-no">223</span><span id="line-223">            // same as writeKeyValue already does for a null-valued simple property.</span>
-<span class="source-line-no">224</span><span id="line-224">            writeKeyValue(w, key, null, pMeta);</span>
-<span class="source-line-no">225</span><span id="line-225">         }</span>
-<span class="source-line-no">226</span><span id="line-226">      }</span>
-<span class="source-line-no">227</span><span id="line-227">   }</span>
-<span class="source-line-no">228</span><span id="line-228"></span>
-<span class="source-line-no">229</span><span id="line-229">   private void writeKeyValue(TomlWriter w, String key, Object value, BeanPropertyMeta pMeta) throws SerializeException {</span>
-<span class="source-line-no">230</span><span id="line-230">      ClassMeta&lt;?&gt; cMeta;</span>
-<span class="source-line-no">231</span><span id="line-231">      if (pMeta != null)</span>
-<span class="source-line-no">232</span><span id="line-232">         cMeta = (ClassMeta&lt;?&gt;) pMeta.getBeanInfo();</span>
-<span class="source-line-no">233</span><span id="line-233">      else if (value != null)</span>
-<span class="source-line-no">234</span><span id="line-234">         cMeta = getClassMetaForObject(value);</span>
-<span class="source-line-no">235</span><span id="line-235">      else</span>
-<span class="source-line-no">236</span><span id="line-236">         cMeta = object();</span>
-<span class="source-line-no">237</span><span id="line-237">      ClassMeta&lt;?&gt; aType = value == null ? cMeta : getClassMetaForObject(value, cMeta);</span>
-<span class="source-line-no">238</span><span id="line-238"></span>
-<span class="source-line-no">239</span><span id="line-239">      // Apply swap</span>
-<span class="source-line-no">240</span><span id="line-240">      var swap = aType.getSwap(this);</span>
-<span class="source-line-no">241</span><span id="line-241">      if (nn(swap)) {</span>
-<span class="source-line-no">242</span><span id="line-242">         value = swap(swap, value);</span>
-<span class="source-line-no">243</span><span id="line-243">         aType = swap.getSwapClassMeta(this);</span>
-<span class="source-line-no">244</span><span id="line-244">         if (aType.isObject())</span>
-<span class="source-line-no">245</span><span id="line-245">            aType = getClassMetaForObject(value);</span>
-<span class="source-line-no">246</span><span id="line-246">      }</span>
-<span class="source-line-no">247</span><span id="line-247"></span>
-<span class="source-line-no">248</span><span id="line-248">      if (value == null &amp;&amp; !isKeepNullProperties())</span>
-<span class="source-line-no">249</span><span id="line-249">         return;</span>
+<span class="source-line-no">205</span><span id="line-205">               writeBean(w, toBeanMap(value), newPath);</span>
+<span class="source-line-no">206</span><span id="line-206">            } else if (aType.isMap()) {</span>
+<span class="source-line-no">207</span><span id="line-207">               w.tableHeader(newPath);</span>
+<span class="source-line-no">208</span><span id="line-208">               writeMapAsTable(w, newPath, (Map)value, cMeta);</span>
+<span class="source-line-no">209</span><span id="line-209">            } else {</span>
+<span class="source-line-no">210</span><span id="line-210">               // Only table-worthy collections/arrays (non-empty, all bean/map elements) reach this bucket.</span>
+<span class="source-line-no">211</span><span id="line-211">               for (Object item : tableElements(value)) {</span>
+<span class="source-line-no">212</span><span id="line-212">                  w.blankLine();</span>
+<span class="source-line-no">213</span><span id="line-213">                  w.arrayOfTablesHeader(newPath);</span>
+<span class="source-line-no">214</span><span id="line-214">                  if (item instanceof Map&lt;?,?&gt; im)</span>
+<span class="source-line-no">215</span><span id="line-215">                     writeMapAsTable(w, newPath, im, getClassMetaForObject(item));</span>
+<span class="source-line-no">216</span><span id="line-216">                  else</span>
+<span class="source-line-no">217</span><span id="line-217">                     writeBean(w, toBeanMap(item), newPath);</span>
+<span class="source-line-no">218</span><span id="line-218">               }</span>
+<span class="source-line-no">219</span><span id="line-219">            }</span>
+<span class="source-line-no">220</span><span id="line-220">         } else if (isKeepNullProperties()) {</span>
+<span class="source-line-no">221</span><span id="line-221">            // The "complex" bucket is classified purely from the property's declared type (cMeta),</span>
+<span class="source-line-no">222</span><span id="line-222">            // before the value itself is known, so a null-valued Map/Collection-of-bean property lands</span>
+<span class="source-line-no">223</span><span id="line-223">            // here just like a populated one -- but this branch previously only handled the non-null</span>
+<span class="source-line-no">224</span><span id="line-224">            // case, silently dropping the property (regardless of keepNullProperties()) since there's</span>
+<span class="source-line-no">225</span><span id="line-225">            // no sub-structure to write a table header for. Fall back to a plain key = &lt;NULL&gt; line,</span>
+<span class="source-line-no">226</span><span id="line-226">            // same as writeKeyValue already does for a null-valued simple property.</span>
+<span class="source-line-no">227</span><span id="line-227">            writeKeyValue(w, key, null, pMeta);</span>
+<span class="source-line-no">228</span><span id="line-228">         }</span>
+<span class="source-line-no">229</span><span id="line-229">      }</span>
+<span class="source-line-no">230</span><span id="line-230">   }</span>
+<span class="source-line-no">231</span><span id="line-231"></span>
+<span class="source-line-no">232</span><span id="line-232">   private void writeKeyValue(TomlWriter w, String key, Object value, BeanPropertyMeta pMeta) throws SerializeException {</span>
+<span class="source-line-no">233</span><span id="line-233">      ClassMeta&lt;?&gt; cMeta;</span>
+<span class="source-line-no">234</span><span id="line-234">      if (pMeta != null)</span>
+<span class="source-line-no">235</span><span id="line-235">         cMeta = (ClassMeta&lt;?&gt;) pMeta.getBeanInfo();</span>
+<span class="source-line-no">236</span><span id="line-236">      else if (value != null)</span>
+<span class="source-line-no">237</span><span id="line-237">         cMeta = getClassMetaForObject(value);</span>
+<span class="source-line-no">238</span><span id="line-238">      else</span>
+<span class="source-line-no">239</span><span id="line-239">         cMeta = object();</span>
+<span class="source-line-no">240</span><span id="line-240">      ClassMeta&lt;?&gt; aType = value == null ? cMeta : getClassMetaForObject(value, cMeta);</span>
+<span class="source-line-no">241</span><span id="line-241"></span>
+<span class="source-line-no">242</span><span id="line-242">      // Apply swap</span>
+<span class="source-line-no">243</span><span id="line-243">      var swap = aType.getSwap(this);</span>
+<span class="source-line-no">244</span><span id="line-244">      if (nn(swap)) {</span>
+<span class="source-line-no">245</span><span id="line-245">         value = swap(swap, value);</span>
+<span class="source-line-no">246</span><span id="line-246">         aType = swap.getSwapClassMeta(this);</span>
+<span class="source-line-no">247</span><span id="line-247">         if (aType.isObject())</span>
+<span class="source-line-no">248</span><span id="line-248">            aType = getClassMetaForObject(value);</span>
+<span class="source-line-no">249</span><span id="line-249">      }</span>
 <span class="source-line-no">250</span><span id="line-250"></span>
-<span class="source-line-no">251</span><span id="line-251">      writeKey(w, key);</span>
-<span class="source-line-no">252</span><span id="line-252">      w.w(" = ");</span>
-<span class="source-line-no">253</span><span id="line-253">      if (value == null)</span>
-<span class="source-line-no">254</span><span id="line-254">         w.stringValue(ctx.getNullValue());</span>
-<span class="source-line-no">255</span><span id="line-255">      else</span>
-<span class="source-line-no">256</span><span id="line-256">         writeValue(w, value, aType, pMeta);</span>
-<span class="source-line-no">257</span><span id="line-257">      w.w('\n');</span>
-<span class="source-line-no">258</span><span id="line-258">   }</span>
-<span class="source-line-no">259</span><span id="line-259"></span>
-<span class="source-line-no">260</span><span id="line-260">   private static void writeKey(TomlWriter w, String key) {</span>
-<span class="source-line-no">261</span><span id="line-261">      if (w.isBareKey(key))</span>
-<span class="source-line-no">262</span><span id="line-262">         w.bareKey(key);</span>
-<span class="source-line-no">263</span><span id="line-263">      else</span>
-<span class="source-line-no">264</span><span id="line-264">         w.quotedKey(key);</span>
-<span class="source-line-no">265</span><span id="line-265">   }</span>
-<span class="source-line-no">266</span><span id="line-266"></span>
-<span class="source-line-no">267</span><span id="line-267">   private void writeValue(TomlWriter w, Object value, ClassMeta&lt;?&gt; aType, BeanPropertyMeta pMeta) throws SerializeException {</span>
-<span class="source-line-no">268</span><span id="line-268">      if (value == null) {</span>
-<span class="source-line-no">269</span><span id="line-269">         w.stringValue(ctx.getNullValue());</span>
-<span class="source-line-no">270</span><span id="line-270">         return;</span>
-<span class="source-line-no">271</span><span id="line-271">      }</span>
-<span class="source-line-no">272</span><span id="line-272">      // Resolve to the runtime type and apply any registered swap.  Required for collection/array</span>
-<span class="source-line-no">273</span><span id="line-273">      // elements that arrive here without having gone through writeKeyValue's swap step (e.g.</span>
-<span class="source-line-no">274</span><span id="line-274">      // List&lt;Locale&gt; elements where the bean-property swap is on the List, not on Locale).</span>
-<span class="source-line-no">275</span><span id="line-275">      // Without this, Locale list-elements wire as Locale.toString() ("en_US") regardless of</span>
-<span class="source-line-no">276</span><span id="line-276">      // the configured LocaleFormat, breaking BCP_47 round-trips on the parser side.</span>
-<span class="source-line-no">277</span><span id="line-277">      var rType = getClassMetaForObject(value, aType);</span>
-<span class="source-line-no">278</span><span id="line-278">      var swap = rType.getSwap(this);</span>
-<span class="source-line-no">279</span><span id="line-279">      if (nn(swap)) {</span>
-<span class="source-line-no">280</span><span id="line-280">         value = swap(swap, value);</span>
-<span class="source-line-no">281</span><span id="line-281">         rType = swap.getSwapClassMeta(this);</span>
-<span class="source-line-no">282</span><span id="line-282">         if (rType.isObject())</span>
-<span class="source-line-no">283</span><span id="line-283">            rType = getClassMetaForObject(value);</span>
-<span class="source-line-no">284</span><span id="line-284">      }</span>
-<span class="source-line-no">285</span><span id="line-285">      // Always dispatch on the runtime type: the declared/hinted type is often erased (e.g. Object for</span>
-<span class="source-line-no">286</span><span id="line-286">      // the elements of a List&lt;Integer&gt; whose runtime class is a raw List).</span>
-<span class="source-line-no">287</span><span id="line-287">      aType = rType;</span>
-<span class="source-line-no">288</span><span id="line-288">      if (value == null) {</span>
-<span class="source-line-no">289</span><span id="line-289">         w.stringValue(ctx.getNullValue());</span>
-<span class="source-line-no">290</span><span id="line-290">         return;</span>
-<span class="source-line-no">291</span><span id="line-291">      }</span>
-<span class="source-line-no">292</span><span id="line-292">      // A bean or map in value position (after '=' or inside an array) can only be an inline table.</span>
-<span class="source-line-no">293</span><span id="line-293">      if (aType.isBean()) {</span>
-<span class="source-line-no">294</span><span id="line-294">         writeInlineTable(w, toBeanMap(value));</span>
-<span class="source-line-no">295</span><span id="line-295">      } else if (aType.isMap()) {</span>
-<span class="source-line-no">296</span><span id="line-296">         writeInlineTable(w, (Map&lt;?,?&gt;)value);</span>
-<span class="source-line-no">297</span><span id="line-297">      } else if (aType.isNumber()) {</span>
-<span class="source-line-no">298</span><span id="line-298">         if (value instanceof Float || value instanceof Double)</span>
-<span class="source-line-no">299</span><span id="line-299">            w.floatValue(((Number)value).doubleValue());</span>
-<span class="source-line-no">300</span><span id="line-300">         else</span>
-<span class="source-line-no">301</span><span id="line-301">            w.integerValue(((Number)value).longValue());</span>
-<span class="source-line-no">302</span><span id="line-302">      } else if (aType.isBoolean()) {</span>
-<span class="source-line-no">303</span><span id="line-303">         w.booleanValue((Boolean)value);</span>
-<span class="source-line-no">304</span><span id="line-304">      } else if (aType.isEnum()) {</span>
-<span class="source-line-no">305</span><span id="line-305">         w.stringValue(((Enum&lt;?&gt;)value).name());</span>
-<span class="source-line-no">306</span><span id="line-306">      } else if (aType.isDate()) {</span>
-<span class="source-line-no">307</span><span id="line-307">         w.w(writeDate((Date)value, aType));</span>
-<span class="source-line-no">308</span><span id="line-308">      } else if (aType.isCalendar()) {</span>
-<span class="source-line-no">309</span><span id="line-309">         w.w(writeCalendar(value, aType));</span>
-<span class="source-line-no">310</span><span id="line-310">      } else if (aType.isTemporal()) {</span>
-<span class="source-line-no">311</span><span id="line-311">         Class&lt;?&gt; inner = aType.inner();</span>
-<span class="source-line-no">312</span><span id="line-312">         if (inner == Year.class || inner == YearMonth.class)</span>
-<span class="source-line-no">313</span><span id="line-313">            w.stringValue(writeTemporal((TemporalAccessor)value, aType));</span>
-<span class="source-line-no">314</span><span id="line-314">         else</span>
-<span class="source-line-no">315</span><span id="line-315">            w.w(writeTemporal((TemporalAccessor)value, aType));</span>
-<span class="source-line-no">316</span><span id="line-316">      } else if (aType.isDuration()) {</span>
-<span class="source-line-no">317</span><span id="line-317">         w.stringValue(writeDuration((Duration)value));</span>
-<span class="source-line-no">318</span><span id="line-318">      } else if (aType.isPeriod()) {</span>
-<span class="source-line-no">319</span><span id="line-319">         w.stringValue(writePeriod((Period)value));</span>
-<span class="source-line-no">320</span><span id="line-320">      } else if (value.getClass().isArray()) {</span>
-<span class="source-line-no">321</span><span id="line-321">         // Generalized fallback: when aType arrives erased — most commonly</span>
-<span class="source-line-no">322</span><span id="line-322">         // because the value is a typed List&lt;T[]&gt; bean-property element and the parent List's</span>
-<span class="source-line-no">323</span><span id="line-323">         // elementType resolved to Object (getClassMetaForObject(value, cMeta) ignores the</span>
-<span class="source-line-no">324</span><span id="line-324">         // cMeta hint when value != null and returns the raw runtime ArrayList ClassMeta) —</span>
-<span class="source-line-no">325</span><span id="line-325">         // the isCollection/isArray dispatch below doesn't fire and the value would otherwise</span>
-<span class="source-line-no">326</span><span id="line-326">         // stringify via Object.toString() ("[B@&lt;hash&gt;", "[I@&lt;hash&gt;", …).  Detect the array</span>
-<span class="source-line-no">327</span><span id="line-327">         // shape from the runtime class and emit a TOML inline-array, recursing on each</span>
-<span class="source-line-no">328</span><span id="line-328">         // (boxed) element through writeValue so the per-element wire form (integer / float</span>
-<span class="source-line-no">329</span><span id="line-329">         // / bool / string) follows the standard dispatch.  Subsumes the byte[]-only fix that</span>
-<span class="source-line-no">330</span><span id="line-330">         // originally landed for the BinaryFormat.NOT_SET round-trip and extends it to</span>
-<span class="source-line-no">331</span><span id="line-331">         // int[]/long[]/short[]/float[]/double[]/boolean[]/char[]/String[]/Object[] (and any</span>
-<span class="source-line-no">332</span><span id="line-332">         // nested array shape via the recursive writeValue step).  At configured (non-NOT_SET)</span>
-<span class="source-line-no">333</span><span id="line-333">         // binary formats the per-property BinarySwap has already fired in writeKeyValue's</span>
-<span class="source-line-no">334</span><span id="line-334">         // swap step, so byte[] values reach this branch only at NOT_SET — a no-op for the</span>
-<span class="source-line-no">335</span><span id="line-335">         // configured-format paths.  Array.get auto-boxes primitive</span>
-<span class="source-line-no">336</span><span id="line-336">         // elements, so a single runtime-typed loop covers every primitive component type.</span>
-<span class="source-line-no">337</span><span id="line-337">         int len = Array.getLength(value);</span>
-<span class="source-line-no">338</span><span id="line-338">         w.arrayStart();</span>
-<span class="source-line-no">339</span><span id="line-339">         for (int i = 0; i &lt; len; i++) {</span>
-<span class="source-line-no">340</span><span id="line-340">            if (i &gt; 0) w.w(", ");</span>
-<span class="source-line-no">341</span><span id="line-341">            Object el = Array.get(value, i);</span>
-<span class="source-line-no">342</span><span id="line-342">            if (el == null)</span>
-<span class="source-line-no">343</span><span id="line-343">               w.stringValue(ctx.getNullValue());</span>
-<span class="source-line-no">344</span><span id="line-344">            else</span>
-<span class="source-line-no">345</span><span id="line-345">               writeValue(w, el, getClassMetaForObject(el), null);</span>
-<span class="source-line-no">346</span><span id="line-346">         }</span>
-<span class="source-line-no">347</span><span id="line-347">         w.arrayEnd();</span>
-<span class="source-line-no">348</span><span id="line-348">      } else if (aType.isCollection() || aType.isArray()) {</span>
-<span class="source-line-no">349</span><span id="line-349">         Collection&lt;?&gt; c = aType.isArray() ? toList(aType.inner(), value) : (Collection&lt;?&gt;)value;</span>
-<span class="source-line-no">350</span><span id="line-350">         ClassMeta&lt;?&gt; elType = aType.getElementType();</span>
-<span class="source-line-no">351</span><span id="line-351">         // Beans/maps become inline tables inside the array; nested collections become nested arrays.</span>
-<span class="source-line-no">352</span><span id="line-352">         w.arrayStart();</span>
-<span class="source-line-no">353</span><span id="line-353">         boolean first = true;</span>
-<span class="source-line-no">354</span><span id="line-354">         for (Object el : c) {</span>
-<span class="source-line-no">355</span><span id="line-355">            if (!first) w.w(", ");</span>
-<span class="source-line-no">356</span><span id="line-356">            first = false;</span>
-<span class="source-line-no">357</span><span id="line-357">            if (el == null)</span>
-<span class="source-line-no">358</span><span id="line-358">               w.stringValue(ctx.getNullValue());</span>
-<span class="source-line-no">359</span><span id="line-359">            else</span>
-<span class="source-line-no">360</span><span id="line-360">               writeValue(w, el, elType, null);</span>
-<span class="source-line-no">361</span><span id="line-361">         }</span>
-<span class="source-line-no">362</span><span id="line-362">         w.arrayEnd();</span>
-<span class="source-line-no">363</span><span id="line-363">      } else {</span>
-<span class="source-line-no">364</span><span id="line-364">         w.stringValue(toString(value));</span>
-<span class="source-line-no">365</span><span id="line-365">      }</span>
-<span class="source-line-no">366</span><span id="line-366">   }</span>
-<span class="source-line-no">367</span><span id="line-367"></span>
-<span class="source-line-no">368</span><span id="line-368">   private void writeValue(TomlWriter w, Object value, ClassMeta&lt;?&gt; aType) throws SerializeException {</span>
-<span class="source-line-no">369</span><span id="line-369">      writeValue(w, value, aType, null);</span>
-<span class="source-line-no">370</span><span id="line-370">   }</span>
-<span class="source-line-no">371</span><span id="line-371"></span>
-<span class="source-line-no">372</span><span id="line-372">   private void writeInlineTable(TomlWriter w, BeanMap&lt;?&gt; bm) throws SerializeException {</span>
-<span class="source-line-no">373</span><span id="line-373">      w.inlineTableStart();</span>
-<span class="source-line-no">374</span><span id="line-374">      boolean[] first = {true};</span>
-<span class="source-line-no">375</span><span id="line-375">      Predicate&lt;Object&gt; checkNull = x -&gt; isKeepNullProperties() || nn(x);</span>
-<span class="source-line-no">376</span><span id="line-376">      bm.forEachValue(checkNull, (pm, k, v, th) -&gt; {</span>
-<span class="source-line-no">377</span><span id="line-377">         if (!first[0]) w.w(", ");</span>
-<span class="source-line-no">378</span><span id="line-378">         first[0] = false;</span>
-<span class="source-line-no">379</span><span id="line-379">         writeKey(w, k);</span>
-<span class="source-line-no">380</span><span id="line-380">         w.w(" = ");</span>
-<span class="source-line-no">381</span><span id="line-381">         writeValue(w, v, (ClassMeta&lt;?&gt;) pm.getBeanInfo(), pm);</span>
-<span class="source-line-no">382</span><span id="line-382">      });</span>
-<span class="source-line-no">383</span><span id="line-383">      w.inlineTableEnd();</span>
-<span class="source-line-no">384</span><span id="line-384">   }</span>
-<span class="source-line-no">385</span><span id="line-385"></span>
-<span class="source-line-no">386</span><span id="line-386">   private void writeInlineTable(TomlWriter w, Map&lt;?,?&gt; map) throws SerializeException {</span>
-<span class="source-line-no">387</span><span id="line-387">      w.inlineTableStart();</span>
-<span class="source-line-no">388</span><span id="line-388">      boolean[] first = {true};</span>
-<span class="source-line-no">389</span><span id="line-389">      Predicate&lt;Object&gt; checkNull = x -&gt; isKeepNullProperties() || nn(x);</span>
-<span class="source-line-no">390</span><span id="line-390">      forEachEntry(map, e -&gt; {</span>
-<span class="source-line-no">391</span><span id="line-391">         Object v = e.getValue();</span>
-<span class="source-line-no">392</span><span id="line-392">         if (!checkNull.test(v))</span>
-<span class="source-line-no">393</span><span id="line-393">            return;</span>
-<span class="source-line-no">394</span><span id="line-394">         if (!first[0]) w.w(", ");</span>
-<span class="source-line-no">395</span><span id="line-395">         first[0] = false;</span>
-<span class="source-line-no">396</span><span id="line-396">         writeKey(w, e.getKey() == null ? "null" : toString(e.getKey()));</span>
-<span class="source-line-no">397</span><span id="line-397">         w.w(" = ");</span>
-<span class="source-line-no">398</span><span id="line-398">         writeValue(w, v, object(), null);</span>
-<span class="source-line-no">399</span><span id="line-399">      });</span>
-<span class="source-line-no">400</span><span id="line-400">      w.inlineTableEnd();</span>
-<span class="source-line-no">401</span><span id="line-401">   }</span>
-<span class="source-line-no">402</span><span id="line-402"></span>
-<span class="source-line-no">403</span><span id="line-403">   /**</span>
-<span class="source-line-no">404</span><span id="line-404">    * Returns the elements of a collection/array value if it is "table-worthy" (non-empty with every element a</span>
-<span class="source-line-no">405</span><span id="line-405">    * non-null bean or map, so it can be written as a TOML array of tables), otherwise an empty list.</span>
-<span class="source-line-no">406</span><span id="line-406">    */</span>
-<span class="source-line-no">407</span><span id="line-407">   private List&lt;Object&gt; tableElements(Object value) throws SerializeException {</span>
-<span class="source-line-no">408</span><span id="line-408">      List&lt;Object&gt; l;</span>
-<span class="source-line-no">409</span><span id="line-409">      if (value instanceof Collection&lt;?&gt; c)</span>
-<span class="source-line-no">410</span><span id="line-410">         l = new ArrayList&lt;&gt;(c);</span>
-<span class="source-line-no">411</span><span id="line-411">      else if (value != null &amp;&amp; value.getClass().isArray() &amp;&amp; !value.getClass().getComponentType().isPrimitive())</span>
-<span class="source-line-no">412</span><span id="line-412">         l = l((Object[])value);</span>
-<span class="source-line-no">413</span><span id="line-413">      else</span>
-<span class="source-line-no">414</span><span id="line-414">         return Collections.emptyList();</span>
-<span class="source-line-no">415</span><span id="line-415">      if (l.isEmpty())</span>
-<span class="source-line-no">416</span><span id="line-416">         return l;</span>
-<span class="source-line-no">417</span><span id="line-417">      for (Object el : l) {</span>
-<span class="source-line-no">418</span><span id="line-418">         if (el instanceof Map)</span>
-<span class="source-line-no">419</span><span id="line-419">            continue;</span>
-<span class="source-line-no">420</span><span id="line-420">         if (el == null || !getClassMetaForObject(el).isBean())</span>
-<span class="source-line-no">421</span><span id="line-421">            return Collections.emptyList();</span>
-<span class="source-line-no">422</span><span id="line-422">      }</span>
-<span class="source-line-no">423</span><span id="line-423">      return l;</span>
-<span class="source-line-no">424</span><span id="line-424">   }</span>
-<span class="source-line-no">425</span><span id="line-425"></span>
-<span class="source-line-no">426</span><span id="line-426">   private void writeMapAsTable(TomlWriter w, String path, Map&lt;?,?&gt; map, ClassMeta&lt;?&gt; type) throws SerializeException {</span>
-<span class="source-line-no">427</span><span id="line-427">      Predicate&lt;Object&gt; checkNull = x -&gt; isKeepNullProperties() || nn(x);</span>
-<span class="source-line-no">428</span><span id="line-428">      forEachEntry(map, e -&gt; {</span>
-<span class="source-line-no">429</span><span id="line-429">         String k = e.getKey() == null ? "null" : toString(e.getKey());</span>
-<span class="source-line-no">430</span><span id="line-430">         Object v = e.getValue();</span>
-<span class="source-line-no">431</span><span id="line-431">         if (!checkNull.test(v))</span>
-<span class="source-line-no">432</span><span id="line-432">            return;</span>
-<span class="source-line-no">433</span><span id="line-433">         writeMapEntry(w, path.isEmpty() ? w.pathSegment(k) : path + "." + w.pathSegment(k), k, v, type);</span>
-<span class="source-line-no">434</span><span id="line-434">      });</span>
-<span class="source-line-no">435</span><span id="line-435">   }</span>
-<span class="source-line-no">436</span><span id="line-436"></span>
-<span class="source-line-no">437</span><span id="line-437">   /**</span>
-<span class="source-line-no">438</span><span id="line-438">    * Writes a single raw-map entry, recursing into a nested {@code [table]}/{@code [[array-of-tables]]}</span>
-<span class="source-line-no">439</span><span id="line-439">    * when the value is itself a {@link Map} or a {@link Collection} of Map/bean elements -- mirroring</span>
-<span class="source-line-no">440</span><span id="line-440">    * {@link #writeBean}'s complex pass, but for raw Map values, where there's no declared bean-property</span>
-<span class="source-line-no">441</span><span id="line-441">    * generic type to consult, so table-worthiness is determined from the actual runtime elements</span>
-<span class="source-line-no">442</span><span id="line-442">    * instead (unlike a bean property, a raw Map value's Collection entries never carry element-type</span>
-<span class="source-line-no">443</span><span id="line-443">    * info to fall back on).</span>
-<span class="source-line-no">444</span><span id="line-444">    */</span>
-<span class="source-line-no">445</span><span id="line-445">   private void writeMapEntry(TomlWriter w, String tablePath, String key, Object value, ClassMeta&lt;?&gt; hint) throws SerializeException {</span>
-<span class="source-line-no">446</span><span id="line-446">      if (value instanceof Map&lt;?,?&gt; v2) {</span>
-<span class="source-line-no">447</span><span id="line-447">         w.blankLine();</span>
-<span class="source-line-no">448</span><span id="line-448">         w.tableHeader(tablePath);</span>
-<span class="source-line-no">449</span><span id="line-449">         writeMapAsTable(w, tablePath, v2, getClassMetaForObject(value, hint));</span>
-<span class="source-line-no">450</span><span id="line-450">      } else if (! tableElements(value).isEmpty()) {</span>
-<span class="source-line-no">451</span><span id="line-451">         for (Object item : tableElements(value)) {</span>
-<span class="source-line-no">452</span><span id="line-452">            w.blankLine();</span>
-<span class="source-line-no">453</span><span id="line-453">            w.arrayOfTablesHeader(tablePath);</span>
-<span class="source-line-no">454</span><span id="line-454">            if (item instanceof Map&lt;?,?&gt; im)</span>
-<span class="source-line-no">455</span><span id="line-455">               writeMapAsTable(w, tablePath, im, getClassMetaForObject(item));</span>
-<span class="source-line-no">456</span><span id="line-456">            else</span>
-<span class="source-line-no">457</span><span id="line-457">               writeBean(w, toBeanMap(item), tablePath);</span>
-<span class="source-line-no">458</span><span id="line-458">         }</span>
-<span class="source-line-no">459</span><span id="line-459">      } else {</span>
-<span class="source-line-no">460</span><span id="line-460">         writeKeyValue(w, key, value, null);</span>
-<span class="source-line-no">461</span><span id="line-461">      }</span>
-<span class="source-line-no">462</span><span id="line-462">   }</span>
-<span class="source-line-no">463</span><span id="line-463"></span>
-<span class="source-line-no">464</span><span id="line-464">   private void writeArray(TomlWriter w, Collection&lt;?&gt; c, ClassMeta&lt;?&gt; type) throws SerializeException {</span>
-<span class="source-line-no">465</span><span id="line-465">      ClassMeta&lt;?&gt; elType = type.getElementType();</span>
-<span class="source-line-no">466</span><span id="line-466">      w.arrayStart();</span>
-<span class="source-line-no">467</span><span id="line-467">      boolean first = true;</span>
-<span class="source-line-no">468</span><span id="line-468">      for (Object el : c) {</span>
-<span class="source-line-no">469</span><span id="line-469">         if (!first) w.w(", ");</span>
-<span class="source-line-no">470</span><span id="line-470">         first = false;</span>
-<span class="source-line-no">471</span><span id="line-471">         writeValue(w, el, elType);</span>
-<span class="source-line-no">472</span><span id="line-472">      }</span>
-<span class="source-line-no">473</span><span id="line-473">      w.arrayEnd();</span>
-<span class="source-line-no">474</span><span id="line-474">   }</span>
-<span class="source-line-no">475</span><span id="line-475"></span>
-<span class="source-line-no">476</span><span id="line-476">   private boolean isSimpleOrInlineTable(ClassMeta&lt;?&gt; aType, Object value, BeanPropertyMeta pMeta) throws SerializeException {</span>
-<span class="source-line-no">477</span><span id="line-477">      if (aType.isBean()) {</span>
-<span class="source-line-no">478</span><span id="line-478">         BeanMap&lt;?&gt; bm = toBeanMap(value);</span>
-<span class="source-line-no">479</span><span id="line-479">         return shouldUseInlineTable(bm);</span>
-<span class="source-line-no">480</span><span id="line-480">      }</span>
-<span class="source-line-no">481</span><span id="line-481">      if (aType.isCollectionOrArray())</span>
-<span class="source-line-no">482</span><span id="line-482">         return tableElements(value).isEmpty();</span>
-<span class="source-line-no">483</span><span id="line-483">      return !aType.isMap();</span>
-<span class="source-line-no">484</span><span id="line-484">   }</span>
-<span class="source-line-no">485</span><span id="line-485"></span>
-<span class="source-line-no">486</span><span id="line-486">   private boolean shouldUseInlineTable(BeanMap&lt;?&gt; bm) {</span>
-<span class="source-line-no">487</span><span id="line-487">      if (!ctx.useInlineTables)</span>
-<span class="source-line-no">488</span><span id="line-488">         return false;</span>
-<span class="source-line-no">489</span><span id="line-489">      int count = 0;</span>
-<span class="source-line-no">490</span><span id="line-490">      for (BeanPropertyMeta p : bm.getMeta().getProperties().values()) {</span>
-<span class="source-line-no">491</span><span id="line-491">         if (!p.isWriteOnly()) {</span>
-<span class="source-line-no">492</span><span id="line-492">            ClassMeta&lt;?&gt; cm = (ClassMeta&lt;?&gt;) p.getBeanInfo();</span>
-<span class="source-line-no">493</span><span id="line-493">            if (cm.isBean() || cm.isMap() || (cm.isCollectionOrArray() &amp;&amp; cm.getElementType().isBean()))</span>
-<span class="source-line-no">494</span><span id="line-494">               return false;</span>
-<span class="source-line-no">495</span><span id="line-495">            count++;</span>
-<span class="source-line-no">496</span><span id="line-496">            if (count &gt; ctx.inlineTableThreshold)</span>
+<span class="source-line-no">251</span><span id="line-251">      if (value == null &amp;&amp; !isKeepNullProperties())</span>
+<span class="source-line-no">252</span><span id="line-252">         return;</span>
+<span class="source-line-no">253</span><span id="line-253"></span>
+<span class="source-line-no">254</span><span id="line-254">      writeKey(w, key);</span>
+<span class="source-line-no">255</span><span id="line-255">      w.w(" = ");</span>
+<span class="source-line-no">256</span><span id="line-256">      if (value == null)</span>
+<span class="source-line-no">257</span><span id="line-257">         w.stringValue(ctx.getNullValue());</span>
+<span class="source-line-no">258</span><span id="line-258">      else</span>
+<span class="source-line-no">259</span><span id="line-259">         writeValue(w, value, aType, pMeta);</span>
+<span class="source-line-no">260</span><span id="line-260">      w.w('\n');</span>
+<span class="source-line-no">261</span><span id="line-261">   }</span>
+<span class="source-line-no">262</span><span id="line-262"></span>
+<span class="source-line-no">263</span><span id="line-263">   private static void writeKey(TomlWriter w, String key) {</span>
+<span class="source-line-no">264</span><span id="line-264">      if (w.isBareKey(key))</span>
+<span class="source-line-no">265</span><span id="line-265">         w.bareKey(key);</span>
+<span class="source-line-no">266</span><span id="line-266">      else</span>
+<span class="source-line-no">267</span><span id="line-267">         w.quotedKey(key);</span>
+<span class="source-line-no">268</span><span id="line-268">   }</span>
+<span class="source-line-no">269</span><span id="line-269"></span>
+<span class="source-line-no">270</span><span id="line-270">   private void writeValue(TomlWriter w, Object value, ClassMeta&lt;?&gt; aType, BeanPropertyMeta pMeta) throws SerializeException {</span>
+<span class="source-line-no">271</span><span id="line-271">      if (value == null) {</span>
+<span class="source-line-no">272</span><span id="line-272">         w.stringValue(ctx.getNullValue());</span>
+<span class="source-line-no">273</span><span id="line-273">         return;</span>
+<span class="source-line-no">274</span><span id="line-274">      }</span>
+<span class="source-line-no">275</span><span id="line-275">      // Resolve to the runtime type and apply any registered swap.  Required for collection/array</span>
+<span class="source-line-no">276</span><span id="line-276">      // elements that arrive here without having gone through writeKeyValue's swap step (e.g.</span>
+<span class="source-line-no">277</span><span id="line-277">      // List&lt;Locale&gt; elements where the bean-property swap is on the List, not on Locale).</span>
+<span class="source-line-no">278</span><span id="line-278">      // Without this, Locale list-elements wire as Locale.toString() ("en_US") regardless of</span>
+<span class="source-line-no">279</span><span id="line-279">      // the configured LocaleFormat, breaking BCP_47 round-trips on the parser side.</span>
+<span class="source-line-no">280</span><span id="line-280">      var rType = getClassMetaForObject(value, aType);</span>
+<span class="source-line-no">281</span><span id="line-281">      var swap = rType.getSwap(this);</span>
+<span class="source-line-no">282</span><span id="line-282">      if (nn(swap)) {</span>
+<span class="source-line-no">283</span><span id="line-283">         value = swap(swap, value);</span>
+<span class="source-line-no">284</span><span id="line-284">         rType = swap.getSwapClassMeta(this);</span>
+<span class="source-line-no">285</span><span id="line-285">         if (rType.isObject())</span>
+<span class="source-line-no">286</span><span id="line-286">            rType = getClassMetaForObject(value);</span>
+<span class="source-line-no">287</span><span id="line-287">      }</span>
+<span class="source-line-no">288</span><span id="line-288">      // Always dispatch on the runtime type: the declared/hinted type is often erased (e.g. Object for</span>
+<span class="source-line-no">289</span><span id="line-289">      // the elements of a List&lt;Integer&gt; whose runtime class is a raw List).</span>
+<span class="source-line-no">290</span><span id="line-290">      aType = rType;</span>
+<span class="source-line-no">291</span><span id="line-291">      if (value == null) {</span>
+<span class="source-line-no">292</span><span id="line-292">         w.stringValue(ctx.getNullValue());</span>
+<span class="source-line-no">293</span><span id="line-293">         return;</span>
+<span class="source-line-no">294</span><span id="line-294">      }</span>
+<span class="source-line-no">295</span><span id="line-295">      // A bean or map in value position (after '=' or inside an array) can only be an inline table.</span>
+<span class="source-line-no">296</span><span id="line-296">      if (aType.isBean()) {</span>
+<span class="source-line-no">297</span><span id="line-297">         writeInlineTable(w, toBeanMap(value));</span>
+<span class="source-line-no">298</span><span id="line-298">      } else if (aType.isMap()) {</span>
+<span class="source-line-no">299</span><span id="line-299">         writeInlineTable(w, (Map&lt;?,?&gt;)value);</span>
+<span class="source-line-no">300</span><span id="line-300">      } else if (aType.isNumber()) {</span>
+<span class="source-line-no">301</span><span id="line-301">         if (value instanceof Float || value instanceof Double)</span>
+<span class="source-line-no">302</span><span id="line-302">            w.floatValue(((Number)value).doubleValue());</span>
+<span class="source-line-no">303</span><span id="line-303">         else</span>
+<span class="source-line-no">304</span><span id="line-304">            w.integerValue(((Number)value).longValue());</span>
+<span class="source-line-no">305</span><span id="line-305">      } else if (aType.isBoolean()) {</span>
+<span class="source-line-no">306</span><span id="line-306">         w.booleanValue((Boolean)value);</span>
+<span class="source-line-no">307</span><span id="line-307">      } else if (aType.isEnum()) {</span>
+<span class="source-line-no">308</span><span id="line-308">         w.stringValue(((Enum&lt;?&gt;)value).name());</span>
+<span class="source-line-no">309</span><span id="line-309">      } else if (aType.isDate()) {</span>
+<span class="source-line-no">310</span><span id="line-310">         w.w(writeDate((Date)value, aType));</span>
+<span class="source-line-no">311</span><span id="line-311">      } else if (aType.isCalendar()) {</span>
+<span class="source-line-no">312</span><span id="line-312">         w.w(writeCalendar(value, aType));</span>
+<span class="source-line-no">313</span><span id="line-313">      } else if (aType.isTemporal()) {</span>
+<span class="source-line-no">314</span><span id="line-314">         Class&lt;?&gt; inner = aType.inner();</span>
+<span class="source-line-no">315</span><span id="line-315">         if (inner == Year.class || inner == YearMonth.class)</span>
+<span class="source-line-no">316</span><span id="line-316">            w.stringValue(writeTemporal((TemporalAccessor)value, aType));</span>
+<span class="source-line-no">317</span><span id="line-317">         else</span>
+<span class="source-line-no">318</span><span id="line-318">            w.w(writeTemporal((TemporalAccessor)value, aType));</span>
+<span class="source-line-no">319</span><span id="line-319">      } else if (aType.isDuration()) {</span>
+<span class="source-line-no">320</span><span id="line-320">         w.stringValue(writeDuration((Duration)value));</span>
+<span class="source-line-no">321</span><span id="line-321">      } else if (aType.isPeriod()) {</span>
+<span class="source-line-no">322</span><span id="line-322">         w.stringValue(writePeriod((Period)value));</span>
+<span class="source-line-no">323</span><span id="line-323">      } else if (value.getClass().isArray()) {</span>
+<span class="source-line-no">324</span><span id="line-324">         // Generalized fallback: when aType arrives erased — most commonly</span>
+<span class="source-line-no">325</span><span id="line-325">         // because the value is a typed List&lt;T[]&gt; bean-property element and the parent List's</span>
+<span class="source-line-no">326</span><span id="line-326">         // elementType resolved to Object (getClassMetaForObject(value, cMeta) ignores the</span>
+<span class="source-line-no">327</span><span id="line-327">         // cMeta hint when value != null and returns the raw runtime ArrayList ClassMeta) —</span>
+<span class="source-line-no">328</span><span id="line-328">         // the isCollection/isArray dispatch below doesn't fire and the value would otherwise</span>
+<span class="source-line-no">329</span><span id="line-329">         // stringify via Object.toString() ("[B@&lt;hash&gt;", "[I@&lt;hash&gt;", …).  Detect the array</span>
+<span class="source-line-no">330</span><span id="line-330">         // shape from the runtime class and emit a TOML inline-array, recursing on each</span>
+<span class="source-line-no">331</span><span id="line-331">         // (boxed) element through writeValue so the per-element wire form (integer / float</span>
+<span class="source-line-no">332</span><span id="line-332">         // / bool / string) follows the standard dispatch.  Subsumes the byte[]-only fix that</span>
+<span class="source-line-no">333</span><span id="line-333">         // originally landed for the BinaryFormat.NOT_SET round-trip and extends it to</span>
+<span class="source-line-no">334</span><span id="line-334">         // int[]/long[]/short[]/float[]/double[]/boolean[]/char[]/String[]/Object[] (and any</span>
+<span class="source-line-no">335</span><span id="line-335">         // nested array shape via the recursive writeValue step).  At configured (non-NOT_SET)</span>
+<span class="source-line-no">336</span><span id="line-336">         // binary formats the per-property BinarySwap has already fired in writeKeyValue's</span>
+<span class="source-line-no">337</span><span id="line-337">         // swap step, so byte[] values reach this branch only at NOT_SET — a no-op for the</span>
+<span class="source-line-no">338</span><span id="line-338">         // configured-format paths.  Array.get auto-boxes primitive</span>
+<span class="source-line-no">339</span><span id="line-339">         // elements, so a single runtime-typed loop covers every primitive component type.</span>
+<span class="source-line-no">340</span><span id="line-340">         int len = Array.getLength(value);</span>
+<span class="source-line-no">341</span><span id="line-341">         w.arrayStart();</span>
+<span class="source-line-no">342</span><span id="line-342">         for (int i = 0; i &lt; len; i++) {</span>
+<span class="source-line-no">343</span><span id="line-343">            if (i &gt; 0) w.w(", ");</span>
+<span class="source-line-no">344</span><span id="line-344">            Object el = Array.get(value, i);</span>
+<span class="source-line-no">345</span><span id="line-345">            if (el == null)</span>
+<span class="source-line-no">346</span><span id="line-346">               w.stringValue(ctx.getNullValue());</span>
+<span class="source-line-no">347</span><span id="line-347">            else</span>
+<span class="source-line-no">348</span><span id="line-348">               writeValue(w, el, getClassMetaForObject(el), null);</span>
+<span class="source-line-no">349</span><span id="line-349">         }</span>
+<span class="source-line-no">350</span><span id="line-350">         w.arrayEnd();</span>
+<span class="source-line-no">351</span><span id="line-351">      } else if (aType.isCollection() || aType.isArray()) {</span>
+<span class="source-line-no">352</span><span id="line-352">         Collection&lt;?&gt; c = aType.isArray() ? toList(aType.inner(), value) : (Collection&lt;?&gt;)value;</span>
+<span class="source-line-no">353</span><span id="line-353">         ClassMeta&lt;?&gt; elType = aType.getElementType();</span>
+<span class="source-line-no">354</span><span id="line-354">         // Beans/maps become inline tables inside the array; nested collections become nested arrays.</span>
+<span class="source-line-no">355</span><span id="line-355">         w.arrayStart();</span>
+<span class="source-line-no">356</span><span id="line-356">         boolean first = true;</span>
+<span class="source-line-no">357</span><span id="line-357">         for (Object el : c) {</span>
+<span class="source-line-no">358</span><span id="line-358">            if (!first) w.w(", ");</span>
+<span class="source-line-no">359</span><span id="line-359">            first = false;</span>
+<span class="source-line-no">360</span><span id="line-360">            if (el == null)</span>
+<span class="source-line-no">361</span><span id="line-361">               w.stringValue(ctx.getNullValue());</span>
+<span class="source-line-no">362</span><span id="line-362">            else</span>
+<span class="source-line-no">363</span><span id="line-363">               writeValue(w, el, elType, null);</span>
+<span class="source-line-no">364</span><span id="line-364">         }</span>
+<span class="source-line-no">365</span><span id="line-365">         w.arrayEnd();</span>
+<span class="source-line-no">366</span><span id="line-366">      } else {</span>
+<span class="source-line-no">367</span><span id="line-367">         w.stringValue(toString(value));</span>
+<span class="source-line-no">368</span><span id="line-368">      }</span>
+<span class="source-line-no">369</span><span id="line-369">   }</span>
+<span class="source-line-no">370</span><span id="line-370"></span>
+<span class="source-line-no">371</span><span id="line-371">   private void writeValue(TomlWriter w, Object value, ClassMeta&lt;?&gt; aType) throws SerializeException {</span>
+<span class="source-line-no">372</span><span id="line-372">      writeValue(w, value, aType, null);</span>
+<span class="source-line-no">373</span><span id="line-373">   }</span>
+<span class="source-line-no">374</span><span id="line-374"></span>
+<span class="source-line-no">375</span><span id="line-375">   private void writeInlineTable(TomlWriter w, BeanMap&lt;?&gt; bm) throws SerializeException {</span>
+<span class="source-line-no">376</span><span id="line-376">      w.inlineTableStart();</span>
+<span class="source-line-no">377</span><span id="line-377">      boolean[] first = {true};</span>
+<span class="source-line-no">378</span><span id="line-378">      Predicate&lt;Object&gt; checkNull = x -&gt; isKeepNullProperties() || nn(x);</span>
+<span class="source-line-no">379</span><span id="line-379">      bm.forEachValue(checkNull, (pm, k, v, th) -&gt; {</span>
+<span class="source-line-no">380</span><span id="line-380">         if (!first[0]) w.w(", ");</span>
+<span class="source-line-no">381</span><span id="line-381">         first[0] = false;</span>
+<span class="source-line-no">382</span><span id="line-382">         writeKey(w, k);</span>
+<span class="source-line-no">383</span><span id="line-383">         w.w(" = ");</span>
+<span class="source-line-no">384</span><span id="line-384">         writeValue(w, v, (ClassMeta&lt;?&gt;) pm.getBeanInfo(), pm);</span>
+<span class="source-line-no">385</span><span id="line-385">      });</span>
+<span class="source-line-no">386</span><span id="line-386">      w.inlineTableEnd();</span>
+<span class="source-line-no">387</span><span id="line-387">   }</span>
+<span class="source-line-no">388</span><span id="line-388"></span>
+<span class="source-line-no">389</span><span id="line-389">   private void writeInlineTable(TomlWriter w, Map&lt;?,?&gt; map) throws SerializeException {</span>
+<span class="source-line-no">390</span><span id="line-390">      w.inlineTableStart();</span>
+<span class="source-line-no">391</span><span id="line-391">      boolean[] first = {true};</span>
+<span class="source-line-no">392</span><span id="line-392">      Predicate&lt;Object&gt; checkNull = x -&gt; isKeepNullProperties() || nn(x);</span>
+<span class="source-line-no">393</span><span id="line-393">      forEachEntry(map, e -&gt; {</span>
+<span class="source-line-no">394</span><span id="line-394">         Object v = e.getValue();</span>
+<span class="source-line-no">395</span><span id="line-395">         if (!checkNull.test(v))</span>
+<span class="source-line-no">396</span><span id="line-396">            return;</span>
+<span class="source-line-no">397</span><span id="line-397">         if (!first[0]) w.w(", ");</span>
+<span class="source-line-no">398</span><span id="line-398">         first[0] = false;</span>
+<span class="source-line-no">399</span><span id="line-399">         writeKey(w, e.getKey() == null ? "null" : toString(e.getKey()));</span>
+<span class="source-line-no">400</span><span id="line-400">         w.w(" = ");</span>
+<span class="source-line-no">401</span><span id="line-401">         writeValue(w, v, object(), null);</span>
+<span class="source-line-no">402</span><span id="line-402">      });</span>
+<span class="source-line-no">403</span><span id="line-403">      w.inlineTableEnd();</span>
+<span class="source-line-no">404</span><span id="line-404">   }</span>
+<span class="source-line-no">405</span><span id="line-405"></span>
+<span class="source-line-no">406</span><span id="line-406">   /**</span>
+<span class="source-line-no">407</span><span id="line-407">    * Returns the elements of a collection/array value if it is "table-worthy" (non-empty with every element a</span>
+<span class="source-line-no">408</span><span id="line-408">    * non-null bean or map, so it can be written as a TOML array of tables), otherwise an empty list.</span>
+<span class="source-line-no">409</span><span id="line-409">    */</span>
+<span class="source-line-no">410</span><span id="line-410">   private List&lt;Object&gt; tableElements(Object value) throws SerializeException {</span>
+<span class="source-line-no">411</span><span id="line-411">      List&lt;Object&gt; l;</span>
+<span class="source-line-no">412</span><span id="line-412">      if (value instanceof Collection&lt;?&gt; c)</span>
+<span class="source-line-no">413</span><span id="line-413">         l = new ArrayList&lt;&gt;(c);</span>
+<span class="source-line-no">414</span><span id="line-414">      else if (value != null &amp;&amp; value.getClass().isArray() &amp;&amp; !value.getClass().getComponentType().isPrimitive())</span>
+<span class="source-line-no">415</span><span id="line-415">         l = l((Object[])value);</span>
+<span class="source-line-no">416</span><span id="line-416">      else</span>
+<span class="source-line-no">417</span><span id="line-417">         return Collections.emptyList();</span>
+<span class="source-line-no">418</span><span id="line-418">      if (l.isEmpty())</span>
+<span class="source-line-no">419</span><span id="line-419">         return l;</span>
+<span class="source-line-no">420</span><span id="line-420">      for (Object el : l) {</span>
+<span class="source-line-no">421</span><span id="line-421">         if (el instanceof Map)</span>
+<span class="source-line-no">422</span><span id="line-422">            continue;</span>
+<span class="source-line-no">423</span><span id="line-423">         if (el == null || !getClassMetaForObject(el).isBean())</span>
+<span class="source-line-no">424</span><span id="line-424">            return Collections.emptyList();</span>
+<span class="source-line-no">425</span><span id="line-425">      }</span>
+<span class="source-line-no">426</span><span id="line-426">      return l;</span>
+<span class="source-line-no">427</span><span id="line-427">   }</span>
+<span class="source-line-no">428</span><span id="line-428"></span>
+<span class="source-line-no">429</span><span id="line-429">   private void writeMapAsTable(TomlWriter w, String path, Map&lt;?,?&gt; map, ClassMeta&lt;?&gt; type) throws SerializeException {</span>
+<span class="source-line-no">430</span><span id="line-430">      Predicate&lt;Object&gt; checkNull = x -&gt; isKeepNullProperties() || nn(x);</span>
+<span class="source-line-no">431</span><span id="line-431">      forEachEntry(map, e -&gt; {</span>
+<span class="source-line-no">432</span><span id="line-432">         String k = e.getKey() == null ? "null" : toString(e.getKey());</span>
+<span class="source-line-no">433</span><span id="line-433">         Object v = e.getValue();</span>
+<span class="source-line-no">434</span><span id="line-434">         if (!checkNull.test(v))</span>
+<span class="source-line-no">435</span><span id="line-435">            return;</span>
+<span class="source-line-no">436</span><span id="line-436">         writeMapEntry(w, path.isEmpty() ? w.pathSegment(k) : path + "." + w.pathSegment(k), k, v, type);</span>
+<span class="source-line-no">437</span><span id="line-437">      });</span>
+<span class="source-line-no">438</span><span id="line-438">   }</span>
+<span class="source-line-no">439</span><span id="line-439"></span>
+<span class="source-line-no">440</span><span id="line-440">   /**</span>
+<span class="source-line-no">441</span><span id="line-441">    * Writes a single raw-map entry, recursing into a nested {@code [table]}/{@code [[array-of-tables]]}</span>
+<span class="source-line-no">442</span><span id="line-442">    * when the value is itself a {@link Map} or a {@link Collection} of Map/bean elements -- mirroring</span>
+<span class="source-line-no">443</span><span id="line-443">    * {@link #writeBean}'s complex pass, but for raw Map values, where there's no declared bean-property</span>
+<span class="source-line-no">444</span><span id="line-444">    * generic type to consult, so table-worthiness is determined from the actual runtime elements</span>
+<span class="source-line-no">445</span><span id="line-445">    * instead (unlike a bean property, a raw Map value's Collection entries never carry element-type</span>
+<span class="source-line-no">446</span><span id="line-446">    * info to fall back on).</span>
+<span class="source-line-no">447</span><span id="line-447">    */</span>
+<span class="source-line-no">448</span><span id="line-448">   private void writeMapEntry(TomlWriter w, String tablePath, String key, Object value, ClassMeta&lt;?&gt; hint) throws SerializeException {</span>
+<span class="source-line-no">449</span><span id="line-449">      if (value instanceof Map&lt;?,?&gt; v2) {</span>
+<span class="source-line-no">450</span><span id="line-450">         w.blankLine();</span>
+<span class="source-line-no">451</span><span id="line-451">         w.tableHeader(tablePath);</span>
+<span class="source-line-no">452</span><span id="line-452">         writeMapAsTable(w, tablePath, v2, getClassMetaForObject(value, hint));</span>
+<span class="source-line-no">453</span><span id="line-453">      } else if (! tableElements(value).isEmpty()) {</span>
+<span class="source-line-no">454</span><span id="line-454">         for (Object item : tableElements(value)) {</span>
+<span class="source-line-no">455</span><span id="line-455">            w.blankLine();</span>
+<span class="source-line-no">456</span><span id="line-456">            w.arrayOfTablesHeader(tablePath);</span>
+<span class="source-line-no">457</span><span id="line-457">            if (item instanceof Map&lt;?,?&gt; im)</span>
+<span class="source-line-no">458</span><span id="line-458">               writeMapAsTable(w, tablePath, im, getClassMetaForObject(item));</span>
+<span class="source-line-no">459</span><span id="line-459">            else</span>
+<span class="source-line-no">460</span><span id="line-460">               writeBean(w, toBeanMap(item), tablePath);</span>
+<span class="source-line-no">461</span><span id="line-461">         }</span>
+<span class="source-line-no">462</span><span id="line-462">      } else {</span>
+<span class="source-line-no">463</span><span id="line-463">         writeKeyValue(w, key, value, null);</span>
+<span class="source-line-no">464</span><span id="line-464">      }</span>
+<span class="source-line-no">465</span><span id="line-465">   }</span>
+<span class="source-line-no">466</span><span id="line-466"></span>
+<span class="source-line-no">467</span><span id="line-467">   private void writeArray(TomlWriter w, Collection&lt;?&gt; c, ClassMeta&lt;?&gt; type) throws SerializeException {</span>
+<span class="source-line-no">468</span><span id="line-468">      ClassMeta&lt;?&gt; elType = type.getElementType();</span>
+<span class="source-line-no">469</span><span id="line-469">      w.arrayStart();</span>
+<span class="source-line-no">470</span><span id="line-470">      boolean first = true;</span>
+<span class="source-line-no">471</span><span id="line-471">      for (Object el : c) {</span>
+<span class="source-line-no">472</span><span id="line-472">         if (!first) w.w(", ");</span>
+<span class="source-line-no">473</span><span id="line-473">         first = false;</span>
+<span class="source-line-no">474</span><span id="line-474">         writeValue(w, el, elType);</span>
+<span class="source-line-no">475</span><span id="line-475">      }</span>
+<span class="source-line-no">476</span><span id="line-476">      w.arrayEnd();</span>
+<span class="source-line-no">477</span><span id="line-477">   }</span>
+<span class="source-line-no">478</span><span id="line-478"></span>
+<span class="source-line-no">479</span><span id="line-479">   private boolean isSimpleOrInlineTable(ClassMeta&lt;?&gt; aType, Object value, BeanPropertyMeta pMeta) throws SerializeException {</span>
+<span class="source-line-no">480</span><span id="line-480">      if (aType.isBean()) {</span>
+<span class="source-line-no">481</span><span id="line-481">         BeanMap&lt;?&gt; bm = toBeanMap(value);</span>
+<span class="source-line-no">482</span><span id="line-482">         return shouldUseInlineTable(bm);</span>
+<span class="source-line-no">483</span><span id="line-483">      }</span>
+<span class="source-line-no">484</span><span id="line-484">      if (aType.isCollectionOrArray())</span>
+<span class="source-line-no">485</span><span id="line-485">         return tableElements(value).isEmpty();</span>
+<span class="source-line-no">486</span><span id="line-486">      return !aType.isMap();</span>
+<span class="source-line-no">487</span><span id="line-487">   }</span>
+<span class="source-line-no">488</span><span id="line-488"></span>
+<span class="source-line-no">489</span><span id="line-489">   private boolean shouldUseInlineTable(BeanMap&lt;?&gt; bm) {</span>
+<span class="source-line-no">490</span><span id="line-490">      if (!ctx.useInlineTables)</span>
+<span class="source-line-no">491</span><span id="line-491">         return false;</span>
+<span class="source-line-no">492</span><span id="line-492">      int count = 0;</span>
+<span class="source-line-no">493</span><span id="line-493">      for (BeanPropertyMeta p : bm.getMeta().getProperties().values()) {</span>
+<span class="source-line-no">494</span><span id="line-494">         if (!p.isWriteOnly()) {</span>
+<span class="source-line-no">495</span><span id="line-495">            ClassMeta&lt;?&gt; cm = (ClassMeta&lt;?&gt;) p.getBeanInfo();</span>
+<span class="source-line-no">496</span><span id="line-496">            if (cm.isBean() || cm.isMap() || (cm.isCollectionOrArray() &amp;&amp; cm.getElementType().isBean()))</span>
 <span class="source-line-no">497</span><span id="line-497">               return false;</span>
-<span class="source-line-no">498</span><span id="line-498">         }</span>
-<span class="source-line-no">499</span><span id="line-499">      }</span>
-<span class="source-line-no">500</span><span id="line-500">      return count &lt;= ctx.inlineTableThreshold;</span>
-<span class="source-line-no">501</span><span id="line-501">   }</span>
-<span class="source-line-no">502</span><span id="line-502">}</span>
+<span class="source-line-no">498</span><span id="line-498">            count++;</span>
+<span class="source-line-no">499</span><span id="line-499">            if (count &gt; ctx.inlineTableThreshold)</span>
+<span class="source-line-no">500</span><span id="line-500">               return false;</span>
+<span class="source-line-no">501</span><span id="line-501">         }</span>
+<span class="source-line-no">502</span><span id="line-502">      }</span>
+<span class="source-line-no">503</span><span id="line-503">      return count &lt;= ctx.inlineTableThreshold;</span>
+<span class="source-line-no">504</span><span id="line-504">   }</span>
+<span class="source-line-no">505</span><span id="line-505">}</span>
 
 
 

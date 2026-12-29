@@ -278,7 +278,76 @@
 <span class="source-line-no">265</span><span id="line-265">   public Xml(XmlSerializer s, XmlParser p) {</span>
 <span class="source-line-no">266</span><span id="line-266">      super(s, p);</span>
 <span class="source-line-no">267</span><span id="line-267">   }</span>
-<span class="source-line-no">268</span><span id="line-268">}</span>
+<span class="source-line-no">268</span><span id="line-268"></span>
+<span class="source-line-no">269</span><span id="line-269">   // BEGIN GENERATED BUILDER</span>
+<span class="source-line-no">270</span><span id="line-270"></span>
+<span class="source-line-no">271</span><span id="line-271">   /**</span>
+<span class="source-line-no">272</span><span id="line-272">    * Creates a new builder for this marshaller.</span>
+<span class="source-line-no">273</span><span id="line-273">    *</span>
+<span class="source-line-no">274</span><span id="line-274">    * &lt;p&gt;</span>
+<span class="source-line-no">275</span><span id="line-275">    * The builder starts from the settings of this format's default serializer and parser, so building it unchanged</span>
+<span class="source-line-no">276</span><span id="line-276">    * behaves like the static shortcuts.</span>
+<span class="source-line-no">277</span><span id="line-277">    *</span>
+<span class="source-line-no">278</span><span id="line-278">    * &lt;h4 class='section'&gt;Example:&lt;/h4&gt;</span>
+<span class="source-line-no">279</span><span id="line-279">    * &lt;p class='bjava'&gt;</span>
+<span class="source-line-no">280</span><span id="line-280">    *    Xml &lt;jv&gt;marshaller&lt;/jv&gt; = Xml.&lt;jsm&gt;create&lt;/jsm&gt;().build();</span>
+<span class="source-line-no">281</span><span id="line-281">    * &lt;/p&gt;</span>
+<span class="source-line-no">282</span><span id="line-282">    *</span>
+<span class="source-line-no">283</span><span id="line-283">    * @return A new builder.</span>
+<span class="source-line-no">284</span><span id="line-284">    */</span>
+<span class="source-line-no">285</span><span id="line-285">   public static Builder create() {</span>
+<span class="source-line-no">286</span><span id="line-286">      return new Builder(XmlSerializer.DEFAULT.copy(), XmlParser.DEFAULT.copy());</span>
+<span class="source-line-no">287</span><span id="line-287">   }</span>
+<span class="source-line-no">288</span><span id="line-288"></span>
+<span class="source-line-no">289</span><span id="line-289">   /**</span>
+<span class="source-line-no">290</span><span id="line-290">    * Creates a builder seeded from this marshaller's serializer and parser.</span>
+<span class="source-line-no">291</span><span id="line-291">    *</span>
+<span class="source-line-no">292</span><span id="line-292">    * &lt;p&gt;</span>
+<span class="source-line-no">293</span><span id="line-293">    * Use it to derive a marshaller that is this one plus one or more changed settings.</span>
+<span class="source-line-no">294</span><span id="line-294">    *</span>
+<span class="source-line-no">295</span><span id="line-295">    * @return A new builder.</span>
+<span class="source-line-no">296</span><span id="line-296">    */</span>
+<span class="source-line-no">297</span><span id="line-297">   public Builder copy() {</span>
+<span class="source-line-no">298</span><span id="line-298">      return new Builder(((XmlSerializer)getSerializer()).copy(), ((XmlParser)getParser()).copy());</span>
+<span class="source-line-no">299</span><span id="line-299">   }</span>
+<span class="source-line-no">300</span><span id="line-300"></span>
+<span class="source-line-no">301</span><span id="line-301">   /**</span>
+<span class="source-line-no">302</span><span id="line-302">    * Builder for {@link Xml}.</span>
+<span class="source-line-no">303</span><span id="line-303">    *</span>
+<span class="source-line-no">304</span><span id="line-304">    * &lt;p&gt;</span>
+<span class="source-line-no">305</span><span id="line-305">    * One builder carries both the serializer settings and the parser settings; {@link #build()} returns a reusable</span>
+<span class="source-line-no">306</span><span id="line-306">    * {@link Xml}.</span>
+<span class="source-line-no">307</span><span id="line-307">    */</span>
+<span class="source-line-no">308</span><span id="line-308">   public static class Builder extends CharMarshaller.FormattedBuilder&lt;Builder, Xml, XmlSerializer.Builder&lt;?&gt;, XmlParser.Builder&lt;?&gt;&gt; {</span>
+<span class="source-line-no">309</span><span id="line-309"></span>
+<span class="source-line-no">310</span><span id="line-310">      /**</span>
+<span class="source-line-no">311</span><span id="line-311">       * Constructor.</span>
+<span class="source-line-no">312</span><span id="line-312">       *</span>
+<span class="source-line-no">313</span><span id="line-313">       * @param s The serializer builder to configure.  Must not be &lt;jk&gt;null&lt;/jk&gt;.</span>
+<span class="source-line-no">314</span><span id="line-314">       * @param p The parser builder to configure.  Must not be &lt;jk&gt;null&lt;/jk&gt;.</span>
+<span class="source-line-no">315</span><span id="line-315">       */</span>
+<span class="source-line-no">316</span><span id="line-316">      protected Builder(XmlSerializer.Builder&lt;?&gt; s, XmlParser.Builder&lt;?&gt; p) {</span>
+<span class="source-line-no">317</span><span id="line-317">         super(s, p);</span>
+<span class="source-line-no">318</span><span id="line-318">      }</span>
+<span class="source-line-no">319</span><span id="line-319"></span>
+<span class="source-line-no">320</span><span id="line-320">      /**</span>
+<span class="source-line-no">321</span><span id="line-321">       * Adds XML namespaces to the output.</span>
+<span class="source-line-no">322</span><span id="line-322">       *</span>
+<span class="source-line-no">323</span><span id="line-323">       * @return This object.</span>
+<span class="source-line-no">324</span><span id="line-324">       */</span>
+<span class="source-line-no">325</span><span id="line-325">      public Builder ns() {</span>
+<span class="source-line-no">326</span><span id="line-326">         sb.ns();</span>
+<span class="source-line-no">327</span><span id="line-327">         return self();</span>
+<span class="source-line-no">328</span><span id="line-328">      }</span>
+<span class="source-line-no">329</span><span id="line-329"></span>
+<span class="source-line-no">330</span><span id="line-330">      @Override</span>
+<span class="source-line-no">331</span><span id="line-331">      public Xml build() {</span>
+<span class="source-line-no">332</span><span id="line-332">         return new Xml(sb.build(), pb.build());</span>
+<span class="source-line-no">333</span><span id="line-333">      }</span>
+<span class="source-line-no">334</span><span id="line-334">   }</span>
+<span class="source-line-no">335</span><span id="line-335"></span>
+<span class="source-line-no">336</span><span id="line-336">   // END GENERATED BUILDER</span>
+<span class="source-line-no">337</span><span id="line-337">}</span>
 
 
 

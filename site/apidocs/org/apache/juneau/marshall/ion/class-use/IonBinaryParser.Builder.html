@@ -60,6 +60,10 @@ loadScripts(document, 'script');</script>
 <div class="col-last even-row-color">
 <div class="block">Amazon Ion marshalling support (text and binary).</div>
 </div>
+<div class="col-first odd-row-color"><a href="#org.apache.juneau.marshall.marshaller">org.apache.juneau.marshall.marshaller</a></div>
+<div class="col-last odd-row-color">
+<div class="block">Marshallers</div>
+</div>
 </div>
 <section class="class-uses">
 <ul class="block-list">
@@ -131,6 +135,47 @@ loadScripts(document, 'script');</script>
 <div class="col-first odd-row-color"><code>&nbsp;</code></div>
 <div class="col-second odd-row-color"><code><a href="../IonBinaryParser.SpacedHex.html#%3Cinit%3E(org.apache.juneau.marshall.ion.IonBinaryParser.Builder)" class="member-name-link">SpacedHex</a><wbr>(<a href="../IonBinaryParser.Builder.html" title="class in org.apache.juneau.marshall.ion">IonBinaryParser.Builder</a>&nbsp;builder)</code></div>
 <div class="col-last odd-row-color">
+<div class="block">Constructor.</div>
+</div>
+</div>
+</section>
+</li>
+<li>
+<section class="detail" id="org.apache.juneau.marshall.marshaller">
+<h2>Uses of <a href="../IonBinaryParser.Builder.html" title="class in org.apache.juneau.marshall.ion">IonBinaryParser.Builder</a> in <a href="../../marshaller/package-summary.html">org.apache.juneau.marshall.marshaller</a></h2>
+<div class="caption"><span>Method parameters in <a href="../../marshaller/package-summary.html">org.apache.juneau.marshall.marshaller</a> with type arguments of type <a href="../IonBinaryParser.Builder.html" title="class in org.apache.juneau.marshall.ion">IonBinaryParser.Builder</a></span></div>
+<div class="summary-table three-column-summary">
+<div class="table-header col-first">Modifier and Type</div>
+<div class="table-header col-second">Method</div>
+<div class="table-header col-last">Description</div>
+<div class="col-first even-row-color"><code><a href="../../marshaller/IonBinaryBase64.Builder.html" title="class in org.apache.juneau.marshall.marshaller">IonBinaryBase64.Builder</a></code></div>
+<div class="col-second even-row-color"><span class="type-name-label">IonBinaryBase64.Builder.</span><code><a href="../../marshaller/IonBinaryBase64.Builder.html#parser(java.util.function.Consumer)" class="member-name-link">parser</a><wbr>(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/util/function/Consumer.html" title="class or interface in java.util.function" class="external-link">Consumer</a>&lt;? super <a href="../IonBinaryParser.Builder.html" title="class in org.apache.juneau.marshall.ion">IonBinaryParser.Builder</a>&gt;&nbsp;c)</code></div>
+<div class="col-last even-row-color">&nbsp;</div>
+<div class="col-first odd-row-color"><code><a href="../../marshaller/IonBinarySpacedHex.Builder.html" title="class in org.apache.juneau.marshall.marshaller">IonBinarySpacedHex.Builder</a></code></div>
+<div class="col-second odd-row-color"><span class="type-name-label">IonBinarySpacedHex.Builder.</span><code><a href="../../marshaller/IonBinarySpacedHex.Builder.html#parser(java.util.function.Consumer)" class="member-name-link">parser</a><wbr>(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/util/function/Consumer.html" title="class or interface in java.util.function" class="external-link">Consumer</a>&lt;? super <a href="../IonBinaryParser.Builder.html" title="class in org.apache.juneau.marshall.ion">IonBinaryParser.Builder</a>&gt;&nbsp;c)</code></div>
+<div class="col-last odd-row-color">&nbsp;</div>
+</div>
+<div class="caption"><span>Constructors in <a href="../../marshaller/package-summary.html">org.apache.juneau.marshall.marshaller</a> with parameters of type <a href="../IonBinaryParser.Builder.html" title="class in org.apache.juneau.marshall.ion">IonBinaryParser.Builder</a></span></div>
+<div class="summary-table three-column-summary">
+<div class="table-header col-first">Modifier</div>
+<div class="table-header col-second">Constructor</div>
+<div class="table-header col-last">Description</div>
+<div class="col-first even-row-color"><code>protected </code></div>
+<div class="col-second even-row-color"><code><a href="../../marshaller/IonBinary.Builder.html#%3Cinit%3E(org.apache.juneau.marshall.ion.IonBinarySerializer.Builder,org.apache.juneau.marshall.ion.IonBinaryParser.Builder)" class="member-name-link">Builder</a><wbr>(<a href="../IonBinarySerializer.Builder.html" title="class in org.apache.juneau.marshall.ion">IonBinarySerializer.Builder</a>&nbsp;s,
+ <a href="../IonBinaryParser.Builder.html" title="class in org.apache.juneau.marshall.ion">IonBinaryParser.Builder</a>&nbsp;p)</code></div>
+<div class="col-last even-row-color">
+<div class="block">Constructor.</div>
+</div>
+<div class="col-first odd-row-color"><code>protected </code></div>
+<div class="col-second odd-row-color"><code><a href="../../marshaller/IonBinaryBase64.Builder.html#%3Cinit%3E(org.apache.juneau.marshall.ion.IonBinarySerializer.Builder,org.apache.juneau.marshall.ion.IonBinaryParser.Builder)" class="member-name-link">Builder</a><wbr>(<a href="../IonBinarySerializer.Builder.html" title="class in org.apache.juneau.marshall.ion">IonBinarySerializer.Builder</a>&nbsp;s,
+ <a href="../IonBinaryParser.Builder.html" title="class in org.apache.juneau.marshall.ion">IonBinaryParser.Builder</a>&nbsp;p)</code></div>
+<div class="col-last odd-row-color">
+<div class="block">Constructor.</div>
+</div>
+<div class="col-first even-row-color"><code>protected </code></div>
+<div class="col-second even-row-color"><code><a href="../../marshaller/IonBinarySpacedHex.Builder.html#%3Cinit%3E(org.apache.juneau.marshall.ion.IonBinarySerializer.Builder,org.apache.juneau.marshall.ion.IonBinaryParser.Builder)" class="member-name-link">Builder</a><wbr>(<a href="../IonBinarySerializer.Builder.html" title="class in org.apache.juneau.marshall.ion">IonBinarySerializer.Builder</a>&nbsp;s,
+ <a href="../IonBinaryParser.Builder.html" title="class in org.apache.juneau.marshall.ion">IonBinaryParser.Builder</a>&nbsp;p)</code></div>
+<div class="col-last even-row-color">
 <div class="block">Constructor.</div>
 </div>
 </div>

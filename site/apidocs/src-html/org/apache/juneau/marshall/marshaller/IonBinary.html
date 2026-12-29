@@ -185,7 +185,66 @@
 <span class="source-line-no">172</span><span id="line-172">   public IonBinary(IonBinarySerializer s, IonBinaryParser p) {</span>
 <span class="source-line-no">173</span><span id="line-173">      super(s, p);</span>
 <span class="source-line-no">174</span><span id="line-174">   }</span>
-<span class="source-line-no">175</span><span id="line-175">}</span>
+<span class="source-line-no">175</span><span id="line-175"></span>
+<span class="source-line-no">176</span><span id="line-176">   // BEGIN GENERATED BUILDER</span>
+<span class="source-line-no">177</span><span id="line-177"></span>
+<span class="source-line-no">178</span><span id="line-178">   /**</span>
+<span class="source-line-no">179</span><span id="line-179">    * Creates a new builder for this marshaller.</span>
+<span class="source-line-no">180</span><span id="line-180">    *</span>
+<span class="source-line-no">181</span><span id="line-181">    * &lt;p&gt;</span>
+<span class="source-line-no">182</span><span id="line-182">    * The builder starts from the settings of this format's default serializer and parser, so building it unchanged</span>
+<span class="source-line-no">183</span><span id="line-183">    * behaves like the static shortcuts.</span>
+<span class="source-line-no">184</span><span id="line-184">    *</span>
+<span class="source-line-no">185</span><span id="line-185">    * &lt;h4 class='section'&gt;Example:&lt;/h4&gt;</span>
+<span class="source-line-no">186</span><span id="line-186">    * &lt;p class='bjava'&gt;</span>
+<span class="source-line-no">187</span><span id="line-187">    *    IonBinary &lt;jv&gt;marshaller&lt;/jv&gt; = IonBinary.&lt;jsm&gt;create&lt;/jsm&gt;().build();</span>
+<span class="source-line-no">188</span><span id="line-188">    * &lt;/p&gt;</span>
+<span class="source-line-no">189</span><span id="line-189">    *</span>
+<span class="source-line-no">190</span><span id="line-190">    * @return A new builder.</span>
+<span class="source-line-no">191</span><span id="line-191">    */</span>
+<span class="source-line-no">192</span><span id="line-192">   public static Builder create() {</span>
+<span class="source-line-no">193</span><span id="line-193">      return new Builder(IonBinarySerializer.DEFAULT.copy(), IonBinaryParser.DEFAULT.copy());</span>
+<span class="source-line-no">194</span><span id="line-194">   }</span>
+<span class="source-line-no">195</span><span id="line-195"></span>
+<span class="source-line-no">196</span><span id="line-196">   /**</span>
+<span class="source-line-no">197</span><span id="line-197">    * Creates a builder seeded from this marshaller's serializer and parser.</span>
+<span class="source-line-no">198</span><span id="line-198">    *</span>
+<span class="source-line-no">199</span><span id="line-199">    * &lt;p&gt;</span>
+<span class="source-line-no">200</span><span id="line-200">    * Use it to derive a marshaller that is this one plus one or more changed settings.</span>
+<span class="source-line-no">201</span><span id="line-201">    *</span>
+<span class="source-line-no">202</span><span id="line-202">    * @return A new builder.</span>
+<span class="source-line-no">203</span><span id="line-203">    */</span>
+<span class="source-line-no">204</span><span id="line-204">   public Builder copy() {</span>
+<span class="source-line-no">205</span><span id="line-205">      return new Builder(((IonBinarySerializer)getSerializer()).copy(), ((IonBinaryParser)getParser()).copy());</span>
+<span class="source-line-no">206</span><span id="line-206">   }</span>
+<span class="source-line-no">207</span><span id="line-207"></span>
+<span class="source-line-no">208</span><span id="line-208">   /**</span>
+<span class="source-line-no">209</span><span id="line-209">    * Builder for {@link IonBinary}.</span>
+<span class="source-line-no">210</span><span id="line-210">    *</span>
+<span class="source-line-no">211</span><span id="line-211">    * &lt;p&gt;</span>
+<span class="source-line-no">212</span><span id="line-212">    * One builder carries both the serializer settings and the parser settings; {@link #build()} returns a reusable</span>
+<span class="source-line-no">213</span><span id="line-213">    * {@link IonBinary}.</span>
+<span class="source-line-no">214</span><span id="line-214">    */</span>
+<span class="source-line-no">215</span><span id="line-215">   public static class Builder extends StreamMarshaller.Builder&lt;Builder, IonBinary, IonBinarySerializer.Builder, IonBinaryParser.Builder&gt; {</span>
+<span class="source-line-no">216</span><span id="line-216"></span>
+<span class="source-line-no">217</span><span id="line-217">      /**</span>
+<span class="source-line-no">218</span><span id="line-218">       * Constructor.</span>
+<span class="source-line-no">219</span><span id="line-219">       *</span>
+<span class="source-line-no">220</span><span id="line-220">       * @param s The serializer builder to configure.  Must not be &lt;jk&gt;null&lt;/jk&gt;.</span>
+<span class="source-line-no">221</span><span id="line-221">       * @param p The parser builder to configure.  Must not be &lt;jk&gt;null&lt;/jk&gt;.</span>
+<span class="source-line-no">222</span><span id="line-222">       */</span>
+<span class="source-line-no">223</span><span id="line-223">      protected Builder(IonBinarySerializer.Builder s, IonBinaryParser.Builder p) {</span>
+<span class="source-line-no">224</span><span id="line-224">         super(s, p);</span>
+<span class="source-line-no">225</span><span id="line-225">      }</span>
+<span class="source-line-no">226</span><span id="line-226"></span>
+<span class="source-line-no">227</span><span id="line-227">      @Override</span>
+<span class="source-line-no">228</span><span id="line-228">      public IonBinary build() {</span>
+<span class="source-line-no">229</span><span id="line-229">         return new IonBinary(sb.build(), pb.build());</span>
+<span class="source-line-no">230</span><span id="line-230">      }</span>
+<span class="source-line-no">231</span><span id="line-231">   }</span>
+<span class="source-line-no">232</span><span id="line-232"></span>
+<span class="source-line-no">233</span><span id="line-233">   // END GENERATED BUILDER</span>
+<span class="source-line-no">234</span><span id="line-234">}</span>
 
 
 

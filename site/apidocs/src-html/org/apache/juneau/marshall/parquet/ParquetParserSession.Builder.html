@@ -1628,220 +1628,253 @@
 <span class="source-line-no">1615</span><span id="line-1615"></span>
 <span class="source-line-no">1616</span><span id="line-1616">   private record ListColumnInfo(String fullPath, String elementProp, ClassMeta&lt;?&gt; elementType) {}</span>
 <span class="source-line-no">1617</span><span id="line-1617"></span>
-<span class="source-line-no">1618</span><span id="line-1618">   private record MapColumnInfo(String keyColumnPath, String valueColumnPath) {}</span>
-<span class="source-line-no">1619</span><span id="line-1619"></span>
-<span class="source-line-no">1620</span><span id="line-1620">   private static Map&lt;String,MapColumnInfo&gt; groupMapColumns(Set&lt;String&gt; columnPaths) {</span>
-<span class="source-line-no">1621</span><span id="line-1621">      var groups = new LinkedHashMap&lt;String,MapColumnInfo&gt;();</span>
-<span class="source-line-no">1622</span><span id="line-1622">      for (var fullPath : columnPaths) {</span>
-<span class="source-line-no">1623</span><span id="line-1623">         var rowRelPath = rowRelativePath(fullPath);</span>
-<span class="source-line-no">1624</span><span id="line-1624">         if (!isMapKeyValueColumnPath(rowRelPath))</span>
-<span class="source-line-no">1625</span><span id="line-1625">            continue;</span>
-<span class="source-line-no">1626</span><span id="line-1626">         var prop = mapPropertyPath(rowRelPath);</span>
-<span class="source-line-no">1627</span><span id="line-1627">         if (rowRelPath.endsWith(".key_value.key"))</span>
-<span class="source-line-no">1628</span><span id="line-1628">            groups.put(prop, new MapColumnInfo(fullPath, null));</span>
-<span class="source-line-no">1629</span><span id="line-1629">         else if (rowRelPath.endsWith(".key_value.value")) {</span>
-<span class="source-line-no">1630</span><span id="line-1630">            var prev = groups.get(prop);</span>
-<span class="source-line-no">1631</span><span id="line-1631">            groups.put(prop, new MapColumnInfo(prev.keyColumnPath(), fullPath));</span>
-<span class="source-line-no">1632</span><span id="line-1632">         }</span>
-<span class="source-line-no">1633</span><span id="line-1633">      }</span>
-<span class="source-line-no">1634</span><span id="line-1634">      return groups;</span>
-<span class="source-line-no">1635</span><span id="line-1635">   }</span>
-<span class="source-line-no">1636</span><span id="line-1636"></span>
-<span class="source-line-no">1637</span><span id="line-1637">   private Map&lt;Object,Object&gt; mergeMapColumns(MapColumnInfo info, Map&lt;String,List&lt;Object&gt;&gt; columnData, int rowIndex) throws ParseException {</span>
-<span class="source-line-no">1638</span><span id="line-1638">      var keyList = (List&lt;?&gt;) columnData.get(info.keyColumnPath()).get(rowIndex);</span>
-<span class="source-line-no">1639</span><span id="line-1639">      if (keyList.isEmpty())</span>
-<span class="source-line-no">1640</span><span id="line-1640">         return m();</span>
-<span class="source-line-no">1641</span><span id="line-1641">      var valueList = (List&lt;?&gt;) columnData.get(info.valueColumnPath()).get(rowIndex);</span>
-<span class="source-line-no">1642</span><span id="line-1642">      var result = m();</span>
-<span class="source-line-no">1643</span><span id="line-1643">      var valueIter = valueList.iterator();</span>
-<span class="source-line-no">1644</span><span id="line-1644">      for (var k : keyList) {</span>
-<span class="source-line-no">1645</span><span id="line-1645">         var v = valueIter.next();</span>
-<span class="source-line-no">1646</span><span id="line-1646">         Object key = ctx.nullKeyString.equals(String.valueOf(k)) ? null : k;</span>
-<span class="source-line-no">1647</span><span id="line-1647">         result.put(key, v);</span>
-<span class="source-line-no">1648</span><span id="line-1648">      }</span>
-<span class="source-line-no">1649</span><span id="line-1649">      return result;</span>
-<span class="source-line-no">1650</span><span id="line-1650">   }</span>
-<span class="source-line-no">1651</span><span id="line-1651"></span>
-<span class="source-line-no">1652</span><span id="line-1652">   private List&lt;Object&gt; mergeListBeanColumns(List&lt;ListColumnInfo&gt; columnsInGroup, Map&lt;String,List&lt;Object&gt;&gt; columnData,</span>
-<span class="source-line-no">1653</span><span id="line-1653">      int rowIndex) throws ParseException {</span>
-<span class="source-line-no">1654</span><span id="line-1654">      var elemType = columnsInGroup.get(0).elementType();</span>
-<span class="source-line-no">1655</span><span id="line-1655">      var firstList = (List&lt;?&gt;) columnData.get(columnsInGroup.get(0).fullPath()).get(rowIndex);</span>
-<span class="source-line-no">1656</span><span id="line-1656">      int listSize = firstList.size();</span>
-<span class="source-line-no">1657</span><span id="line-1657">      var result = new ArrayList&lt;&gt;(listSize);</span>
-<span class="source-line-no">1658</span><span id="line-1658">      for (int j = 0; j &lt; listSize; j++) {</span>
-<span class="source-line-no">1659</span><span id="line-1659">         var elemMap = new JsonMap();</span>
-<span class="source-line-no">1660</span><span id="line-1660">         for (var col : columnsInGroup) {</span>
-<span class="source-line-no">1661</span><span id="line-1661">            var rowList = (List&lt;?&gt;) columnData.get(col.fullPath()).get(rowIndex);</span>
-<span class="source-line-no">1662</span><span id="line-1662">            elemMap.put(col.elementProp(), rowList.get(j));</span>
+<span class="source-line-no">1618</span><span id="line-1618">   /**</span>
+<span class="source-line-no">1619</span><span id="line-1619">    * The columns of one map property.</span>
+<span class="source-line-no">1620</span><span id="line-1620">    *</span>
+<span class="source-line-no">1621</span><span id="line-1621">    * &lt;p&gt;</span>
+<span class="source-line-no">1622</span><span id="line-1622">    * A bean-valued map has no single value column.  Instead it has one column per value property, keyed here by</span>
+<span class="source-line-no">1623</span><span id="line-1623">    * the property path relative to the value.</span>
+<span class="source-line-no">1624</span><span id="line-1624">    */</span>
+<span class="source-line-no">1625</span><span id="line-1625">   private static final class MapColumnInfo {</span>
+<span class="source-line-no">1626</span><span id="line-1626">      String keyColumnPath;</span>
+<span class="source-line-no">1627</span><span id="line-1627">      String valueColumnPath;</span>
+<span class="source-line-no">1628</span><span id="line-1628">      final Map&lt;String,String&gt; valuePropColumnPaths = new LinkedHashMap&lt;&gt;();</span>
+<span class="source-line-no">1629</span><span id="line-1629">   }</span>
+<span class="source-line-no">1630</span><span id="line-1630"></span>
+<span class="source-line-no">1631</span><span id="line-1631">   private static Map&lt;String,MapColumnInfo&gt; groupMapColumns(Set&lt;String&gt; columnPaths) {</span>
+<span class="source-line-no">1632</span><span id="line-1632">      var groups = new LinkedHashMap&lt;String,MapColumnInfo&gt;();</span>
+<span class="source-line-no">1633</span><span id="line-1633">      for (var fullPath : columnPaths) {</span>
+<span class="source-line-no">1634</span><span id="line-1634">         var rowRelPath = rowRelativePath(fullPath);</span>
+<span class="source-line-no">1635</span><span id="line-1635">         if (!isMapKeyValueColumnPath(rowRelPath))</span>
+<span class="source-line-no">1636</span><span id="line-1636">            continue;</span>
+<span class="source-line-no">1637</span><span id="line-1637">         var prop = mapPropertyPath(rowRelPath);</span>
+<span class="source-line-no">1638</span><span id="line-1638">         var info = groups.computeIfAbsent(prop, k -&gt; new MapColumnInfo());</span>
+<span class="source-line-no">1639</span><span id="line-1639">         var valuePropMarker = ".key_value.value.";</span>
+<span class="source-line-no">1640</span><span id="line-1640">         var markerIdx = rowRelPath.indexOf(valuePropMarker);</span>
+<span class="source-line-no">1641</span><span id="line-1641">         if (rowRelPath.endsWith(".key_value.key"))</span>
+<span class="source-line-no">1642</span><span id="line-1642">            info.keyColumnPath = fullPath;</span>
+<span class="source-line-no">1643</span><span id="line-1643">         else if (rowRelPath.endsWith(".key_value.value"))</span>
+<span class="source-line-no">1644</span><span id="line-1644">            info.valueColumnPath = fullPath;</span>
+<span class="source-line-no">1645</span><span id="line-1645">         else if (markerIdx &gt;= 0)</span>
+<span class="source-line-no">1646</span><span id="line-1646">            info.valuePropColumnPaths.put(rowRelPath.substring(markerIdx + valuePropMarker.length()), fullPath);</span>
+<span class="source-line-no">1647</span><span id="line-1647">      }</span>
+<span class="source-line-no">1648</span><span id="line-1648">      return groups;</span>
+<span class="source-line-no">1649</span><span id="line-1649">   }</span>
+<span class="source-line-no">1650</span><span id="line-1650"></span>
+<span class="source-line-no">1651</span><span id="line-1651">   private Map&lt;Object,Object&gt; mergeMapColumns(MapColumnInfo info, Map&lt;String,List&lt;Object&gt;&gt; columnData, int rowIndex) throws ParseException {</span>
+<span class="source-line-no">1652</span><span id="line-1652">      var keyList = (List&lt;?&gt;) columnData.get(info.keyColumnPath).get(rowIndex);</span>
+<span class="source-line-no">1653</span><span id="line-1653">      if (keyList.isEmpty())</span>
+<span class="source-line-no">1654</span><span id="line-1654">         return m();</span>
+<span class="source-line-no">1655</span><span id="line-1655">      var result = m();</span>
+<span class="source-line-no">1656</span><span id="line-1656">      if (info.valueColumnPath != null) {</span>
+<span class="source-line-no">1657</span><span id="line-1657">         var valueList = (List&lt;?&gt;) columnData.get(info.valueColumnPath).get(rowIndex);</span>
+<span class="source-line-no">1658</span><span id="line-1658">         var valueIter = valueList.iterator();</span>
+<span class="source-line-no">1659</span><span id="line-1659">         for (var k : keyList) {</span>
+<span class="source-line-no">1660</span><span id="line-1660">            var v = valueIter.next();</span>
+<span class="source-line-no">1661</span><span id="line-1661">            Object key = ctx.nullKeyString.equals(String.valueOf(k)) ? null : k;</span>
+<span class="source-line-no">1662</span><span id="line-1662">            result.put(key, v);</span>
 <span class="source-line-no">1663</span><span id="line-1663">         }</span>
-<span class="source-line-no">1664</span><span id="line-1664">         result.add(convertToType(prepareMapForBean(elemMap, elemType), elemType));</span>
+<span class="source-line-no">1664</span><span id="line-1664">         return result;</span>
 <span class="source-line-no">1665</span><span id="line-1665">      }</span>
-<span class="source-line-no">1666</span><span id="line-1666">      return result;</span>
-<span class="source-line-no">1667</span><span id="line-1667">   }</span>
-<span class="source-line-no">1668</span><span id="line-1668"></span>
-<span class="source-line-no">1669</span><span id="line-1669">   /**</span>
-<span class="source-line-no">1670</span><span id="line-1670">    * Replaces keys equal to {@link ParquetParser#nullKeyString} (default &lt;js&gt;"&amp;lt;NULL&amp;gt;"&lt;/js&gt;)</span>
-<span class="source-line-no">1671</span><span id="line-1671">    * with actual &lt;jk&gt;null&lt;/jk&gt; in maps. Enables round-trip of maps with null keys in flat (column-per-key) format.</span>
-<span class="source-line-no">1672</span><span id="line-1672">    */</span>
-<span class="source-line-no">1673</span><span id="line-1673">   private void replaceNullKeySentinel(Object obj) {</span>
-<span class="source-line-no">1674</span><span id="line-1674">      if (obj == null)</span>
-<span class="source-line-no">1675</span><span id="line-1675">         return;</span>
-<span class="source-line-no">1676</span><span id="line-1676">      if (obj instanceof Map&lt;?,?&gt; obj2) {</span>
-<span class="source-line-no">1677</span><span id="line-1677">         if (obj2.containsKey(ctx.nullKeyString)) {</span>
-<span class="source-line-no">1678</span><span id="line-1678">            var val = obj2.get(ctx.nullKeyString);</span>
-<span class="source-line-no">1679</span><span id="line-1679">            ((Map&lt;Object,Object&gt;)obj2).remove(ctx.nullKeyString);</span>
-<span class="source-line-no">1680</span><span id="line-1680">            ((Map&lt;Object,Object&gt;)obj2).put(null, val);</span>
-<span class="source-line-no">1681</span><span id="line-1681">         }</span>
-<span class="source-line-no">1682</span><span id="line-1682">         for (var v : obj2.values())</span>
-<span class="source-line-no">1683</span><span id="line-1683">            replaceNullKeySentinel(v);</span>
-<span class="source-line-no">1684</span><span id="line-1684">      } else if (obj instanceof List&lt;?&gt; obj2) {</span>
-<span class="source-line-no">1685</span><span id="line-1685">         for (var e : obj2)</span>
-<span class="source-line-no">1686</span><span id="line-1686">            replaceNullKeySentinel(e);</span>
-<span class="source-line-no">1687</span><span id="line-1687">      }</span>
-<span class="source-line-no">1688</span><span id="line-1688">   }</span>
-<span class="source-line-no">1689</span><span id="line-1689"></span>
-<span class="source-line-no">1690</span><span id="line-1690">   /** Collapses Parquet optional-group {value: X} wrappers so MarshallingSession receives unwrapped values for Optional properties. */</span>
-<span class="source-line-no">1691</span><span id="line-1691">   private void collapseOptionalWrappers(Map&lt;?,?&gt; row, ClassMeta&lt;?&gt; elementType) {</span>
-<span class="source-line-no">1692</span><span id="line-1692">      var bm = elementType.getBeanMeta();</span>
-<span class="source-line-no">1693</span><span id="line-1693">      boolean hasOptional = bm.getProperties().values().stream().anyMatch(p -&gt; p.getBeanInfo() != null &amp;&amp; p.getBeanInfo().isOptional());</span>
-<span class="source-line-no">1694</span><span id="line-1694">      if (!hasOptional)</span>
-<span class="source-line-no">1695</span><span id="line-1695">         return;</span>
-<span class="source-line-no">1696</span><span id="line-1696">      for (var pMeta : bm.getProperties().values()) {</span>
-<span class="source-line-no">1697</span><span id="line-1697">         var name = pMeta.getName();</span>
-<span class="source-line-no">1698</span><span id="line-1698">         var val = row.get(name);</span>
-<span class="source-line-no">1699</span><span id="line-1699">         var propType = (ClassMeta&lt;?&gt;) pMeta.getBeanInfo();</span>
-<span class="source-line-no">1700</span><span id="line-1700">         if (val == null)</span>
-<span class="source-line-no">1701</span><span id="line-1701">            continue;</span>
-<span class="source-line-no">1702</span><span id="line-1702">         if (propType.isOptional() &amp;&amp; val instanceof Map&lt;?,?&gt; val2) {</span>
-<span class="source-line-no">1703</span><span id="line-1703">            var elemType = propType.getElementType();</span>
-<span class="source-line-no">1704</span><span id="line-1704">            boolean absent = isAbsentOptionalMap(val2, elemType);</span>
-<span class="source-line-no">1705</span><span id="line-1705">            // Detect absent inner Optional: all-null map, empty map, or nested {value:{all-null}} structure.</span>
-<span class="source-line-no">1706</span><span id="line-1706">            // Use null so MarshallingSession's null→Optional&lt;Optional&lt;X&gt;&gt; conversion produces Optional.of(Optional.empty()).</span>
-<span class="source-line-no">1707</span><span id="line-1707">            if (absent) {</span>
-<span class="source-line-no">1708</span><span id="line-1708">               ((Map&lt;String,Object&gt;)row).put(name, null);</span>
-<span class="source-line-no">1709</span><span id="line-1709">            } else {</span>
-<span class="source-line-no">1710</span><span id="line-1710">               var inner = val2.get("value");</span>
-<span class="source-line-no">1711</span><span id="line-1711">               var collapsed = collapseOptionalValue(inner, elemType);</span>
-<span class="source-line-no">1712</span><span id="line-1712">               ((Map&lt;String,Object&gt;)row).put(name, collapsed);</span>
-<span class="source-line-no">1713</span><span id="line-1713">            }</span>
-<span class="source-line-no">1714</span><span id="line-1714">         } else if (propType.isBean() &amp;&amp; val instanceof Map&lt;?,?&gt; val2)</span>
-<span class="source-line-no">1715</span><span id="line-1715">            collapseOptionalWrappers(val2, propType);</span>
-<span class="source-line-no">1716</span><span id="line-1716">      }</span>
-<span class="source-line-no">1717</span><span id="line-1717">   }</span>
-<span class="source-line-no">1718</span><span id="line-1718"></span>
-<span class="source-line-no">1719</span><span id="line-1719">   /**</span>
-<span class="source-line-no">1720</span><span id="line-1720">    * Returns true if the map represents an absent Optional value that should be treated as null,</span>
-<span class="source-line-no">1721</span><span id="line-1721">    * allowing MarshallingSession's null→Optional&lt;Optional&lt;X&gt;&gt; conversion to produce Optional.of(Optional.empty()).</span>
-<span class="source-line-no">1722</span><span id="line-1722">    *</span>
-<span class="source-line-no">1723</span><span id="line-1723">    * &lt;p&gt;Absent patterns:</span>
-<span class="source-line-no">1724</span><span id="line-1724">    * &lt;ul&gt;</span>
-<span class="source-line-no">1725</span><span id="line-1725">    *   &lt;li&gt;Empty map {}</span>
-<span class="source-line-no">1726</span><span id="line-1726">    *   &lt;li&gt;Map whose values are all null (e.g. {value: null})</span>
-<span class="source-line-no">1727</span><span id="line-1727">    *   &lt;li&gt;Map {value: M} where M is itself absent (recursively): handles Optional&lt;Optional&lt;X&gt;&gt;</span>
-<span class="source-line-no">1728</span><span id="line-1728">    *   &lt;li&gt;Map {value: M} where M has all null leaves (bean group for absent inner type)</span>
-<span class="source-line-no">1729</span><span id="line-1729">    * &lt;/ul&gt;</span>
-<span class="source-line-no">1730</span><span id="line-1730">    */</span>
-<span class="source-line-no">1731</span><span id="line-1731">   private boolean isAbsentOptionalMap(Map&lt;?,?&gt; m, ClassMeta&lt;?&gt; elemType) {</span>
-<span class="source-line-no">1732</span><span id="line-1732">      if (m.values().stream().allMatch(v -&gt; v == null))</span>
-<span class="source-line-no">1733</span><span id="line-1733">         return true;</span>
-<span class="source-line-no">1734</span><span id="line-1734">      var inner = m.get("value");</span>
-<span class="source-line-no">1735</span><span id="line-1735">      if (inner instanceof Map&lt;?,?&gt; inner2) {</span>
-<span class="source-line-no">1736</span><span id="line-1736">         if (elemType.isOptional())</span>
-<span class="source-line-no">1737</span><span id="line-1737">            return isAbsentOptionalMap(inner2, elemType.getElementType());</span>
-<span class="source-line-no">1738</span><span id="line-1738">         // For bean (non-Optional) inner type: check if all nested leaf values are null (absent bean group)</span>
-<span class="source-line-no">1739</span><span id="line-1739">         return allNullLeaves(inner2);</span>
-<span class="source-line-no">1740</span><span id="line-1740">      }</span>
-<span class="source-line-no">1741</span><span id="line-1741">      return false;</span>
-<span class="source-line-no">1742</span><span id="line-1742">   }</span>
-<span class="source-line-no">1743</span><span id="line-1743"></span>
-<span class="source-line-no">1744</span><span id="line-1744">   /** Returns true if all leaf values in the nested map structure are null. */</span>
-<span class="source-line-no">1745</span><span id="line-1745">   private boolean allNullLeaves(Object obj) {</span>
-<span class="source-line-no">1746</span><span id="line-1746">      if (obj == null)</span>
-<span class="source-line-no">1747</span><span id="line-1747">         return true;</span>
-<span class="source-line-no">1748</span><span id="line-1748">      if (!(obj instanceof Map&lt;?,?&gt; obj2))</span>
-<span class="source-line-no">1749</span><span id="line-1749">         return false;</span>
-<span class="source-line-no">1750</span><span id="line-1750">      return obj2.values().stream().allMatch(this::allNullLeaves);</span>
-<span class="source-line-no">1751</span><span id="line-1751">   }</span>
-<span class="source-line-no">1752</span><span id="line-1752"></span>
-<span class="source-line-no">1753</span><span id="line-1753">   /** Recursively unwraps {value: X} when target is Optional; collapses nested beans. */</span>
-<span class="source-line-no">1754</span><span id="line-1754">   private Object collapseOptionalValue(Object val, ClassMeta&lt;?&gt; targetType) {</span>
-<span class="source-line-no">1755</span><span id="line-1755">      if (targetType.isOptional() &amp;&amp; val instanceof Map&lt;?,?&gt; val2) {</span>
-<span class="source-line-no">1756</span><span id="line-1756">         if (isAbsentOptionalMap(val2, targetType))</span>
-<span class="source-line-no">1757</span><span id="line-1757">            return null;  // Let MarshallingSession convert null to Optional.of(Optional.empty())</span>
-<span class="source-line-no">1758</span><span id="line-1758">         return collapseOptionalValue(val2.get("value"), targetType.getElementType());</span>
-<span class="source-line-no">1759</span><span id="line-1759">      }</span>
-<span class="source-line-no">1760</span><span id="line-1760">      if (targetType.isBean() &amp;&amp; val instanceof Map&lt;?,?&gt; val2) {</span>
-<span class="source-line-no">1761</span><span id="line-1761">         collapseOptionalWrappers(val2, targetType);</span>
-<span class="source-line-no">1762</span><span id="line-1762">         return val2;</span>
-<span class="source-line-no">1763</span><span id="line-1763">      }</span>
-<span class="source-line-no">1764</span><span id="line-1764">      return val;</span>
-<span class="source-line-no">1765</span><span id="line-1765">   }</span>
-<span class="source-line-no">1766</span><span id="line-1766"></span>
-<span class="source-line-no">1767</span><span id="line-1767">   private static void setByPath(Map&lt;String,Object&gt; target, String path, Object value) throws ParseException {</span>
-<span class="source-line-no">1768</span><span id="line-1768">      var parts = path.split("\\.");</span>
-<span class="source-line-no">1769</span><span id="line-1769">      if (parts.length == 1) {</span>
-<span class="source-line-no">1770</span><span id="line-1770">         target.put(path, value);</span>
-<span class="source-line-no">1771</span><span id="line-1771">         return;</span>
-<span class="source-line-no">1772</span><span id="line-1772">      }</span>
-<span class="source-line-no">1773</span><span id="line-1773">      Object current = target;</span>
-<span class="source-line-no">1774</span><span id="line-1774">      for (int i = 0; i &lt; parts.length - 1; i++) {</span>
-<span class="source-line-no">1775</span><span id="line-1775">         var key = parts[i];</span>
-<span class="source-line-no">1776</span><span id="line-1776">         var currentMap = (Map&lt;?,?&gt;) current;</span>
-<span class="source-line-no">1777</span><span id="line-1777">         current = ((Map&lt;String,Object&gt;)currentMap).computeIfAbsent(key, k -&gt; new JsonMap());</span>
-<span class="source-line-no">1778</span><span id="line-1778">      }</span>
-<span class="source-line-no">1779</span><span id="line-1779">      ((Map&lt;String,Object&gt;)current).put(parts[parts.length - 1], value);</span>
-<span class="source-line-no">1780</span><span id="line-1780">   }</span>
-<span class="source-line-no">1781</span><span id="line-1781"></span>
-<span class="source-line-no">1782</span><span id="line-1782">   /** Wraps Map in JsonMap when target expects JsonMap (e.g. bean with constructor A(JsonMap)). */</span>
-<span class="source-line-no">1783</span><span id="line-1783">   private static Object prepareMapForBean(Object value, ClassMeta&lt;?&gt; type) {</span>
-<span class="source-line-no">1784</span><span id="line-1784">      if (value == null)</span>
-<span class="source-line-no">1785</span><span id="line-1785">         return value;</span>
-<span class="source-line-no">1786</span><span id="line-1786">      if (value instanceof JsonMap)</span>
-<span class="source-line-no">1787</span><span id="line-1787">         return value;</span>
-<span class="source-line-no">1788</span><span id="line-1788">      if (value instanceof Map&lt;?,?&gt; value2 &amp;&amp; !type.isMap())</span>
-<span class="source-line-no">1789</span><span id="line-1789">         return new JsonMap(value2);</span>
-<span class="source-line-no">1790</span><span id="line-1790">      return value;</span>
-<span class="source-line-no">1791</span><span id="line-1791">   }</span>
-<span class="source-line-no">1792</span><span id="line-1792"></span>
-<span class="source-line-no">1793</span><span id="line-1793">   /** Unwraps ValueHolder map {value: X} to X when target is scalar; else converts via MarshallingSession. */</span>
-<span class="source-line-no">1794</span><span id="line-1794">   private Object unwrapValueHolder(Object row, ClassMeta&lt;?&gt; targetType) throws ParseException {</span>
-<span class="source-line-no">1795</span><span id="line-1795">      if (!(row instanceof Map&lt;?,?&gt; row2))</span>
-<span class="source-line-no">1796</span><span id="line-1796">         return convertToType(row, targetType);</span>
-<span class="source-line-no">1797</span><span id="line-1797">      // Unwrap {value: X} when target is scalar (or Object) - allow maps with extra keys (e.g. _type)</span>
-<span class="source-line-no">1798</span><span id="line-1798">      if (row2.containsKey("value") &amp;&amp; (targetType.isObject()</span>
-<span class="source-line-no">1799</span><span id="line-1799">         || (!targetType.isMap() &amp;&amp; !targetType.isCollection() &amp;&amp; !targetType.isArray()))) {</span>
-<span class="source-line-no">1800</span><span id="line-1800">         var v = row2.get("value");</span>
-<span class="source-line-no">1801</span><span id="line-1801">         if (targetType.isObject())</span>
-<span class="source-line-no">1802</span><span id="line-1802">            return v;</span>
-<span class="source-line-no">1803</span><span id="line-1803">         return convertToType(prepareMapForBean(v, targetType), targetType);</span>
-<span class="source-line-no">1804</span><span id="line-1804">      }</span>
-<span class="source-line-no">1805</span><span id="line-1805">      return convertToType(prepareMapForBean(row, targetType), targetType);</span>
-<span class="source-line-no">1806</span><span id="line-1806">   }</span>
-<span class="source-line-no">1807</span><span id="line-1807"></span>
-<span class="source-line-no">1808</span><span id="line-1808">   private Object toArray(List&lt;Object&gt; values, ClassMeta&lt;?&gt; componentType) throws ParseException {</span>
-<span class="source-line-no">1809</span><span id="line-1809">      var ct = componentType.inner();</span>
-<span class="source-line-no">1810</span><span id="line-1810">      var arr = Array.newInstance(ct, values.size());</span>
-<span class="source-line-no">1811</span><span id="line-1811">      for (int i = 0; i &lt; values.size(); i++)</span>
-<span class="source-line-no">1812</span><span id="line-1812">         Array.set(arr, i, convertToType(values.get(i), componentType));</span>
-<span class="source-line-no">1813</span><span id="line-1813">      return arr;</span>
-<span class="source-line-no">1814</span><span id="line-1814">   }</span>
-<span class="source-line-no">1815</span><span id="line-1815"></span>
-<span class="source-line-no">1816</span><span id="line-1816">   private Object toCollection(List&lt;Object&gt; values, ClassMeta&lt;?&gt; collectionType) throws ParseException {</span>
-<span class="source-line-no">1817</span><span id="line-1817">      var elemType = collectionType.getElementType();</span>
-<span class="source-line-no">1818</span><span id="line-1818">      Collection&lt;Object&gt; result;</span>
-<span class="source-line-no">1819</span><span id="line-1819">      try {</span>
-<span class="source-line-no">1820</span><span id="line-1820">         result = collectionType.canCreateNewInstance() ? (Collection&lt;Object&gt;)collectionType.newInstance() : null;</span>
-<span class="source-line-no">1821</span><span id="line-1821">      } catch (@SuppressWarnings("unused") Exception ignored) {</span>
-<span class="source-line-no">1822</span><span id="line-1822">         result = null;</span>
-<span class="source-line-no">1823</span><span id="line-1823">      }</span>
-<span class="source-line-no">1824</span><span id="line-1824">      if (result == null)</span>
-<span class="source-line-no">1825</span><span id="line-1825">         result = l();</span>
-<span class="source-line-no">1826</span><span id="line-1826">      for (var v : values)</span>
-<span class="source-line-no">1827</span><span id="line-1827">         result.add((Object)convertToType(v, elemType));</span>
-<span class="source-line-no">1828</span><span id="line-1828">      return result;</span>
-<span class="source-line-no">1829</span><span id="line-1829">   }</span>
-<span class="source-line-no">1830</span><span id="line-1830">}</span>
-<span class="source-line-no">1831</span><span id="line-1831"></span>
+<span class="source-line-no">1666</span><span id="line-1666">      // Bean-valued map: rebuild each value from its property columns.  A value whose properties are all null</span>
+<span class="source-line-no">1667</span><span id="line-1667">      // is read back as null (a null bean and an all-null bean are not distinguishable in this layout).</span>
+<span class="source-line-no">1668</span><span id="line-1668">      int idx = 0;</span>
+<span class="source-line-no">1669</span><span id="line-1669">      for (var k : keyList) {</span>
+<span class="source-line-no">1670</span><span id="line-1670">         var valueMap = new JsonMap();</span>
+<span class="source-line-no">1671</span><span id="line-1671">         var allNull = true;</span>
+<span class="source-line-no">1672</span><span id="line-1672">         for (var pe : info.valuePropColumnPaths.entrySet()) {</span>
+<span class="source-line-no">1673</span><span id="line-1673">            var v = ((List&lt;?&gt;) columnData.get(pe.getValue()).get(rowIndex)).get(idx);</span>
+<span class="source-line-no">1674</span><span id="line-1674">            if (nn(v))</span>
+<span class="source-line-no">1675</span><span id="line-1675">               allNull = false;</span>
+<span class="source-line-no">1676</span><span id="line-1676">            setByPath(valueMap, pe.getKey(), v);</span>
+<span class="source-line-no">1677</span><span id="line-1677">         }</span>
+<span class="source-line-no">1678</span><span id="line-1678">         Object key = ctx.nullKeyString.equals(String.valueOf(k)) ? null : k;</span>
+<span class="source-line-no">1679</span><span id="line-1679">         result.put(key, allNull ? null : valueMap);</span>
+<span class="source-line-no">1680</span><span id="line-1680">         idx++;</span>
+<span class="source-line-no">1681</span><span id="line-1681">      }</span>
+<span class="source-line-no">1682</span><span id="line-1682">      return result;</span>
+<span class="source-line-no">1683</span><span id="line-1683">   }</span>
+<span class="source-line-no">1684</span><span id="line-1684"></span>
+<span class="source-line-no">1685</span><span id="line-1685">   private List&lt;Object&gt; mergeListBeanColumns(List&lt;ListColumnInfo&gt; columnsInGroup, Map&lt;String,List&lt;Object&gt;&gt; columnData,</span>
+<span class="source-line-no">1686</span><span id="line-1686">      int rowIndex) throws ParseException {</span>
+<span class="source-line-no">1687</span><span id="line-1687">      var elemType = columnsInGroup.get(0).elementType();</span>
+<span class="source-line-no">1688</span><span id="line-1688">      var firstList = (List&lt;?&gt;) columnData.get(columnsInGroup.get(0).fullPath()).get(rowIndex);</span>
+<span class="source-line-no">1689</span><span id="line-1689">      int listSize = firstList.size();</span>
+<span class="source-line-no">1690</span><span id="line-1690">      var result = new ArrayList&lt;&gt;(listSize);</span>
+<span class="source-line-no">1691</span><span id="line-1691">      for (int j = 0; j &lt; listSize; j++) {</span>
+<span class="source-line-no">1692</span><span id="line-1692">         var elemMap = new JsonMap();</span>
+<span class="source-line-no">1693</span><span id="line-1693">         for (var col : columnsInGroup) {</span>
+<span class="source-line-no">1694</span><span id="line-1694">            var rowList = (List&lt;?&gt;) columnData.get(col.fullPath()).get(rowIndex);</span>
+<span class="source-line-no">1695</span><span id="line-1695">            elemMap.put(col.elementProp(), rowList.get(j));</span>
+<span class="source-line-no">1696</span><span id="line-1696">         }</span>
+<span class="source-line-no">1697</span><span id="line-1697">         result.add(convertToType(prepareMapForBean(elemMap, elemType), elemType));</span>
+<span class="source-line-no">1698</span><span id="line-1698">      }</span>
+<span class="source-line-no">1699</span><span id="line-1699">      return result;</span>
+<span class="source-line-no">1700</span><span id="line-1700">   }</span>
+<span class="source-line-no">1701</span><span id="line-1701"></span>
+<span class="source-line-no">1702</span><span id="line-1702">   /**</span>
+<span class="source-line-no">1703</span><span id="line-1703">    * Replaces keys equal to {@link ParquetParser#nullKeyString} (default &lt;js&gt;"&amp;lt;NULL&amp;gt;"&lt;/js&gt;)</span>
+<span class="source-line-no">1704</span><span id="line-1704">    * with actual &lt;jk&gt;null&lt;/jk&gt; in maps. Enables round-trip of maps with null keys in flat (column-per-key) format.</span>
+<span class="source-line-no">1705</span><span id="line-1705">    */</span>
+<span class="source-line-no">1706</span><span id="line-1706">   private void replaceNullKeySentinel(Object obj) {</span>
+<span class="source-line-no">1707</span><span id="line-1707">      if (obj == null)</span>
+<span class="source-line-no">1708</span><span id="line-1708">         return;</span>
+<span class="source-line-no">1709</span><span id="line-1709">      if (obj instanceof Map&lt;?,?&gt; obj2) {</span>
+<span class="source-line-no">1710</span><span id="line-1710">         if (obj2.containsKey(ctx.nullKeyString)) {</span>
+<span class="source-line-no">1711</span><span id="line-1711">            var val = obj2.get(ctx.nullKeyString);</span>
+<span class="source-line-no">1712</span><span id="line-1712">            ((Map&lt;Object,Object&gt;)obj2).remove(ctx.nullKeyString);</span>
+<span class="source-line-no">1713</span><span id="line-1713">            ((Map&lt;Object,Object&gt;)obj2).put(null, val);</span>
+<span class="source-line-no">1714</span><span id="line-1714">         }</span>
+<span class="source-line-no">1715</span><span id="line-1715">         for (var v : obj2.values())</span>
+<span class="source-line-no">1716</span><span id="line-1716">            replaceNullKeySentinel(v);</span>
+<span class="source-line-no">1717</span><span id="line-1717">      } else if (obj instanceof List&lt;?&gt; obj2) {</span>
+<span class="source-line-no">1718</span><span id="line-1718">         for (var e : obj2)</span>
+<span class="source-line-no">1719</span><span id="line-1719">            replaceNullKeySentinel(e);</span>
+<span class="source-line-no">1720</span><span id="line-1720">      }</span>
+<span class="source-line-no">1721</span><span id="line-1721">   }</span>
+<span class="source-line-no">1722</span><span id="line-1722"></span>
+<span class="source-line-no">1723</span><span id="line-1723">   /** Collapses Parquet optional-group {value: X} wrappers so MarshallingSession receives unwrapped values for Optional properties. */</span>
+<span class="source-line-no">1724</span><span id="line-1724">   private void collapseOptionalWrappers(Map&lt;?,?&gt; row, ClassMeta&lt;?&gt; elementType) {</span>
+<span class="source-line-no">1725</span><span id="line-1725">      var bm = elementType.getBeanMeta();</span>
+<span class="source-line-no">1726</span><span id="line-1726">      boolean hasOptional = bm.getProperties().values().stream().anyMatch(p -&gt; p.getBeanInfo() != null &amp;&amp; p.getBeanInfo().isOptional());</span>
+<span class="source-line-no">1727</span><span id="line-1727">      if (!hasOptional)</span>
+<span class="source-line-no">1728</span><span id="line-1728">         return;</span>
+<span class="source-line-no">1729</span><span id="line-1729">      for (var pMeta : bm.getProperties().values()) {</span>
+<span class="source-line-no">1730</span><span id="line-1730">         var name = pMeta.getName();</span>
+<span class="source-line-no">1731</span><span id="line-1731">         var val = row.get(name);</span>
+<span class="source-line-no">1732</span><span id="line-1732">         var propType = (ClassMeta&lt;?&gt;) pMeta.getBeanInfo();</span>
+<span class="source-line-no">1733</span><span id="line-1733">         if (val == null)</span>
+<span class="source-line-no">1734</span><span id="line-1734">            continue;</span>
+<span class="source-line-no">1735</span><span id="line-1735">         if (propType.isOptional() &amp;&amp; val instanceof Map&lt;?,?&gt; val2) {</span>
+<span class="source-line-no">1736</span><span id="line-1736">            var elemType = propType.getElementType();</span>
+<span class="source-line-no">1737</span><span id="line-1737">            boolean absent = isAbsentOptionalMap(val2, elemType);</span>
+<span class="source-line-no">1738</span><span id="line-1738">            // Detect absent inner Optional: all-null map, empty map, or nested {value:{all-null}} structure.</span>
+<span class="source-line-no">1739</span><span id="line-1739">            // Use null so MarshallingSession's null→Optional&lt;Optional&lt;X&gt;&gt; conversion produces Optional.of(Optional.empty()).</span>
+<span class="source-line-no">1740</span><span id="line-1740">            if (absent) {</span>
+<span class="source-line-no">1741</span><span id="line-1741">               ((Map&lt;String,Object&gt;)row).put(name, null);</span>
+<span class="source-line-no">1742</span><span id="line-1742">            } else {</span>
+<span class="source-line-no">1743</span><span id="line-1743">               var inner = val2.get("value");</span>
+<span class="source-line-no">1744</span><span id="line-1744">               var collapsed = collapseOptionalValue(inner, elemType);</span>
+<span class="source-line-no">1745</span><span id="line-1745">               ((Map&lt;String,Object&gt;)row).put(name, collapsed);</span>
+<span class="source-line-no">1746</span><span id="line-1746">            }</span>
+<span class="source-line-no">1747</span><span id="line-1747">         } else if (propType.isBean() &amp;&amp; val instanceof Map&lt;?,?&gt; val2)</span>
+<span class="source-line-no">1748</span><span id="line-1748">            collapseOptionalWrappers(val2, propType);</span>
+<span class="source-line-no">1749</span><span id="line-1749">      }</span>
+<span class="source-line-no">1750</span><span id="line-1750">   }</span>
+<span class="source-line-no">1751</span><span id="line-1751"></span>
+<span class="source-line-no">1752</span><span id="line-1752">   /**</span>
+<span class="source-line-no">1753</span><span id="line-1753">    * Returns true if the map represents an absent Optional value that should be treated as null,</span>
+<span class="source-line-no">1754</span><span id="line-1754">    * allowing MarshallingSession's null→Optional&lt;Optional&lt;X&gt;&gt; conversion to produce Optional.of(Optional.empty()).</span>
+<span class="source-line-no">1755</span><span id="line-1755">    *</span>
+<span class="source-line-no">1756</span><span id="line-1756">    * &lt;p&gt;Absent patterns:</span>
+<span class="source-line-no">1757</span><span id="line-1757">    * &lt;ul&gt;</span>
+<span class="source-line-no">1758</span><span id="line-1758">    *   &lt;li&gt;Empty map {}</span>
+<span class="source-line-no">1759</span><span id="line-1759">    *   &lt;li&gt;Map whose values are all null (e.g. {value: null})</span>
+<span class="source-line-no">1760</span><span id="line-1760">    *   &lt;li&gt;Map {value: M} where M is itself absent (recursively): handles Optional&lt;Optional&lt;X&gt;&gt;</span>
+<span class="source-line-no">1761</span><span id="line-1761">    *   &lt;li&gt;Map {value: M} where M has all null leaves (bean group for absent inner type)</span>
+<span class="source-line-no">1762</span><span id="line-1762">    * &lt;/ul&gt;</span>
+<span class="source-line-no">1763</span><span id="line-1763">    */</span>
+<span class="source-line-no">1764</span><span id="line-1764">   private boolean isAbsentOptionalMap(Map&lt;?,?&gt; m, ClassMeta&lt;?&gt; elemType) {</span>
+<span class="source-line-no">1765</span><span id="line-1765">      if (m.values().stream().allMatch(v -&gt; v == null))</span>
+<span class="source-line-no">1766</span><span id="line-1766">         return true;</span>
+<span class="source-line-no">1767</span><span id="line-1767">      var inner = m.get("value");</span>
+<span class="source-line-no">1768</span><span id="line-1768">      if (inner instanceof Map&lt;?,?&gt; inner2) {</span>
+<span class="source-line-no">1769</span><span id="line-1769">         if (elemType.isOptional())</span>
+<span class="source-line-no">1770</span><span id="line-1770">            return isAbsentOptionalMap(inner2, elemType.getElementType());</span>
+<span class="source-line-no">1771</span><span id="line-1771">         // For bean (non-Optional) inner type: check if all nested leaf values are null (absent bean group)</span>
+<span class="source-line-no">1772</span><span id="line-1772">         return allNullLeaves(inner2);</span>
+<span class="source-line-no">1773</span><span id="line-1773">      }</span>
+<span class="source-line-no">1774</span><span id="line-1774">      return false;</span>
+<span class="source-line-no">1775</span><span id="line-1775">   }</span>
+<span class="source-line-no">1776</span><span id="line-1776"></span>
+<span class="source-line-no">1777</span><span id="line-1777">   /** Returns true if all leaf values in the nested map structure are null. */</span>
+<span class="source-line-no">1778</span><span id="line-1778">   private boolean allNullLeaves(Object obj) {</span>
+<span class="source-line-no">1779</span><span id="line-1779">      if (obj == null)</span>
+<span class="source-line-no">1780</span><span id="line-1780">         return true;</span>
+<span class="source-line-no">1781</span><span id="line-1781">      if (!(obj instanceof Map&lt;?,?&gt; obj2))</span>
+<span class="source-line-no">1782</span><span id="line-1782">         return false;</span>
+<span class="source-line-no">1783</span><span id="line-1783">      return obj2.values().stream().allMatch(this::allNullLeaves);</span>
+<span class="source-line-no">1784</span><span id="line-1784">   }</span>
+<span class="source-line-no">1785</span><span id="line-1785"></span>
+<span class="source-line-no">1786</span><span id="line-1786">   /** Recursively unwraps {value: X} when target is Optional; collapses nested beans. */</span>
+<span class="source-line-no">1787</span><span id="line-1787">   private Object collapseOptionalValue(Object val, ClassMeta&lt;?&gt; targetType) {</span>
+<span class="source-line-no">1788</span><span id="line-1788">      if (targetType.isOptional() &amp;&amp; val instanceof Map&lt;?,?&gt; val2) {</span>
+<span class="source-line-no">1789</span><span id="line-1789">         if (isAbsentOptionalMap(val2, targetType))</span>
+<span class="source-line-no">1790</span><span id="line-1790">            return null;  // Let MarshallingSession convert null to Optional.of(Optional.empty())</span>
+<span class="source-line-no">1791</span><span id="line-1791">         return collapseOptionalValue(val2.get("value"), targetType.getElementType());</span>
+<span class="source-line-no">1792</span><span id="line-1792">      }</span>
+<span class="source-line-no">1793</span><span id="line-1793">      if (targetType.isBean() &amp;&amp; val instanceof Map&lt;?,?&gt; val2) {</span>
+<span class="source-line-no">1794</span><span id="line-1794">         collapseOptionalWrappers(val2, targetType);</span>
+<span class="source-line-no">1795</span><span id="line-1795">         return val2;</span>
+<span class="source-line-no">1796</span><span id="line-1796">      }</span>
+<span class="source-line-no">1797</span><span id="line-1797">      return val;</span>
+<span class="source-line-no">1798</span><span id="line-1798">   }</span>
+<span class="source-line-no">1799</span><span id="line-1799"></span>
+<span class="source-line-no">1800</span><span id="line-1800">   private static void setByPath(Map&lt;String,Object&gt; target, String path, Object value) throws ParseException {</span>
+<span class="source-line-no">1801</span><span id="line-1801">      var parts = path.split("\\.");</span>
+<span class="source-line-no">1802</span><span id="line-1802">      if (parts.length == 1) {</span>
+<span class="source-line-no">1803</span><span id="line-1803">         target.put(path, value);</span>
+<span class="source-line-no">1804</span><span id="line-1804">         return;</span>
+<span class="source-line-no">1805</span><span id="line-1805">      }</span>
+<span class="source-line-no">1806</span><span id="line-1806">      Object current = target;</span>
+<span class="source-line-no">1807</span><span id="line-1807">      for (int i = 0; i &lt; parts.length - 1; i++) {</span>
+<span class="source-line-no">1808</span><span id="line-1808">         var key = parts[i];</span>
+<span class="source-line-no">1809</span><span id="line-1809">         var currentMap = (Map&lt;?,?&gt;) current;</span>
+<span class="source-line-no">1810</span><span id="line-1810">         current = ((Map&lt;String,Object&gt;)currentMap).computeIfAbsent(key, k -&gt; new JsonMap());</span>
+<span class="source-line-no">1811</span><span id="line-1811">      }</span>
+<span class="source-line-no">1812</span><span id="line-1812">      ((Map&lt;String,Object&gt;)current).put(parts[parts.length - 1], value);</span>
+<span class="source-line-no">1813</span><span id="line-1813">   }</span>
+<span class="source-line-no">1814</span><span id="line-1814"></span>
+<span class="source-line-no">1815</span><span id="line-1815">   /** Wraps Map in JsonMap when target expects JsonMap (e.g. bean with constructor A(JsonMap)). */</span>
+<span class="source-line-no">1816</span><span id="line-1816">   private static Object prepareMapForBean(Object value, ClassMeta&lt;?&gt; type) {</span>
+<span class="source-line-no">1817</span><span id="line-1817">      if (value == null)</span>
+<span class="source-line-no">1818</span><span id="line-1818">         return value;</span>
+<span class="source-line-no">1819</span><span id="line-1819">      if (value instanceof JsonMap)</span>
+<span class="source-line-no">1820</span><span id="line-1820">         return value;</span>
+<span class="source-line-no">1821</span><span id="line-1821">      if (value instanceof Map&lt;?,?&gt; value2 &amp;&amp; !type.isMap())</span>
+<span class="source-line-no">1822</span><span id="line-1822">         return new JsonMap(value2);</span>
+<span class="source-line-no">1823</span><span id="line-1823">      return value;</span>
+<span class="source-line-no">1824</span><span id="line-1824">   }</span>
+<span class="source-line-no">1825</span><span id="line-1825"></span>
+<span class="source-line-no">1826</span><span id="line-1826">   /** Unwraps ValueHolder map {value: X} to X when target is scalar; else converts via MarshallingSession. */</span>
+<span class="source-line-no">1827</span><span id="line-1827">   private Object unwrapValueHolder(Object row, ClassMeta&lt;?&gt; targetType) throws ParseException {</span>
+<span class="source-line-no">1828</span><span id="line-1828">      if (!(row instanceof Map&lt;?,?&gt; row2))</span>
+<span class="source-line-no">1829</span><span id="line-1829">         return convertToType(row, targetType);</span>
+<span class="source-line-no">1830</span><span id="line-1830">      // Unwrap {value: X} when target is scalar (or Object) - allow maps with extra keys (e.g. _type)</span>
+<span class="source-line-no">1831</span><span id="line-1831">      if (row2.containsKey("value") &amp;&amp; (targetType.isObject()</span>
+<span class="source-line-no">1832</span><span id="line-1832">         || (!targetType.isMap() &amp;&amp; !targetType.isCollection() &amp;&amp; !targetType.isArray()))) {</span>
+<span class="source-line-no">1833</span><span id="line-1833">         var v = row2.get("value");</span>
+<span class="source-line-no">1834</span><span id="line-1834">         if (targetType.isObject())</span>
+<span class="source-line-no">1835</span><span id="line-1835">            return v;</span>
+<span class="source-line-no">1836</span><span id="line-1836">         return convertToType(prepareMapForBean(v, targetType), targetType);</span>
+<span class="source-line-no">1837</span><span id="line-1837">      }</span>
+<span class="source-line-no">1838</span><span id="line-1838">      return convertToType(prepareMapForBean(row, targetType), targetType);</span>
+<span class="source-line-no">1839</span><span id="line-1839">   }</span>
+<span class="source-line-no">1840</span><span id="line-1840"></span>
+<span class="source-line-no">1841</span><span id="line-1841">   private Object toArray(List&lt;Object&gt; values, ClassMeta&lt;?&gt; componentType) throws ParseException {</span>
+<span class="source-line-no">1842</span><span id="line-1842">      var ct = componentType.inner();</span>
+<span class="source-line-no">1843</span><span id="line-1843">      var arr = Array.newInstance(ct, values.size());</span>
+<span class="source-line-no">1844</span><span id="line-1844">      for (int i = 0; i &lt; values.size(); i++)</span>
+<span class="source-line-no">1845</span><span id="line-1845">         Array.set(arr, i, convertToType(values.get(i), componentType));</span>
+<span class="source-line-no">1846</span><span id="line-1846">      return arr;</span>
+<span class="source-line-no">1847</span><span id="line-1847">   }</span>
+<span class="source-line-no">1848</span><span id="line-1848"></span>
+<span class="source-line-no">1849</span><span id="line-1849">   private Object toCollection(List&lt;Object&gt; values, ClassMeta&lt;?&gt; collectionType) throws ParseException {</span>
+<span class="source-line-no">1850</span><span id="line-1850">      var elemType = collectionType.getElementType();</span>
+<span class="source-line-no">1851</span><span id="line-1851">      Collection&lt;Object&gt; result;</span>
+<span class="source-line-no">1852</span><span id="line-1852">      try {</span>
+<span class="source-line-no">1853</span><span id="line-1853">         result = collectionType.canCreateNewInstance() ? (Collection&lt;Object&gt;)collectionType.newInstance() : null;</span>
+<span class="source-line-no">1854</span><span id="line-1854">      } catch (@SuppressWarnings("unused") Exception ignored) {</span>
+<span class="source-line-no">1855</span><span id="line-1855">         result = null;</span>
+<span class="source-line-no">1856</span><span id="line-1856">      }</span>
+<span class="source-line-no">1857</span><span id="line-1857">      if (result == null)</span>
+<span class="source-line-no">1858</span><span id="line-1858">         result = l();</span>
+<span class="source-line-no">1859</span><span id="line-1859">      for (var v : values)</span>
+<span class="source-line-no">1860</span><span id="line-1860">         result.add((Object)convertToType(v, elemType));</span>
+<span class="source-line-no">1861</span><span id="line-1861">      return result;</span>
+<span class="source-line-no">1862</span><span id="line-1862">   }</span>
+<span class="source-line-no">1863</span><span id="line-1863">}</span>
+<span class="source-line-no">1864</span><span id="line-1864"></span>
 
 
 

@@ -43,7 +43,7 @@
 <a class="jxr_linenumber" name="L35" href="#L35">35</a>  <em class="jxr_javadoccomment"> * &lt;h5 class='section'&gt;What counts as a sink&lt;/h5&gt;</em>
 <a class="jxr_linenumber" name="L36" href="#L36">36</a>  <em class="jxr_javadoccomment"> * &lt;p&gt;</em>
 <a class="jxr_linenumber" name="L37" href="#L37">37</a>  <em class="jxr_javadoccomment"> * The framework's single mechanism for inserting &lt;i&gt;verbatim&lt;/i&gt; (non-entity-encoded) content into HTML output is the</em>
-<a class="jxr_linenumber" name="L38" href="#L38">38</a>  <em class="jxr_javadoccomment"> * {@code juneau-bean-html5} raw-text primitive &amp;mdash; {@link org.apache.juneau.bean.html5.HtmlBuilder#rawText(String)}</em>
+<a class="jxr_linenumber" name="L38" href="#L38">38</a>  <em class="jxr_javadoccomment"> * {@code juneau-bean-html5} raw-text primitive &amp;mdash; {@link org.apache.juneau.bean.html5.HtmlDsl#rawText(String)}</em>
 <a class="jxr_linenumber" name="L39" href="#L39">39</a>  <em class="jxr_javadoccomment"> * and {@code new RawText(...)}. A {@code &lt;script type="application/json"&gt;} sidecar's body is exactly such content.</em>
 <a class="jxr_linenumber" name="L40" href="#L40">40</a>  <em class="jxr_javadoccomment"> * A &lt;b&gt;sink&lt;/b&gt; is therefore a statement that builds a {@code script(...)} element &lt;i&gt;and&lt;/i&gt; inserts a</em>
 <a class="jxr_linenumber" name="L41" href="#L41">41</a>  <em class="jxr_javadoccomment"> * {@code rawText(...)} / {@code new RawText(...)} payload &amp;mdash; which is precisely the shape</em>

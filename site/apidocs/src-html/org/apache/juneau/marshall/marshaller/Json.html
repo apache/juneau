@@ -304,7 +304,66 @@
 <span class="source-line-no">291</span><span id="line-291">   public Json(JsonSerializer s, JsonParser p) {</span>
 <span class="source-line-no">292</span><span id="line-292">      super(s, p);</span>
 <span class="source-line-no">293</span><span id="line-293">   }</span>
-<span class="source-line-no">294</span><span id="line-294">}</span>
+<span class="source-line-no">294</span><span id="line-294"></span>
+<span class="source-line-no">295</span><span id="line-295">   // BEGIN GENERATED BUILDER</span>
+<span class="source-line-no">296</span><span id="line-296"></span>
+<span class="source-line-no">297</span><span id="line-297">   /**</span>
+<span class="source-line-no">298</span><span id="line-298">    * Creates a new builder for this marshaller.</span>
+<span class="source-line-no">299</span><span id="line-299">    *</span>
+<span class="source-line-no">300</span><span id="line-300">    * &lt;p&gt;</span>
+<span class="source-line-no">301</span><span id="line-301">    * The builder starts from the settings of this format's default serializer and parser, so building it unchanged</span>
+<span class="source-line-no">302</span><span id="line-302">    * behaves like the static shortcuts.</span>
+<span class="source-line-no">303</span><span id="line-303">    *</span>
+<span class="source-line-no">304</span><span id="line-304">    * &lt;h4 class='section'&gt;Example:&lt;/h4&gt;</span>
+<span class="source-line-no">305</span><span id="line-305">    * &lt;p class='bjava'&gt;</span>
+<span class="source-line-no">306</span><span id="line-306">    *    Json &lt;jv&gt;marshaller&lt;/jv&gt; = Json.&lt;jsm&gt;create&lt;/jsm&gt;().build();</span>
+<span class="source-line-no">307</span><span id="line-307">    * &lt;/p&gt;</span>
+<span class="source-line-no">308</span><span id="line-308">    *</span>
+<span class="source-line-no">309</span><span id="line-309">    * @return A new builder.</span>
+<span class="source-line-no">310</span><span id="line-310">    */</span>
+<span class="source-line-no">311</span><span id="line-311">   public static Builder create() {</span>
+<span class="source-line-no">312</span><span id="line-312">      return new Builder(JsonSerializer.DEFAULT.copy(), JsonParser.DEFAULT.copy());</span>
+<span class="source-line-no">313</span><span id="line-313">   }</span>
+<span class="source-line-no">314</span><span id="line-314"></span>
+<span class="source-line-no">315</span><span id="line-315">   /**</span>
+<span class="source-line-no">316</span><span id="line-316">    * Creates a builder seeded from this marshaller's serializer and parser.</span>
+<span class="source-line-no">317</span><span id="line-317">    *</span>
+<span class="source-line-no">318</span><span id="line-318">    * &lt;p&gt;</span>
+<span class="source-line-no">319</span><span id="line-319">    * Use it to derive a marshaller that is this one plus one or more changed settings.</span>
+<span class="source-line-no">320</span><span id="line-320">    *</span>
+<span class="source-line-no">321</span><span id="line-321">    * @return A new builder.</span>
+<span class="source-line-no">322</span><span id="line-322">    */</span>
+<span class="source-line-no">323</span><span id="line-323">   public Builder copy() {</span>
+<span class="source-line-no">324</span><span id="line-324">      return new Builder(((JsonSerializer)getSerializer()).copy(), ((JsonParser)getParser()).copy());</span>
+<span class="source-line-no">325</span><span id="line-325">   }</span>
+<span class="source-line-no">326</span><span id="line-326"></span>
+<span class="source-line-no">327</span><span id="line-327">   /**</span>
+<span class="source-line-no">328</span><span id="line-328">    * Builder for {@link Json}.</span>
+<span class="source-line-no">329</span><span id="line-329">    *</span>
+<span class="source-line-no">330</span><span id="line-330">    * &lt;p&gt;</span>
+<span class="source-line-no">331</span><span id="line-331">    * One builder carries both the serializer settings and the parser settings; {@link #build()} returns a reusable</span>
+<span class="source-line-no">332</span><span id="line-332">    * {@link Json}.</span>
+<span class="source-line-no">333</span><span id="line-333">    */</span>
+<span class="source-line-no">334</span><span id="line-334">   public static class Builder extends CharMarshaller.FormattedBuilder&lt;Builder, Json, JsonSerializer.Builder&lt;?&gt;, JsonParser.Builder&lt;?&gt;&gt; {</span>
+<span class="source-line-no">335</span><span id="line-335"></span>
+<span class="source-line-no">336</span><span id="line-336">      /**</span>
+<span class="source-line-no">337</span><span id="line-337">       * Constructor.</span>
+<span class="source-line-no">338</span><span id="line-338">       *</span>
+<span class="source-line-no">339</span><span id="line-339">       * @param s The serializer builder to configure.  Must not be &lt;jk&gt;null&lt;/jk&gt;.</span>
+<span class="source-line-no">340</span><span id="line-340">       * @param p The parser builder to configure.  Must not be &lt;jk&gt;null&lt;/jk&gt;.</span>
+<span class="source-line-no">341</span><span id="line-341">       */</span>
+<span class="source-line-no">342</span><span id="line-342">      protected Builder(JsonSerializer.Builder&lt;?&gt; s, JsonParser.Builder&lt;?&gt; p) {</span>
+<span class="source-line-no">343</span><span id="line-343">         super(s, p);</span>
+<span class="source-line-no">344</span><span id="line-344">      }</span>
+<span class="source-line-no">345</span><span id="line-345"></span>
+<span class="source-line-no">346</span><span id="line-346">      @Override</span>
+<span class="source-line-no">347</span><span id="line-347">      public Json build() {</span>
+<span class="source-line-no">348</span><span id="line-348">         return new Json(sb.build(), pb.build());</span>
+<span class="source-line-no">349</span><span id="line-349">      }</span>
+<span class="source-line-no">350</span><span id="line-350">   }</span>
+<span class="source-line-no">351</span><span id="line-351"></span>
+<span class="source-line-no">352</span><span id="line-352">   // END GENERATED BUILDER</span>
+<span class="source-line-no">353</span><span id="line-353">}</span>
 
 
 

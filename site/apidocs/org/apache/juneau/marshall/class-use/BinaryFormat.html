@@ -68,12 +68,16 @@ loadScripts(document, 'script');</script>
 <div class="col-last even-row-color">
 <div class="block">BSON (Binary JSON) marshalling support.</div>
 </div>
-<div class="col-first odd-row-color"><a href="#org.apache.juneau.marshall.parser">org.apache.juneau.marshall.parser</a></div>
+<div class="col-first odd-row-color"><a href="#org.apache.juneau.marshall.marshaller">org.apache.juneau.marshall.marshaller</a></div>
 <div class="col-last odd-row-color">
+<div class="block">Marshallers</div>
+</div>
+<div class="col-first even-row-color"><a href="#org.apache.juneau.marshall.parser">org.apache.juneau.marshall.parser</a></div>
+<div class="col-last even-row-color">
 <div class="block">Parser API</div>
 </div>
-<div class="col-first even-row-color"><a href="#org.apache.juneau.marshall.serializer">org.apache.juneau.marshall.serializer</a></div>
-<div class="col-last even-row-color">
+<div class="col-first odd-row-color"><a href="#org.apache.juneau.marshall.serializer">org.apache.juneau.marshall.serializer</a></div>
+<div class="col-last odd-row-color">
 <div class="block">Serializer API</div>
 </div>
 </div>
@@ -171,6 +175,64 @@ the order they are declared.</div>
 <div class="col-first odd-row-color"><code><a href="../bson/BsonSerializer.Builder.html" title="class in org.apache.juneau.marshall.bson">BsonSerializer.Builder</a></code></div>
 <div class="col-second odd-row-color"><span class="type-name-label">BsonSerializer.Builder.</span><code><a href="../bson/BsonSerializer.Builder.html#binaryFormat(org.apache.juneau.marshall.BinaryFormat)" class="member-name-link">binaryFormat</a><wbr>(<a href="../BinaryFormat.html" title="enum class in org.apache.juneau.marshall">BinaryFormat</a>&nbsp;value)</code></div>
 <div class="col-last odd-row-color">&nbsp;</div>
+</div>
+</section>
+</li>
+<li>
+<section class="detail" id="org.apache.juneau.marshall.marshaller">
+<h2>Uses of <a href="../BinaryFormat.html" title="enum class in org.apache.juneau.marshall">BinaryFormat</a> in <a href="../marshaller/package-summary.html">org.apache.juneau.marshall.marshaller</a></h2>
+<div class="caption"><span>Methods in <a href="../marshaller/package-summary.html">org.apache.juneau.marshall.marshaller</a> with parameters of type <a href="../BinaryFormat.html" title="enum class in org.apache.juneau.marshall">BinaryFormat</a></span></div>
+<div class="summary-table three-column-summary">
+<div class="table-header col-first">Modifier and Type</div>
+<div class="table-header col-second">Method</div>
+<div class="table-header col-last">Description</div>
+<div class="col-first even-row-color"><code><a href="../marshaller/AvroBase64.Builder.html" title="class in org.apache.juneau.marshall.marshaller">AvroBase64.Builder</a></code></div>
+<div class="col-second even-row-color"><span class="type-name-label">AvroBase64.Builder.</span><code><a href="../marshaller/AvroBase64.Builder.html#binaryFormat(org.apache.juneau.marshall.BinaryFormat)" class="member-name-link">binaryFormat</a><wbr>(<a href="../BinaryFormat.html" title="enum class in org.apache.juneau.marshall">BinaryFormat</a>&nbsp;value)</code></div>
+<div class="col-last even-row-color">&nbsp;</div>
+<div class="col-first odd-row-color"><code><a href="../marshaller/AvroSpacedHex.Builder.html" title="class in org.apache.juneau.marshall.marshaller">AvroSpacedHex.Builder</a></code></div>
+<div class="col-second odd-row-color"><span class="type-name-label">AvroSpacedHex.Builder.</span><code><a href="../marshaller/AvroSpacedHex.Builder.html#binaryFormat(org.apache.juneau.marshall.BinaryFormat)" class="member-name-link">binaryFormat</a><wbr>(<a href="../BinaryFormat.html" title="enum class in org.apache.juneau.marshall">BinaryFormat</a>&nbsp;value)</code></div>
+<div class="col-last odd-row-color">&nbsp;</div>
+<div class="col-first even-row-color"><code><a href="../marshaller/BsonBase64.Builder.html" title="class in org.apache.juneau.marshall.marshaller">BsonBase64.Builder</a></code></div>
+<div class="col-second even-row-color"><span class="type-name-label">BsonBase64.Builder.</span><code><a href="../marshaller/BsonBase64.Builder.html#binaryFormat(org.apache.juneau.marshall.BinaryFormat)" class="member-name-link">binaryFormat</a><wbr>(<a href="../BinaryFormat.html" title="enum class in org.apache.juneau.marshall">BinaryFormat</a>&nbsp;value)</code></div>
+<div class="col-last even-row-color">&nbsp;</div>
+<div class="col-first odd-row-color"><code><a href="../marshaller/BsonSpacedHex.Builder.html" title="class in org.apache.juneau.marshall.marshaller">BsonSpacedHex.Builder</a></code></div>
+<div class="col-second odd-row-color"><span class="type-name-label">BsonSpacedHex.Builder.</span><code><a href="../marshaller/BsonSpacedHex.Builder.html#binaryFormat(org.apache.juneau.marshall.BinaryFormat)" class="member-name-link">binaryFormat</a><wbr>(<a href="../BinaryFormat.html" title="enum class in org.apache.juneau.marshall">BinaryFormat</a>&nbsp;value)</code></div>
+<div class="col-last odd-row-color">&nbsp;</div>
+<div class="col-first even-row-color"><code><a href="../marshaller/CborBase64.Builder.html" title="class in org.apache.juneau.marshall.marshaller">CborBase64.Builder</a></code></div>
+<div class="col-second even-row-color"><span class="type-name-label">CborBase64.Builder.</span><code><a href="../marshaller/CborBase64.Builder.html#binaryFormat(org.apache.juneau.marshall.BinaryFormat)" class="member-name-link">binaryFormat</a><wbr>(<a href="../BinaryFormat.html" title="enum class in org.apache.juneau.marshall">BinaryFormat</a>&nbsp;value)</code></div>
+<div class="col-last even-row-color">&nbsp;</div>
+<div class="col-first odd-row-color"><code><a href="../marshaller/CborNative.Builder.html" title="class in org.apache.juneau.marshall.marshaller">CborNative.Builder</a></code></div>
+<div class="col-second odd-row-color"><span class="type-name-label">CborNative.Builder.</span><code><a href="../marshaller/CborNative.Builder.html#binaryFormat(org.apache.juneau.marshall.BinaryFormat)" class="member-name-link">binaryFormat</a><wbr>(<a href="../BinaryFormat.html" title="enum class in org.apache.juneau.marshall">BinaryFormat</a>&nbsp;value)</code></div>
+<div class="col-last odd-row-color">&nbsp;</div>
+<div class="col-first even-row-color"><code><a href="../marshaller/CborSpacedHex.Builder.html" title="class in org.apache.juneau.marshall.marshaller">CborSpacedHex.Builder</a></code></div>
+<div class="col-second even-row-color"><span class="type-name-label">CborSpacedHex.Builder.</span><code><a href="../marshaller/CborSpacedHex.Builder.html#binaryFormat(org.apache.juneau.marshall.BinaryFormat)" class="member-name-link">binaryFormat</a><wbr>(<a href="../BinaryFormat.html" title="enum class in org.apache.juneau.marshall">BinaryFormat</a>&nbsp;value)</code></div>
+<div class="col-last even-row-color">&nbsp;</div>
+<div class="col-first odd-row-color"><code><a href="../marshaller/IonBinaryBase64.Builder.html" title="class in org.apache.juneau.marshall.marshaller">IonBinaryBase64.Builder</a></code></div>
+<div class="col-second odd-row-color"><span class="type-name-label">IonBinaryBase64.Builder.</span><code><a href="../marshaller/IonBinaryBase64.Builder.html#binaryFormat(org.apache.juneau.marshall.BinaryFormat)" class="member-name-link">binaryFormat</a><wbr>(<a href="../BinaryFormat.html" title="enum class in org.apache.juneau.marshall">BinaryFormat</a>&nbsp;value)</code></div>
+<div class="col-last odd-row-color">&nbsp;</div>
+<div class="col-first even-row-color"><code><a href="../marshaller/IonBinarySpacedHex.Builder.html" title="class in org.apache.juneau.marshall.marshaller">IonBinarySpacedHex.Builder</a></code></div>
+<div class="col-second even-row-color"><span class="type-name-label">IonBinarySpacedHex.Builder.</span><code><a href="../marshaller/IonBinarySpacedHex.Builder.html#binaryFormat(org.apache.juneau.marshall.BinaryFormat)" class="member-name-link">binaryFormat</a><wbr>(<a href="../BinaryFormat.html" title="enum class in org.apache.juneau.marshall">BinaryFormat</a>&nbsp;value)</code></div>
+<div class="col-last even-row-color">&nbsp;</div>
+<div class="col-first odd-row-color"><code><a href="../marshaller/MsgPackBase64.Builder.html" title="class in org.apache.juneau.marshall.marshaller">MsgPackBase64.Builder</a></code></div>
+<div class="col-second odd-row-color"><span class="type-name-label">MsgPackBase64.Builder.</span><code><a href="../marshaller/MsgPackBase64.Builder.html#binaryFormat(org.apache.juneau.marshall.BinaryFormat)" class="member-name-link">binaryFormat</a><wbr>(<a href="../BinaryFormat.html" title="enum class in org.apache.juneau.marshall">BinaryFormat</a>&nbsp;value)</code></div>
+<div class="col-last odd-row-color">&nbsp;</div>
+<div class="col-first even-row-color"><code><a href="../marshaller/MsgPackNative.Builder.html" title="class in org.apache.juneau.marshall.marshaller">MsgPackNative.Builder</a></code></div>
+<div class="col-second even-row-color"><span class="type-name-label">MsgPackNative.Builder.</span><code><a href="../marshaller/MsgPackNative.Builder.html#binaryFormat(org.apache.juneau.marshall.BinaryFormat)" class="member-name-link">binaryFormat</a><wbr>(<a href="../BinaryFormat.html" title="enum class in org.apache.juneau.marshall">BinaryFormat</a>&nbsp;value)</code></div>
+<div class="col-last even-row-color">&nbsp;</div>
+<div class="col-first odd-row-color"><code><a href="../marshaller/MsgPackSpacedHex.Builder.html" title="class in org.apache.juneau.marshall.marshaller">MsgPackSpacedHex.Builder</a></code></div>
+<div class="col-second odd-row-color"><span class="type-name-label">MsgPackSpacedHex.Builder.</span><code><a href="../marshaller/MsgPackSpacedHex.Builder.html#binaryFormat(org.apache.juneau.marshall.BinaryFormat)" class="member-name-link">binaryFormat</a><wbr>(<a href="../BinaryFormat.html" title="enum class in org.apache.juneau.marshall">BinaryFormat</a>&nbsp;value)</code></div>
+<div class="col-last odd-row-color">&nbsp;</div>
+<div class="col-first even-row-color"><code><a href="../marshaller/SmileBase64.Builder.html" title="class in org.apache.juneau.marshall.marshaller">SmileBase64.Builder</a></code></div>
+<div class="col-second even-row-color"><span class="type-name-label">SmileBase64.Builder.</span><code><a href="../marshaller/SmileBase64.Builder.html#binaryFormat(org.apache.juneau.marshall.BinaryFormat)" class="member-name-link">binaryFormat</a><wbr>(<a href="../BinaryFormat.html" title="enum class in org.apache.juneau.marshall">BinaryFormat</a>&nbsp;value)</code></div>
+<div class="col-last even-row-color">&nbsp;</div>
+<div class="col-first odd-row-color"><code><a href="../marshaller/SmileSpacedHex.Builder.html" title="class in org.apache.juneau.marshall.marshaller">SmileSpacedHex.Builder</a></code></div>
+<div class="col-second odd-row-color"><span class="type-name-label">SmileSpacedHex.Builder.</span><code><a href="../marshaller/SmileSpacedHex.Builder.html#binaryFormat(org.apache.juneau.marshall.BinaryFormat)" class="member-name-link">binaryFormat</a><wbr>(<a href="../BinaryFormat.html" title="enum class in org.apache.juneau.marshall">BinaryFormat</a>&nbsp;value)</code></div>
+<div class="col-last odd-row-color">&nbsp;</div>
+<div class="col-first even-row-color"><code><a href="../marshaller/StreamMarshaller.Builder.html" title="type parameter in StreamMarshaller.Builder">SELF</a></code></div>
+<div class="col-second even-row-color"><span class="type-name-label">StreamMarshaller.Builder.</span><code><a href="../marshaller/StreamMarshaller.Builder.html#binaryFormat(org.apache.juneau.marshall.BinaryFormat)" class="member-name-link">binaryFormat</a><wbr>(<a href="../BinaryFormat.html" title="enum class in org.apache.juneau.marshall">BinaryFormat</a>&nbsp;value)</code></div>
+<div class="col-last even-row-color">
+<div class="block">Sets how binary output is converted to and from a string, on both the serializer and the parser.</div>
+</div>
 </div>
 </section>
 </li>

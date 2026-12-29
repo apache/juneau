@@ -23,9 +23,9 @@
 <a class="jxr_linenumber" name="L15" href="#L15">15</a>  <em class="jxr_comment"> * limitations under the License.</em>
 <a class="jxr_linenumber" name="L16" href="#L16">16</a>  <em class="jxr_comment"> */</em>
 <a class="jxr_linenumber" name="L17" href="#L17">17</a>  <strong class="jxr_keyword">package</strong> org.apache.juneau.bean.html5;
-<a class="jxr_linenumber" name="L18" href="#L18">18</a>  <strong class="jxr_keyword">import</strong> <strong class="jxr_keyword">static</strong> org.apache.juneau.bean.html5.HtmlBuilder.*;
-<a class="jxr_linenumber" name="L19" href="#L19">19</a>  <strong class="jxr_keyword">import</strong> <strong class="jxr_keyword">static</strong> org.apache.juneau.bean.html5.HtmlBuilder.tr;
-<a class="jxr_linenumber" name="L20" href="#L20">20</a>  <strong class="jxr_keyword">import</strong> <strong class="jxr_keyword">static</strong> org.apache.juneau.bean.html5.HtmlBuilder.u;
+<a class="jxr_linenumber" name="L18" href="#L18">18</a>  <strong class="jxr_keyword">import</strong> <strong class="jxr_keyword">static</strong> org.apache.juneau.bean.html5.HtmlDsl.*;
+<a class="jxr_linenumber" name="L19" href="#L19">19</a>  <strong class="jxr_keyword">import</strong> <strong class="jxr_keyword">static</strong> org.apache.juneau.bean.html5.HtmlDsl.tr;
+<a class="jxr_linenumber" name="L20" href="#L20">20</a>  <strong class="jxr_keyword">import</strong> <strong class="jxr_keyword">static</strong> org.apache.juneau.bean.html5.HtmlDsl.u;
 <a class="jxr_linenumber" name="L21" href="#L21">21</a>  <strong class="jxr_keyword">import</strong> <strong class="jxr_keyword">static</strong> org.apache.juneau.commons.utils.Shorts.*;
 <a class="jxr_linenumber" name="L22" href="#L22">22</a>  <strong class="jxr_keyword">import</strong> <strong class="jxr_keyword">static</strong> org.apache.juneau.commons.utils.Shorts.a;
 <a class="jxr_linenumber" name="L23" href="#L23">23</a>  <strong class="jxr_keyword">import</strong> <strong class="jxr_keyword">static</strong> org.apache.juneau.bct.assertions.Verify.*;
@@ -40,10 +40,10 @@
 <a class="jxr_linenumber" name="L32" href="#L32">32</a>  <em class="jxr_javadoccomment"> */</em>
 <a class="jxr_linenumber" name="L33" href="#L33">33</a>  <strong class="jxr_keyword">class</strong> <a name="Html5_ComboRoundTripTest" href="../../../../../org/apache/juneau/bean/html5/Html5_ComboRoundTripTest.html#Html5_ComboRoundTripTest">Html5_ComboRoundTripTest</a> <strong class="jxr_keyword">extends</strong> <a name="ComboRoundTripTest_Base" href="../../../../../org/apache/juneau/ComboRoundTripTest_Base.html#ComboRoundTripTest_Base">ComboRoundTripTest_Base</a> {
 <a class="jxr_linenumber" name="L34" href="#L34">34</a>  
-<a class="jxr_linenumber" name="L35" href="#L35">35</a>  	<strong class="jxr_keyword">private</strong> <strong class="jxr_keyword">static</strong> <strong class="jxr_keyword">final</strong> B btag = HtmlBuilder.b(<span class="jxr_string">"bbb"</span>);
+<a class="jxr_linenumber" name="L35" href="#L35">35</a>  	<strong class="jxr_keyword">private</strong> <strong class="jxr_keyword">static</strong> <strong class="jxr_keyword">final</strong> B btag = HtmlDsl.b(<span class="jxr_string">"bbb"</span>);
 <a class="jxr_linenumber" name="L36" href="#L36">36</a>  
 <a class="jxr_linenumber" name="L37" href="#L37">37</a>  	<strong class="jxr_keyword">private</strong> <strong class="jxr_keyword">static</strong> A a2(Object ref, Object...children) {
-<a class="jxr_linenumber" name="L38" href="#L38">38</a>  		<strong class="jxr_keyword">return</strong> HtmlBuilder.a(ref, children);
+<a class="jxr_linenumber" name="L38" href="#L38">38</a>  		<strong class="jxr_keyword">return</strong> HtmlDsl.a(ref, children);
 <a class="jxr_linenumber" name="L39" href="#L39">39</a>  	}
 <a class="jxr_linenumber" name="L40" href="#L40">40</a>  
 <a class="jxr_linenumber" name="L41" href="#L41">41</a>  	<strong class="jxr_keyword">private</strong> <strong class="jxr_keyword">static</strong> &lt;T&gt; ComboRoundTrip_Tester.Builder&lt;T&gt; tester(<strong class="jxr_keyword">int</strong> index, String label, Type type, T bean) {
@@ -1646,7 +1646,7 @@
 <a class="jxr_linenumber" name="L1638" href="#L1638">1638</a> 			.verify(x -&gt; verify(x.getChild(3)).isType(Rtc.<strong class="jxr_keyword">class</strong>))
 <a class="jxr_linenumber" name="L1639" href="#L1639">1639</a> 			.verify(x -&gt; verify(x.getChild(3,1)).isType(Rp.<strong class="jxr_keyword">class</strong>))
 <a class="jxr_linenumber" name="L1640" href="#L1640">1640</a> 			.build(),
-<a class="jxr_linenumber" name="L1641" href="#L1641">1641</a> 		tester(62, <span class="jxr_string">"S"</span>, P.<strong class="jxr_keyword">class</strong>, p(<span class="jxr_string">"foo"</span>,HtmlBuilder.s(<span class="jxr_string">"bar"</span>),<span class="jxr_string">"baz"</span>))
+<a class="jxr_linenumber" name="L1641" href="#L1641">1641</a> 		tester(62, <span class="jxr_string">"S"</span>, P.<strong class="jxr_keyword">class</strong>, p(<span class="jxr_string">"foo"</span>,HtmlDsl.s(<span class="jxr_string">"bar"</span>),<span class="jxr_string">"baz"</span>))
 <a class="jxr_linenumber" name="L1642" href="#L1642">1642</a> 			.json5(<span class="jxr_string">"{_type:'p',c:['foo',{_type:'s',c:['bar']},'baz']}"</span>)
 <a class="jxr_linenumber" name="L1643" href="#L1643">1643</a> 			.json5T(<span class="jxr_string">"{t:'p',c:['foo',{t:'s',c:['bar']},'baz']}"</span>)
 <a class="jxr_linenumber" name="L1644" href="#L1644">1644</a> 			.json5R(<span class="jxr_string">"{\n\t_type: 'p',\n\tc: [\n\t\t'foo',\n\t\t{\n\t\t\t_type: 's',\n\t\t\tc: [\n\t\t\t\t'bar'\n\t\t\t]\n\t\t},\n\t\t'baz'\n\t]\n}"</span>)

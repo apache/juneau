@@ -294,7 +294,66 @@
 <span class="source-line-no">281</span><span id="line-281">   public MsgPack(MsgPackSerializer s, MsgPackParser p) {</span>
 <span class="source-line-no">282</span><span id="line-282">      super(s, p);</span>
 <span class="source-line-no">283</span><span id="line-283">   }</span>
-<span class="source-line-no">284</span><span id="line-284">}</span>
+<span class="source-line-no">284</span><span id="line-284"></span>
+<span class="source-line-no">285</span><span id="line-285">   // BEGIN GENERATED BUILDER</span>
+<span class="source-line-no">286</span><span id="line-286"></span>
+<span class="source-line-no">287</span><span id="line-287">   /**</span>
+<span class="source-line-no">288</span><span id="line-288">    * Creates a new builder for this marshaller.</span>
+<span class="source-line-no">289</span><span id="line-289">    *</span>
+<span class="source-line-no">290</span><span id="line-290">    * &lt;p&gt;</span>
+<span class="source-line-no">291</span><span id="line-291">    * The builder starts from the settings of this format's default serializer and parser, so building it unchanged</span>
+<span class="source-line-no">292</span><span id="line-292">    * behaves like the static shortcuts.</span>
+<span class="source-line-no">293</span><span id="line-293">    *</span>
+<span class="source-line-no">294</span><span id="line-294">    * &lt;h4 class='section'&gt;Example:&lt;/h4&gt;</span>
+<span class="source-line-no">295</span><span id="line-295">    * &lt;p class='bjava'&gt;</span>
+<span class="source-line-no">296</span><span id="line-296">    *    MsgPack &lt;jv&gt;marshaller&lt;/jv&gt; = MsgPack.&lt;jsm&gt;create&lt;/jsm&gt;().build();</span>
+<span class="source-line-no">297</span><span id="line-297">    * &lt;/p&gt;</span>
+<span class="source-line-no">298</span><span id="line-298">    *</span>
+<span class="source-line-no">299</span><span id="line-299">    * @return A new builder.</span>
+<span class="source-line-no">300</span><span id="line-300">    */</span>
+<span class="source-line-no">301</span><span id="line-301">   public static Builder create() {</span>
+<span class="source-line-no">302</span><span id="line-302">      return new Builder(MsgPackSerializer.DEFAULT.copy(), MsgPackParser.DEFAULT.copy());</span>
+<span class="source-line-no">303</span><span id="line-303">   }</span>
+<span class="source-line-no">304</span><span id="line-304"></span>
+<span class="source-line-no">305</span><span id="line-305">   /**</span>
+<span class="source-line-no">306</span><span id="line-306">    * Creates a builder seeded from this marshaller's serializer and parser.</span>
+<span class="source-line-no">307</span><span id="line-307">    *</span>
+<span class="source-line-no">308</span><span id="line-308">    * &lt;p&gt;</span>
+<span class="source-line-no">309</span><span id="line-309">    * Use it to derive a marshaller that is this one plus one or more changed settings.</span>
+<span class="source-line-no">310</span><span id="line-310">    *</span>
+<span class="source-line-no">311</span><span id="line-311">    * @return A new builder.</span>
+<span class="source-line-no">312</span><span id="line-312">    */</span>
+<span class="source-line-no">313</span><span id="line-313">   public Builder copy() {</span>
+<span class="source-line-no">314</span><span id="line-314">      return new Builder(((MsgPackSerializer)getSerializer()).copy(), ((MsgPackParser)getParser()).copy());</span>
+<span class="source-line-no">315</span><span id="line-315">   }</span>
+<span class="source-line-no">316</span><span id="line-316"></span>
+<span class="source-line-no">317</span><span id="line-317">   /**</span>
+<span class="source-line-no">318</span><span id="line-318">    * Builder for {@link MsgPack}.</span>
+<span class="source-line-no">319</span><span id="line-319">    *</span>
+<span class="source-line-no">320</span><span id="line-320">    * &lt;p&gt;</span>
+<span class="source-line-no">321</span><span id="line-321">    * One builder carries both the serializer settings and the parser settings; {@link #build()} returns a reusable</span>
+<span class="source-line-no">322</span><span id="line-322">    * {@link MsgPack}.</span>
+<span class="source-line-no">323</span><span id="line-323">    */</span>
+<span class="source-line-no">324</span><span id="line-324">   public static class Builder extends StreamMarshaller.Builder&lt;Builder, MsgPack, MsgPackSerializer.Builder, MsgPackParser.Builder&gt; {</span>
+<span class="source-line-no">325</span><span id="line-325"></span>
+<span class="source-line-no">326</span><span id="line-326">      /**</span>
+<span class="source-line-no">327</span><span id="line-327">       * Constructor.</span>
+<span class="source-line-no">328</span><span id="line-328">       *</span>
+<span class="source-line-no">329</span><span id="line-329">       * @param s The serializer builder to configure.  Must not be &lt;jk&gt;null&lt;/jk&gt;.</span>
+<span class="source-line-no">330</span><span id="line-330">       * @param p The parser builder to configure.  Must not be &lt;jk&gt;null&lt;/jk&gt;.</span>
+<span class="source-line-no">331</span><span id="line-331">       */</span>
+<span class="source-line-no">332</span><span id="line-332">      protected Builder(MsgPackSerializer.Builder s, MsgPackParser.Builder p) {</span>
+<span class="source-line-no">333</span><span id="line-333">         super(s, p);</span>
+<span class="source-line-no">334</span><span id="line-334">      }</span>
+<span class="source-line-no">335</span><span id="line-335"></span>
+<span class="source-line-no">336</span><span id="line-336">      @Override</span>
+<span class="source-line-no">337</span><span id="line-337">      public MsgPack build() {</span>
+<span class="source-line-no">338</span><span id="line-338">         return new MsgPack(sb.build(), pb.build());</span>
+<span class="source-line-no">339</span><span id="line-339">      }</span>
+<span class="source-line-no">340</span><span id="line-340">   }</span>
+<span class="source-line-no">341</span><span id="line-341"></span>
+<span class="source-line-no">342</span><span id="line-342">   // END GENERATED BUILDER</span>
+<span class="source-line-no">343</span><span id="line-343">}</span>
 
 
 

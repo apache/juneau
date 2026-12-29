@@ -148,7 +148,7 @@
 <span class="source-line-no">135</span><span id="line-135">         if (cm.isBean()) {</span>
 <span class="source-line-no">136</span><span id="line-136">            writeBeanWithHeadings(w, toBeanMap(o), headingLevel);</span>
 <span class="source-line-no">137</span><span id="line-137">         } else if (cm.isCollectionOrArray()) {</span>
-<span class="source-line-no">138</span><span id="line-138">            var l = cm.isArray() ? Arrays.asList((Object[]) o) : (Collection&lt;?&gt;) o;</span>
+<span class="source-line-no">138</span><span id="line-138">            var l = cm.isArray() ? toObjectList(o) : (Collection&lt;?&gt;) o;</span>
 <span class="source-line-no">139</span><span id="line-139">            writeCollection(w, l, object(), cm);</span>
 <span class="source-line-no">140</span><span id="line-140">         } else {</span>
 <span class="source-line-no">141</span><span id="line-141">            writeAnything(w, o, cm, null);</span>
@@ -245,7 +245,7 @@
 <span class="source-line-no">232</span><span id="line-232">            writeMap(w, (Map&lt;?,?&gt;) swapped, swappedCm);</span>
 <span class="source-line-no">233</span><span id="line-233">            w.blankLine();</span>
 <span class="source-line-no">234</span><span id="line-234">         } else if (swappedCm.isCollectionOrArray()) {</span>
-<span class="source-line-no">235</span><span id="line-235">            var l = swappedCm.isArray() ? Arrays.asList((Object[]) swapped) : (Collection&lt;?&gt;) swapped;</span>
+<span class="source-line-no">235</span><span id="line-235">            var l = swappedCm.isArray() ? toObjectList(swapped) : (Collection&lt;?&gt;) swapped;</span>
 <span class="source-line-no">236</span><span id="line-236">            writeCollection(w, l, object(), swappedCm);</span>
 <span class="source-line-no">237</span><span id="line-237">            w.blankLine();</span>
 <span class="source-line-no">238</span><span id="line-238">         } else {</span>

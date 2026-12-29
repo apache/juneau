@@ -256,7 +256,66 @@
 <span class="source-line-no">243</span><span id="line-243">   public MarkdownDoc(MarkdownDocSerializer s, MarkdownDocParser p) {</span>
 <span class="source-line-no">244</span><span id="line-244">      super(s, p);</span>
 <span class="source-line-no">245</span><span id="line-245">   }</span>
-<span class="source-line-no">246</span><span id="line-246">}</span>
+<span class="source-line-no">246</span><span id="line-246"></span>
+<span class="source-line-no">247</span><span id="line-247">   // BEGIN GENERATED BUILDER</span>
+<span class="source-line-no">248</span><span id="line-248"></span>
+<span class="source-line-no">249</span><span id="line-249">   /**</span>
+<span class="source-line-no">250</span><span id="line-250">    * Creates a new builder for this marshaller.</span>
+<span class="source-line-no">251</span><span id="line-251">    *</span>
+<span class="source-line-no">252</span><span id="line-252">    * &lt;p&gt;</span>
+<span class="source-line-no">253</span><span id="line-253">    * The builder starts from the settings of this format's default serializer and parser, so building it unchanged</span>
+<span class="source-line-no">254</span><span id="line-254">    * behaves like the static shortcuts.</span>
+<span class="source-line-no">255</span><span id="line-255">    *</span>
+<span class="source-line-no">256</span><span id="line-256">    * &lt;h4 class='section'&gt;Example:&lt;/h4&gt;</span>
+<span class="source-line-no">257</span><span id="line-257">    * &lt;p class='bjava'&gt;</span>
+<span class="source-line-no">258</span><span id="line-258">    *    MarkdownDoc &lt;jv&gt;marshaller&lt;/jv&gt; = MarkdownDoc.&lt;jsm&gt;create&lt;/jsm&gt;().build();</span>
+<span class="source-line-no">259</span><span id="line-259">    * &lt;/p&gt;</span>
+<span class="source-line-no">260</span><span id="line-260">    *</span>
+<span class="source-line-no">261</span><span id="line-261">    * @return A new builder.</span>
+<span class="source-line-no">262</span><span id="line-262">    */</span>
+<span class="source-line-no">263</span><span id="line-263">   public static Builder create() {</span>
+<span class="source-line-no">264</span><span id="line-264">      return new Builder(MarkdownDocSerializer.DEFAULT.copy(), MarkdownDocParser.DEFAULT.copy());</span>
+<span class="source-line-no">265</span><span id="line-265">   }</span>
+<span class="source-line-no">266</span><span id="line-266"></span>
+<span class="source-line-no">267</span><span id="line-267">   /**</span>
+<span class="source-line-no">268</span><span id="line-268">    * Creates a builder seeded from this marshaller's serializer and parser.</span>
+<span class="source-line-no">269</span><span id="line-269">    *</span>
+<span class="source-line-no">270</span><span id="line-270">    * &lt;p&gt;</span>
+<span class="source-line-no">271</span><span id="line-271">    * Use it to derive a marshaller that is this one plus one or more changed settings.</span>
+<span class="source-line-no">272</span><span id="line-272">    *</span>
+<span class="source-line-no">273</span><span id="line-273">    * @return A new builder.</span>
+<span class="source-line-no">274</span><span id="line-274">    */</span>
+<span class="source-line-no">275</span><span id="line-275">   public Builder copy() {</span>
+<span class="source-line-no">276</span><span id="line-276">      return new Builder(((MarkdownDocSerializer)getSerializer()).copy(), ((MarkdownDocParser)getParser()).copy());</span>
+<span class="source-line-no">277</span><span id="line-277">   }</span>
+<span class="source-line-no">278</span><span id="line-278"></span>
+<span class="source-line-no">279</span><span id="line-279">   /**</span>
+<span class="source-line-no">280</span><span id="line-280">    * Builder for {@link MarkdownDoc}.</span>
+<span class="source-line-no">281</span><span id="line-281">    *</span>
+<span class="source-line-no">282</span><span id="line-282">    * &lt;p&gt;</span>
+<span class="source-line-no">283</span><span id="line-283">    * One builder carries both the serializer settings and the parser settings; {@link #build()} returns a reusable</span>
+<span class="source-line-no">284</span><span id="line-284">    * {@link MarkdownDoc}.</span>
+<span class="source-line-no">285</span><span id="line-285">    */</span>
+<span class="source-line-no">286</span><span id="line-286">   public static class Builder extends CharMarshaller.FormattedBuilder&lt;Builder, MarkdownDoc, MarkdownDocSerializer.Builder, MarkdownDocParser.Builder&gt; {</span>
+<span class="source-line-no">287</span><span id="line-287"></span>
+<span class="source-line-no">288</span><span id="line-288">      /**</span>
+<span class="source-line-no">289</span><span id="line-289">       * Constructor.</span>
+<span class="source-line-no">290</span><span id="line-290">       *</span>
+<span class="source-line-no">291</span><span id="line-291">       * @param s The serializer builder to configure.  Must not be &lt;jk&gt;null&lt;/jk&gt;.</span>
+<span class="source-line-no">292</span><span id="line-292">       * @param p The parser builder to configure.  Must not be &lt;jk&gt;null&lt;/jk&gt;.</span>
+<span class="source-line-no">293</span><span id="line-293">       */</span>
+<span class="source-line-no">294</span><span id="line-294">      protected Builder(MarkdownDocSerializer.Builder s, MarkdownDocParser.Builder p) {</span>
+<span class="source-line-no">295</span><span id="line-295">         super(s, p);</span>
+<span class="source-line-no">296</span><span id="line-296">      }</span>
+<span class="source-line-no">297</span><span id="line-297"></span>
+<span class="source-line-no">298</span><span id="line-298">      @Override</span>
+<span class="source-line-no">299</span><span id="line-299">      public MarkdownDoc build() {</span>
+<span class="source-line-no">300</span><span id="line-300">         return new MarkdownDoc(sb.build(), pb.build());</span>
+<span class="source-line-no">301</span><span id="line-301">      }</span>
+<span class="source-line-no">302</span><span id="line-302">   }</span>
+<span class="source-line-no">303</span><span id="line-303"></span>
+<span class="source-line-no">304</span><span id="line-304">   // END GENERATED BUILDER</span>
+<span class="source-line-no">305</span><span id="line-305">}</span>
 
 
 

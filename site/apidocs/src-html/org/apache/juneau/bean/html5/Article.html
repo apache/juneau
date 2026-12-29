@@ -43,7 +43,7 @@
 <span class="source-line-no">030</span><span id="line-30"> *</span>
 <span class="source-line-no">031</span><span id="line-31"> * &lt;h2 class='section'&gt;Examples:&lt;/h2&gt;</span>
 <span class="source-line-no">032</span><span id="line-32"> * &lt;p class='bcode w800'&gt;</span>
-<span class="source-line-no">033</span><span id="line-33"> *    &lt;jk&gt;import static&lt;/jk&gt; org.apache.juneau.bean.html5.HtmlBuilder.*;</span>
+<span class="source-line-no">033</span><span id="line-33"> *    &lt;jk&gt;import static&lt;/jk&gt; org.apache.juneau.bean.html5.HtmlDsl.*;</span>
 <span class="source-line-no">034</span><span id="line-34"> *</span>
 <span class="source-line-no">035</span><span id="line-35"> *    &lt;jc&gt;// Simple blog post article&lt;/jc&gt;</span>
 <span class="source-line-no">036</span><span id="line-36"> *    Article &lt;jv&gt;blogPost&lt;/jv&gt; = &lt;jsm&gt;article&lt;/jsm&gt;(</span>
@@ -121,10 +121,10 @@
 <span class="source-line-no">108</span><span id="line-108"> * &lt;p&gt;</span>
 <span class="source-line-no">109</span><span id="line-109"> * The following convenience methods are provided for constructing instances of this bean:</span>
 <span class="source-line-no">110</span><span id="line-110"> * &lt;ul class='javatree'&gt;</span>
-<span class="source-line-no">111</span><span id="line-111"> *    &lt;li class='jc'&gt;{@link HtmlBuilder}</span>
+<span class="source-line-no">111</span><span id="line-111"> *    &lt;li class='jc'&gt;{@link HtmlDsl}</span>
 <span class="source-line-no">112</span><span id="line-112"> *    &lt;ul class='javatree'&gt;</span>
-<span class="source-line-no">113</span><span id="line-113"> *       &lt;li class='jm'&gt;{@link HtmlBuilder#article() article()}</span>
-<span class="source-line-no">114</span><span id="line-114"> *       &lt;li class='jm'&gt;{@link HtmlBuilder#article(Object...) article(Object...)}</span>
+<span class="source-line-no">113</span><span id="line-113"> *       &lt;li class='jm'&gt;{@link HtmlDsl#article() article()}</span>
+<span class="source-line-no">114</span><span id="line-114"> *       &lt;li class='jm'&gt;{@link HtmlDsl#article(Object...) article(Object...)}</span>
 <span class="source-line-no">115</span><span id="line-115"> *    &lt;/ul&gt;</span>
 <span class="source-line-no">116</span><span id="line-116"> * &lt;/ul&gt;</span>
 <span class="source-line-no">117</span><span id="line-117"> *</span>
@@ -156,7 +156,7 @@
 <span class="source-line-no">143</span><span id="line-143">    * @return This object.</span>
 <span class="source-line-no">144</span><span id="line-144">    */</span>
 <span class="source-line-no">145</span><span id="line-145">   public Article footer(Object...children) {</span>
-<span class="source-line-no">146</span><span id="line-146">      super.child(HtmlBuilder.footer(children));</span>
+<span class="source-line-no">146</span><span id="line-146">      super.child(HtmlDsl.footer(children));</span>
 <span class="source-line-no">147</span><span id="line-147">      return this;</span>
 <span class="source-line-no">148</span><span id="line-148">   }</span>
 <span class="source-line-no">149</span><span id="line-149"></span>
@@ -167,7 +167,7 @@
 <span class="source-line-no">154</span><span id="line-154">    * @return This object.</span>
 <span class="source-line-no">155</span><span id="line-155">    */</span>
 <span class="source-line-no">156</span><span id="line-156">   public Article header(Object...children) {</span>
-<span class="source-line-no">157</span><span id="line-157">      super.child(HtmlBuilder.header(children));</span>
+<span class="source-line-no">157</span><span id="line-157">      super.child(HtmlDsl.header(children));</span>
 <span class="source-line-no">158</span><span id="line-158">      return this;</span>
 <span class="source-line-no">159</span><span id="line-159">   }</span>
 <span class="source-line-no">160</span><span id="line-160"></span>

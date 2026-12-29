@@ -426,7 +426,7 @@
 <span class="source-line-no">413</span><span id="line-413">   /**</span>
 <span class="source-line-no">414</span><span id="line-414">    * Converts an array (including primitive arrays) to a List of boxed objects.</span>
 <span class="source-line-no">415</span><span id="line-415">    */</span>
-<span class="source-line-no">416</span><span id="line-416">   private static List&lt;Object&gt; toObjectList(Object array) {</span>
+<span class="source-line-no">416</span><span id="line-416">   protected static List&lt;Object&gt; toObjectList(Object array) {</span>
 <span class="source-line-no">417</span><span id="line-417">      int len = Array.getLength(array);</span>
 <span class="source-line-no">418</span><span id="line-418">      var list = new ArrayList&lt;&gt;(len);</span>
 <span class="source-line-no">419</span><span id="line-419">      for (int i = 0; i &lt; len; i++)</span>

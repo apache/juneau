@@ -24,7 +24,7 @@
 <a class="jxr_linenumber" name="L16" href="#L16">16</a>  <em class="jxr_comment"> */</em>
 <a class="jxr_linenumber" name="L17" href="#L17">17</a>  <strong class="jxr_keyword">package</strong> org.apache.juneau.bean.html5;
 <a class="jxr_linenumber" name="L18" href="#L18">18</a>  
-<a class="jxr_linenumber" name="L19" href="#L19">19</a>  <strong class="jxr_keyword">import</strong> <strong class="jxr_keyword">static</strong> org.apache.juneau.bean.html5.HtmlBuilder.*;
+<a class="jxr_linenumber" name="L19" href="#L19">19</a>  <strong class="jxr_keyword">import</strong> <strong class="jxr_keyword">static</strong> org.apache.juneau.bean.html5.HtmlDsl.*;
 <a class="jxr_linenumber" name="L20" href="#L20">20</a>  <strong class="jxr_keyword">import</strong> <strong class="jxr_keyword">static</strong> org.apache.juneau.bct.BctAssertions.*;
 <a class="jxr_linenumber" name="L21" href="#L21">21</a>  <strong class="jxr_keyword">import</strong> <strong class="jxr_keyword">static</strong> org.junit.jupiter.api.Assertions.*;
 <a class="jxr_linenumber" name="L22" href="#L22">22</a>  
@@ -264,7 +264,7 @@
 <a class="jxr_linenumber" name="L256" href="#L256">256</a> 		assertNotNull(x.getChild(0, 0));
 <a class="jxr_linenumber" name="L257" href="#L257">257</a> 	}
 <a class="jxr_linenumber" name="L258" href="#L258">258</a> 
-<a class="jxr_linenumber" name="L259" href="#L259">259</a> 	<em class="jxr_comment">// HtmlBuilder missing factory methods with children args</em>
+<a class="jxr_linenumber" name="L259" href="#L259">259</a> 	<em class="jxr_comment">// HtmlDsl missing factory methods with children args</em>
 <a class="jxr_linenumber" name="L260" href="#L260">260</a> 	@Test <strong class="jxr_keyword">void</strong> b06_htmlBuilder_missingFactoryMethods() {
 <a class="jxr_linenumber" name="L261" href="#L261">261</a> 		assertNotNull(object(<span class="jxr_string">"child1"</span>));
 <a class="jxr_linenumber" name="L262" href="#L262">262</a> 		assertNotNull(progress(<span class="jxr_string">"child1"</span>));

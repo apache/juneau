@@ -164,220 +164,222 @@
 <span class="source-line-no">151</span><span id="line-151">            onBeanGetterException(pMeta, thrown);</span>
 <span class="source-line-no">152</span><span id="line-152">         if (canIgnoreValue(pMeta, key, value))</span>
 <span class="source-line-no">153</span><span id="line-153">            return;</span>
-<span class="source-line-no">154</span><span id="line-154">         var isObject = cMeta.isBean() || cMeta.isMap();</span>
-<span class="source-line-no">155</span><span id="line-155">         writeKeyPrefix(out, key, i, first);</span>
-<span class="source-line-no">156</span><span id="line-156">         if (isObject) {</span>
-<span class="source-line-no">157</span><span id="line-157">            if (enterNested(key, value, cMeta)) {</span>
-<span class="source-line-no">158</span><span id="line-158">               out.append(" ");</span>
-<span class="source-line-no">159</span><span id="line-159">               if (value instanceof BeanMap value2)</span>
-<span class="source-line-no">160</span><span id="line-160">                  writeBeanMap(out, value2, getBeanTypeName(this, cMeta, cMeta, pMeta), false);</span>
-<span class="source-line-no">161</span><span id="line-161">               else if (cMeta.isBean())</span>
-<span class="source-line-no">162</span><span id="line-162">                  writeBeanMap(out, toBeanMap(value), getBeanTypeName(this, cMeta, cMeta, pMeta), false);</span>
-<span class="source-line-no">163</span><span id="line-163">               else</span>
-<span class="source-line-no">164</span><span id="line-164">                  writeMap(out, (Map) value, cMeta, false);</span>
-<span class="source-line-no">165</span><span id="line-165">            } else {</span>
-<span class="source-line-no">166</span><span id="line-166">               out.equalsSign();</span>
-<span class="source-line-no">167</span><span id="line-167">               out.w("null");</span>
-<span class="source-line-no">168</span><span id="line-168">            }</span>
-<span class="source-line-no">169</span><span id="line-169">            pop();</span>
-<span class="source-line-no">170</span><span id="line-170">         } else {</span>
-<span class="source-line-no">171</span><span id="line-171">            out.equalsSign();</span>
-<span class="source-line-no">172</span><span id="line-172">            writeAnything(out, value, cMeta, key, pMeta);</span>
-<span class="source-line-no">173</span><span id="line-173">         }</span>
-<span class="source-line-no">174</span><span id="line-174">         first.set();</span>
-<span class="source-line-no">175</span><span id="line-175">      });</span>
-<span class="source-line-no">176</span><span id="line-176"></span>
-<span class="source-line-no">177</span><span id="line-177">      if (!omitRootBraces) {</span>
-<span class="source-line-no">178</span><span id="line-178">         indent--;</span>
-<span class="source-line-no">179</span><span id="line-179">         out.objectEnd(indent);</span>
-<span class="source-line-no">180</span><span id="line-180">      }</span>
-<span class="source-line-no">181</span><span id="line-181">   }</span>
-<span class="source-line-no">182</span><span id="line-182"></span>
-<span class="source-line-no">183</span><span id="line-183">   /**</span>
-<span class="source-line-no">184</span><span id="line-184">    * Pushes a nested map/bean value onto the traverse stack so recursion detection and depth limits apply.</span>
-<span class="source-line-no">185</span><span id="line-185">    *</span>
-<span class="source-line-no">186</span><span id="line-186">    * &lt;p&gt;</span>
-<span class="source-line-no">187</span><span id="line-187">    * The caller must always call {@link #pop()} afterwards, including when this returns &lt;jk&gt;false&lt;/jk&gt;</span>
-<span class="source-line-no">188</span><span id="line-188">    * (recursion ignored or depth exceeded).</span>
-<span class="source-line-no">189</span><span id="line-189">    */</span>
-<span class="source-line-no">190</span><span id="line-190">   private boolean enterNested(String name, Object value, ClassMeta&lt;?&gt; type) throws SerializeException {</span>
-<span class="source-line-no">191</span><span id="line-191">      return nn(push2(name, value, type));</span>
-<span class="source-line-no">192</span><span id="line-192">   }</span>
-<span class="source-line-no">193</span><span id="line-193"></span>
-<span class="source-line-no">194</span><span id="line-194">   private void writeKeyPrefix(HoconWriter out, Object key, int depth, Flag first) throws SerializeException {</span>
-<span class="source-line-no">195</span><span id="line-195">      if (first.isSet())</span>
-<span class="source-line-no">196</span><span id="line-196">         out.separator(depth);</span>
-<span class="source-line-no">197</span><span id="line-197">      else</span>
-<span class="source-line-no">198</span><span id="line-198">         out.cr(depth);</span>
-<span class="source-line-no">199</span><span id="line-199">      var keyStr = toString(key);</span>
-<span class="source-line-no">200</span><span id="line-200">      out.key(keyStr);</span>
-<span class="source-line-no">201</span><span id="line-201">   }</span>
-<span class="source-line-no">202</span><span id="line-202"></span>
-<span class="source-line-no">203</span><span id="line-203">   private void writeMap(HoconWriter out, Map m, ClassMeta&lt;?&gt; type, boolean omitRootBraces) throws SerializeException {</span>
-<span class="source-line-no">204</span><span id="line-204">      var i = indent;</span>
-<span class="source-line-no">205</span><span id="line-205">      if (!omitRootBraces) {</span>
-<span class="source-line-no">206</span><span id="line-206">         out.objectStart(i);</span>
-<span class="source-line-no">207</span><span id="line-207">         indent++;</span>
-<span class="source-line-no">208</span><span id="line-208">      }</span>
-<span class="source-line-no">209</span><span id="line-209">      var keyType = type.getKeyType();</span>
-<span class="source-line-no">210</span><span id="line-210">      var valueType = type.getValueType();</span>
-<span class="source-line-no">211</span><span id="line-211">      var first = Flag.create();</span>
-<span class="source-line-no">212</span><span id="line-212"></span>
-<span class="source-line-no">213</span><span id="line-213">      forEachEntry(m, x -&gt; {</span>
-<span class="source-line-no">214</span><span id="line-214">         var value = x.getValue();</span>
-<span class="source-line-no">215</span><span id="line-215">         var key = generalize(x.getKey(), keyType);</span>
-<span class="source-line-no">216</span><span id="line-216">         var isObject = value != null &amp;&amp; (value instanceof Map || value instanceof BeanMap);</span>
-<span class="source-line-no">217</span><span id="line-217">         writeKeyPrefix(out, key, i, first);</span>
-<span class="source-line-no">218</span><span id="line-218">         if (isObject) {</span>
-<span class="source-line-no">219</span><span id="line-219">            if (enterNested(key == null ? null : toString(key), value, valueType)) {</span>
-<span class="source-line-no">220</span><span id="line-220">               out.append(" ");</span>
-<span class="source-line-no">221</span><span id="line-221">               if (value instanceof BeanMap value2)</span>
-<span class="source-line-no">222</span><span id="line-222">                  writeBeanMap(out, value2, getBeanTypeName(this, valueType, getClassMetaForObject(value), null), false);</span>
-<span class="source-line-no">223</span><span id="line-223">               else</span>
-<span class="source-line-no">224</span><span id="line-224">                  writeMap(out, (Map) value, object(), false);</span>
-<span class="source-line-no">225</span><span id="line-225">            } else {</span>
-<span class="source-line-no">226</span><span id="line-226">               out.equalsSign();</span>
-<span class="source-line-no">227</span><span id="line-227">               out.w("null");</span>
-<span class="source-line-no">228</span><span id="line-228">            }</span>
-<span class="source-line-no">229</span><span id="line-229">            pop();</span>
-<span class="source-line-no">230</span><span id="line-230">         } else {</span>
-<span class="source-line-no">231</span><span id="line-231">            out.equalsSign();</span>
-<span class="source-line-no">232</span><span id="line-232">            writeAnything(out, value, valueType, key == null ? null : toString(key), null);</span>
-<span class="source-line-no">233</span><span id="line-233">         }</span>
-<span class="source-line-no">234</span><span id="line-234">         first.set();</span>
-<span class="source-line-no">235</span><span id="line-235">      });</span>
-<span class="source-line-no">236</span><span id="line-236"></span>
-<span class="source-line-no">237</span><span id="line-237">      if (!omitRootBraces) {</span>
-<span class="source-line-no">238</span><span id="line-238">         indent--;</span>
-<span class="source-line-no">239</span><span id="line-239">         out.objectEnd(indent);</span>
-<span class="source-line-no">240</span><span id="line-240">      }</span>
-<span class="source-line-no">241</span><span id="line-241">   }</span>
-<span class="source-line-no">242</span><span id="line-242"></span>
-<span class="source-line-no">243</span><span id="line-243">   private void writeCollection(HoconWriter out, Collection c, ClassMeta&lt;?&gt; type) throws SerializeException {</span>
-<span class="source-line-no">244</span><span id="line-244">      var eType = type.getElementType();</span>
-<span class="source-line-no">245</span><span id="line-245">      out.arrayStart();</span>
-<span class="source-line-no">246</span><span id="line-246">      indent++;</span>
-<span class="source-line-no">247</span><span id="line-247">      var first = Flag.create();</span>
-<span class="source-line-no">248</span><span id="line-248">      forEachEntry(c, x -&gt; {</span>
-<span class="source-line-no">249</span><span id="line-249">         if (first.isSet())</span>
-<span class="source-line-no">250</span><span id="line-250">            out.separator(indent);</span>
-<span class="source-line-no">251</span><span id="line-251">         else</span>
-<span class="source-line-no">252</span><span id="line-252">            out.cr(indent);</span>
-<span class="source-line-no">253</span><span id="line-253">         writeAnything(out, x, eType, "&lt;iterator&gt;", null);</span>
-<span class="source-line-no">254</span><span id="line-254">         first.set();</span>
-<span class="source-line-no">255</span><span id="line-255">      });</span>
-<span class="source-line-no">256</span><span id="line-256">      indent--;</span>
-<span class="source-line-no">257</span><span id="line-257">      out.arrayEnd();</span>
-<span class="source-line-no">258</span><span id="line-258">   }</span>
-<span class="source-line-no">259</span><span id="line-259"></span>
-<span class="source-line-no">260</span><span id="line-260">   private void writeString(HoconWriter out, String s) throws SerializeException {</span>
-<span class="source-line-no">261</span><span id="line-261">      if (s == null) {</span>
-<span class="source-line-no">262</span><span id="line-262">         out.w("null");</span>
-<span class="source-line-no">263</span><span id="line-263">         return;</span>
-<span class="source-line-no">264</span><span id="line-264">      }</span>
-<span class="source-line-no">265</span><span id="line-265">      if (ctx.useMultilineStrings &amp;&amp; s.contains("\n"))</span>
-<span class="source-line-no">266</span><span id="line-266">         out.tripleQuotedString(s);</span>
-<span class="source-line-no">267</span><span id="line-267">      else if (out.isSimpleValue(s))</span>
-<span class="source-line-no">268</span><span id="line-268">         out.unquotedString(s);</span>
-<span class="source-line-no">269</span><span id="line-269">      else</span>
-<span class="source-line-no">270</span><span id="line-270">         out.quotedString(s);</span>
-<span class="source-line-no">271</span><span id="line-271">   }</span>
-<span class="source-line-no">272</span><span id="line-272"></span>
-<span class="source-line-no">273</span><span id="line-273">   protected HoconWriter writeAnything(HoconWriter hw, Object o, ClassMeta&lt;?&gt; eType, String attrName, BeanPropertyMeta pMeta) throws SerializeException {</span>
-<span class="source-line-no">274</span><span id="line-274">      if (o == null) {</span>
-<span class="source-line-no">275</span><span id="line-275">         hw.w("null");</span>
-<span class="source-line-no">276</span><span id="line-276">         return hw;</span>
-<span class="source-line-no">277</span><span id="line-277">      }</span>
-<span class="source-line-no">278</span><span id="line-278">      if (eType == null)</span>
-<span class="source-line-no">279</span><span id="line-279">         eType = object();</span>
-<span class="source-line-no">280</span><span id="line-280"></span>
-<span class="source-line-no">281</span><span id="line-281">      var aType = push2(attrName, o, eType);</span>
+<span class="source-line-no">154</span><span id="line-154">         // The property getter has already applied any property-level swap, so a bean/map-typed property can hold</span>
+<span class="source-line-no">155</span><span id="line-155">         // a swapped value (e.g. a String) that is no longer a bean or map; route those through writeAnything.</span>
+<span class="source-line-no">156</span><span id="line-156">         var isObject = (cMeta.isBean() || cMeta.isMap()) &amp;&amp; (value == null || value instanceof Map || cMeta.inner().isInstance(value));</span>
+<span class="source-line-no">157</span><span id="line-157">         writeKeyPrefix(out, key, i, first);</span>
+<span class="source-line-no">158</span><span id="line-158">         if (isObject) {</span>
+<span class="source-line-no">159</span><span id="line-159">            if (enterNested(key, value, cMeta)) {</span>
+<span class="source-line-no">160</span><span id="line-160">               out.append(" ");</span>
+<span class="source-line-no">161</span><span id="line-161">               if (value instanceof BeanMap value2)</span>
+<span class="source-line-no">162</span><span id="line-162">                  writeBeanMap(out, value2, getBeanTypeName(this, cMeta, cMeta, pMeta), false);</span>
+<span class="source-line-no">163</span><span id="line-163">               else if (cMeta.isBean() &amp;&amp; !(value instanceof Map))</span>
+<span class="source-line-no">164</span><span id="line-164">                  writeBeanMap(out, toBeanMap(value), getBeanTypeName(this, cMeta, cMeta, pMeta), false);</span>
+<span class="source-line-no">165</span><span id="line-165">               else</span>
+<span class="source-line-no">166</span><span id="line-166">                  writeMap(out, (Map) value, cMeta.isMap() ? cMeta : object(), false);</span>
+<span class="source-line-no">167</span><span id="line-167">            } else {</span>
+<span class="source-line-no">168</span><span id="line-168">               out.equalsSign();</span>
+<span class="source-line-no">169</span><span id="line-169">               out.w("null");</span>
+<span class="source-line-no">170</span><span id="line-170">            }</span>
+<span class="source-line-no">171</span><span id="line-171">            pop();</span>
+<span class="source-line-no">172</span><span id="line-172">         } else {</span>
+<span class="source-line-no">173</span><span id="line-173">            out.equalsSign();</span>
+<span class="source-line-no">174</span><span id="line-174">            writeAnything(out, value, cMeta, key, pMeta);</span>
+<span class="source-line-no">175</span><span id="line-175">         }</span>
+<span class="source-line-no">176</span><span id="line-176">         first.set();</span>
+<span class="source-line-no">177</span><span id="line-177">      });</span>
+<span class="source-line-no">178</span><span id="line-178"></span>
+<span class="source-line-no">179</span><span id="line-179">      if (!omitRootBraces) {</span>
+<span class="source-line-no">180</span><span id="line-180">         indent--;</span>
+<span class="source-line-no">181</span><span id="line-181">         out.objectEnd(indent);</span>
+<span class="source-line-no">182</span><span id="line-182">      }</span>
+<span class="source-line-no">183</span><span id="line-183">   }</span>
+<span class="source-line-no">184</span><span id="line-184"></span>
+<span class="source-line-no">185</span><span id="line-185">   /**</span>
+<span class="source-line-no">186</span><span id="line-186">    * Pushes a nested map/bean value onto the traverse stack so recursion detection and depth limits apply.</span>
+<span class="source-line-no">187</span><span id="line-187">    *</span>
+<span class="source-line-no">188</span><span id="line-188">    * &lt;p&gt;</span>
+<span class="source-line-no">189</span><span id="line-189">    * The caller must always call {@link #pop()} afterwards, including when this returns &lt;jk&gt;false&lt;/jk&gt;</span>
+<span class="source-line-no">190</span><span id="line-190">    * (recursion ignored or depth exceeded).</span>
+<span class="source-line-no">191</span><span id="line-191">    */</span>
+<span class="source-line-no">192</span><span id="line-192">   private boolean enterNested(String name, Object value, ClassMeta&lt;?&gt; type) throws SerializeException {</span>
+<span class="source-line-no">193</span><span id="line-193">      return nn(push2(name, value, type));</span>
+<span class="source-line-no">194</span><span id="line-194">   }</span>
+<span class="source-line-no">195</span><span id="line-195"></span>
+<span class="source-line-no">196</span><span id="line-196">   private void writeKeyPrefix(HoconWriter out, Object key, int depth, Flag first) throws SerializeException {</span>
+<span class="source-line-no">197</span><span id="line-197">      if (first.isSet())</span>
+<span class="source-line-no">198</span><span id="line-198">         out.separator(depth);</span>
+<span class="source-line-no">199</span><span id="line-199">      else</span>
+<span class="source-line-no">200</span><span id="line-200">         out.cr(depth);</span>
+<span class="source-line-no">201</span><span id="line-201">      var keyStr = toString(key);</span>
+<span class="source-line-no">202</span><span id="line-202">      out.key(keyStr);</span>
+<span class="source-line-no">203</span><span id="line-203">   }</span>
+<span class="source-line-no">204</span><span id="line-204"></span>
+<span class="source-line-no">205</span><span id="line-205">   private void writeMap(HoconWriter out, Map m, ClassMeta&lt;?&gt; type, boolean omitRootBraces) throws SerializeException {</span>
+<span class="source-line-no">206</span><span id="line-206">      var i = indent;</span>
+<span class="source-line-no">207</span><span id="line-207">      if (!omitRootBraces) {</span>
+<span class="source-line-no">208</span><span id="line-208">         out.objectStart(i);</span>
+<span class="source-line-no">209</span><span id="line-209">         indent++;</span>
+<span class="source-line-no">210</span><span id="line-210">      }</span>
+<span class="source-line-no">211</span><span id="line-211">      var keyType = type.getKeyType();</span>
+<span class="source-line-no">212</span><span id="line-212">      var valueType = type.getValueType();</span>
+<span class="source-line-no">213</span><span id="line-213">      var first = Flag.create();</span>
+<span class="source-line-no">214</span><span id="line-214"></span>
+<span class="source-line-no">215</span><span id="line-215">      forEachEntry(m, x -&gt; {</span>
+<span class="source-line-no">216</span><span id="line-216">         var value = x.getValue();</span>
+<span class="source-line-no">217</span><span id="line-217">         var key = generalize(x.getKey(), keyType);</span>
+<span class="source-line-no">218</span><span id="line-218">         var isObject = value != null &amp;&amp; (value instanceof Map || value instanceof BeanMap);</span>
+<span class="source-line-no">219</span><span id="line-219">         writeKeyPrefix(out, key, i, first);</span>
+<span class="source-line-no">220</span><span id="line-220">         if (isObject) {</span>
+<span class="source-line-no">221</span><span id="line-221">            if (enterNested(key == null ? null : toString(key), value, valueType)) {</span>
+<span class="source-line-no">222</span><span id="line-222">               out.append(" ");</span>
+<span class="source-line-no">223</span><span id="line-223">               if (value instanceof BeanMap value2)</span>
+<span class="source-line-no">224</span><span id="line-224">                  writeBeanMap(out, value2, getBeanTypeName(this, valueType, getClassMetaForObject(value), null), false);</span>
+<span class="source-line-no">225</span><span id="line-225">               else</span>
+<span class="source-line-no">226</span><span id="line-226">                  writeMap(out, (Map) value, object(), false);</span>
+<span class="source-line-no">227</span><span id="line-227">            } else {</span>
+<span class="source-line-no">228</span><span id="line-228">               out.equalsSign();</span>
+<span class="source-line-no">229</span><span id="line-229">               out.w("null");</span>
+<span class="source-line-no">230</span><span id="line-230">            }</span>
+<span class="source-line-no">231</span><span id="line-231">            pop();</span>
+<span class="source-line-no">232</span><span id="line-232">         } else {</span>
+<span class="source-line-no">233</span><span id="line-233">            out.equalsSign();</span>
+<span class="source-line-no">234</span><span id="line-234">            writeAnything(out, value, valueType, key == null ? null : toString(key), null);</span>
+<span class="source-line-no">235</span><span id="line-235">         }</span>
+<span class="source-line-no">236</span><span id="line-236">         first.set();</span>
+<span class="source-line-no">237</span><span id="line-237">      });</span>
+<span class="source-line-no">238</span><span id="line-238"></span>
+<span class="source-line-no">239</span><span id="line-239">      if (!omitRootBraces) {</span>
+<span class="source-line-no">240</span><span id="line-240">         indent--;</span>
+<span class="source-line-no">241</span><span id="line-241">         out.objectEnd(indent);</span>
+<span class="source-line-no">242</span><span id="line-242">      }</span>
+<span class="source-line-no">243</span><span id="line-243">   }</span>
+<span class="source-line-no">244</span><span id="line-244"></span>
+<span class="source-line-no">245</span><span id="line-245">   private void writeCollection(HoconWriter out, Collection c, ClassMeta&lt;?&gt; type) throws SerializeException {</span>
+<span class="source-line-no">246</span><span id="line-246">      var eType = type.getElementType();</span>
+<span class="source-line-no">247</span><span id="line-247">      out.arrayStart();</span>
+<span class="source-line-no">248</span><span id="line-248">      indent++;</span>
+<span class="source-line-no">249</span><span id="line-249">      var first = Flag.create();</span>
+<span class="source-line-no">250</span><span id="line-250">      forEachEntry(c, x -&gt; {</span>
+<span class="source-line-no">251</span><span id="line-251">         if (first.isSet())</span>
+<span class="source-line-no">252</span><span id="line-252">            out.separator(indent);</span>
+<span class="source-line-no">253</span><span id="line-253">         else</span>
+<span class="source-line-no">254</span><span id="line-254">            out.cr(indent);</span>
+<span class="source-line-no">255</span><span id="line-255">         writeAnything(out, x, eType, "&lt;iterator&gt;", null);</span>
+<span class="source-line-no">256</span><span id="line-256">         first.set();</span>
+<span class="source-line-no">257</span><span id="line-257">      });</span>
+<span class="source-line-no">258</span><span id="line-258">      indent--;</span>
+<span class="source-line-no">259</span><span id="line-259">      out.arrayEnd();</span>
+<span class="source-line-no">260</span><span id="line-260">   }</span>
+<span class="source-line-no">261</span><span id="line-261"></span>
+<span class="source-line-no">262</span><span id="line-262">   private void writeString(HoconWriter out, String s) throws SerializeException {</span>
+<span class="source-line-no">263</span><span id="line-263">      if (s == null) {</span>
+<span class="source-line-no">264</span><span id="line-264">         out.w("null");</span>
+<span class="source-line-no">265</span><span id="line-265">         return;</span>
+<span class="source-line-no">266</span><span id="line-266">      }</span>
+<span class="source-line-no">267</span><span id="line-267">      if (ctx.useMultilineStrings &amp;&amp; s.contains("\n"))</span>
+<span class="source-line-no">268</span><span id="line-268">         out.tripleQuotedString(s);</span>
+<span class="source-line-no">269</span><span id="line-269">      else if (out.isSimpleValue(s))</span>
+<span class="source-line-no">270</span><span id="line-270">         out.unquotedString(s);</span>
+<span class="source-line-no">271</span><span id="line-271">      else</span>
+<span class="source-line-no">272</span><span id="line-272">         out.quotedString(s);</span>
+<span class="source-line-no">273</span><span id="line-273">   }</span>
+<span class="source-line-no">274</span><span id="line-274"></span>
+<span class="source-line-no">275</span><span id="line-275">   protected HoconWriter writeAnything(HoconWriter hw, Object o, ClassMeta&lt;?&gt; eType, String attrName, BeanPropertyMeta pMeta) throws SerializeException {</span>
+<span class="source-line-no">276</span><span id="line-276">      if (o == null) {</span>
+<span class="source-line-no">277</span><span id="line-277">         hw.w("null");</span>
+<span class="source-line-no">278</span><span id="line-278">         return hw;</span>
+<span class="source-line-no">279</span><span id="line-279">      }</span>
+<span class="source-line-no">280</span><span id="line-280">      if (eType == null)</span>
+<span class="source-line-no">281</span><span id="line-281">         eType = object();</span>
 <span class="source-line-no">282</span><span id="line-282"></span>
-<span class="source-line-no">283</span><span id="line-283">      if (aType == null) {</span>
-<span class="source-line-no">284</span><span id="line-284">         o = null;</span>
-<span class="source-line-no">285</span><span id="line-285">         aType = object();</span>
-<span class="source-line-no">286</span><span id="line-286">      }</span>
-<span class="source-line-no">287</span><span id="line-287"></span>
-<span class="source-line-no">288</span><span id="line-288">      if (isOptional(aType)) {</span>
-<span class="source-line-no">289</span><span id="line-289">         o = getOptionalValue(o);</span>
-<span class="source-line-no">290</span><span id="line-290">         eType = getOptionalType(eType);</span>
-<span class="source-line-no">291</span><span id="line-291">         aType = getClassMetaForObject(o, object());</span>
-<span class="source-line-no">292</span><span id="line-292">      }</span>
-<span class="source-line-no">293</span><span id="line-293"></span>
-<span class="source-line-no">294</span><span id="line-294">      var sType = aType;</span>
-<span class="source-line-no">295</span><span id="line-295">      var swap = aType.getSwap(this);</span>
-<span class="source-line-no">296</span><span id="line-296">      if (nn(swap)) {</span>
-<span class="source-line-no">297</span><span id="line-297">         o = swap(swap, o);</span>
-<span class="source-line-no">298</span><span id="line-298">         sType = swap.getSwapClassMeta(this);</span>
-<span class="source-line-no">299</span><span id="line-299">         if (sType.isObject())</span>
-<span class="source-line-no">300</span><span id="line-300">            sType = getClassMetaForObject(o);</span>
-<span class="source-line-no">301</span><span id="line-301">      }</span>
-<span class="source-line-no">302</span><span id="line-302"></span>
-<span class="source-line-no">303</span><span id="line-303">      if (o == null || (sType.isChar() &amp;&amp; ((Character) o).charValue() == 0)) {</span>
-<span class="source-line-no">304</span><span id="line-304">         hw.w("null");</span>
-<span class="source-line-no">305</span><span id="line-305">      } else if (o instanceof byte[] o2) {</span>
-<span class="source-line-no">306</span><span id="line-306">         // byte[] gate: encode as Base64 before isArray would otherwise route it as a generic array.</span>
-<span class="source-line-no">307</span><span id="line-307">         writeString(hw, Base64.getEncoder().encodeToString(o2));</span>
-<span class="source-line-no">308</span><span id="line-308">      } else if (sType.isBean()) {</span>
-<span class="source-line-no">309</span><span id="line-309">         writeBeanMap(hw, toBeanMap(o), getBeanTypeName(this, eType, aType, pMeta), false);</span>
-<span class="source-line-no">310</span><span id="line-310">      } else if (sType.isMap()) {</span>
-<span class="source-line-no">311</span><span id="line-311">         if (sType.isBeanMap())</span>
-<span class="source-line-no">312</span><span id="line-312">            writeBeanMap(hw, (BeanMap) o, getBeanTypeName(this, eType, aType, pMeta), false);</span>
-<span class="source-line-no">313</span><span id="line-313">         else</span>
-<span class="source-line-no">314</span><span id="line-314">            writeMap(hw, (Map) o, eType, false);</span>
-<span class="source-line-no">315</span><span id="line-315">      } else if (sType.isCollection()) {</span>
-<span class="source-line-no">316</span><span id="line-316">         writeCollection(hw, (Collection) o, eType);</span>
-<span class="source-line-no">317</span><span id="line-317">      } else if (sType.isArray()) {</span>
-<span class="source-line-no">318</span><span id="line-318">         writeCollection(hw, toList(sType.inner(), o), eType);</span>
-<span class="source-line-no">319</span><span id="line-319">      } else if (sType.isNumber() || sType.isBoolean()) {</span>
-<span class="source-line-no">320</span><span id="line-320">         hw.append(o);</span>
-<span class="source-line-no">321</span><span id="line-321">      } else if (sType.isUri() || (nn(pMeta) &amp;&amp; pMeta.isUri())) {</span>
-<span class="source-line-no">322</span><span id="line-322">         writeString(hw, getUriResolver().resolve(o));</span>
-<span class="source-line-no">323</span><span id="line-323">      } else if (sType.isDate()) {</span>
-<span class="source-line-no">324</span><span id="line-324">         writeString(hw, writeDate((Date)o, sType));</span>
-<span class="source-line-no">325</span><span id="line-325">      } else if (sType.isCalendar()) {</span>
-<span class="source-line-no">326</span><span id="line-326">         writeString(hw, writeCalendar(o, sType));</span>
-<span class="source-line-no">327</span><span id="line-327">      } else if (sType.isTemporal()) {</span>
-<span class="source-line-no">328</span><span id="line-328">         writeString(hw, writeTemporal((TemporalAccessor)o, sType));</span>
-<span class="source-line-no">329</span><span id="line-329">      } else if (sType.isDuration()) {</span>
-<span class="source-line-no">330</span><span id="line-330">         var value = writeDuration((Duration)o);</span>
-<span class="source-line-no">331</span><span id="line-331">         if (getDurationFormat().isNumeric())</span>
-<span class="source-line-no">332</span><span id="line-332">            hw.append(value);</span>
-<span class="source-line-no">333</span><span id="line-333">         else</span>
-<span class="source-line-no">334</span><span id="line-334">            writeString(hw, value);</span>
-<span class="source-line-no">335</span><span id="line-335">      } else if (sType.isPeriod()) {</span>
-<span class="source-line-no">336</span><span id="line-336">         writeString(hw, writePeriod((Period)o));</span>
-<span class="source-line-no">337</span><span id="line-337">      } else if (sType.isStreamable()) {</span>
-<span class="source-line-no">338</span><span id="line-338">         writeStreamable(hw, o, sType, eType);</span>
-<span class="source-line-no">339</span><span id="line-339">      } else if (sType.isReader()) {</span>
-<span class="source-line-no">340</span><span id="line-340">         pipe((Reader) o, hw, SerializerSession::handleThrown);</span>
-<span class="source-line-no">341</span><span id="line-341">      } else if (sType.isInputStream()) {</span>
-<span class="source-line-no">342</span><span id="line-342">         pipe((InputStream) o, hw, SerializerSession::handleThrown);</span>
-<span class="source-line-no">343</span><span id="line-343">      } else {</span>
-<span class="source-line-no">344</span><span id="line-344">         writeString(hw, toString(o));</span>
-<span class="source-line-no">345</span><span id="line-345">      }</span>
-<span class="source-line-no">346</span><span id="line-346"></span>
-<span class="source-line-no">347</span><span id="line-347">      pop();   // A push is always paired with a pop, even when it returns null.</span>
-<span class="source-line-no">348</span><span id="line-348">      return hw;</span>
-<span class="source-line-no">349</span><span id="line-349">   }</span>
-<span class="source-line-no">350</span><span id="line-350"></span>
-<span class="source-line-no">351</span><span id="line-351">   private void writeStreamable(HoconWriter out, Object o, ClassMeta&lt;?&gt; sType, ClassMeta&lt;?&gt; type) throws SerializeException {</span>
-<span class="source-line-no">352</span><span id="line-352">      var eType = type.getElementType();</span>
-<span class="source-line-no">353</span><span id="line-353">      out.arrayStart();</span>
-<span class="source-line-no">354</span><span id="line-354">      indent++;</span>
-<span class="source-line-no">355</span><span id="line-355">      var first = Flag.create();</span>
-<span class="source-line-no">356</span><span id="line-356">      forEachStreamableEntry(o, sType, x -&gt; {</span>
-<span class="source-line-no">357</span><span id="line-357">         if (first.isSet())</span>
-<span class="source-line-no">358</span><span id="line-358">            out.separator(indent);</span>
-<span class="source-line-no">359</span><span id="line-359">         else</span>
-<span class="source-line-no">360</span><span id="line-360">            out.cr(indent);</span>
-<span class="source-line-no">361</span><span id="line-361">         writeAnything(out, x, eType, "&lt;iterator&gt;", null);</span>
-<span class="source-line-no">362</span><span id="line-362">         first.set();</span>
-<span class="source-line-no">363</span><span id="line-363">      });</span>
-<span class="source-line-no">364</span><span id="line-364">      indent--;</span>
-<span class="source-line-no">365</span><span id="line-365">      out.arrayEnd();</span>
-<span class="source-line-no">366</span><span id="line-366">   }</span>
-<span class="source-line-no">367</span><span id="line-367">}</span>
+<span class="source-line-no">283</span><span id="line-283">      var aType = push2(attrName, o, eType);</span>
+<span class="source-line-no">284</span><span id="line-284"></span>
+<span class="source-line-no">285</span><span id="line-285">      if (aType == null) {</span>
+<span class="source-line-no">286</span><span id="line-286">         o = null;</span>
+<span class="source-line-no">287</span><span id="line-287">         aType = object();</span>
+<span class="source-line-no">288</span><span id="line-288">      }</span>
+<span class="source-line-no">289</span><span id="line-289"></span>
+<span class="source-line-no">290</span><span id="line-290">      if (isOptional(aType)) {</span>
+<span class="source-line-no">291</span><span id="line-291">         o = getOptionalValue(o);</span>
+<span class="source-line-no">292</span><span id="line-292">         eType = getOptionalType(eType);</span>
+<span class="source-line-no">293</span><span id="line-293">         aType = getClassMetaForObject(o, object());</span>
+<span class="source-line-no">294</span><span id="line-294">      }</span>
+<span class="source-line-no">295</span><span id="line-295"></span>
+<span class="source-line-no">296</span><span id="line-296">      var sType = aType;</span>
+<span class="source-line-no">297</span><span id="line-297">      var swap = aType.getSwap(this);</span>
+<span class="source-line-no">298</span><span id="line-298">      if (nn(swap)) {</span>
+<span class="source-line-no">299</span><span id="line-299">         o = swap(swap, o);</span>
+<span class="source-line-no">300</span><span id="line-300">         sType = swap.getSwapClassMeta(this);</span>
+<span class="source-line-no">301</span><span id="line-301">         if (sType.isObject())</span>
+<span class="source-line-no">302</span><span id="line-302">            sType = getClassMetaForObject(o);</span>
+<span class="source-line-no">303</span><span id="line-303">      }</span>
+<span class="source-line-no">304</span><span id="line-304"></span>
+<span class="source-line-no">305</span><span id="line-305">      if (o == null || (sType.isChar() &amp;&amp; ((Character) o).charValue() == 0)) {</span>
+<span class="source-line-no">306</span><span id="line-306">         hw.w("null");</span>
+<span class="source-line-no">307</span><span id="line-307">      } else if (o instanceof byte[] o2) {</span>
+<span class="source-line-no">308</span><span id="line-308">         // byte[] gate: encode as Base64 before isArray would otherwise route it as a generic array.</span>
+<span class="source-line-no">309</span><span id="line-309">         writeString(hw, Base64.getEncoder().encodeToString(o2));</span>
+<span class="source-line-no">310</span><span id="line-310">      } else if (sType.isBean()) {</span>
+<span class="source-line-no">311</span><span id="line-311">         writeBeanMap(hw, toBeanMap(o), getBeanTypeName(this, eType, aType, pMeta), false);</span>
+<span class="source-line-no">312</span><span id="line-312">      } else if (sType.isMap()) {</span>
+<span class="source-line-no">313</span><span id="line-313">         if (sType.isBeanMap())</span>
+<span class="source-line-no">314</span><span id="line-314">            writeBeanMap(hw, (BeanMap) o, getBeanTypeName(this, eType, aType, pMeta), false);</span>
+<span class="source-line-no">315</span><span id="line-315">         else</span>
+<span class="source-line-no">316</span><span id="line-316">            writeMap(hw, (Map) o, eType, false);</span>
+<span class="source-line-no">317</span><span id="line-317">      } else if (sType.isCollection()) {</span>
+<span class="source-line-no">318</span><span id="line-318">         writeCollection(hw, (Collection) o, eType);</span>
+<span class="source-line-no">319</span><span id="line-319">      } else if (sType.isArray()) {</span>
+<span class="source-line-no">320</span><span id="line-320">         writeCollection(hw, toList(sType.inner(), o), eType);</span>
+<span class="source-line-no">321</span><span id="line-321">      } else if (sType.isNumber() || sType.isBoolean()) {</span>
+<span class="source-line-no">322</span><span id="line-322">         hw.append(o);</span>
+<span class="source-line-no">323</span><span id="line-323">      } else if (sType.isUri() || (nn(pMeta) &amp;&amp; pMeta.isUri())) {</span>
+<span class="source-line-no">324</span><span id="line-324">         writeString(hw, getUriResolver().resolve(o));</span>
+<span class="source-line-no">325</span><span id="line-325">      } else if (sType.isDate()) {</span>
+<span class="source-line-no">326</span><span id="line-326">         writeString(hw, writeDate((Date)o, sType));</span>
+<span class="source-line-no">327</span><span id="line-327">      } else if (sType.isCalendar()) {</span>
+<span class="source-line-no">328</span><span id="line-328">         writeString(hw, writeCalendar(o, sType));</span>
+<span class="source-line-no">329</span><span id="line-329">      } else if (sType.isTemporal()) {</span>
+<span class="source-line-no">330</span><span id="line-330">         writeString(hw, writeTemporal((TemporalAccessor)o, sType));</span>
+<span class="source-line-no">331</span><span id="line-331">      } else if (sType.isDuration()) {</span>
+<span class="source-line-no">332</span><span id="line-332">         var value = writeDuration((Duration)o);</span>
+<span class="source-line-no">333</span><span id="line-333">         if (getDurationFormat().isNumeric())</span>
+<span class="source-line-no">334</span><span id="line-334">            hw.append(value);</span>
+<span class="source-line-no">335</span><span id="line-335">         else</span>
+<span class="source-line-no">336</span><span id="line-336">            writeString(hw, value);</span>
+<span class="source-line-no">337</span><span id="line-337">      } else if (sType.isPeriod()) {</span>
+<span class="source-line-no">338</span><span id="line-338">         writeString(hw, writePeriod((Period)o));</span>
+<span class="source-line-no">339</span><span id="line-339">      } else if (sType.isStreamable()) {</span>
+<span class="source-line-no">340</span><span id="line-340">         writeStreamable(hw, o, sType, eType);</span>
+<span class="source-line-no">341</span><span id="line-341">      } else if (sType.isReader()) {</span>
+<span class="source-line-no">342</span><span id="line-342">         pipe((Reader) o, hw, SerializerSession::handleThrown);</span>
+<span class="source-line-no">343</span><span id="line-343">      } else if (sType.isInputStream()) {</span>
+<span class="source-line-no">344</span><span id="line-344">         pipe((InputStream) o, hw, SerializerSession::handleThrown);</span>
+<span class="source-line-no">345</span><span id="line-345">      } else {</span>
+<span class="source-line-no">346</span><span id="line-346">         writeString(hw, toString(o));</span>
+<span class="source-line-no">347</span><span id="line-347">      }</span>
+<span class="source-line-no">348</span><span id="line-348"></span>
+<span class="source-line-no">349</span><span id="line-349">      pop();   // A push is always paired with a pop, even when it returns null.</span>
+<span class="source-line-no">350</span><span id="line-350">      return hw;</span>
+<span class="source-line-no">351</span><span id="line-351">   }</span>
+<span class="source-line-no">352</span><span id="line-352"></span>
+<span class="source-line-no">353</span><span id="line-353">   private void writeStreamable(HoconWriter out, Object o, ClassMeta&lt;?&gt; sType, ClassMeta&lt;?&gt; type) throws SerializeException {</span>
+<span class="source-line-no">354</span><span id="line-354">      var eType = type.getElementType();</span>
+<span class="source-line-no">355</span><span id="line-355">      out.arrayStart();</span>
+<span class="source-line-no">356</span><span id="line-356">      indent++;</span>
+<span class="source-line-no">357</span><span id="line-357">      var first = Flag.create();</span>
+<span class="source-line-no">358</span><span id="line-358">      forEachStreamableEntry(o, sType, x -&gt; {</span>
+<span class="source-line-no">359</span><span id="line-359">         if (first.isSet())</span>
+<span class="source-line-no">360</span><span id="line-360">            out.separator(indent);</span>
+<span class="source-line-no">361</span><span id="line-361">         else</span>
+<span class="source-line-no">362</span><span id="line-362">            out.cr(indent);</span>
+<span class="source-line-no">363</span><span id="line-363">         writeAnything(out, x, eType, "&lt;iterator&gt;", null);</span>
+<span class="source-line-no">364</span><span id="line-364">         first.set();</span>
+<span class="source-line-no">365</span><span id="line-365">      });</span>
+<span class="source-line-no">366</span><span id="line-366">      indent--;</span>
+<span class="source-line-no">367</span><span id="line-367">      out.arrayEnd();</span>
+<span class="source-line-no">368</span><span id="line-368">   }</span>
+<span class="source-line-no">369</span><span id="line-369">}</span>
 
 
 

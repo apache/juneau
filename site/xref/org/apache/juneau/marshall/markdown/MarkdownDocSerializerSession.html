@@ -143,7 +143,7 @@
 <a class="jxr_linenumber" name="L135" href="#L135">135</a> 			<strong class="jxr_keyword">if</strong> (cm.isBean()) {
 <a class="jxr_linenumber" name="L136" href="#L136">136</a> 				writeBeanWithHeadings(w, toBeanMap(o), headingLevel);
 <a class="jxr_linenumber" name="L137" href="#L137">137</a> 			} <strong class="jxr_keyword">else</strong> <strong class="jxr_keyword">if</strong> (cm.isCollectionOrArray()) {
-<a class="jxr_linenumber" name="L138" href="#L138">138</a> 				<strong class="jxr_keyword">var</strong> l = cm.isArray() ? Arrays.asList((Object[]) o) : (Collection&lt;?&gt;) o;
+<a class="jxr_linenumber" name="L138" href="#L138">138</a> 				<strong class="jxr_keyword">var</strong> l = cm.isArray() ? toObjectList(o) : (Collection&lt;?&gt;) o;
 <a class="jxr_linenumber" name="L139" href="#L139">139</a> 				writeCollection(w, l, object(), cm);
 <a class="jxr_linenumber" name="L140" href="#L140">140</a> 			} <strong class="jxr_keyword">else</strong> {
 <a class="jxr_linenumber" name="L141" href="#L141">141</a> 				writeAnything(w, o, cm, <strong class="jxr_keyword">null</strong>);
@@ -240,7 +240,7 @@
 <a class="jxr_linenumber" name="L232" href="#L232">232</a> 				writeMap(w, (Map&lt;?,?&gt;) swapped, swappedCm);
 <a class="jxr_linenumber" name="L233" href="#L233">233</a> 				w.blankLine();
 <a class="jxr_linenumber" name="L234" href="#L234">234</a> 			} <strong class="jxr_keyword">else</strong> <strong class="jxr_keyword">if</strong> (swappedCm.isCollectionOrArray()) {
-<a class="jxr_linenumber" name="L235" href="#L235">235</a> 				<strong class="jxr_keyword">var</strong> l = swappedCm.isArray() ? Arrays.asList((Object[]) swapped) : (Collection&lt;?&gt;) swapped;
+<a class="jxr_linenumber" name="L235" href="#L235">235</a> 				<strong class="jxr_keyword">var</strong> l = swappedCm.isArray() ? toObjectList(swapped) : (Collection&lt;?&gt;) swapped;
 <a class="jxr_linenumber" name="L236" href="#L236">236</a> 				writeCollection(w, l, object(), swappedCm);
 <a class="jxr_linenumber" name="L237" href="#L237">237</a> 				w.blankLine();
 <a class="jxr_linenumber" name="L238" href="#L238">238</a> 			} <strong class="jxr_keyword">else</strong> {
