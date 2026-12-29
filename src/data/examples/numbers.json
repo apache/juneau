@@ -44,7 +44,7 @@
       },
       "results": [
         {
-          "call": "JsonSerializer.create().unsortedProperties().build().write(m)",
+          "call": "Json.create().unsortedProperties().build().write(m)",
           "output": "{\"price\":19.99,\"huge\":123456789012345678901234567890,\"max\":9223372036854775807,\"notANumber\":null,\"infinity\":null}",
           "error": null
         },
@@ -54,32 +54,32 @@
           "error": null
         },
         {
-          "call": "JsonSerializer.create().sq().unsortedProperties().build().write(m)",
+          "call": "Json.create().sq().unsortedProperties().build().write(m)",
           "output": "{'price':19.99,'huge':123456789012345678901234567890,'max':9223372036854775807,'notANumber':null,'infinity':null}",
           "error": null
         },
         {
-          "call": "JsonSerializer.create().sq().build().write(m)",
+          "call": "Json.create().sq().build().write(m)",
           "output": "{'huge':123456789012345678901234567890,'infinity':null,'max':9223372036854775807,'notANumber':null,'price':19.99}",
           "error": null
         },
         {
-          "call": "JsonSerializer.create().ws().unsortedProperties().build().write(m)",
+          "call": "Json.create().ws().unsortedProperties().build().write(m)",
           "output": "{\n\t\"price\": 19.99,\n\t\"huge\": 123456789012345678901234567890,\n\t\"max\": 9223372036854775807,\n\t\"notANumber\": null,\n\t\"infinity\": null\n}",
           "error": null
         },
         {
-          "call": "JsonSerializer.create().ws().build().write(m)",
+          "call": "Json.create().ws().build().write(m)",
           "output": "{\n\t\"huge\": 123456789012345678901234567890,\n\t\"infinity\": null,\n\t\"max\": 9223372036854775807,\n\t\"notANumber\": null,\n\t\"price\": 19.99\n}",
           "error": null
         },
         {
-          "call": "JsonSerializer.create().ws().sq().unsortedProperties().build().write(m)",
+          "call": "Json.create().ws().sq().unsortedProperties().build().write(m)",
           "output": "{\n\t'price': 19.99,\n\t'huge': 123456789012345678901234567890,\n\t'max': 9223372036854775807,\n\t'notANumber': null,\n\t'infinity': null\n}",
           "error": null
         },
         {
-          "call": "JsonSerializer.create().ws().sq().build().write(m)",
+          "call": "Json.create().ws().sq().build().write(m)",
           "output": "{\n\t'huge': 123456789012345678901234567890,\n\t'infinity': null,\n\t'max': 9223372036854775807,\n\t'notANumber': null,\n\t'price': 19.99\n}",
           "error": null
         }
@@ -116,7 +116,7 @@
       },
       "results": [
         {
-          "call": "Json5Serializer.create().unsortedProperties().build().write(m)",
+          "call": "Json5.create().unsortedProperties().build().write(m)",
           "output": "{price:19.99,huge:123456789012345678901234567890,max:9223372036854775807,notANumber:NaN,infinity:Infinity}",
           "error": null
         },
@@ -126,12 +126,12 @@
           "error": null
         },
         {
-          "call": "Json5Serializer.create().ws().unsortedProperties().build().write(m)",
+          "call": "Json5.create().ws().unsortedProperties().build().write(m)",
           "output": "{\n\tprice: 19.99,\n\thuge: 123456789012345678901234567890,\n\tmax: 9223372036854775807,\n\tnotANumber: NaN,\n\tinfinity: Infinity\n}",
           "error": null
         },
         {
-          "call": "Json5Serializer.create().ws().build().write(m)",
+          "call": "Json5.create().ws().build().write(m)",
           "output": "{\n\thuge: 123456789012345678901234567890,\n\tinfinity: Infinity,\n\tmax: 9223372036854775807,\n\tnotANumber: NaN,\n\tprice: 19.99\n}",
           "error": null
         }
@@ -168,7 +168,7 @@
       },
       "results": [
         {
-          "call": "JsonlSerializer.create().unsortedProperties().build().write(m)",
+          "call": "Jsonl.create().unsortedProperties().build().write(m)",
           "output": "{\"price\":19.99,\"huge\":123456789012345678901234567890,\"max\":9223372036854775807,\"notANumber\":null,\"infinity\":null}",
           "error": null
         },
@@ -178,12 +178,12 @@
           "error": null
         },
         {
-          "call": "JsonlSerializer.create().sq().unsortedProperties().build().write(m)",
+          "call": "Jsonl.create().sq().unsortedProperties().build().write(m)",
           "output": "{'price':19.99,'huge':123456789012345678901234567890,'max':9223372036854775807,'notANumber':null,'infinity':null}",
           "error": null
         },
         {
-          "call": "JsonlSerializer.create().sq().build().write(m)",
+          "call": "Jsonl.create().sq().build().write(m)",
           "output": "{'huge':123456789012345678901234567890,'infinity':null,'max':9223372036854775807,'notANumber':null,'price':19.99}",
           "error": null
         }
@@ -220,7 +220,7 @@
       },
       "results": [
         {
-          "call": "Json5lSerializer.create().unsortedProperties().build().write(m)",
+          "call": "Json5l.create().unsortedProperties().build().write(m)",
           "output": "{\"price\":19.99,\"huge\":123456789012345678901234567890,\"max\":9223372036854775807,\"notANumber\":null,\"infinity\":null}",
           "error": null
         },
@@ -230,12 +230,12 @@
           "error": null
         },
         {
-          "call": "Json5lSerializer.create().sq().unsortedProperties().build().write(m)",
+          "call": "Json5l.create().sq().unsortedProperties().build().write(m)",
           "output": "{'price':19.99,'huge':123456789012345678901234567890,'max':9223372036854775807,'notANumber':null,'infinity':null}",
           "error": null
         },
         {
-          "call": "Json5lSerializer.create().sq().build().write(m)",
+          "call": "Json5l.create().sq().build().write(m)",
           "output": "{'huge':123456789012345678901234567890,'infinity':null,'max':9223372036854775807,'notANumber':null,'price':19.99}",
           "error": null
         }
@@ -282,7 +282,7 @@
       },
       "results": [
         {
-          "call": "XmlSerializer.create().unsortedProperties().build().write(m)",
+          "call": "Xml.create().unsortedProperties().build().write(m)",
           "output": "<object><price>19.99</price><huge>123456789012345678901234567890</huge><max>9223372036854775807</max><notANumber>NaN</notANumber><infinity>Infinity</infinity></object>",
           "error": null
         },
@@ -292,12 +292,12 @@
           "error": null
         },
         {
-          "call": "XmlSerializer.create().ws().unsortedProperties().build().write(m)",
+          "call": "Xml.create().ws().unsortedProperties().build().write(m)",
           "output": "<object>\n\t<price>19.99</price>\n\t<huge>123456789012345678901234567890</huge>\n\t<max>9223372036854775807</max>\n\t<notANumber>NaN</notANumber>\n\t<infinity>Infinity</infinity>\n</object>",
           "error": null
         },
         {
-          "call": "XmlSerializer.create().ws().build().write(m)",
+          "call": "Xml.create().ws().build().write(m)",
           "output": "<object>\n\t<huge>123456789012345678901234567890</huge>\n\t<infinity>Infinity</infinity>\n\t<max>9223372036854775807</max>\n\t<notANumber>NaN</notANumber>\n\t<price>19.99</price>\n</object>",
           "error": null
         }
@@ -334,7 +334,7 @@
       },
       "results": [
         {
-          "call": "HtmlSerializer.create().unsortedProperties().build().write(m)",
+          "call": "Html.create().unsortedProperties().build().write(m)",
           "output": "<table><tr><td>price</td><td>19.99</td></tr><tr><td>huge</td><td>123456789012345678901234567890</td></tr><tr><td>max</td><td>9223372036854775807</td></tr><tr><td>notANumber</td><td>NaN</td></tr><tr><td>infinity</td><td>Infinity</td></tr></table>",
           "error": null
         },
@@ -344,12 +344,12 @@
           "error": null
         },
         {
-          "call": "HtmlSerializer.create().ws().unsortedProperties().build().write(m)",
+          "call": "Html.create().ws().unsortedProperties().build().write(m)",
           "output": "<table>\n\t<tr>\n\t\t<td>price</td>\n\t\t<td>19.99</td>\n\t</tr>\n\t<tr>\n\t\t<td>huge</td>\n\t\t<td>123456789012345678901234567890</td>\n\t</tr>\n\t<tr>\n\t\t<td>max</td>\n\t\t<td>9223372036854775807</td>\n\t</tr>\n\t<tr>\n\t\t<td>notANumber</td>\n\t\t<td>NaN</td>\n\t</tr>\n\t<tr>\n\t\t<td>infinity</td>\n\t\t<td>Infinity</td>\n\t</tr>\n</table>",
           "error": null
         },
         {
-          "call": "HtmlSerializer.create().ws().build().write(m)",
+          "call": "Html.create().ws().build().write(m)",
           "output": "<table>\n\t<tr>\n\t\t<td>huge</td>\n\t\t<td>123456789012345678901234567890</td>\n\t</tr>\n\t<tr>\n\t\t<td>infinity</td>\n\t\t<td>Infinity</td>\n\t</tr>\n\t<tr>\n\t\t<td>max</td>\n\t\t<td>9223372036854775807</td>\n\t</tr>\n\t<tr>\n\t\t<td>notANumber</td>\n\t\t<td>NaN</td>\n\t</tr>\n\t<tr>\n\t\t<td>price</td>\n\t\t<td>19.99</td>\n\t</tr>\n</table>",
           "error": null
         }
@@ -378,7 +378,7 @@
       },
       "results": [
         {
-          "call": "YamlSerializer.create().unsortedProperties().build().write(m)",
+          "call": "Yaml.create().unsortedProperties().build().write(m)",
           "output": "price: 19.99\nhuge: 123456789012345678901234567890\nmax: 9223372036854775807\nnotANumber: NaN\ninfinity: Infinity",
           "error": null
         },
@@ -412,7 +412,7 @@
       },
       "results": [
         {
-          "call": "TomlSerializer.create().unsortedProperties().build().write(m)",
+          "call": "Toml.create().unsortedProperties().build().write(m)",
           "output": "price = 19\nhuge = -4362896299872285998\nmax = 9223372036854775807\nnotANumber = nan\ninfinity = inf",
           "error": null
         },
@@ -464,37 +464,37 @@
       },
       "results": [
         {
-          "call": "HoconSerializer.create().useWhitespace(false).compact().useUnquotedKeys(false).unsortedProperties().build().write(m)",
+          "call": "Hocon.create().useWhitespace(false).compact().useUnquotedKeys(false).unsortedProperties().build().write(m)",
           "output": "\"price\" = 19.99,\"huge\" = 123456789012345678901234567890,\"max\" = 9223372036854775807,\"notANumber\" = NaN,\"infinity\" = Infinity",
           "error": null
         },
         {
-          "call": "HoconSerializer.create().useWhitespace(false).compact().useUnquotedKeys(false).build().write(m)",
+          "call": "Hocon.create().useWhitespace(false).compact().useUnquotedKeys(false).build().write(m)",
           "output": "\"huge\" = 123456789012345678901234567890,\"infinity\" = Infinity,\"max\" = 9223372036854775807,\"notANumber\" = NaN,\"price\" = 19.99",
           "error": null
         },
         {
-          "call": "HoconSerializer.create().useWhitespace(false).compact().unsortedProperties().build().write(m)",
+          "call": "Hocon.create().useWhitespace(false).compact().unsortedProperties().build().write(m)",
           "output": "price = 19.99,huge = 123456789012345678901234567890,max = 9223372036854775807,notANumber = NaN,infinity = Infinity",
           "error": null
         },
         {
-          "call": "HoconSerializer.create().useWhitespace(false).compact().build().write(m)",
+          "call": "Hocon.create().useWhitespace(false).compact().build().write(m)",
           "output": "huge = 123456789012345678901234567890,infinity = Infinity,max = 9223372036854775807,notANumber = NaN,price = 19.99",
           "error": null
         },
         {
-          "call": "HoconSerializer.create().ws().useUnquotedKeys(false).unsortedProperties().build().write(m)",
+          "call": "Hocon.create().useUnquotedKeys(false).unsortedProperties().build().write(m)",
           "output": "\n\"price\" = 19.99\n\"huge\" = 123456789012345678901234567890\n\"max\" = 9223372036854775807\n\"notANumber\" = NaN\n\"infinity\" = Infinity",
           "error": null
         },
         {
-          "call": "HoconSerializer.create().ws().useUnquotedKeys(false).build().write(m)",
+          "call": "Hocon.create().useUnquotedKeys(false).build().write(m)",
           "output": "\n\"huge\" = 123456789012345678901234567890\n\"infinity\" = Infinity\n\"max\" = 9223372036854775807\n\"notANumber\" = NaN\n\"price\" = 19.99",
           "error": null
         },
         {
-          "call": "HoconSerializer.create().ws().unsortedProperties().build().write(m)",
+          "call": "Hocon.create().unsortedProperties().build().write(m)",
           "output": "\nprice = 19.99\nhuge = 123456789012345678901234567890\nmax = 9223372036854775807\nnotANumber = NaN\ninfinity = Infinity",
           "error": null
         },
@@ -546,37 +546,37 @@
       },
       "results": [
         {
-          "call": "HjsonSerializer.create().useWhitespace(false).compact().useQuotelessKeys(false).unsortedProperties().build().write(m)",
+          "call": "Hjson.create().useWhitespace(false).compact().useQuotelessKeys(false).unsortedProperties().build().write(m)",
           "output": "{\"price\":19.99,\"huge\":123456789012345678901234567890,\"max\":9223372036854775807,\"notANumber\":NaN,\"infinity\":Infinity}",
           "error": null
         },
         {
-          "call": "HjsonSerializer.create().useWhitespace(false).compact().useQuotelessKeys(false).build().write(m)",
+          "call": "Hjson.create().useWhitespace(false).compact().useQuotelessKeys(false).build().write(m)",
           "output": "{\"huge\":123456789012345678901234567890,\"infinity\":Infinity,\"max\":9223372036854775807,\"notANumber\":NaN,\"price\":19.99}",
           "error": null
         },
         {
-          "call": "HjsonSerializer.create().useWhitespace(false).compact().unsortedProperties().build().write(m)",
+          "call": "Hjson.create().useWhitespace(false).compact().unsortedProperties().build().write(m)",
           "output": "{price:19.99,huge:123456789012345678901234567890,max:9223372036854775807,notANumber:NaN,infinity:Infinity}",
           "error": null
         },
         {
-          "call": "HjsonSerializer.create().useWhitespace(false).compact().build().write(m)",
+          "call": "Hjson.create().useWhitespace(false).compact().build().write(m)",
           "output": "{huge:123456789012345678901234567890,infinity:Infinity,max:9223372036854775807,notANumber:NaN,price:19.99}",
           "error": null
         },
         {
-          "call": "HjsonSerializer.create().ws().useQuotelessKeys(false).unsortedProperties().build().write(m)",
+          "call": "Hjson.create().useQuotelessKeys(false).unsortedProperties().build().write(m)",
           "output": "{\n\"price\": 19.99\n\"huge\": 123456789012345678901234567890\n\"max\": 9223372036854775807\n\"notANumber\": NaN\n\"infinity\": Infinity}",
           "error": null
         },
         {
-          "call": "HjsonSerializer.create().ws().useQuotelessKeys(false).build().write(m)",
+          "call": "Hjson.create().useQuotelessKeys(false).build().write(m)",
           "output": "{\n\"huge\": 123456789012345678901234567890\n\"infinity\": Infinity\n\"max\": 9223372036854775807\n\"notANumber\": NaN\n\"price\": 19.99}",
           "error": null
         },
         {
-          "call": "HjsonSerializer.create().ws().unsortedProperties().build().write(m)",
+          "call": "Hjson.create().unsortedProperties().build().write(m)",
           "output": "{\nprice: 19.99\nhuge: 123456789012345678901234567890\nmax: 9223372036854775807\nnotANumber: NaN\ninfinity: Infinity}",
           "error": null
         },
@@ -618,7 +618,7 @@
       },
       "results": [
         {
-          "call": "IniSerializer.create().unsortedProperties().build().write(m)",
+          "call": "Ini.create().unsortedProperties().build().write(m)",
           "output": "price = 19.99\nhuge = 123456789012345678901234567890\nmax = 9223372036854775807\nnotANumber = NaN\ninfinity = Infinity",
           "error": null
         },
@@ -628,12 +628,12 @@
           "error": null
         },
         {
-          "call": "IniSerializer.create().addBeanTypes().unsortedProperties().build().write(m)",
+          "call": "Ini.create().addBeanTypes().unsortedProperties().build().write(m)",
           "output": "_type = Measurements\nprice = 19.99\nhuge = 123456789012345678901234567890\nmax = 9223372036854775807\nnotANumber = NaN\ninfinity = Infinity",
           "error": null
         },
         {
-          "call": "IniSerializer.create().addBeanTypes().build().write(m)",
+          "call": "Ini.create().addBeanTypes().build().write(m)",
           "output": "_type = Measurements\nhuge = 123456789012345678901234567890\ninfinity = Infinity\nmax = 9223372036854775807\nnotANumber = NaN\nprice = 19.99",
           "error": null
         }
@@ -720,7 +720,7 @@
       },
       "results": [
         {
-          "call": "UonSerializer.create().unsortedProperties().build().write(m)",
+          "call": "Uon.create().unsortedProperties().build().write(m)",
           "output": "(price=19.99,huge=123456789012345678901234567890,max=9223372036854775807,notANumber=NaN,infinity=Infinity)",
           "error": null
         },
@@ -730,12 +730,12 @@
           "error": null
         },
         {
-          "call": "UonSerializer.create().ws().unsortedProperties().build().write(m)",
+          "call": "Uon.create().ws().unsortedProperties().build().write(m)",
           "output": "(\n\tprice=19.99,\n\thuge=123456789012345678901234567890,\n\tmax=9223372036854775807,\n\tnotANumber=NaN,\n\tinfinity=Infinity\n)",
           "error": null
         },
         {
-          "call": "UonSerializer.create().ws().build().write(m)",
+          "call": "Uon.create().ws().build().write(m)",
           "output": "(\n\thuge=123456789012345678901234567890,\n\tinfinity=Infinity,\n\tmax=9223372036854775807,\n\tnotANumber=NaN,\n\tprice=19.99\n)",
           "error": null
         }
@@ -772,7 +772,7 @@
       },
       "results": [
         {
-          "call": "UrlEncodingSerializer.create().unsortedProperties().build().write(m)",
+          "call": "UrlEncoding.create().unsortedProperties().build().write(m)",
           "output": "price=19.99&huge=123456789012345678901234567890&max=9223372036854775807&notANumber=NaN&infinity=Infinity",
           "error": null
         },
@@ -782,12 +782,12 @@
           "error": null
         },
         {
-          "call": "UrlEncodingSerializer.create().ws().unsortedProperties().build().write(m)",
+          "call": "UrlEncoding.create().ws().unsortedProperties().build().write(m)",
           "output": "price=19.99\n&huge=123456789012345678901234567890\n&max=9223372036854775807\n&notANumber=NaN\n&infinity=Infinity",
           "error": null
         },
         {
-          "call": "UrlEncodingSerializer.create().ws().build().write(m)",
+          "call": "UrlEncoding.create().ws().build().write(m)",
           "output": "huge=123456789012345678901234567890\n&infinity=Infinity\n&max=9223372036854775807\n&notANumber=NaN\n&price=19.99",
           "error": null
         }
@@ -826,7 +826,7 @@
       },
       "results": [
         {
-          "call": "CsvSerializer.create().unsortedProperties().build().write(m)",
+          "call": "Csv.create().unsortedProperties().build().write(m)",
           "output": "price,huge,max,notANumber,infinity\n19.99,123456789012345678901234567890,9223372036854775807,NaN,Infinity",
           "error": null
         },
@@ -920,7 +920,7 @@
       },
       "results": [
         {
-          "call": "MarkdownSerializer.create().unsortedProperties().build().write(m)",
+          "call": "Markdown.create().unsortedProperties().build().write(m)",
           "output": "| Property | Value |\n|---|---|\n| price | 19.99 |\n| huge | 123456789012345678901234567890 |\n| max | 9223372036854775807 |\n| notANumber | NaN |\n| infinity | Infinity |",
           "error": null
         },
@@ -954,7 +954,7 @@
       },
       "results": [
         {
-          "call": "MarkdownDocSerializer.create().unsortedProperties().build().write(m)",
+          "call": "MarkdownDoc.create().unsortedProperties().build().write(m)",
           "output": "| Property | Value |\n|---|---|\n| price | 19.99 |\n| huge | 123456789012345678901234567890 |\n| max | 9223372036854775807 |\n| notANumber | NaN |\n| infinity | Infinity |",
           "error": null
         },
@@ -1012,7 +1012,7 @@
       "call": "NTriple.of(m)",
       "language": "text",
       "binary": false,
-      "output": "_:Bb1f48c0eX2D6f78X2D401bX2D9964X2D7e5079932b08 <http://www.apache.org/juneaubp/huge> \"123456789012345678901234567890\" .\n_:Bb1f48c0eX2D6f78X2D401bX2D9964X2D7e5079932b08 <http://www.apache.org/juneaubp/infinity> \"Infinity\" .\n_:Bb1f48c0eX2D6f78X2D401bX2D9964X2D7e5079932b08 <http://www.apache.org/juneaubp/max> \"9223372036854775807\" .\n_:Bb1f48c0eX2D6f78X2D401bX2D9964X2D7e5079932b08 <http://www.apache.org/juneaubp/notANumber> \"NaN\" .\n_:Bb1f48c0eX2D6f78X2D401bX2D9964X2D7e5079932b08 <http://www.apache.org/juneaubp/price> \"19.99\" .",
+      "output": "_:Bb2c470c0X2D7031X2D4b1eX2Db04cX2D5d164bf27128 <http://www.apache.org/juneaubp/huge> \"123456789012345678901234567890\" .\n_:Bb2c470c0X2D7031X2D4b1eX2Db04cX2D5d164bf27128 <http://www.apache.org/juneaubp/infinity> \"Infinity\" .\n_:Bb2c470c0X2D7031X2D4b1eX2Db04cX2D5d164bf27128 <http://www.apache.org/juneaubp/max> \"9223372036854775807\" .\n_:Bb2c470c0X2D7031X2D4b1eX2Db04cX2D5d164bf27128 <http://www.apache.org/juneaubp/notANumber> \"NaN\" .\n_:Bb2c470c0X2D7031X2D4b1eX2Db04cX2D5d164bf27128 <http://www.apache.org/juneaubp/price> \"19.99\" .",
       "error": null
     },
     {
@@ -1022,7 +1022,7 @@
       "call": "NQuads.of(m)",
       "language": "text",
       "binary": false,
-      "output": "_:B982efabeX2Dd403X2D4513X2Daa57X2D2e009d7f0533 <http://www.apache.org/juneaubp/huge> \"123456789012345678901234567890\" .\n_:B982efabeX2Dd403X2D4513X2Daa57X2D2e009d7f0533 <http://www.apache.org/juneaubp/infinity> \"Infinity\" .\n_:B982efabeX2Dd403X2D4513X2Daa57X2D2e009d7f0533 <http://www.apache.org/juneaubp/max> \"9223372036854775807\" .\n_:B982efabeX2Dd403X2D4513X2Daa57X2D2e009d7f0533 <http://www.apache.org/juneaubp/notANumber> \"NaN\" .\n_:B982efabeX2Dd403X2D4513X2Daa57X2D2e009d7f0533 <http://www.apache.org/juneaubp/price> \"19.99\" .",
+      "output": "_:B379e5a6dX2D7b28X2D4be4X2Da994X2Dc0e5e6f6c9d2 <http://www.apache.org/juneaubp/huge> \"123456789012345678901234567890\" .\n_:B379e5a6dX2D7b28X2D4be4X2Da994X2Dc0e5e6f6c9d2 <http://www.apache.org/juneaubp/infinity> \"Infinity\" .\n_:B379e5a6dX2D7b28X2D4be4X2Da994X2Dc0e5e6f6c9d2 <http://www.apache.org/juneaubp/max> \"9223372036854775807\" .\n_:B379e5a6dX2D7b28X2D4be4X2Da994X2Dc0e5e6f6c9d2 <http://www.apache.org/juneaubp/notANumber> \"NaN\" .\n_:B379e5a6dX2D7b28X2D4be4X2Da994X2Dc0e5e6f6c9d2 <http://www.apache.org/juneaubp/price> \"19.99\" .",
       "error": null
     },
     {
@@ -1062,7 +1062,7 @@
       "call": "TriX.of(m)",
       "language": "xml",
       "binary": false,
-      "output": "<trix xmlns=\"http://www.w3.org/2004/03/trix/trix-1/\">\n  <graph>\n    <triple>\n      <id>b30cc90a-f46e-4c83-b1d8-9938ecfa8361</id>\n      <uri>http://www.apache.org/juneaubp/huge</uri>\n      <plainLiteral>123456789012345678901234567890</plainLiteral>\n    </triple>\n    <triple>\n      <id>b30cc90a-f46e-4c83-b1d8-9938ecfa8361</id>\n      <uri>http://www.apache.org/juneaubp/infinity</uri>\n      <plainLiteral>Infinity</plainLiteral>\n    </triple>\n    <triple>\n      <id>b30cc90a-f46e-4c83-b1d8-9938ecfa8361</id>\n      <uri>http://www.apache.org/juneaubp/max</uri>\n      <plainLiteral>9223372036854775807</plainLiteral>\n    </triple>\n    <triple>\n      <id>b30cc90a-f46e-4c83-b1d8-9938ecfa8361</id>\n      <uri>http://www.apache.org/juneaubp/notANumber</uri>\n      <plainLiteral>NaN</plainLiteral>\n    </triple>\n    <triple>\n      <id>b30cc90a-f46e-4c83-b1d8-9938ecfa8361</id>\n      <uri>http://www.apache.org/juneaubp/price</uri>\n      <plainLiteral>19.99</plainLiteral>\n    </triple>\n  </graph>\n</trix>",
+      "output": "<trix xmlns=\"http://www.w3.org/2004/03/trix/trix-1/\">\n  <graph>\n    <triple>\n      <id>f655efda-4063-48cb-91d5-ce6659b0d605</id>\n      <uri>http://www.apache.org/juneaubp/huge</uri>\n      <plainLiteral>123456789012345678901234567890</plainLiteral>\n    </triple>\n    <triple>\n      <id>f655efda-4063-48cb-91d5-ce6659b0d605</id>\n      <uri>http://www.apache.org/juneaubp/infinity</uri>\n      <plainLiteral>Infinity</plainLiteral>\n    </triple>\n    <triple>\n      <id>f655efda-4063-48cb-91d5-ce6659b0d605</id>\n      <uri>http://www.apache.org/juneaubp/max</uri>\n      <plainLiteral>9223372036854775807</plainLiteral>\n    </triple>\n    <triple>\n      <id>f655efda-4063-48cb-91d5-ce6659b0d605</id>\n      <uri>http://www.apache.org/juneaubp/notANumber</uri>\n      <plainLiteral>NaN</plainLiteral>\n    </triple>\n    <triple>\n      <id>f655efda-4063-48cb-91d5-ce6659b0d605</id>\n      <uri>http://www.apache.org/juneaubp/price</uri>\n      <plainLiteral>19.99</plainLiteral>\n    </triple>\n  </graph>\n</trix>",
       "error": null
     },
     {
@@ -1072,7 +1072,7 @@
       "call": "JsonLd.of(m)",
       "language": "json",
       "binary": false,
-      "output": "{\n    \"@id\": \"_:e70386ab-d2c6-43fa-9ee0-31fcb9b87c59\",\n    \"jp:huge\": \"123456789012345678901234567890\",\n    \"jp:infinity\": \"Infinity\",\n    \"jp:max\": \"9223372036854775807\",\n    \"jp:notANumber\": \"NaN\",\n    \"jp:price\": \"19.99\",\n    \"@context\": {\n        \"jp\": \"http://www.apache.org/juneaubp/\",\n        \"j\": \"http://www.apache.org/juneau/\"\n    }\n}",
+      "output": "{\n    \"@id\": \"_:d8441289-69e2-4638-acf7-4393d091243e\",\n    \"jp:huge\": \"123456789012345678901234567890\",\n    \"jp:infinity\": \"Infinity\",\n    \"jp:max\": \"9223372036854775807\",\n    \"jp:notANumber\": \"NaN\",\n    \"jp:price\": \"19.99\",\n    \"@context\": {\n        \"jp\": \"http://www.apache.org/juneaubp/\",\n        \"j\": \"http://www.apache.org/juneau/\"\n    }\n}",
       "error": null
     },
     {
@@ -1082,7 +1082,7 @@
       "call": "RdfJson.of(m)",
       "language": "json",
       "binary": false,
-      "output": "{ \n  \"_:d4afdb18-c0d6-4f00-8ada-41ed3ef8baea\" : { \n    \"http://www.apache.org/juneaubp/price\" : [ { \n      \"type\" : \"literal\" ,\n      \"value\" : \"19.99\"\n    }\n     ] ,\n    \"http://www.apache.org/juneaubp/infinity\" : [ { \n      \"type\" : \"literal\" ,\n      \"value\" : \"Infinity\"\n    }\n     ] ,\n    \"http://www.apache.org/juneaubp/notANumber\" : [ { \n      \"type\" : \"literal\" ,\n      \"value\" : \"NaN\"\n    }\n     ] ,\n    \"http://www.apache.org/juneaubp/max\" : [ { \n      \"type\" : \"literal\" ,\n      \"value\" : \"9223372036854775807\"\n    }\n     ] ,\n    \"http://www.apache.org/juneaubp/huge\" : [ { \n      \"type\" : \"literal\" ,\n      \"value\" : \"123456789012345678901234567890\"\n    }\n     ]\n  }\n}",
+      "output": "{ \n  \"_:a7e9f3fa-bd68-4a22-9355-fea71513a265\" : { \n    \"http://www.apache.org/juneaubp/price\" : [ { \n      \"type\" : \"literal\" ,\n      \"value\" : \"19.99\"\n    }\n     ] ,\n    \"http://www.apache.org/juneaubp/infinity\" : [ { \n      \"type\" : \"literal\" ,\n      \"value\" : \"Infinity\"\n    }\n     ] ,\n    \"http://www.apache.org/juneaubp/notANumber\" : [ { \n      \"type\" : \"literal\" ,\n      \"value\" : \"NaN\"\n    }\n     ] ,\n    \"http://www.apache.org/juneaubp/max\" : [ { \n      \"type\" : \"literal\" ,\n      \"value\" : \"9223372036854775807\"\n    }\n     ] ,\n    \"http://www.apache.org/juneaubp/huge\" : [ { \n      \"type\" : \"literal\" ,\n      \"value\" : \"123456789012345678901234567890\"\n    }\n     ]\n  }\n}",
       "error": null
     },
     {
@@ -1092,7 +1092,7 @@
       "call": "RdfProto.of(m)",
       "language": "text",
       "binary": true,
-      "output": "27 0a 25 0a 02 6a 70 12 1f 68 74 74 70 3a 2f 2f 77 77 77 2e 61 70 61 63 68 65 2e 6f 72 67 2f 6a 75 6e 65 61 75 62 70 2f 24 0a 22 0a 01 6a 12 1d 68 74 74 70 3a 2f 2f 77 77 77 2e 61 70 61 63 68 65 2e 6f 72 67 2f 6a 75 6e 65 61 75 2f 7b 12 79 0a 28 12 26 0a 24 61 32 36 33 61 65 35 39 2d 35 ...",
+      "output": "27 0a 25 0a 02 6a 70 12 1f 68 74 74 70 3a 2f 2f 77 77 77 2e 61 70 61 63 68 65 2e 6f 72 67 2f 6a 75 6e 65 61 75 62 70 2f 24 0a 22 0a 01 6a 12 1d 68 74 74 70 3a 2f 2f 77 77 77 2e 61 70 61 63 68 65 2e 6f 72 67 2f 6a 75 6e 65 61 75 2f 7b 12 79 0a 28 12 26 0a 24 64 37 36 37 32 36 62 66 2d 34 ...",
       "error": null
     },
     {
@@ -1102,7 +1102,7 @@
       "call": "RdfThrift.of(m)",
       "language": "text",
       "binary": true,
-      "output": "1c 18 02 6a 70 18 1f 68 74 74 70 3a 2f 2f 77 77 77 2e 61 70 61 63 68 65 2e 6f 72 67 2f 6a 75 6e 65 61 75 62 70 2f 00 00 1c 18 01 6a 18 1d 68 74 74 70 3a 2f 2f 77 77 77 2e 61 70 61 63 68 65 2e 6f 72 67 2f 6a 75 6e 65 61 75 2f 00 00 2c 1c 2c 18 24 35 61 64 31 36 30 36 36 2d 64 65 37 33 2d ...",
+      "output": "1c 18 02 6a 70 18 1f 68 74 74 70 3a 2f 2f 77 77 77 2e 61 70 61 63 68 65 2e 6f 72 67 2f 6a 75 6e 65 61 75 62 70 2f 00 00 1c 18 01 6a 18 1d 68 74 74 70 3a 2f 2f 77 77 77 2e 61 70 61 63 68 65 2e 6f 72 67 2f 6a 75 6e 65 61 75 2f 00 00 2c 1c 2c 18 24 37 65 39 66 63 31 38 37 2d 34 30 35 38 2d ...",
       "error": null
     }
   ]

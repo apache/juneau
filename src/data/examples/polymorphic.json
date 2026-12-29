@@ -58,7 +58,7 @@
       },
       "results": [
         {
-          "call": "JsonSerializer.create().unsortedProperties().build().write(pets)",
+          "call": "Json.create().unsortedProperties().build().write(pets)",
           "output": "[{\"name\":\"Tom\",\"indoor\":true},{\"name\":\"Rex\",\"barkVolume\":8}]",
           "error": null
         },
@@ -68,72 +68,72 @@
           "error": null
         },
         {
-          "call": "JsonSerializer.create().addBeanTypes().unsortedProperties().build().write(pets)",
+          "call": "Json.create().addBeanTypes().unsortedProperties().build().write(pets)",
           "output": "[{\"_type\":\"cat\",\"name\":\"Tom\",\"indoor\":true},{\"_type\":\"dog\",\"name\":\"Rex\",\"barkVolume\":8}]",
           "error": null
         },
         {
-          "call": "JsonSerializer.create().addBeanTypes().build().write(pets)",
+          "call": "Json.create().addBeanTypes().build().write(pets)",
           "output": "[{\"_type\":\"cat\",\"indoor\":true,\"name\":\"Tom\"},{\"_type\":\"dog\",\"barkVolume\":8,\"name\":\"Rex\"}]",
           "error": null
         },
         {
-          "call": "JsonSerializer.create().sq().unsortedProperties().build().write(pets)",
+          "call": "Json.create().sq().unsortedProperties().build().write(pets)",
           "output": "[{'name':'Tom','indoor':true},{'name':'Rex','barkVolume':8}]",
           "error": null
         },
         {
-          "call": "JsonSerializer.create().sq().build().write(pets)",
+          "call": "Json.create().sq().build().write(pets)",
           "output": "[{'indoor':true,'name':'Tom'},{'barkVolume':8,'name':'Rex'}]",
           "error": null
         },
         {
-          "call": "JsonSerializer.create().sq().addBeanTypes().unsortedProperties().build().write(pets)",
+          "call": "Json.create().sq().addBeanTypes().unsortedProperties().build().write(pets)",
           "output": "[{'_type':'cat','name':'Tom','indoor':true},{'_type':'dog','name':'Rex','barkVolume':8}]",
           "error": null
         },
         {
-          "call": "JsonSerializer.create().sq().addBeanTypes().build().write(pets)",
+          "call": "Json.create().sq().addBeanTypes().build().write(pets)",
           "output": "[{'_type':'cat','indoor':true,'name':'Tom'},{'_type':'dog','barkVolume':8,'name':'Rex'}]",
           "error": null
         },
         {
-          "call": "JsonSerializer.create().ws().unsortedProperties().build().write(pets)",
+          "call": "Json.create().ws().unsortedProperties().build().write(pets)",
           "output": "[\n\t{\n\t\t\"name\": \"Tom\",\n\t\t\"indoor\": true\n\t},\n\t{\n\t\t\"name\": \"Rex\",\n\t\t\"barkVolume\": 8\n\t}\n]",
           "error": null
         },
         {
-          "call": "JsonSerializer.create().ws().build().write(pets)",
+          "call": "Json.create().ws().build().write(pets)",
           "output": "[\n\t{\n\t\t\"indoor\": true,\n\t\t\"name\": \"Tom\"\n\t},\n\t{\n\t\t\"barkVolume\": 8,\n\t\t\"name\": \"Rex\"\n\t}\n]",
           "error": null
         },
         {
-          "call": "JsonSerializer.create().ws().addBeanTypes().unsortedProperties().build().write(pets)",
+          "call": "Json.create().ws().addBeanTypes().unsortedProperties().build().write(pets)",
           "output": "[\n\t{\n\t\t\"_type\": \"cat\",\n\t\t\"name\": \"Tom\",\n\t\t\"indoor\": true\n\t},\n\t{\n\t\t\"_type\": \"dog\",\n\t\t\"name\": \"Rex\",\n\t\t\"barkVolume\": 8\n\t}\n]",
           "error": null
         },
         {
-          "call": "JsonSerializer.create().ws().addBeanTypes().build().write(pets)",
+          "call": "Json.create().ws().addBeanTypes().build().write(pets)",
           "output": "[\n\t{\n\t\t\"_type\": \"cat\",\n\t\t\"indoor\": true,\n\t\t\"name\": \"Tom\"\n\t},\n\t{\n\t\t\"_type\": \"dog\",\n\t\t\"barkVolume\": 8,\n\t\t\"name\": \"Rex\"\n\t}\n]",
           "error": null
         },
         {
-          "call": "JsonSerializer.create().ws().sq().unsortedProperties().build().write(pets)",
+          "call": "Json.create().ws().sq().unsortedProperties().build().write(pets)",
           "output": "[\n\t{\n\t\t'name': 'Tom',\n\t\t'indoor': true\n\t},\n\t{\n\t\t'name': 'Rex',\n\t\t'barkVolume': 8\n\t}\n]",
           "error": null
         },
         {
-          "call": "JsonSerializer.create().ws().sq().build().write(pets)",
+          "call": "Json.create().ws().sq().build().write(pets)",
           "output": "[\n\t{\n\t\t'indoor': true,\n\t\t'name': 'Tom'\n\t},\n\t{\n\t\t'barkVolume': 8,\n\t\t'name': 'Rex'\n\t}\n]",
           "error": null
         },
         {
-          "call": "JsonSerializer.create().ws().sq().addBeanTypes().unsortedProperties().build().write(pets)",
+          "call": "Json.create().ws().sq().addBeanTypes().unsortedProperties().build().write(pets)",
           "output": "[\n\t{\n\t\t'_type': 'cat',\n\t\t'name': 'Tom',\n\t\t'indoor': true\n\t},\n\t{\n\t\t'_type': 'dog',\n\t\t'name': 'Rex',\n\t\t'barkVolume': 8\n\t}\n]",
           "error": null
         },
         {
-          "call": "JsonSerializer.create().ws().sq().addBeanTypes().build().write(pets)",
+          "call": "Json.create().ws().sq().addBeanTypes().build().write(pets)",
           "output": "[\n\t{\n\t\t'_type': 'cat',\n\t\t'indoor': true,\n\t\t'name': 'Tom'\n\t},\n\t{\n\t\t'_type': 'dog',\n\t\t'barkVolume': 8,\n\t\t'name': 'Rex'\n\t}\n]",
           "error": null
         }
@@ -194,27 +194,27 @@
       },
       "results": [
         {
-          "call": "Json5Serializer.create().quoteCharOverride('\"').unsortedProperties().build().write(pets)",
+          "call": "Json5.create().quoteCharOverride('\"').unsortedProperties().build().write(pets)",
           "output": "[{name:\"Tom\",indoor:true},{name:\"Rex\",barkVolume:8}]",
           "error": null
         },
         {
-          "call": "Json5Serializer.create().quoteCharOverride('\"').build().write(pets)",
+          "call": "Json5.create().quoteCharOverride('\"').build().write(pets)",
           "output": "[{indoor:true,name:\"Tom\"},{barkVolume:8,name:\"Rex\"}]",
           "error": null
         },
         {
-          "call": "Json5Serializer.create().quoteCharOverride('\"').addBeanTypes().unsortedProperties().build().write(pets)",
+          "call": "Json5.create().quoteCharOverride('\"').addBeanTypes().unsortedProperties().build().write(pets)",
           "output": "[{_type:\"cat\",name:\"Tom\",indoor:true},{_type:\"dog\",name:\"Rex\",barkVolume:8}]",
           "error": null
         },
         {
-          "call": "Json5Serializer.create().quoteCharOverride('\"').addBeanTypes().build().write(pets)",
+          "call": "Json5.create().quoteCharOverride('\"').addBeanTypes().build().write(pets)",
           "output": "[{_type:\"cat\",indoor:true,name:\"Tom\"},{_type:\"dog\",barkVolume:8,name:\"Rex\"}]",
           "error": null
         },
         {
-          "call": "Json5Serializer.create().unsortedProperties().build().write(pets)",
+          "call": "Json5.create().unsortedProperties().build().write(pets)",
           "output": "[{name:'Tom',indoor:true},{name:'Rex',barkVolume:8}]",
           "error": null
         },
@@ -224,52 +224,52 @@
           "error": null
         },
         {
-          "call": "Json5Serializer.create().addBeanTypes().unsortedProperties().build().write(pets)",
+          "call": "Json5.create().addBeanTypes().unsortedProperties().build().write(pets)",
           "output": "[{_type:'cat',name:'Tom',indoor:true},{_type:'dog',name:'Rex',barkVolume:8}]",
           "error": null
         },
         {
-          "call": "Json5Serializer.create().addBeanTypes().build().write(pets)",
+          "call": "Json5.create().addBeanTypes().build().write(pets)",
           "output": "[{_type:'cat',indoor:true,name:'Tom'},{_type:'dog',barkVolume:8,name:'Rex'}]",
           "error": null
         },
         {
-          "call": "Json5Serializer.create().ws().quoteCharOverride('\"').unsortedProperties().build().write(pets)",
+          "call": "Json5.create().ws().quoteCharOverride('\"').unsortedProperties().build().write(pets)",
           "output": "[\n\t{\n\t\tname: \"Tom\",\n\t\tindoor: true\n\t},\n\t{\n\t\tname: \"Rex\",\n\t\tbarkVolume: 8\n\t}\n]",
           "error": null
         },
         {
-          "call": "Json5Serializer.create().ws().quoteCharOverride('\"').build().write(pets)",
+          "call": "Json5.create().ws().quoteCharOverride('\"').build().write(pets)",
           "output": "[\n\t{\n\t\tindoor: true,\n\t\tname: \"Tom\"\n\t},\n\t{\n\t\tbarkVolume: 8,\n\t\tname: \"Rex\"\n\t}\n]",
           "error": null
         },
         {
-          "call": "Json5Serializer.create().ws().quoteCharOverride('\"').addBeanTypes().unsortedProperties().build().write(pets)",
+          "call": "Json5.create().ws().quoteCharOverride('\"').addBeanTypes().unsortedProperties().build().write(pets)",
           "output": "[\n\t{\n\t\t_type: \"cat\",\n\t\tname: \"Tom\",\n\t\tindoor: true\n\t},\n\t{\n\t\t_type: \"dog\",\n\t\tname: \"Rex\",\n\t\tbarkVolume: 8\n\t}\n]",
           "error": null
         },
         {
-          "call": "Json5Serializer.create().ws().quoteCharOverride('\"').addBeanTypes().build().write(pets)",
+          "call": "Json5.create().ws().quoteCharOverride('\"').addBeanTypes().build().write(pets)",
           "output": "[\n\t{\n\t\t_type: \"cat\",\n\t\tindoor: true,\n\t\tname: \"Tom\"\n\t},\n\t{\n\t\t_type: \"dog\",\n\t\tbarkVolume: 8,\n\t\tname: \"Rex\"\n\t}\n]",
           "error": null
         },
         {
-          "call": "Json5Serializer.create().ws().unsortedProperties().build().write(pets)",
+          "call": "Json5.create().ws().unsortedProperties().build().write(pets)",
           "output": "[\n\t{\n\t\tname: 'Tom',\n\t\tindoor: true\n\t},\n\t{\n\t\tname: 'Rex',\n\t\tbarkVolume: 8\n\t}\n]",
           "error": null
         },
         {
-          "call": "Json5Serializer.create().ws().build().write(pets)",
+          "call": "Json5.create().ws().build().write(pets)",
           "output": "[\n\t{\n\t\tindoor: true,\n\t\tname: 'Tom'\n\t},\n\t{\n\t\tbarkVolume: 8,\n\t\tname: 'Rex'\n\t}\n]",
           "error": null
         },
         {
-          "call": "Json5Serializer.create().ws().addBeanTypes().unsortedProperties().build().write(pets)",
+          "call": "Json5.create().ws().addBeanTypes().unsortedProperties().build().write(pets)",
           "output": "[\n\t{\n\t\t_type: 'cat',\n\t\tname: 'Tom',\n\t\tindoor: true\n\t},\n\t{\n\t\t_type: 'dog',\n\t\tname: 'Rex',\n\t\tbarkVolume: 8\n\t}\n]",
           "error": null
         },
         {
-          "call": "Json5Serializer.create().ws().addBeanTypes().build().write(pets)",
+          "call": "Json5.create().ws().addBeanTypes().build().write(pets)",
           "output": "[\n\t{\n\t\t_type: 'cat',\n\t\tindoor: true,\n\t\tname: 'Tom'\n\t},\n\t{\n\t\t_type: 'dog',\n\t\tbarkVolume: 8,\n\t\tname: 'Rex'\n\t}\n]",
           "error": null
         }
@@ -316,7 +316,7 @@
       },
       "results": [
         {
-          "call": "JsonlSerializer.create().unsortedProperties().build().write(pets)",
+          "call": "Jsonl.create().unsortedProperties().build().write(pets)",
           "output": "{\"name\":\"Tom\",\"indoor\":true}\n{\"name\":\"Rex\",\"barkVolume\":8}",
           "error": null
         },
@@ -326,32 +326,32 @@
           "error": null
         },
         {
-          "call": "JsonlSerializer.create().addBeanTypes().unsortedProperties().build().write(pets)",
+          "call": "Jsonl.create().addBeanTypes().unsortedProperties().build().write(pets)",
           "output": "{\"_type\":\"cat\",\"name\":\"Tom\",\"indoor\":true}\n{\"_type\":\"dog\",\"name\":\"Rex\",\"barkVolume\":8}",
           "error": null
         },
         {
-          "call": "JsonlSerializer.create().addBeanTypes().build().write(pets)",
+          "call": "Jsonl.create().addBeanTypes().build().write(pets)",
           "output": "{\"_type\":\"cat\",\"indoor\":true,\"name\":\"Tom\"}\n{\"_type\":\"dog\",\"barkVolume\":8,\"name\":\"Rex\"}",
           "error": null
         },
         {
-          "call": "JsonlSerializer.create().sq().unsortedProperties().build().write(pets)",
+          "call": "Jsonl.create().sq().unsortedProperties().build().write(pets)",
           "output": "{'name':'Tom','indoor':true}\n{'name':'Rex','barkVolume':8}",
           "error": null
         },
         {
-          "call": "JsonlSerializer.create().sq().build().write(pets)",
+          "call": "Jsonl.create().sq().build().write(pets)",
           "output": "{'indoor':true,'name':'Tom'}\n{'barkVolume':8,'name':'Rex'}",
           "error": null
         },
         {
-          "call": "JsonlSerializer.create().sq().addBeanTypes().unsortedProperties().build().write(pets)",
+          "call": "Jsonl.create().sq().addBeanTypes().unsortedProperties().build().write(pets)",
           "output": "{'_type':'cat','name':'Tom','indoor':true}\n{'_type':'dog','name':'Rex','barkVolume':8}",
           "error": null
         },
         {
-          "call": "JsonlSerializer.create().sq().addBeanTypes().build().write(pets)",
+          "call": "Jsonl.create().sq().addBeanTypes().build().write(pets)",
           "output": "{'_type':'cat','indoor':true,'name':'Tom'}\n{'_type':'dog','barkVolume':8,'name':'Rex'}",
           "error": null
         }
@@ -398,7 +398,7 @@
       },
       "results": [
         {
-          "call": "Json5lSerializer.create().unsortedProperties().build().write(pets)",
+          "call": "Json5l.create().unsortedProperties().build().write(pets)",
           "output": "{\"name\":\"Tom\",\"indoor\":true}\n{\"name\":\"Rex\",\"barkVolume\":8}",
           "error": null
         },
@@ -408,32 +408,32 @@
           "error": null
         },
         {
-          "call": "Json5lSerializer.create().addBeanTypes().unsortedProperties().build().write(pets)",
+          "call": "Json5l.create().addBeanTypes().unsortedProperties().build().write(pets)",
           "output": "{\"_type\":\"cat\",\"name\":\"Tom\",\"indoor\":true}\n{\"_type\":\"dog\",\"name\":\"Rex\",\"barkVolume\":8}",
           "error": null
         },
         {
-          "call": "Json5lSerializer.create().addBeanTypes().build().write(pets)",
+          "call": "Json5l.create().addBeanTypes().build().write(pets)",
           "output": "{\"_type\":\"cat\",\"indoor\":true,\"name\":\"Tom\"}\n{\"_type\":\"dog\",\"barkVolume\":8,\"name\":\"Rex\"}",
           "error": null
         },
         {
-          "call": "Json5lSerializer.create().sq().unsortedProperties().build().write(pets)",
+          "call": "Json5l.create().sq().unsortedProperties().build().write(pets)",
           "output": "{'name':'Tom','indoor':true}\n{'name':'Rex','barkVolume':8}",
           "error": null
         },
         {
-          "call": "Json5lSerializer.create().sq().build().write(pets)",
+          "call": "Json5l.create().sq().build().write(pets)",
           "output": "{'indoor':true,'name':'Tom'}\n{'barkVolume':8,'name':'Rex'}",
           "error": null
         },
         {
-          "call": "Json5lSerializer.create().sq().addBeanTypes().unsortedProperties().build().write(pets)",
+          "call": "Json5l.create().sq().addBeanTypes().unsortedProperties().build().write(pets)",
           "output": "{'_type':'cat','name':'Tom','indoor':true}\n{'_type':'dog','name':'Rex','barkVolume':8}",
           "error": null
         },
         {
-          "call": "Json5lSerializer.create().sq().addBeanTypes().build().write(pets)",
+          "call": "Json5l.create().sq().addBeanTypes().build().write(pets)",
           "output": "{'_type':'cat','indoor':true,'name':'Tom'}\n{'_type':'dog','barkVolume':8,'name':'Rex'}",
           "error": null
         }
@@ -480,7 +480,7 @@
       },
       "results": [
         {
-          "call": "XmlSerializer.create().unsortedProperties().build().write(pets)",
+          "call": "Xml.create().unsortedProperties().build().write(pets)",
           "output": "<array><cat><name>Tom</name><indoor>true</indoor></cat><dog><name>Rex</name><barkVolume>8</barkVolume></dog></array>",
           "error": null
         },
@@ -490,12 +490,12 @@
           "error": null
         },
         {
-          "call": "XmlSerializer.create().ws().unsortedProperties().build().write(pets)",
+          "call": "Xml.create().ws().unsortedProperties().build().write(pets)",
           "output": "<array>\n\t<cat>\n\t\t<name>Tom</name>\n\t\t<indoor>true</indoor>\n\t</cat>\n\t<dog>\n\t\t<name>Rex</name>\n\t\t<barkVolume>8</barkVolume>\n\t</dog>\n</array>",
           "error": null
         },
         {
-          "call": "XmlSerializer.create().ws().build().write(pets)",
+          "call": "Xml.create().ws().build().write(pets)",
           "output": "<array>\n\t<cat>\n\t\t<indoor>true</indoor>\n\t\t<name>Tom</name>\n\t</cat>\n\t<dog>\n\t\t<barkVolume>8</barkVolume>\n\t\t<name>Rex</name>\n\t</dog>\n</array>",
           "error": null
         }
@@ -542,7 +542,7 @@
       },
       "results": [
         {
-          "call": "HtmlSerializer.create().unsortedProperties().build().write(pets)",
+          "call": "Html.create().unsortedProperties().build().write(pets)",
           "output": "<ul><li><table _type=\"cat\"><tr><td>name</td><td>Tom</td></tr><tr><td>indoor</td><td>true</td></tr></table></li><li><table _type=\"dog\"><tr><td>name</td><td>Rex</td></tr><tr><td>barkVolume</td><td>8</td></tr></table></li></ul>",
           "error": null
         },
@@ -552,32 +552,32 @@
           "error": null
         },
         {
-          "call": "HtmlSerializer.create().sq().unsortedProperties().build().write(pets)",
+          "call": "Html.create().sq().unsortedProperties().build().write(pets)",
           "output": "<ul><li><table _type='cat'><tr><td>name</td><td>Tom</td></tr><tr><td>indoor</td><td>true</td></tr></table></li><li><table _type='dog'><tr><td>name</td><td>Rex</td></tr><tr><td>barkVolume</td><td>8</td></tr></table></li></ul>",
           "error": null
         },
         {
-          "call": "HtmlSerializer.create().sq().build().write(pets)",
+          "call": "Html.create().sq().build().write(pets)",
           "output": "<ul><li><table _type='cat'><tr><td>indoor</td><td>true</td></tr><tr><td>name</td><td>Tom</td></tr></table></li><li><table _type='dog'><tr><td>barkVolume</td><td>8</td></tr><tr><td>name</td><td>Rex</td></tr></table></li></ul>",
           "error": null
         },
         {
-          "call": "HtmlSerializer.create().ws().unsortedProperties().build().write(pets)",
+          "call": "Html.create().ws().unsortedProperties().build().write(pets)",
           "output": "<ul>\n\t<li>\n\t\t<table _type=\"cat\">\n\t\t\t<tr>\n\t\t\t\t<td>name</td>\n\t\t\t\t<td>Tom</td>\n\t\t\t</tr>\n\t\t\t<tr>\n\t\t\t\t<td>indoor</td>\n\t\t\t\t<td>true</td>\n\t\t\t</tr>\n\t\t</table>\n\t</li>\n\t<li>\n\t\t<table _type=\"dog\">\n\t\t\t<tr>\n\t\t\t\t<td>name</td>\n\t\t\t\t<td>Rex</td>\n\t\t\t</tr>\n\t\t\t<tr>\n\t\t\t\t<td>barkVolume</td>\n\t\t\t\t<td>8</td>\n\t\t\t</tr>\n\t\t</table>\n\t</li>\n</ul>",
           "error": null
         },
         {
-          "call": "HtmlSerializer.create().ws().build().write(pets)",
+          "call": "Html.create().ws().build().write(pets)",
           "output": "<ul>\n\t<li>\n\t\t<table _type=\"cat\">\n\t\t\t<tr>\n\t\t\t\t<td>indoor</td>\n\t\t\t\t<td>true</td>\n\t\t\t</tr>\n\t\t\t<tr>\n\t\t\t\t<td>name</td>\n\t\t\t\t<td>Tom</td>\n\t\t\t</tr>\n\t\t</table>\n\t</li>\n\t<li>\n\t\t<table _type=\"dog\">\n\t\t\t<tr>\n\t\t\t\t<td>barkVolume</td>\n\t\t\t\t<td>8</td>\n\t\t\t</tr>\n\t\t\t<tr>\n\t\t\t\t<td>name</td>\n\t\t\t\t<td>Rex</td>\n\t\t\t</tr>\n\t\t</table>\n\t</li>\n</ul>",
           "error": null
         },
         {
-          "call": "HtmlSerializer.create().ws().sq().unsortedProperties().build().write(pets)",
+          "call": "Html.create().ws().sq().unsortedProperties().build().write(pets)",
           "output": "<ul>\n\t<li>\n\t\t<table _type='cat'>\n\t\t\t<tr>\n\t\t\t\t<td>name</td>\n\t\t\t\t<td>Tom</td>\n\t\t\t</tr>\n\t\t\t<tr>\n\t\t\t\t<td>indoor</td>\n\t\t\t\t<td>true</td>\n\t\t\t</tr>\n\t\t</table>\n\t</li>\n\t<li>\n\t\t<table _type='dog'>\n\t\t\t<tr>\n\t\t\t\t<td>name</td>\n\t\t\t\t<td>Rex</td>\n\t\t\t</tr>\n\t\t\t<tr>\n\t\t\t\t<td>barkVolume</td>\n\t\t\t\t<td>8</td>\n\t\t\t</tr>\n\t\t</table>\n\t</li>\n</ul>",
           "error": null
         },
         {
-          "call": "HtmlSerializer.create().ws().sq().build().write(pets)",
+          "call": "Html.create().ws().sq().build().write(pets)",
           "output": "<ul>\n\t<li>\n\t\t<table _type='cat'>\n\t\t\t<tr>\n\t\t\t\t<td>indoor</td>\n\t\t\t\t<td>true</td>\n\t\t\t</tr>\n\t\t\t<tr>\n\t\t\t\t<td>name</td>\n\t\t\t\t<td>Tom</td>\n\t\t\t</tr>\n\t\t</table>\n\t</li>\n\t<li>\n\t\t<table _type='dog'>\n\t\t\t<tr>\n\t\t\t\t<td>barkVolume</td>\n\t\t\t\t<td>8</td>\n\t\t\t</tr>\n\t\t\t<tr>\n\t\t\t\t<td>name</td>\n\t\t\t\t<td>Rex</td>\n\t\t\t</tr>\n\t\t</table>\n\t</li>\n</ul>",
           "error": null
         }
@@ -614,7 +614,7 @@
       },
       "results": [
         {
-          "call": "YamlSerializer.create().unsortedProperties().build().write(pets)",
+          "call": "Yaml.create().unsortedProperties().build().write(pets)",
           "output": "- name: Tom\n  indoor: true\n- name: Rex\n  barkVolume: 8",
           "error": null
         },
@@ -624,12 +624,12 @@
           "error": null
         },
         {
-          "call": "YamlSerializer.create().addBeanTypes().unsortedProperties().build().write(pets)",
+          "call": "Yaml.create().addBeanTypes().unsortedProperties().build().write(pets)",
           "output": "- _type: cat\n  name: Tom\n  indoor: true\n- _type: dog\n  name: Rex\n  barkVolume: 8",
           "error": null
         },
         {
-          "call": "YamlSerializer.create().addBeanTypes().build().write(pets)",
+          "call": "Yaml.create().addBeanTypes().build().write(pets)",
           "output": "- _type: cat\n  indoor: true\n  name: Tom\n- _type: dog\n  barkVolume: 8\n  name: Rex",
           "error": null
         }
@@ -658,7 +658,7 @@
       },
       "results": [
         {
-          "call": "TomlSerializer.create().unsortedProperties().build().write(pets)",
+          "call": "Toml.create().unsortedProperties().build().write(pets)",
           "output": "_value = [{name = \"Tom\", indoor = true}, {name = \"Rex\", barkVolume = 8}]",
           "error": null
         },
@@ -746,147 +746,147 @@
       },
       "results": [
         {
-          "call": "HoconSerializer.create().useWhitespace(false).compact().useUnquotedKeys(false).useUnquotedStrings(false).unsortedProperties().build().write(pets)",
+          "call": "Hocon.create().useWhitespace(false).compact().useUnquotedKeys(false).useUnquotedStrings(false).unsortedProperties().build().write(pets)",
           "output": "[{\"name\" = \"Tom\",\"indoor\" = true},{\"name\" = \"Rex\",\"barkVolume\" = 8}]",
           "error": null
         },
         {
-          "call": "HoconSerializer.create().useWhitespace(false).compact().useUnquotedKeys(false).useUnquotedStrings(false).build().write(pets)",
+          "call": "Hocon.create().useWhitespace(false).compact().useUnquotedKeys(false).useUnquotedStrings(false).build().write(pets)",
           "output": "[{\"indoor\" = true,\"name\" = \"Tom\"},{\"barkVolume\" = 8,\"name\" = \"Rex\"}]",
           "error": null
         },
         {
-          "call": "HoconSerializer.create().useWhitespace(false).compact().useUnquotedKeys(false).useUnquotedStrings(false).addBeanTypes().unsortedProperties().build().write(pets)",
+          "call": "Hocon.create().useWhitespace(false).compact().useUnquotedKeys(false).useUnquotedStrings(false).addBeanTypes().unsortedProperties().build().write(pets)",
           "output": "[{\"_type\" = \"cat\",\"name\" = \"Tom\",\"indoor\" = true},{\"_type\" = \"dog\",\"name\" = \"Rex\",\"barkVolume\" = 8}]",
           "error": null
         },
         {
-          "call": "HoconSerializer.create().useWhitespace(false).compact().useUnquotedKeys(false).useUnquotedStrings(false).addBeanTypes().build().write(pets)",
+          "call": "Hocon.create().useWhitespace(false).compact().useUnquotedKeys(false).useUnquotedStrings(false).addBeanTypes().build().write(pets)",
           "output": "[{\"_type\" = \"cat\",\"indoor\" = true,\"name\" = \"Tom\"},{\"_type\" = \"dog\",\"barkVolume\" = 8,\"name\" = \"Rex\"}]",
           "error": null
         },
         {
-          "call": "HoconSerializer.create().useWhitespace(false).compact().useUnquotedKeys(false).unsortedProperties().build().write(pets)",
+          "call": "Hocon.create().useWhitespace(false).compact().useUnquotedKeys(false).unsortedProperties().build().write(pets)",
           "output": "[{\"name\" = Tom,\"indoor\" = true},{\"name\" = Rex,\"barkVolume\" = 8}]",
           "error": null
         },
         {
-          "call": "HoconSerializer.create().useWhitespace(false).compact().useUnquotedKeys(false).build().write(pets)",
+          "call": "Hocon.create().useWhitespace(false).compact().useUnquotedKeys(false).build().write(pets)",
           "output": "[{\"indoor\" = true,\"name\" = Tom},{\"barkVolume\" = 8,\"name\" = Rex}]",
           "error": null
         },
         {
-          "call": "HoconSerializer.create().useWhitespace(false).compact().useUnquotedKeys(false).addBeanTypes().unsortedProperties().build().write(pets)",
+          "call": "Hocon.create().useWhitespace(false).compact().useUnquotedKeys(false).addBeanTypes().unsortedProperties().build().write(pets)",
           "output": "[{\"_type\" = cat,\"name\" = Tom,\"indoor\" = true},{\"_type\" = dog,\"name\" = Rex,\"barkVolume\" = 8}]",
           "error": null
         },
         {
-          "call": "HoconSerializer.create().useWhitespace(false).compact().useUnquotedKeys(false).addBeanTypes().build().write(pets)",
+          "call": "Hocon.create().useWhitespace(false).compact().useUnquotedKeys(false).addBeanTypes().build().write(pets)",
           "output": "[{\"_type\" = cat,\"indoor\" = true,\"name\" = Tom},{\"_type\" = dog,\"barkVolume\" = 8,\"name\" = Rex}]",
           "error": null
         },
         {
-          "call": "HoconSerializer.create().useWhitespace(false).compact().useUnquotedStrings(false).unsortedProperties().build().write(pets)",
+          "call": "Hocon.create().useWhitespace(false).compact().useUnquotedStrings(false).unsortedProperties().build().write(pets)",
           "output": "[{name = \"Tom\",indoor = true},{name = \"Rex\",barkVolume = 8}]",
           "error": null
         },
         {
-          "call": "HoconSerializer.create().useWhitespace(false).compact().useUnquotedStrings(false).build().write(pets)",
+          "call": "Hocon.create().useWhitespace(false).compact().useUnquotedStrings(false).build().write(pets)",
           "output": "[{indoor = true,name = \"Tom\"},{barkVolume = 8,name = \"Rex\"}]",
           "error": null
         },
         {
-          "call": "HoconSerializer.create().useWhitespace(false).compact().useUnquotedStrings(false).addBeanTypes().unsortedProperties().build().write(pets)",
+          "call": "Hocon.create().useWhitespace(false).compact().useUnquotedStrings(false).addBeanTypes().unsortedProperties().build().write(pets)",
           "output": "[{_type = \"cat\",name = \"Tom\",indoor = true},{_type = \"dog\",name = \"Rex\",barkVolume = 8}]",
           "error": null
         },
         {
-          "call": "HoconSerializer.create().useWhitespace(false).compact().useUnquotedStrings(false).addBeanTypes().build().write(pets)",
+          "call": "Hocon.create().useWhitespace(false).compact().useUnquotedStrings(false).addBeanTypes().build().write(pets)",
           "output": "[{_type = \"cat\",indoor = true,name = \"Tom\"},{_type = \"dog\",barkVolume = 8,name = \"Rex\"}]",
           "error": null
         },
         {
-          "call": "HoconSerializer.create().useWhitespace(false).compact().unsortedProperties().build().write(pets)",
+          "call": "Hocon.create().useWhitespace(false).compact().unsortedProperties().build().write(pets)",
           "output": "[{name = Tom,indoor = true},{name = Rex,barkVolume = 8}]",
           "error": null
         },
         {
-          "call": "HoconSerializer.create().useWhitespace(false).compact().build().write(pets)",
+          "call": "Hocon.create().useWhitespace(false).compact().build().write(pets)",
           "output": "[{indoor = true,name = Tom},{barkVolume = 8,name = Rex}]",
           "error": null
         },
         {
-          "call": "HoconSerializer.create().useWhitespace(false).compact().addBeanTypes().unsortedProperties().build().write(pets)",
+          "call": "Hocon.create().useWhitespace(false).compact().addBeanTypes().unsortedProperties().build().write(pets)",
           "output": "[{_type = cat,name = Tom,indoor = true},{_type = dog,name = Rex,barkVolume = 8}]",
           "error": null
         },
         {
-          "call": "HoconSerializer.create().useWhitespace(false).compact().addBeanTypes().build().write(pets)",
+          "call": "Hocon.create().useWhitespace(false).compact().addBeanTypes().build().write(pets)",
           "output": "[{_type = cat,indoor = true,name = Tom},{_type = dog,barkVolume = 8,name = Rex}]",
           "error": null
         },
         {
-          "call": "HoconSerializer.create().ws().useUnquotedKeys(false).useUnquotedStrings(false).unsortedProperties().build().write(pets)",
+          "call": "Hocon.create().useUnquotedKeys(false).useUnquotedStrings(false).unsortedProperties().build().write(pets)",
           "output": "[\n\t\t{\n\n\t\t\t\"name\" = \"Tom\"\n\"indoor\" = true\n}\n{\n\n\t\t\t\"name\" = \"Rex\"\n\"barkVolume\" = 8\n}]",
           "error": null
         },
         {
-          "call": "HoconSerializer.create().ws().useUnquotedKeys(false).useUnquotedStrings(false).build().write(pets)",
+          "call": "Hocon.create().useUnquotedKeys(false).useUnquotedStrings(false).build().write(pets)",
           "output": "[\n\t\t{\n\n\t\t\t\"indoor\" = true\n\"name\" = \"Tom\"\n}\n{\n\n\t\t\t\"barkVolume\" = 8\n\"name\" = \"Rex\"\n}]",
           "error": null
         },
         {
-          "call": "HoconSerializer.create().ws().useUnquotedKeys(false).useUnquotedStrings(false).addBeanTypes().unsortedProperties().build().write(pets)",
+          "call": "Hocon.create().useUnquotedKeys(false).useUnquotedStrings(false).addBeanTypes().unsortedProperties().build().write(pets)",
           "output": "[\n\t\t{\n\n\t\t\t\"_type\" = \"cat\"\n\"name\" = \"Tom\"\n\"indoor\" = true\n}\n{\n\n\t\t\t\"_type\" = \"dog\"\n\"name\" = \"Rex\"\n\"barkVolume\" = 8\n}]",
           "error": null
         },
         {
-          "call": "HoconSerializer.create().ws().useUnquotedKeys(false).useUnquotedStrings(false).addBeanTypes().build().write(pets)",
+          "call": "Hocon.create().useUnquotedKeys(false).useUnquotedStrings(false).addBeanTypes().build().write(pets)",
           "output": "[\n\t\t{\n\n\t\t\t\"_type\" = \"cat\"\n\"indoor\" = true\n\"name\" = \"Tom\"\n}\n{\n\n\t\t\t\"_type\" = \"dog\"\n\"barkVolume\" = 8\n\"name\" = \"Rex\"\n}]",
           "error": null
         },
         {
-          "call": "HoconSerializer.create().ws().useUnquotedKeys(false).unsortedProperties().build().write(pets)",
+          "call": "Hocon.create().useUnquotedKeys(false).unsortedProperties().build().write(pets)",
           "output": "[\n\t\t{\n\n\t\t\t\"name\" = Tom\n\"indoor\" = true\n}\n{\n\n\t\t\t\"name\" = Rex\n\"barkVolume\" = 8\n}]",
           "error": null
         },
         {
-          "call": "HoconSerializer.create().ws().useUnquotedKeys(false).build().write(pets)",
+          "call": "Hocon.create().useUnquotedKeys(false).build().write(pets)",
           "output": "[\n\t\t{\n\n\t\t\t\"indoor\" = true\n\"name\" = Tom\n}\n{\n\n\t\t\t\"barkVolume\" = 8\n\"name\" = Rex\n}]",
           "error": null
         },
         {
-          "call": "HoconSerializer.create().ws().useUnquotedKeys(false).addBeanTypes().unsortedProperties().build().write(pets)",
+          "call": "Hocon.create().useUnquotedKeys(false).addBeanTypes().unsortedProperties().build().write(pets)",
           "output": "[\n\t\t{\n\n\t\t\t\"_type\" = cat\n\"name\" = Tom\n\"indoor\" = true\n}\n{\n\n\t\t\t\"_type\" = dog\n\"name\" = Rex\n\"barkVolume\" = 8\n}]",
           "error": null
         },
         {
-          "call": "HoconSerializer.create().ws().useUnquotedKeys(false).addBeanTypes().build().write(pets)",
+          "call": "Hocon.create().useUnquotedKeys(false).addBeanTypes().build().write(pets)",
           "output": "[\n\t\t{\n\n\t\t\t\"_type\" = cat\n\"indoor\" = true\n\"name\" = Tom\n}\n{\n\n\t\t\t\"_type\" = dog\n\"barkVolume\" = 8\n\"name\" = Rex\n}]",
           "error": null
         },
         {
-          "call": "HoconSerializer.create().ws().useUnquotedStrings(false).unsortedProperties().build().write(pets)",
+          "call": "Hocon.create().useUnquotedStrings(false).unsortedProperties().build().write(pets)",
           "output": "[\n\t\t{\n\n\t\t\tname = \"Tom\"\nindoor = true\n}\n{\n\n\t\t\tname = \"Rex\"\nbarkVolume = 8\n}]",
           "error": null
         },
         {
-          "call": "HoconSerializer.create().ws().useUnquotedStrings(false).build().write(pets)",
+          "call": "Hocon.create().useUnquotedStrings(false).build().write(pets)",
           "output": "[\n\t\t{\n\n\t\t\tindoor = true\nname = \"Tom\"\n}\n{\n\n\t\t\tbarkVolume = 8\nname = \"Rex\"\n}]",
           "error": null
         },
         {
-          "call": "HoconSerializer.create().ws().useUnquotedStrings(false).addBeanTypes().unsortedProperties().build().write(pets)",
+          "call": "Hocon.create().useUnquotedStrings(false).addBeanTypes().unsortedProperties().build().write(pets)",
           "output": "[\n\t\t{\n\n\t\t\t_type = \"cat\"\nname = \"Tom\"\nindoor = true\n}\n{\n\n\t\t\t_type = \"dog\"\nname = \"Rex\"\nbarkVolume = 8\n}]",
           "error": null
         },
         {
-          "call": "HoconSerializer.create().ws().useUnquotedStrings(false).addBeanTypes().build().write(pets)",
+          "call": "Hocon.create().useUnquotedStrings(false).addBeanTypes().build().write(pets)",
           "output": "[\n\t\t{\n\n\t\t\t_type = \"cat\"\nindoor = true\nname = \"Tom\"\n}\n{\n\n\t\t\t_type = \"dog\"\nbarkVolume = 8\nname = \"Rex\"\n}]",
           "error": null
         },
         {
-          "call": "HoconSerializer.create().ws().unsortedProperties().build().write(pets)",
+          "call": "Hocon.create().unsortedProperties().build().write(pets)",
           "output": "[\n\t\t{\n\n\t\t\tname = Tom\nindoor = true\n}\n{\n\n\t\t\tname = Rex\nbarkVolume = 8\n}]",
           "error": null
         },
@@ -896,12 +896,12 @@
           "error": null
         },
         {
-          "call": "HoconSerializer.create().ws().addBeanTypes().unsortedProperties().build().write(pets)",
+          "call": "Hocon.create().addBeanTypes().unsortedProperties().build().write(pets)",
           "output": "[\n\t\t{\n\n\t\t\t_type = cat\nname = Tom\nindoor = true\n}\n{\n\n\t\t\t_type = dog\nname = Rex\nbarkVolume = 8\n}]",
           "error": null
         },
         {
-          "call": "HoconSerializer.create().ws().addBeanTypes().build().write(pets)",
+          "call": "Hocon.create().addBeanTypes().build().write(pets)",
           "output": "[\n\t\t{\n\n\t\t\t_type = cat\nindoor = true\nname = Tom\n}\n{\n\n\t\t\t_type = dog\nbarkVolume = 8\nname = Rex\n}]",
           "error": null
         }
@@ -984,147 +984,147 @@
       },
       "results": [
         {
-          "call": "HjsonSerializer.create().useWhitespace(false).compact().useQuotelessKeys(false).useQuotelessStrings(false).unsortedProperties().build().write(pets)",
+          "call": "Hjson.create().useWhitespace(false).compact().useQuotelessKeys(false).useQuotelessStrings(false).unsortedProperties().build().write(pets)",
           "output": "[{\"name\":\"Tom\",\"indoor\":true},{\"name\":\"Rex\",\"barkVolume\":8}]",
           "error": null
         },
         {
-          "call": "HjsonSerializer.create().useWhitespace(false).compact().useQuotelessKeys(false).useQuotelessStrings(false).build().write(pets)",
+          "call": "Hjson.create().useWhitespace(false).compact().useQuotelessKeys(false).useQuotelessStrings(false).build().write(pets)",
           "output": "[{\"indoor\":true,\"name\":\"Tom\"},{\"barkVolume\":8,\"name\":\"Rex\"}]",
           "error": null
         },
         {
-          "call": "HjsonSerializer.create().useWhitespace(false).compact().useQuotelessKeys(false).useQuotelessStrings(false).addBeanTypes().unsortedProperties().build().write(pets)",
+          "call": "Hjson.create().useWhitespace(false).compact().useQuotelessKeys(false).useQuotelessStrings(false).addBeanTypes().unsortedProperties().build().write(pets)",
           "output": "[{\"_type\":\"cat\",\"name\":\"Tom\",\"indoor\":true},{\"_type\":\"dog\",\"name\":\"Rex\",\"barkVolume\":8}]",
           "error": null
         },
         {
-          "call": "HjsonSerializer.create().useWhitespace(false).compact().useQuotelessKeys(false).useQuotelessStrings(false).addBeanTypes().build().write(pets)",
+          "call": "Hjson.create().useWhitespace(false).compact().useQuotelessKeys(false).useQuotelessStrings(false).addBeanTypes().build().write(pets)",
           "output": "[{\"_type\":\"cat\",\"indoor\":true,\"name\":\"Tom\"},{\"_type\":\"dog\",\"barkVolume\":8,\"name\":\"Rex\"}]",
           "error": null
         },
         {
-          "call": "HjsonSerializer.create().useWhitespace(false).compact().useQuotelessKeys(false).unsortedProperties().build().write(pets)",
+          "call": "Hjson.create().useWhitespace(false).compact().useQuotelessKeys(false).unsortedProperties().build().write(pets)",
           "output": "[{\"name\":Tom,\"indoor\":true},{\"name\":Rex,\"barkVolume\":8}]",
           "error": null
         },
         {
-          "call": "HjsonSerializer.create().useWhitespace(false).compact().useQuotelessKeys(false).build().write(pets)",
+          "call": "Hjson.create().useWhitespace(false).compact().useQuotelessKeys(false).build().write(pets)",
           "output": "[{\"indoor\":true,\"name\":Tom},{\"barkVolume\":8,\"name\":Rex}]",
           "error": null
         },
         {
-          "call": "HjsonSerializer.create().useWhitespace(false).compact().useQuotelessKeys(false).addBeanTypes().unsortedProperties().build().write(pets)",
+          "call": "Hjson.create().useWhitespace(false).compact().useQuotelessKeys(false).addBeanTypes().unsortedProperties().build().write(pets)",
           "output": "[{\"_type\":cat,\"name\":Tom,\"indoor\":true},{\"_type\":dog,\"name\":Rex,\"barkVolume\":8}]",
           "error": null
         },
         {
-          "call": "HjsonSerializer.create().useWhitespace(false).compact().useQuotelessKeys(false).addBeanTypes().build().write(pets)",
+          "call": "Hjson.create().useWhitespace(false).compact().useQuotelessKeys(false).addBeanTypes().build().write(pets)",
           "output": "[{\"_type\":cat,\"indoor\":true,\"name\":Tom},{\"_type\":dog,\"barkVolume\":8,\"name\":Rex}]",
           "error": null
         },
         {
-          "call": "HjsonSerializer.create().useWhitespace(false).compact().useQuotelessStrings(false).unsortedProperties().build().write(pets)",
+          "call": "Hjson.create().useWhitespace(false).compact().useQuotelessStrings(false).unsortedProperties().build().write(pets)",
           "output": "[{name:\"Tom\",indoor:true},{name:\"Rex\",barkVolume:8}]",
           "error": null
         },
         {
-          "call": "HjsonSerializer.create().useWhitespace(false).compact().useQuotelessStrings(false).build().write(pets)",
+          "call": "Hjson.create().useWhitespace(false).compact().useQuotelessStrings(false).build().write(pets)",
           "output": "[{indoor:true,name:\"Tom\"},{barkVolume:8,name:\"Rex\"}]",
           "error": null
         },
         {
-          "call": "HjsonSerializer.create().useWhitespace(false).compact().useQuotelessStrings(false).addBeanTypes().unsortedProperties().build().write(pets)",
+          "call": "Hjson.create().useWhitespace(false).compact().useQuotelessStrings(false).addBeanTypes().unsortedProperties().build().write(pets)",
           "output": "[{_type:\"cat\",name:\"Tom\",indoor:true},{_type:\"dog\",name:\"Rex\",barkVolume:8}]",
           "error": null
         },
         {
-          "call": "HjsonSerializer.create().useWhitespace(false).compact().useQuotelessStrings(false).addBeanTypes().build().write(pets)",
+          "call": "Hjson.create().useWhitespace(false).compact().useQuotelessStrings(false).addBeanTypes().build().write(pets)",
           "output": "[{_type:\"cat\",indoor:true,name:\"Tom\"},{_type:\"dog\",barkVolume:8,name:\"Rex\"}]",
           "error": null
         },
         {
-          "call": "HjsonSerializer.create().useWhitespace(false).compact().unsortedProperties().build().write(pets)",
+          "call": "Hjson.create().useWhitespace(false).compact().unsortedProperties().build().write(pets)",
           "output": "[{name:Tom,indoor:true},{name:Rex,barkVolume:8}]",
           "error": null
         },
         {
-          "call": "HjsonSerializer.create().useWhitespace(false).compact().build().write(pets)",
+          "call": "Hjson.create().useWhitespace(false).compact().build().write(pets)",
           "output": "[{indoor:true,name:Tom},{barkVolume:8,name:Rex}]",
           "error": null
         },
         {
-          "call": "HjsonSerializer.create().useWhitespace(false).compact().addBeanTypes().unsortedProperties().build().write(pets)",
+          "call": "Hjson.create().useWhitespace(false).compact().addBeanTypes().unsortedProperties().build().write(pets)",
           "output": "[{_type:cat,name:Tom,indoor:true},{_type:dog,name:Rex,barkVolume:8}]",
           "error": null
         },
         {
-          "call": "HjsonSerializer.create().useWhitespace(false).compact().addBeanTypes().build().write(pets)",
+          "call": "Hjson.create().useWhitespace(false).compact().addBeanTypes().build().write(pets)",
           "output": "[{_type:cat,indoor:true,name:Tom},{_type:dog,barkVolume:8,name:Rex}]",
           "error": null
         },
         {
-          "call": "HjsonSerializer.create().ws().useQuotelessKeys(false).useQuotelessStrings(false).unsortedProperties().build().write(pets)",
+          "call": "Hjson.create().useQuotelessKeys(false).useQuotelessStrings(false).unsortedProperties().build().write(pets)",
           "output": "[\n\t\t{\n\t\t\t\"name\": \"Tom\"\n\"indoor\": true}\n{\n\t\t\t\"name\": \"Rex\"\n\"barkVolume\": 8}]",
           "error": null
         },
         {
-          "call": "HjsonSerializer.create().ws().useQuotelessKeys(false).useQuotelessStrings(false).build().write(pets)",
+          "call": "Hjson.create().useQuotelessKeys(false).useQuotelessStrings(false).build().write(pets)",
           "output": "[\n\t\t{\n\t\t\t\"indoor\": true\n\"name\": \"Tom\"}\n{\n\t\t\t\"barkVolume\": 8\n\"name\": \"Rex\"}]",
           "error": null
         },
         {
-          "call": "HjsonSerializer.create().ws().useQuotelessKeys(false).useQuotelessStrings(false).addBeanTypes().unsortedProperties().build().write(pets)",
+          "call": "Hjson.create().useQuotelessKeys(false).useQuotelessStrings(false).addBeanTypes().unsortedProperties().build().write(pets)",
           "output": "[\n\t\t{\n\t\t\t\"_type\": \"cat\"\n\"name\": \"Tom\"\n\"indoor\": true}\n{\n\t\t\t\"_type\": \"dog\"\n\"name\": \"Rex\"\n\"barkVolume\": 8}]",
           "error": null
         },
         {
-          "call": "HjsonSerializer.create().ws().useQuotelessKeys(false).useQuotelessStrings(false).addBeanTypes().build().write(pets)",
+          "call": "Hjson.create().useQuotelessKeys(false).useQuotelessStrings(false).addBeanTypes().build().write(pets)",
           "output": "[\n\t\t{\n\t\t\t\"_type\": \"cat\"\n\"indoor\": true\n\"name\": \"Tom\"}\n{\n\t\t\t\"_type\": \"dog\"\n\"barkVolume\": 8\n\"name\": \"Rex\"}]",
           "error": null
         },
         {
-          "call": "HjsonSerializer.create().ws().useQuotelessKeys(false).unsortedProperties().build().write(pets)",
+          "call": "Hjson.create().useQuotelessKeys(false).unsortedProperties().build().write(pets)",
           "output": "[\n\t\t{\n\t\t\t\"name\": Tom\n\"indoor\": true}\n{\n\t\t\t\"name\": Rex\n\"barkVolume\": 8}]",
           "error": null
         },
         {
-          "call": "HjsonSerializer.create().ws().useQuotelessKeys(false).build().write(pets)",
+          "call": "Hjson.create().useQuotelessKeys(false).build().write(pets)",
           "output": "[\n\t\t{\n\t\t\t\"indoor\": true\n\"name\": Tom}\n{\n\t\t\t\"barkVolume\": 8\n\"name\": Rex}]",
           "error": null
         },
         {
-          "call": "HjsonSerializer.create().ws().useQuotelessKeys(false).addBeanTypes().unsortedProperties().build().write(pets)",
+          "call": "Hjson.create().useQuotelessKeys(false).addBeanTypes().unsortedProperties().build().write(pets)",
           "output": "[\n\t\t{\n\t\t\t\"_type\": cat\n\"name\": Tom\n\"indoor\": true}\n{\n\t\t\t\"_type\": dog\n\"name\": Rex\n\"barkVolume\": 8}]",
           "error": null
         },
         {
-          "call": "HjsonSerializer.create().ws().useQuotelessKeys(false).addBeanTypes().build().write(pets)",
+          "call": "Hjson.create().useQuotelessKeys(false).addBeanTypes().build().write(pets)",
           "output": "[\n\t\t{\n\t\t\t\"_type\": cat\n\"indoor\": true\n\"name\": Tom}\n{\n\t\t\t\"_type\": dog\n\"barkVolume\": 8\n\"name\": Rex}]",
           "error": null
         },
         {
-          "call": "HjsonSerializer.create().ws().useQuotelessStrings(false).unsortedProperties().build().write(pets)",
+          "call": "Hjson.create().useQuotelessStrings(false).unsortedProperties().build().write(pets)",
           "output": "[\n\t\t{\n\t\t\tname: \"Tom\"\nindoor: true}\n{\n\t\t\tname: \"Rex\"\nbarkVolume: 8}]",
           "error": null
         },
         {
-          "call": "HjsonSerializer.create().ws().useQuotelessStrings(false).build().write(pets)",
+          "call": "Hjson.create().useQuotelessStrings(false).build().write(pets)",
           "output": "[\n\t\t{\n\t\t\tindoor: true\nname: \"Tom\"}\n{\n\t\t\tbarkVolume: 8\nname: \"Rex\"}]",
           "error": null
         },
         {
-          "call": "HjsonSerializer.create().ws().useQuotelessStrings(false).addBeanTypes().unsortedProperties().build().write(pets)",
+          "call": "Hjson.create().useQuotelessStrings(false).addBeanTypes().unsortedProperties().build().write(pets)",
           "output": "[\n\t\t{\n\t\t\t_type: \"cat\"\nname: \"Tom\"\nindoor: true}\n{\n\t\t\t_type: \"dog\"\nname: \"Rex\"\nbarkVolume: 8}]",
           "error": null
         },
         {
-          "call": "HjsonSerializer.create().ws().useQuotelessStrings(false).addBeanTypes().build().write(pets)",
+          "call": "Hjson.create().useQuotelessStrings(false).addBeanTypes().build().write(pets)",
           "output": "[\n\t\t{\n\t\t\t_type: \"cat\"\nindoor: true\nname: \"Tom\"}\n{\n\t\t\t_type: \"dog\"\nbarkVolume: 8\nname: \"Rex\"}]",
           "error": null
         },
         {
-          "call": "HjsonSerializer.create().ws().unsortedProperties().build().write(pets)",
+          "call": "Hjson.create().unsortedProperties().build().write(pets)",
           "output": "[\n\t\t{\n\t\t\tname: Tom\nindoor: true}\n{\n\t\t\tname: Rex\nbarkVolume: 8}]",
           "error": null
         },
@@ -1134,12 +1134,12 @@
           "error": null
         },
         {
-          "call": "HjsonSerializer.create().ws().addBeanTypes().unsortedProperties().build().write(pets)",
+          "call": "Hjson.create().addBeanTypes().unsortedProperties().build().write(pets)",
           "output": "[\n\t\t{\n\t\t\t_type: cat\nname: Tom\nindoor: true}\n{\n\t\t\t_type: dog\nname: Rex\nbarkVolume: 8}]",
           "error": null
         },
         {
-          "call": "HjsonSerializer.create().ws().addBeanTypes().build().write(pets)",
+          "call": "Hjson.create().addBeanTypes().build().write(pets)",
           "output": "[\n\t\t{\n\t\t\t_type: cat\nindoor: true\nname: Tom}\n{\n\t\t\t_type: dog\nbarkVolume: 8\nname: Rex}]",
           "error": null
         }
@@ -1193,7 +1193,7 @@
       "language": "text",
       "binary": false,
       "output": "",
-      "error": "SerializeException: java.util.ArrayList: Class is not a bean.  Reason='Known non-bean type'"
+      "error": "SerializeException: Protobuf binary serialization requires a bean root type, not a Collection (class 'ArrayList'). A protobuf message is a set of named, numbered fields, so a root list, array, map or "
     },
     {
       "id": "Prototext",
@@ -1246,7 +1246,7 @@
       },
       "results": [
         {
-          "call": "UonSerializer.create().unsortedProperties().build().write(pets)",
+          "call": "Uon.create().unsortedProperties().build().write(pets)",
           "output": "@((name=Tom,indoor=true),(name=Rex,barkVolume=8))",
           "error": null
         },
@@ -1256,32 +1256,32 @@
           "error": null
         },
         {
-          "call": "UonSerializer.create().addBeanTypes().unsortedProperties().build().write(pets)",
+          "call": "Uon.create().addBeanTypes().unsortedProperties().build().write(pets)",
           "output": "@((_type=cat,name=Tom,indoor=true),(_type=dog,name=Rex,barkVolume=8))",
           "error": null
         },
         {
-          "call": "UonSerializer.create().addBeanTypes().build().write(pets)",
+          "call": "Uon.create().addBeanTypes().build().write(pets)",
           "output": "@((_type=cat,indoor=true,name=Tom),(_type=dog,barkVolume=8,name=Rex))",
           "error": null
         },
         {
-          "call": "UonSerializer.create().ws().unsortedProperties().build().write(pets)",
+          "call": "Uon.create().ws().unsortedProperties().build().write(pets)",
           "output": "@(\n\t(\n\t\tname=Tom,\n\t\tindoor=true\n\t),\n\t(\n\t\tname=Rex,\n\t\tbarkVolume=8\n\t)\n)",
           "error": null
         },
         {
-          "call": "UonSerializer.create().ws().build().write(pets)",
+          "call": "Uon.create().ws().build().write(pets)",
           "output": "@(\n\t(\n\t\tindoor=true,\n\t\tname=Tom\n\t),\n\t(\n\t\tbarkVolume=8,\n\t\tname=Rex\n\t)\n)",
           "error": null
         },
         {
-          "call": "UonSerializer.create().ws().addBeanTypes().unsortedProperties().build().write(pets)",
+          "call": "Uon.create().ws().addBeanTypes().unsortedProperties().build().write(pets)",
           "output": "@(\n\t(\n\t\t_type=cat,\n\t\tname=Tom,\n\t\tindoor=true\n\t),\n\t(\n\t\t_type=dog,\n\t\tname=Rex,\n\t\tbarkVolume=8\n\t)\n)",
           "error": null
         },
         {
-          "call": "UonSerializer.create().ws().addBeanTypes().build().write(pets)",
+          "call": "Uon.create().ws().addBeanTypes().build().write(pets)",
           "output": "@(\n\t(\n\t\t_type=cat,\n\t\tindoor=true,\n\t\tname=Tom\n\t),\n\t(\n\t\t_type=dog,\n\t\tbarkVolume=8,\n\t\tname=Rex\n\t)\n)",
           "error": null
         }
@@ -1318,7 +1318,7 @@
       },
       "results": [
         {
-          "call": "UrlEncodingSerializer.create().unsortedProperties().build().write(pets)",
+          "call": "UrlEncoding.create().unsortedProperties().build().write(pets)",
           "output": "0=(name=Tom,indoor=true)&1=(name=Rex,barkVolume=8)",
           "error": null
         },
@@ -1328,12 +1328,12 @@
           "error": null
         },
         {
-          "call": "UrlEncodingSerializer.create().ws().unsortedProperties().build().write(pets)",
+          "call": "UrlEncoding.create().ws().unsortedProperties().build().write(pets)",
           "output": "0=(\n\tname=Tom,\n\tindoor=true\n)\n&1=(\n\tname=Rex,\n\tbarkVolume=8\n)",
           "error": null
         },
         {
-          "call": "UrlEncodingSerializer.create().ws().build().write(pets)",
+          "call": "UrlEncoding.create().ws().build().write(pets)",
           "output": "0=(\n\tindoor=true,\n\tname=Tom\n)\n&1=(\n\tbarkVolume=8,\n\tname=Rex\n)",
           "error": null
         }
@@ -1357,7 +1357,7 @@
       "language": "text",
       "binary": false,
       "output": "",
-      "error": "SerializeException: HeroCapture$Ex_polymorphic$Cat: Exception occurred while getting property 'indoor'"
+      "error": "SerializeException: org.apache.juneau.marshall.serializer.SerializeException: CSV rows must all be of the same bean type because the header row comes from the first row. First row is HeroCapture$Ex_po"
     },
     {
       "id": "Parquet",
@@ -1442,7 +1442,7 @@
       },
       "results": [
         {
-          "call": "MarkdownSerializer.create().unsortedProperties().build().write(pets)",
+          "call": "Markdown.create().unsortedProperties().build().write(pets)",
           "output": "| name | indoor |\n|---|---|\n| Tom | true |\n| Rex | *null* |",
           "error": null
         },
@@ -1476,7 +1476,7 @@
       },
       "results": [
         {
-          "call": "MarkdownDocSerializer.create().unsortedProperties().build().write(pets)",
+          "call": "MarkdownDoc.create().unsortedProperties().build().write(pets)",
           "output": "| name | indoor |\n|---|---|\n| Tom | true |\n| Rex | *null* |",
           "error": null
         },
@@ -1534,7 +1534,7 @@
       "call": "NTriple.of(pets)",
       "language": "text",
       "binary": false,
-      "output": "_:B10852634X2Dfda7X2D4eb5X2D9024X2D66de6792e0e2 <http://www.w3.org/1999/02/22-rdf-syntax-ns#_2> _:Bf04ce8fcX2D4033X2D4f4bX2Dbc6eX2D5434423f7906 .\n_:B10852634X2Dfda7X2D4eb5X2D9024X2D66de6792e0e2 <http://www.w3.org/1999/02/22-rdf-syntax-ns#_1> _:B1d15979eX2D245bX2D413bX2Db115X2D27be1cc2f2f4 .\n_:B10852634X2Dfda7X2D4eb5X2D9024X2D66de6792e0e2 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/1999/02/22-rdf-syntax-ns#Seq> .\n_:B1d15979eX2D245bX2D413bX2Db115X2D27be1cc2f2f4 <http://www.apache.org/juneaubp/indoor> \"true\" .\n_:B1d15979eX2D245bX2D413bX2Db115X2D27be1cc2f2f4 <http://www.apache.org/juneaubp/name> \"Tom\" .\n_:Bf04ce8fcX2D4033X2D4f4bX2Dbc6eX2D5434423f7906 <http://www.apache.org/juneaubp/barkVolume> \"8\" .\n_:Bf04ce8fcX2D4033X2D4f4bX2Dbc6eX2D5434423f7906 <http://www.apache.org/juneaubp/name> \"Rex\" .",
+      "output": "_:Ba67a012eX2Df494X2D457aX2Db694X2D511dae1b16c3 <http://www.w3.org/1999/02/22-rdf-syntax-ns#_2> _:Bfd7a142eX2D1258X2D4db0X2Db984X2D89e32fae94a6 .\n_:Ba67a012eX2Df494X2D457aX2Db694X2D511dae1b16c3 <http://www.w3.org/1999/02/22-rdf-syntax-ns#_1> _:B01f29f67X2D31f3X2D4082X2D9656X2Dc4a64e48e421 .\n_:Ba67a012eX2Df494X2D457aX2Db694X2D511dae1b16c3 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/1999/02/22-rdf-syntax-ns#Seq> .\n_:Bfd7a142eX2D1258X2D4db0X2Db984X2D89e32fae94a6 <http://www.apache.org/juneaubp/barkVolume> \"8\" .\n_:Bfd7a142eX2D1258X2D4db0X2Db984X2D89e32fae94a6 <http://www.apache.org/juneaubp/name> \"Rex\" .\n_:B01f29f67X2D31f3X2D4082X2D9656X2Dc4a64e48e421 <http://www.apache.org/juneaubp/indoor> \"true\" .\n_:B01f29f67X2D31f3X2D4082X2D9656X2Dc4a64e48e421 <http://www.apache.org/juneaubp/name> \"Tom\" .",
       "error": null
     },
     {
@@ -1544,7 +1544,7 @@
       "call": "NQuads.of(pets)",
       "language": "text",
       "binary": false,
-      "output": "_:B31878389X2Dfc8dX2D458cX2Dbda3X2Da7dad6fe8e1e <http://www.apache.org/juneaubp/barkVolume> \"8\" .\n_:B31878389X2Dfc8dX2D458cX2Dbda3X2Da7dad6fe8e1e <http://www.apache.org/juneaubp/name> \"Rex\" .\n_:Ba7a4547fX2Dfa17X2D42daX2D87ffX2D2df838fbc3c0 <http://www.w3.org/1999/02/22-rdf-syntax-ns#_2> _:B31878389X2Dfc8dX2D458cX2Dbda3X2Da7dad6fe8e1e .\n_:Ba7a4547fX2Dfa17X2D42daX2D87ffX2D2df838fbc3c0 <http://www.w3.org/1999/02/22-rdf-syntax-ns#_1> _:B52efdcc0X2D6e9cX2D4d05X2Daa89X2D892ccd8c8762 .\n_:Ba7a4547fX2Dfa17X2D42daX2D87ffX2D2df838fbc3c0 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/1999/02/22-rdf-syntax-ns#Seq> .\n_:B52efdcc0X2D6e9cX2D4d05X2Daa89X2D892ccd8c8762 <http://www.apache.org/juneaubp/indoor> \"true\" .\n_:B52efdcc0X2D6e9cX2D4d05X2Daa89X2D892ccd8c8762 <http://www.apache.org/juneaubp/name> \"Tom\" .",
+      "output": "_:Bffcfadd4X2Db1b9X2D4fc2X2D9ce4X2D308f19d283e8 <http://www.w3.org/1999/02/22-rdf-syntax-ns#_2> _:Bc38681b3X2D4802X2D41b0X2D8c2fX2Db39999521c1a .\n_:Bffcfadd4X2Db1b9X2D4fc2X2D9ce4X2D308f19d283e8 <http://www.w3.org/1999/02/22-rdf-syntax-ns#_1> _:B9363f652X2D4f60X2D42abX2Db28cX2D6733d6874419 .\n_:Bffcfadd4X2Db1b9X2D4fc2X2D9ce4X2D308f19d283e8 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/1999/02/22-rdf-syntax-ns#Seq> .\n_:B9363f652X2D4f60X2D42abX2Db28cX2D6733d6874419 <http://www.apache.org/juneaubp/indoor> \"true\" .\n_:B9363f652X2D4f60X2D42abX2Db28cX2D6733d6874419 <http://www.apache.org/juneaubp/name> \"Tom\" .\n_:Bc38681b3X2D4802X2D41b0X2D8c2fX2Db39999521c1a <http://www.apache.org/juneaubp/barkVolume> \"8\" .\n_:Bc38681b3X2D4802X2D41b0X2D8c2fX2Db39999521c1a <http://www.apache.org/juneaubp/name> \"Rex\" .",
       "error": null
     },
     {
@@ -1584,7 +1584,7 @@
       "call": "TriX.of(pets)",
       "language": "xml",
       "binary": false,
-      "output": "<trix xmlns=\"http://www.w3.org/2004/03/trix/trix-1/\">\n  <graph>\n    <triple>\n      <id>c385a996-e650-41c9-ab87-17af817502cb</id>\n      <uri>http://www.w3.org/1999/02/22-rdf-syntax-ns#_2</uri>\n      <id>a098ecb7-ca82-4c8d-b2e2-4d8ea18458b0</id>\n    </triple>\n    <triple>\n      <id>c385a996-e650-41c9-ab87-17af817502cb</id>\n      <uri>http://www.w3.org/1999/02/22-rdf-syntax-ns#_1</uri>\n      <id>2662b7e6-584f-4d8b-b858-004e13ed0891</id>\n    </triple>\n    <triple>\n      <id>c385a996-e650-41c9-ab87-17af817502cb</id>\n      <uri>http://www.w3.org/1999/02/22-rdf-syntax-ns#type</uri>\n      <uri>http://www.w3.org/1999/02/22-rdf-syntax-ns#Seq</uri>\n    </triple>\n    <triple>\n      <id>a098ecb7-ca82-4c8d-b2e2-4d8ea18458b0</id>\n      <uri>http://www.apache.org/juneaubp/barkVolume</uri>\n      <plainLiteral>8</plainLiteral>\n    </triple>\n    <triple>\n      <id>a098ecb7-ca82-4c8d-b2e2-4d8ea18458b0</id>\n      <uri>http://www.apache.org/juneaubp/name</uri>\n      <plainLiteral>Rex</plainLiteral>\n    </triple>\n    <triple>\n      <id>2662b7e6-584f-4d8b-b858-004e13ed0891</id>\n      <uri>http://www.apache.org/juneaubp/indoor</uri>\n      <plainLiteral>true</plainLiteral>\n    </triple>\n    <triple>\n      <id>2662b7e6-584f-4d8b-b858-004e13ed0891</id>\n      <uri>http://www.apache.org/juneaubp/name</uri>\n      <plainLiteral>Tom</plainLiteral>\n    </triple>\n  </graph>\n</trix>",
+      "output": "<trix xmlns=\"http://www.w3.org/2004/03/trix/trix-1/\">\n  <graph>\n    <triple>\n      <id>18b0acfd-7db2-465e-bb90-a0f2ad598b75</id>\n      <uri>http://www.w3.org/1999/02/22-rdf-syntax-ns#_2</uri>\n      <id>53f0de9f-014b-40d1-9028-6dd145cb2803</id>\n    </triple>\n    <triple>\n      <id>18b0acfd-7db2-465e-bb90-a0f2ad598b75</id>\n      <uri>http://www.w3.org/1999/02/22-rdf-syntax-ns#_1</uri>\n      <id>8bbee653-768d-4897-a469-33e12298d8c1</id>\n    </triple>\n    <triple>\n      <id>18b0acfd-7db2-465e-bb90-a0f2ad598b75</id>\n      <uri>http://www.w3.org/1999/02/22-rdf-syntax-ns#type</uri>\n      <uri>http://www.w3.org/1999/02/22-rdf-syntax-ns#Seq</uri>\n    </triple>\n    <triple>\n      <id>53f0de9f-014b-40d1-9028-6dd145cb2803</id>\n      <uri>http://www.apache.org/juneaubp/barkVolume</uri>\n      <plainLiteral>8</plainLiteral>\n    </triple>\n    <triple>\n      <id>53f0de9f-014b-40d1-9028-6dd145cb2803</id>\n      <uri>http://www.apache.org/juneaubp/name</uri>\n      <plainLiteral>Rex</plainLiteral>\n    </triple>\n    <triple>\n      <id>8bbee653-768d-4897-a469-33e12298d8c1</id>\n      <uri>http://www.apache.org/juneaubp/indoor</uri>\n      <plainLiteral>true</plainLiteral>\n    </triple>\n    <triple>\n      <id>8bbee653-768d-4897-a469-33e12298d8c1</id>\n      <uri>http://www.apache.org/juneaubp/name</uri>\n      <plainLiteral>Tom</plainLiteral>\n    </triple>\n  </graph>\n</trix>",
       "error": null
     },
     {
@@ -1594,7 +1594,7 @@
       "call": "JsonLd.of(pets)",
       "language": "json",
       "binary": false,
-      "output": "{\n    \"@graph\": [\n        {\n            \"@id\": \"_:9ea68c53-59cf-4e34-bdbd-089c3cab2053\",\n            \"jp:barkVolume\": \"8\",\n            \"jp:name\": \"Rex\"\n        },\n        {\n            \"@id\": \"_:21037262-0543-4890-a024-2af45848dab9\",\n            \"http://www.w3.org/1999/02/22-rdf-syntax-ns#_2\": {\n                \"@id\": \"_:9ea68c53-59cf-4e34-bdbd-089c3cab2053\"\n            },\n            \"http://www.w3.org/1999/02/22-rdf-syntax-ns#_1\": {\n                \"@id\": \"_:0ed6b5cf-1a64-4fcd-9919-b2b7de3b831d\"\n            },\n            \"@type\": \"http://www.w3.org/1999/02/22-rdf-syntax-ns#Seq\"\n        },\n        {\n            \"@id\": \"_:0ed6b5cf-1a64-4fcd-9919-b2b7de3b831d\",\n            \"jp:indoor\": \"true\",\n            \"jp:name\": \"Tom\"\n        }\n    ],\n    \"@context\": {\n        \"jp\": \"http://www.apache.org/juneaubp/\",\n        \"j\": \"http://www.apache.org/juneau/\"\n    }\n}",
+      "output": "{\n    \"@graph\": [\n        {\n            \"@id\": \"_:df7139fb-eb3f-49c0-8cba-74680a80b92c\",\n            \"jp:barkVolume\": \"8\",\n            \"jp:name\": \"Rex\"\n        },\n        {\n            \"@id\": \"_:60fe4758-4ccc-4e5f-9ddd-7b830838ace2\",\n            \"jp:indoor\": \"true\",\n            \"jp:name\": \"Tom\"\n        },\n        {\n            \"@id\": \"_:7c4c77ed-4dd6-4d9b-9bdf-6221504045e9\",\n            \"http://www.w3.org/1999/02/22-rdf-syntax-ns#_2\": {\n                \"@id\": \"_:df7139fb-eb3f-49c0-8cba-74680a80b92c\"\n            },\n            \"http://www.w3.org/1999/02/22-rdf-syntax-ns#_1\": {\n                \"@id\": \"_:60fe4758-4ccc-4e5f-9ddd-7b830838ace2\"\n            },\n            \"@type\": \"http://www.w3.org/1999/02/22-rdf-syntax-ns#Seq\"\n        }\n    ],\n    \"@context\": {\n        \"jp\": \"http://www.apache.org/juneaubp/\",\n        \"j\": \"http://www.apache.org/juneau/\"\n    }\n}",
       "error": null
     },
     {
@@ -1604,7 +1604,7 @@
       "call": "RdfJson.of(pets)",
       "language": "json",
       "binary": false,
-      "output": "{ \n  \"_:90a44f20-6eb9-47d3-ae6c-e49ac31dc2d6\" : { \n    \"http://www.apache.org/juneaubp/name\" : [ { \n      \"type\" : \"literal\" ,\n      \"value\" : \"Rex\"\n    }\n     ] ,\n    \"http://www.apache.org/juneaubp/barkVolume\" : [ { \n      \"type\" : \"literal\" ,\n      \"value\" : \"8\"\n    }\n     ]\n  }\n   ,\n  \"_:0811025c-d2bb-4d97-b52e-0ee2221ba75b\" : { \n    \"http://www.w3.org/1999/02/22-rdf-syntax-ns#type\" : [ { \n      \"type\" : \"uri\" ,\n      \"value\" : \"http://www.w3.org/1999/02/22-rdf-syntax-ns#Seq\"\n    }\n     ] ,\n    \"http://www.w3.org/1999/02/22-rdf-syntax-ns#_1\" : [ { \n      \"type\" : \"bnode\" ,\n      \"value\" : \"_:0d5e33ea-d49b-41d7-b43b-07b0d8963b85\"\n    }\n     ] ,\n    \"http://www.w3.org/1999/02/22-rdf-syntax-ns#_2\" : [ { \n      \"type\" : \"bnode\" ,\n      \"value\" : \"_:90a44f20-6eb9-47d3-ae6c-e49ac31dc2d6\"\n    }\n     ]\n  }\n   ,\n  \"_:0d5e33ea-d49b-41d7-b43b-07b0d8963b85\" : { \n    \"http://www.apache.org/juneaubp/indoor\" : [ { \n      \"type\" : \"literal\" ,\n      \"value\" : \"true\"\n    }\n     ] ,\n    \"http://www.apache.org/juneaubp/name\" : [ { \n      \"type\" : \"literal\" ,\n      \"value\" : \"Tom\"\n    }\n     ]\n  }\n}",
+      "output": "{ \n  \"_:3ba57d1d-c85b-433d-900e-0f7766f89a9e\" : { \n    \"http://www.apache.org/juneaubp/indoor\" : [ { \n      \"type\" : \"literal\" ,\n      \"value\" : \"true\"\n    }\n     ] ,\n    \"http://www.apache.org/juneaubp/name\" : [ { \n      \"type\" : \"literal\" ,\n      \"value\" : \"Tom\"\n    }\n     ]\n  }\n   ,\n  \"_:d9cc36e8-9515-417f-9222-6135f92bebd7\" : { \n    \"http://www.apache.org/juneaubp/name\" : [ { \n      \"type\" : \"literal\" ,\n      \"value\" : \"Rex\"\n    }\n     ] ,\n    \"http://www.apache.org/juneaubp/barkVolume\" : [ { \n      \"type\" : \"literal\" ,\n      \"value\" : \"8\"\n    }\n     ]\n  }\n   ,\n  \"_:a3d4c681-c732-4af5-bcdc-54f14102df2c\" : { \n    \"http://www.w3.org/1999/02/22-rdf-syntax-ns#type\" : [ { \n      \"type\" : \"uri\" ,\n      \"value\" : \"http://www.w3.org/1999/02/22-rdf-syntax-ns#Seq\"\n    }\n     ] ,\n    \"http://www.w3.org/1999/02/22-rdf-syntax-ns#_1\" : [ { \n      \"type\" : \"bnode\" ,\n      \"value\" : \"_:3ba57d1d-c85b-433d-900e-0f7766f89a9e\"\n    }\n     ] ,\n    \"http://www.w3.org/1999/02/22-rdf-syntax-ns#_2\" : [ { \n      \"type\" : \"bnode\" ,\n      \"value\" : \"_:d9cc36e8-9515-417f-9222-6135f92bebd7\"\n    }\n     ]\n  }\n}",
       "error": null
     },
     {
@@ -1614,7 +1614,7 @@
       "call": "RdfProto.of(pets)",
       "language": "text",
       "binary": true,
-      "output": "27 0a 25 0a 02 6a 70 12 1f 68 74 74 70 3a 2f 2f 77 77 77 2e 61 70 61 63 68 65 2e 6f 72 67 2f 6a 75 6e 65 61 75 62 70 2f 24 0a 22 0a 01 6a 12 1d 68 74 74 70 3a 2f 2f 77 77 77 2e 61 70 61 63 68 65 2e 6f 72 67 2f 6a 75 6e 65 61 75 2f 8a 01 12 87 01 0a 28 12 26 0a 24 37 38 38 32 34 33 39 36 ...",
+      "output": "27 0a 25 0a 02 6a 70 12 1f 68 74 74 70 3a 2f 2f 77 77 77 2e 61 70 61 63 68 65 2e 6f 72 67 2f 6a 75 6e 65 61 75 62 70 2f 24 0a 22 0a 01 6a 12 1d 68 74 74 70 3a 2f 2f 77 77 77 2e 61 70 61 63 68 65 2e 6f 72 67 2f 6a 75 6e 65 61 75 2f 64 12 62 0a 28 12 26 0a 24 31 30 61 64 33 36 38 31 2d 65 ...",
       "error": null
     },
     {
@@ -1624,7 +1624,7 @@
       "call": "RdfThrift.of(pets)",
       "language": "text",
       "binary": true,
-      "output": "1c 18 02 6a 70 18 1f 68 74 74 70 3a 2f 2f 77 77 77 2e 61 70 61 63 68 65 2e 6f 72 67 2f 6a 75 6e 65 61 75 62 70 2f 00 00 1c 18 01 6a 18 1d 68 74 74 70 3a 2f 2f 77 77 77 2e 61 70 61 63 68 65 2e 6f 72 67 2f 6a 75 6e 65 61 75 2f 00 00 2c 1c 2c 18 24 33 39 37 65 39 35 31 34 2d 34 36 35 33 2d ...",
+      "output": "1c 18 02 6a 70 18 1f 68 74 74 70 3a 2f 2f 77 77 77 2e 61 70 61 63 68 65 2e 6f 72 67 2f 6a 75 6e 65 61 75 62 70 2f 00 00 1c 18 01 6a 18 1d 68 74 74 70 3a 2f 2f 77 77 77 2e 61 70 61 63 68 65 2e 6f 72 67 2f 6a 75 6e 65 61 75 2f 00 00 2c 1c 2c 18 24 63 66 36 32 30 35 39 38 2d 37 66 35 33 2d ...",
       "error": null
     }
   ]

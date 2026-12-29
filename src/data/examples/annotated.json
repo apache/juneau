@@ -39,17 +39,17 @@
           "error": null
         },
         {
-          "call": "JsonSerializer.create().sq().build().write(task)",
+          "call": "Json.create().sq().build().write(task)",
           "output": "{'id':7,'title':'Write the docs','done':false}",
           "error": null
         },
         {
-          "call": "JsonSerializer.create().ws().build().write(task)",
+          "call": "Json.create().ws().build().write(task)",
           "output": "{\n\t\"id\": 7,\n\t\"title\": \"Write the docs\",\n\t\"done\": false\n}",
           "error": null
         },
         {
-          "call": "JsonSerializer.create().ws().sq().build().write(task)",
+          "call": "Json.create().ws().sq().build().write(task)",
           "output": "{\n\t'id': 7,\n\t'title': 'Write the docs',\n\t'done': false\n}",
           "error": null
         }
@@ -86,7 +86,7 @@
       },
       "results": [
         {
-          "call": "Json5Serializer.create().quoteCharOverride('\"').build().write(task)",
+          "call": "Json5.create().quoteCharOverride('\"').build().write(task)",
           "output": "{id:7,title:\"Write the docs\",done:false}",
           "error": null
         },
@@ -96,12 +96,12 @@
           "error": null
         },
         {
-          "call": "Json5Serializer.create().ws().quoteCharOverride('\"').build().write(task)",
+          "call": "Json5.create().ws().quoteCharOverride('\"').build().write(task)",
           "output": "{\n\tid: 7,\n\ttitle: \"Write the docs\",\n\tdone: false\n}",
           "error": null
         },
         {
-          "call": "Json5Serializer.create().ws().build().write(task)",
+          "call": "Json5.create().ws().build().write(task)",
           "output": "{\n\tid: 7,\n\ttitle: 'Write the docs',\n\tdone: false\n}",
           "error": null
         }
@@ -135,7 +135,7 @@
           "error": null
         },
         {
-          "call": "JsonlSerializer.create().sq().build().write(task)",
+          "call": "Jsonl.create().sq().build().write(task)",
           "output": "{'id':7,'title':'Write the docs','done':false}",
           "error": null
         }
@@ -169,7 +169,7 @@
           "error": null
         },
         {
-          "call": "Json5lSerializer.create().sq().build().write(task)",
+          "call": "Json5l.create().sq().build().write(task)",
           "output": "{'id':7,'title':'Write the docs','done':false}",
           "error": null
         }
@@ -213,7 +213,7 @@
           "error": null
         },
         {
-          "call": "XmlSerializer.create().ws().build().write(task)",
+          "call": "Xml.create().ws().build().write(task)",
           "output": "<object>\n\t<id>7</id>\n\t<title>Write the docs</title>\n\t<done>false</done>\n</object>",
           "error": null
         }
@@ -247,7 +247,7 @@
           "error": null
         },
         {
-          "call": "HtmlSerializer.create().ws().build().write(task)",
+          "call": "Html.create().ws().build().write(task)",
           "output": "<table>\n\t<tr>\n\t\t<td>id</td>\n\t\t<td>7</td>\n\t</tr>\n\t<tr>\n\t\t<td>title</td>\n\t\t<td>Write the docs</td>\n\t</tr>\n\t<tr>\n\t\t<td>done</td>\n\t\t<td>false</td>\n\t</tr>\n</table>",
           "error": null
         }
@@ -304,17 +304,17 @@
       },
       "results": [
         {
-          "call": "HoconSerializer.create().useWhitespace(false).compact().useUnquotedKeys(false).build().write(task)",
+          "call": "Hocon.create().useWhitespace(false).compact().useUnquotedKeys(false).build().write(task)",
           "output": "\"id\" = 7,\"title\" = \"Write the docs\",\"done\" = false",
           "error": null
         },
         {
-          "call": "HoconSerializer.create().useWhitespace(false).compact().build().write(task)",
+          "call": "Hocon.create().useWhitespace(false).compact().build().write(task)",
           "output": "id = 7,title = \"Write the docs\",done = false",
           "error": null
         },
         {
-          "call": "HoconSerializer.create().ws().useUnquotedKeys(false).build().write(task)",
+          "call": "Hocon.create().useUnquotedKeys(false).build().write(task)",
           "output": "\n\"id\" = 7\n\"title\" = \"Write the docs\"\n\"done\" = false",
           "error": null
         },
@@ -366,37 +366,37 @@
       },
       "results": [
         {
-          "call": "HjsonSerializer.create().useWhitespace(false).compact().useQuotelessKeys(false).useQuotelessStrings(false).build().write(task)",
+          "call": "Hjson.create().useWhitespace(false).compact().useQuotelessKeys(false).useQuotelessStrings(false).build().write(task)",
           "output": "{\"id\":7,\"title\":\"Write the docs\",\"done\":false}",
           "error": null
         },
         {
-          "call": "HjsonSerializer.create().useWhitespace(false).compact().useQuotelessKeys(false).build().write(task)",
+          "call": "Hjson.create().useWhitespace(false).compact().useQuotelessKeys(false).build().write(task)",
           "output": "{\"id\":7,\"title\":Write the docs,\"done\":false}",
           "error": null
         },
         {
-          "call": "HjsonSerializer.create().useWhitespace(false).compact().useQuotelessStrings(false).build().write(task)",
+          "call": "Hjson.create().useWhitespace(false).compact().useQuotelessStrings(false).build().write(task)",
           "output": "{id:7,title:\"Write the docs\",done:false}",
           "error": null
         },
         {
-          "call": "HjsonSerializer.create().useWhitespace(false).compact().build().write(task)",
+          "call": "Hjson.create().useWhitespace(false).compact().build().write(task)",
           "output": "{id:7,title:Write the docs,done:false}",
           "error": null
         },
         {
-          "call": "HjsonSerializer.create().ws().useQuotelessKeys(false).useQuotelessStrings(false).build().write(task)",
+          "call": "Hjson.create().useQuotelessKeys(false).useQuotelessStrings(false).build().write(task)",
           "output": "{\n\"id\": 7\n\"title\": \"Write the docs\"\n\"done\": false}",
           "error": null
         },
         {
-          "call": "HjsonSerializer.create().ws().useQuotelessKeys(false).build().write(task)",
+          "call": "Hjson.create().useQuotelessKeys(false).build().write(task)",
           "output": "{\n\"id\": 7\n\"title\": Write the docs\n\"done\": false}",
           "error": null
         },
         {
-          "call": "HjsonSerializer.create().ws().useQuotelessStrings(false).build().write(task)",
+          "call": "Hjson.create().useQuotelessStrings(false).build().write(task)",
           "output": "{\nid: 7\ntitle: \"Write the docs\"\ndone: false}",
           "error": null
         },
@@ -435,7 +435,7 @@
           "error": null
         },
         {
-          "call": "IniSerializer.create().addBeanTypes().build().write(task)",
+          "call": "Ini.create().addBeanTypes().build().write(task)",
           "output": "_type = Task\nid = 7\ntitle = Write the docs\ndone = false",
           "error": null
         }
@@ -522,7 +522,7 @@
       },
       "results": [
         {
-          "call": "UonSerializer.create().quoteCharUon('\"').build().write(task)",
+          "call": "Uon.create().quoteCharUon('\"').build().write(task)",
           "output": "(id=7,title=\"Write the docs\",done=false)",
           "error": null
         },
@@ -532,12 +532,12 @@
           "error": null
         },
         {
-          "call": "UonSerializer.create().ws().quoteCharUon('\"').build().write(task)",
+          "call": "Uon.create().ws().quoteCharUon('\"').build().write(task)",
           "output": "(\n\tid=7,\n\ttitle=\"Write the docs\",\n\tdone=false\n)",
           "error": null
         },
         {
-          "call": "UonSerializer.create().ws().build().write(task)",
+          "call": "Uon.create().ws().build().write(task)",
           "output": "(\n\tid=7,\n\ttitle='Write the docs',\n\tdone=false\n)",
           "error": null
         }
@@ -571,7 +571,7 @@
           "error": null
         },
         {
-          "call": "UrlEncodingSerializer.create().ws().build().write(task)",
+          "call": "UrlEncoding.create().ws().build().write(task)",
           "output": "id=7\n&title='Write+the+docs'\n&done=false",
           "error": null
         }
@@ -724,7 +724,7 @@
       "call": "NTriple.of(task)",
       "language": "text",
       "binary": false,
-      "output": "_:Be4afc05cX2D74f1X2D47f3X2D9139X2D55ffe250cb4a <http://www.apache.org/juneaubp/id> \"7\" .\n_:Be4afc05cX2D74f1X2D47f3X2D9139X2D55ffe250cb4a <http://www.apache.org/juneaubp/title> \"Write the docs\" .\n_:Be4afc05cX2D74f1X2D47f3X2D9139X2D55ffe250cb4a <http://www.apache.org/juneaubp/done> \"false\" .",
+      "output": "_:Bb851129bX2D10f0X2D40f9X2DaefcX2D490f10983187 <http://www.apache.org/juneaubp/id> \"7\" .\n_:Bb851129bX2D10f0X2D40f9X2DaefcX2D490f10983187 <http://www.apache.org/juneaubp/title> \"Write the docs\" .\n_:Bb851129bX2D10f0X2D40f9X2DaefcX2D490f10983187 <http://www.apache.org/juneaubp/done> \"false\" .",
       "error": null
     },
     {
@@ -734,7 +734,7 @@
       "call": "NQuads.of(task)",
       "language": "text",
       "binary": false,
-      "output": "_:B0159eaa2X2Db178X2D4961X2D971eX2Df49be97c0c0c <http://www.apache.org/juneaubp/id> \"7\" .\n_:B0159eaa2X2Db178X2D4961X2D971eX2Df49be97c0c0c <http://www.apache.org/juneaubp/title> \"Write the docs\" .\n_:B0159eaa2X2Db178X2D4961X2D971eX2Df49be97c0c0c <http://www.apache.org/juneaubp/done> \"false\" .",
+      "output": "_:B60b8ec1fX2D821bX2D4900X2Daf1dX2De4ba7bc217cc <http://www.apache.org/juneaubp/id> \"7\" .\n_:B60b8ec1fX2D821bX2D4900X2Daf1dX2De4ba7bc217cc <http://www.apache.org/juneaubp/title> \"Write the docs\" .\n_:B60b8ec1fX2D821bX2D4900X2Daf1dX2De4ba7bc217cc <http://www.apache.org/juneaubp/done> \"false\" .",
       "error": null
     },
     {
@@ -774,7 +774,7 @@
       "call": "TriX.of(task)",
       "language": "xml",
       "binary": false,
-      "output": "<trix xmlns=\"http://www.w3.org/2004/03/trix/trix-1/\">\n  <graph>\n    <triple>\n      <id>1beeecc3-cc9b-4160-861a-adb23988b495</id>\n      <uri>http://www.apache.org/juneaubp/id</uri>\n      <plainLiteral>7</plainLiteral>\n    </triple>\n    <triple>\n      <id>1beeecc3-cc9b-4160-861a-adb23988b495</id>\n      <uri>http://www.apache.org/juneaubp/title</uri>\n      <plainLiteral>Write the docs</plainLiteral>\n    </triple>\n    <triple>\n      <id>1beeecc3-cc9b-4160-861a-adb23988b495</id>\n      <uri>http://www.apache.org/juneaubp/done</uri>\n      <plainLiteral>false</plainLiteral>\n    </triple>\n  </graph>\n</trix>",
+      "output": "<trix xmlns=\"http://www.w3.org/2004/03/trix/trix-1/\">\n  <graph>\n    <triple>\n      <id>b01028c7-c3a8-420e-8afe-1fd06dacfe05</id>\n      <uri>http://www.apache.org/juneaubp/id</uri>\n      <plainLiteral>7</plainLiteral>\n    </triple>\n    <triple>\n      <id>b01028c7-c3a8-420e-8afe-1fd06dacfe05</id>\n      <uri>http://www.apache.org/juneaubp/title</uri>\n      <plainLiteral>Write the docs</plainLiteral>\n    </triple>\n    <triple>\n      <id>b01028c7-c3a8-420e-8afe-1fd06dacfe05</id>\n      <uri>http://www.apache.org/juneaubp/done</uri>\n      <plainLiteral>false</plainLiteral>\n    </triple>\n  </graph>\n</trix>",
       "error": null
     },
     {
@@ -784,7 +784,7 @@
       "call": "JsonLd.of(task)",
       "language": "json",
       "binary": false,
-      "output": "{\n    \"@id\": \"_:00647de0-5e22-40cb-b393-183bb0b325b0\",\n    \"jp:id\": \"7\",\n    \"jp:title\": \"Write the docs\",\n    \"jp:done\": \"false\",\n    \"@context\": {\n        \"jp\": \"http://www.apache.org/juneaubp/\",\n        \"j\": \"http://www.apache.org/juneau/\"\n    }\n}",
+      "output": "{\n    \"@id\": \"_:15d0b059-3e37-491c-8912-5d0226d53289\",\n    \"jp:id\": \"7\",\n    \"jp:title\": \"Write the docs\",\n    \"jp:done\": \"false\",\n    \"@context\": {\n        \"jp\": \"http://www.apache.org/juneaubp/\",\n        \"j\": \"http://www.apache.org/juneau/\"\n    }\n}",
       "error": null
     },
     {
@@ -794,7 +794,7 @@
       "call": "RdfJson.of(task)",
       "language": "json",
       "binary": false,
-      "output": "{ \n  \"_:796d1b46-2f56-4f31-a7f5-8921aa0b3437\" : { \n    \"http://www.apache.org/juneaubp/done\" : [ { \n      \"type\" : \"literal\" ,\n      \"value\" : \"false\"\n    }\n     ] ,\n    \"http://www.apache.org/juneaubp/id\" : [ { \n      \"type\" : \"literal\" ,\n      \"value\" : \"7\"\n    }\n     ] ,\n    \"http://www.apache.org/juneaubp/title\" : [ { \n      \"type\" : \"literal\" ,\n      \"value\" : \"Write the docs\"\n    }\n     ]\n  }\n}",
+      "output": "{ \n  \"_:3d655f94-fee3-4f7b-b162-da6a4de79943\" : { \n    \"http://www.apache.org/juneaubp/done\" : [ { \n      \"type\" : \"literal\" ,\n      \"value\" : \"false\"\n    }\n     ] ,\n    \"http://www.apache.org/juneaubp/id\" : [ { \n      \"type\" : \"literal\" ,\n      \"value\" : \"7\"\n    }\n     ] ,\n    \"http://www.apache.org/juneaubp/title\" : [ { \n      \"type\" : \"literal\" ,\n      \"value\" : \"Write the docs\"\n    }\n     ]\n  }\n}",
       "error": null
     },
     {
@@ -804,7 +804,7 @@
       "call": "RdfProto.of(task)",
       "language": "text",
       "binary": true,
-      "output": "27 0a 25 0a 02 6a 70 12 1f 68 74 74 70 3a 2f 2f 77 77 77 2e 61 70 61 63 68 65 2e 6f 72 67 2f 6a 75 6e 65 61 75 62 70 2f 24 0a 22 0a 01 6a 12 1d 68 74 74 70 3a 2f 2f 77 77 77 2e 61 70 61 63 68 65 2e 6f 72 67 2f 6a 75 6e 65 61 75 2f 5c 12 5a 0a 28 12 26 0a 24 35 35 37 61 37 38 34 62 2d 64 ...",
+      "output": "27 0a 25 0a 02 6a 70 12 1f 68 74 74 70 3a 2f 2f 77 77 77 2e 61 70 61 63 68 65 2e 6f 72 67 2f 6a 75 6e 65 61 75 62 70 2f 24 0a 22 0a 01 6a 12 1d 68 74 74 70 3a 2f 2f 77 77 77 2e 61 70 61 63 68 65 2e 6f 72 67 2f 6a 75 6e 65 61 75 2f 5c 12 5a 0a 28 12 26 0a 24 38 34 61 34 32 35 39 33 2d 61 ...",
       "error": null
     },
     {
@@ -814,7 +814,7 @@
       "call": "RdfThrift.of(task)",
       "language": "text",
       "binary": true,
-      "output": "1c 18 02 6a 70 18 1f 68 74 74 70 3a 2f 2f 77 77 77 2e 61 70 61 63 68 65 2e 6f 72 67 2f 6a 75 6e 65 61 75 62 70 2f 00 00 1c 18 01 6a 18 1d 68 74 74 70 3a 2f 2f 77 77 77 2e 61 70 61 63 68 65 2e 6f 72 67 2f 6a 75 6e 65 61 75 2f 00 00 2c 1c 2c 18 24 36 36 65 63 63 36 36 36 2d 63 63 36 36 2d ...",
+      "output": "1c 18 02 6a 70 18 1f 68 74 74 70 3a 2f 2f 77 77 77 2e 61 70 61 63 68 65 2e 6f 72 67 2f 6a 75 6e 65 61 75 62 70 2f 00 00 1c 18 01 6a 18 1d 68 74 74 70 3a 2f 2f 77 77 77 2e 61 70 61 63 68 65 2e 6f 72 67 2f 6a 75 6e 65 61 75 2f 00 00 2c 1c 2c 18 24 31 66 33 33 39 34 61 64 2d 30 30 34 61 2d ...",
       "error": null
     }
   ]

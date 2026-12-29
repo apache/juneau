@@ -303,7 +303,7 @@
     "call": "NTriple.of(new Person(\"Ada\", 36))",
     "language": "text",
     "binary": false,
-    "output": "_:Be1b718fbX2D9a71X2D4bc8X2D8bfaX2De3f95dfcaf03 <http://www.apache.org/juneaubp/age> \"36\" .\n_:Be1b718fbX2D9a71X2D4bc8X2D8bfaX2De3f95dfcaf03 <http://www.apache.org/juneaubp/name> \"Ada\" ."
+    "output": "_:B9bc2abbcX2Df3acX2D4b18X2D81f5X2D511e68880ba8 <http://www.apache.org/juneaubp/age> \"36\" .\n_:B9bc2abbcX2Df3acX2D4b18X2D81f5X2D511e68880ba8 <http://www.apache.org/juneaubp/name> \"Ada\" ."
   },
   {
     "id": "NQuads",
@@ -312,7 +312,7 @@
     "call": "NQuads.of(new Person(\"Ada\", 36))",
     "language": "text",
     "binary": false,
-    "output": "_:B5a590a03X2Dab86X2D4776X2D9d50X2D3aaae6f194ea <http://www.apache.org/juneaubp/age> \"36\" .\n_:B5a590a03X2Dab86X2D4776X2D9d50X2D3aaae6f194ea <http://www.apache.org/juneaubp/name> \"Ada\" ."
+    "output": "_:Bd710a41cX2Df205X2D48feX2Da0a7X2Dfb79b98470af <http://www.apache.org/juneaubp/age> \"36\" .\n_:Bd710a41cX2Df205X2D48feX2Da0a7X2Dfb79b98470af <http://www.apache.org/juneaubp/name> \"Ada\" ."
   },
   {
     "id": "N3",
@@ -348,7 +348,7 @@
     "call": "TriX.of(new Person(\"Ada\", 36))",
     "language": "xml",
     "binary": false,
-    "output": "<trix xmlns=\"http://www.w3.org/2004/03/trix/trix-1/\">\n  <graph>\n    <triple>\n      <id>ed30807a-1c4d-4708-9291-bfc17e6ce14d</id>\n      <uri>http://www.apache.org/juneaubp/age</uri>\n      <plainLiteral>36</plainLiteral>\n    </triple>\n    <triple>\n      <id>ed30807a-1c4d-4708-9291-bfc17e6ce14d</id>\n      <uri>http://www.apache.org/juneaubp/name</uri>\n      <plainLiteral>Ada</plainLiteral>\n    </triple>\n  </graph>\n</trix>"
+    "output": "<trix xmlns=\"http://www.w3.org/2004/03/trix/trix-1/\">\n  <graph>\n    <triple>\n      <id>fb159407-1a3d-4f66-aad4-b12229f295da</id>\n      <uri>http://www.apache.org/juneaubp/age</uri>\n      <plainLiteral>36</plainLiteral>\n    </triple>\n    <triple>\n      <id>fb159407-1a3d-4f66-aad4-b12229f295da</id>\n      <uri>http://www.apache.org/juneaubp/name</uri>\n      <plainLiteral>Ada</plainLiteral>\n    </triple>\n  </graph>\n</trix>"
   },
   {
     "id": "JsonLd",
@@ -357,7 +357,7 @@
     "call": "JsonLd.of(new Person(\"Ada\", 36))",
     "language": "json",
     "binary": false,
-    "output": "{\n    \"@id\": \"_:9786c6b6-86d4-4f59-9b79-77622930b5c4\",\n    \"jp:age\": \"36\",\n    \"jp:name\": \"Ada\",\n    \"@context\": {\n        \"jp\": \"http://www.apache.org/juneaubp/\",\n        \"j\": \"http://www.apache.org/juneau/\"\n    }\n}"
+    "output": "{\n    \"@id\": \"_:d895786a-7ac2-4431-bd3e-59722b5222f2\",\n    \"jp:age\": \"36\",\n    \"jp:name\": \"Ada\",\n    \"@context\": {\n        \"jp\": \"http://www.apache.org/juneaubp/\",\n        \"j\": \"http://www.apache.org/juneau/\"\n    }\n}"
   },
   {
     "id": "RdfJson",
@@ -366,7 +366,7 @@
     "call": "RdfJson.of(new Person(\"Ada\", 36))",
     "language": "json",
     "binary": false,
-    "output": "{ \n  \"_:7bb0010a-d0c2-4c5b-8c7e-7c99df67e30d\" : { \n    \"http://www.apache.org/juneaubp/name\" : [ { \n      \"type\" : \"literal\" ,\n      \"value\" : \"Ada\"\n    }\n     ] ,\n    \"http://www.apache.org/juneaubp/age\" : [ { \n      \"type\" : \"literal\" ,\n      \"value\" : \"36\"\n    }\n     ]\n  }\n}"
+    "output": "{ \n  \"_:b98a1120-ad98-4074-9e1c-4b398920284e\" : { \n    \"http://www.apache.org/juneaubp/name\" : [ { \n      \"type\" : \"literal\" ,\n      \"value\" : \"Ada\"\n    }\n     ] ,\n    \"http://www.apache.org/juneaubp/age\" : [ { \n      \"type\" : \"literal\" ,\n      \"value\" : \"36\"\n    }\n     ]\n  }\n}"
   },
   {
     "id": "RdfProto",
@@ -375,7 +375,7 @@
     "call": "RdfProto.of(new Person(\"Ada\", 36))",
     "language": "text",
     "binary": true,
-    "output": "27 0a 25 0a 02 6a 70 12 1f 68 74 74 70 3a 2f 2f 77 77 77 2e 61 70 61 63 68 65 2e 6f 72 67 2f 6a 75 6e 65 61 75 62 70 2f 24 0a 22 0a 01 6a 12 1d 68 74 74 70 3a 2f 2f 77 77 77 2e 61 70 61 63 68 65 2e 6f 72 67 2f 6a 75 6e 65 61 75 2f 5e 12 5c 0a 28 12 26 0a 24 31 62 38 66 37 39 37 33 2d 31 ..."
+    "output": "27 0a 25 0a 02 6a 70 12 1f 68 74 74 70 3a 2f 2f 77 77 77 2e 61 70 61 63 68 65 2e 6f 72 67 2f 6a 75 6e 65 61 75 62 70 2f 24 0a 22 0a 01 6a 12 1d 68 74 74 70 3a 2f 2f 77 77 77 2e 61 70 61 63 68 65 2e 6f 72 67 2f 6a 75 6e 65 61 75 2f 5e 12 5c 0a 28 12 26 0a 24 34 36 34 61 30 62 32 30 2d 61 ..."
   },
   {
     "id": "RdfThrift",
@@ -384,6 +384,6 @@
     "call": "RdfThrift.of(new Person(\"Ada\", 36))",
     "language": "text",
     "binary": true,
-    "output": "1c 18 02 6a 70 18 1f 68 74 74 70 3a 2f 2f 77 77 77 2e 61 70 61 63 68 65 2e 6f 72 67 2f 6a 75 6e 65 61 75 62 70 2f 00 00 1c 18 01 6a 18 1d 68 74 74 70 3a 2f 2f 77 77 77 2e 61 70 61 63 68 65 2e 6f 72 67 2f 6a 75 6e 65 61 75 2f 00 00 2c 1c 2c 18 24 31 39 35 64 33 35 61 31 2d 64 61 64 33 2d ..."
+    "output": "1c 18 02 6a 70 18 1f 68 74 74 70 3a 2f 2f 77 77 77 2e 61 70 61 63 68 65 2e 6f 72 67 2f 6a 75 6e 65 61 75 62 70 2f 00 00 1c 18 01 6a 18 1d 68 74 74 70 3a 2f 2f 77 77 77 2e 61 70 61 63 68 65 2e 6f 72 67 2f 6a 75 6e 65 61 75 2f 00 00 2c 1c 2c 18 24 34 37 61 34 35 36 38 36 2d 64 34 62 38 2d ..."
   }
 ]

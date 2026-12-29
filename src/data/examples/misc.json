@@ -58,7 +58,7 @@
       },
       "results": [
         {
-          "call": "JsonSerializer.create().unsortedProperties().build().write(item)",
+          "call": "Json.create().unsortedProperties().build().write(item)",
           "output": "{\"name\":\"Widget\",\"created\":\"2026-12-28\",\"updated\":\"2026-12-28T09:30:00Z\",\"status\":\"ACTIVE\",\"nickname\":\"w\"}",
           "error": null
         },
@@ -68,72 +68,72 @@
           "error": null
         },
         {
-          "call": "JsonSerializer.create().keepNullProperties().unsortedProperties().build().write(item)",
+          "call": "Json.create().keepNullProperties().unsortedProperties().build().write(item)",
           "output": "{\"name\":\"Widget\",\"created\":\"2026-12-28\",\"updated\":\"2026-12-28T09:30:00Z\",\"status\":\"ACTIVE\",\"nickname\":\"w\",\"notes\":null}",
           "error": null
         },
         {
-          "call": "JsonSerializer.create().keepNullProperties().build().write(item)",
+          "call": "Json.create().keepNullProperties().build().write(item)",
           "output": "{\"created\":\"2026-12-28\",\"name\":\"Widget\",\"nickname\":\"w\",\"notes\":null,\"status\":\"ACTIVE\",\"updated\":\"2026-12-28T09:30:00Z\"}",
           "error": null
         },
         {
-          "call": "JsonSerializer.create().sq().unsortedProperties().build().write(item)",
+          "call": "Json.create().sq().unsortedProperties().build().write(item)",
           "output": "{'name':'Widget','created':'2026-12-28','updated':'2026-12-28T09:30:00Z','status':'ACTIVE','nickname':'w'}",
           "error": null
         },
         {
-          "call": "JsonSerializer.create().sq().build().write(item)",
+          "call": "Json.create().sq().build().write(item)",
           "output": "{'created':'2026-12-28','name':'Widget','nickname':'w','status':'ACTIVE','updated':'2026-12-28T09:30:00Z'}",
           "error": null
         },
         {
-          "call": "JsonSerializer.create().sq().keepNullProperties().unsortedProperties().build().write(item)",
+          "call": "Json.create().sq().keepNullProperties().unsortedProperties().build().write(item)",
           "output": "{'name':'Widget','created':'2026-12-28','updated':'2026-12-28T09:30:00Z','status':'ACTIVE','nickname':'w','notes':null}",
           "error": null
         },
         {
-          "call": "JsonSerializer.create().sq().keepNullProperties().build().write(item)",
+          "call": "Json.create().sq().keepNullProperties().build().write(item)",
           "output": "{'created':'2026-12-28','name':'Widget','nickname':'w','notes':null,'status':'ACTIVE','updated':'2026-12-28T09:30:00Z'}",
           "error": null
         },
         {
-          "call": "JsonSerializer.create().ws().unsortedProperties().build().write(item)",
+          "call": "Json.create().ws().unsortedProperties().build().write(item)",
           "output": "{\n\t\"name\": \"Widget\",\n\t\"created\": \"2026-12-28\",\n\t\"updated\": \"2026-12-28T09:30:00Z\",\n\t\"status\": \"ACTIVE\",\n\t\"nickname\": \"w\"\n}",
           "error": null
         },
         {
-          "call": "JsonSerializer.create().ws().build().write(item)",
+          "call": "Json.create().ws().build().write(item)",
           "output": "{\n\t\"created\": \"2026-12-28\",\n\t\"name\": \"Widget\",\n\t\"nickname\": \"w\",\n\t\"status\": \"ACTIVE\",\n\t\"updated\": \"2026-12-28T09:30:00Z\"\n}",
           "error": null
         },
         {
-          "call": "JsonSerializer.create().ws().keepNullProperties().unsortedProperties().build().write(item)",
+          "call": "Json.create().ws().keepNullProperties().unsortedProperties().build().write(item)",
           "output": "{\n\t\"name\": \"Widget\",\n\t\"created\": \"2026-12-28\",\n\t\"updated\": \"2026-12-28T09:30:00Z\",\n\t\"status\": \"ACTIVE\",\n\t\"nickname\": \"w\",\n\t\"notes\": null\n}",
           "error": null
         },
         {
-          "call": "JsonSerializer.create().ws().keepNullProperties().build().write(item)",
+          "call": "Json.create().ws().keepNullProperties().build().write(item)",
           "output": "{\n\t\"created\": \"2026-12-28\",\n\t\"name\": \"Widget\",\n\t\"nickname\": \"w\",\n\t\"notes\": null,\n\t\"status\": \"ACTIVE\",\n\t\"updated\": \"2026-12-28T09:30:00Z\"\n}",
           "error": null
         },
         {
-          "call": "JsonSerializer.create().ws().sq().unsortedProperties().build().write(item)",
+          "call": "Json.create().ws().sq().unsortedProperties().build().write(item)",
           "output": "{\n\t'name': 'Widget',\n\t'created': '2026-12-28',\n\t'updated': '2026-12-28T09:30:00Z',\n\t'status': 'ACTIVE',\n\t'nickname': 'w'\n}",
           "error": null
         },
         {
-          "call": "JsonSerializer.create().ws().sq().build().write(item)",
+          "call": "Json.create().ws().sq().build().write(item)",
           "output": "{\n\t'created': '2026-12-28',\n\t'name': 'Widget',\n\t'nickname': 'w',\n\t'status': 'ACTIVE',\n\t'updated': '2026-12-28T09:30:00Z'\n}",
           "error": null
         },
         {
-          "call": "JsonSerializer.create().ws().sq().keepNullProperties().unsortedProperties().build().write(item)",
+          "call": "Json.create().ws().sq().keepNullProperties().unsortedProperties().build().write(item)",
           "output": "{\n\t'name': 'Widget',\n\t'created': '2026-12-28',\n\t'updated': '2026-12-28T09:30:00Z',\n\t'status': 'ACTIVE',\n\t'nickname': 'w',\n\t'notes': null\n}",
           "error": null
         },
         {
-          "call": "JsonSerializer.create().ws().sq().keepNullProperties().build().write(item)",
+          "call": "Json.create().ws().sq().keepNullProperties().build().write(item)",
           "output": "{\n\t'created': '2026-12-28',\n\t'name': 'Widget',\n\t'nickname': 'w',\n\t'notes': null,\n\t'status': 'ACTIVE',\n\t'updated': '2026-12-28T09:30:00Z'\n}",
           "error": null
         }
@@ -194,27 +194,27 @@
       },
       "results": [
         {
-          "call": "Json5Serializer.create().quoteCharOverride('\"').unsortedProperties().build().write(item)",
+          "call": "Json5.create().quoteCharOverride('\"').unsortedProperties().build().write(item)",
           "output": "{name:\"Widget\",created:\"2026-12-28\",updated:\"2026-12-28T09:30:00Z\",status:\"ACTIVE\",nickname:\"w\"}",
           "error": null
         },
         {
-          "call": "Json5Serializer.create().quoteCharOverride('\"').build().write(item)",
+          "call": "Json5.create().quoteCharOverride('\"').build().write(item)",
           "output": "{created:\"2026-12-28\",name:\"Widget\",nickname:\"w\",status:\"ACTIVE\",updated:\"2026-12-28T09:30:00Z\"}",
           "error": null
         },
         {
-          "call": "Json5Serializer.create().quoteCharOverride('\"').keepNullProperties().unsortedProperties().build().write(item)",
+          "call": "Json5.create().quoteCharOverride('\"').keepNullProperties().unsortedProperties().build().write(item)",
           "output": "{name:\"Widget\",created:\"2026-12-28\",updated:\"2026-12-28T09:30:00Z\",status:\"ACTIVE\",nickname:\"w\",notes:null}",
           "error": null
         },
         {
-          "call": "Json5Serializer.create().quoteCharOverride('\"').keepNullProperties().build().write(item)",
+          "call": "Json5.create().quoteCharOverride('\"').keepNullProperties().build().write(item)",
           "output": "{created:\"2026-12-28\",name:\"Widget\",nickname:\"w\",notes:null,status:\"ACTIVE\",updated:\"2026-12-28T09:30:00Z\"}",
           "error": null
         },
         {
-          "call": "Json5Serializer.create().unsortedProperties().build().write(item)",
+          "call": "Json5.create().unsortedProperties().build().write(item)",
           "output": "{name:'Widget',created:'2026-12-28',updated:'2026-12-28T09:30:00Z',status:'ACTIVE',nickname:'w'}",
           "error": null
         },
@@ -224,52 +224,52 @@
           "error": null
         },
         {
-          "call": "Json5Serializer.create().keepNullProperties().unsortedProperties().build().write(item)",
+          "call": "Json5.create().keepNullProperties().unsortedProperties().build().write(item)",
           "output": "{name:'Widget',created:'2026-12-28',updated:'2026-12-28T09:30:00Z',status:'ACTIVE',nickname:'w',notes:null}",
           "error": null
         },
         {
-          "call": "Json5Serializer.create().keepNullProperties().build().write(item)",
+          "call": "Json5.create().keepNullProperties().build().write(item)",
           "output": "{created:'2026-12-28',name:'Widget',nickname:'w',notes:null,status:'ACTIVE',updated:'2026-12-28T09:30:00Z'}",
           "error": null
         },
         {
-          "call": "Json5Serializer.create().ws().quoteCharOverride('\"').unsortedProperties().build().write(item)",
+          "call": "Json5.create().ws().quoteCharOverride('\"').unsortedProperties().build().write(item)",
           "output": "{\n\tname: \"Widget\",\n\tcreated: \"2026-12-28\",\n\tupdated: \"2026-12-28T09:30:00Z\",\n\tstatus: \"ACTIVE\",\n\tnickname: \"w\"\n}",
           "error": null
         },
         {
-          "call": "Json5Serializer.create().ws().quoteCharOverride('\"').build().write(item)",
+          "call": "Json5.create().ws().quoteCharOverride('\"').build().write(item)",
           "output": "{\n\tcreated: \"2026-12-28\",\n\tname: \"Widget\",\n\tnickname: \"w\",\n\tstatus: \"ACTIVE\",\n\tupdated: \"2026-12-28T09:30:00Z\"\n}",
           "error": null
         },
         {
-          "call": "Json5Serializer.create().ws().quoteCharOverride('\"').keepNullProperties().unsortedProperties().build().write(item)",
+          "call": "Json5.create().ws().quoteCharOverride('\"').keepNullProperties().unsortedProperties().build().write(item)",
           "output": "{\n\tname: \"Widget\",\n\tcreated: \"2026-12-28\",\n\tupdated: \"2026-12-28T09:30:00Z\",\n\tstatus: \"ACTIVE\",\n\tnickname: \"w\",\n\tnotes: null\n}",
           "error": null
         },
         {
-          "call": "Json5Serializer.create().ws().quoteCharOverride('\"').keepNullProperties().build().write(item)",
+          "call": "Json5.create().ws().quoteCharOverride('\"').keepNullProperties().build().write(item)",
           "output": "{\n\tcreated: \"2026-12-28\",\n\tname: \"Widget\",\n\tnickname: \"w\",\n\tnotes: null,\n\tstatus: \"ACTIVE\",\n\tupdated: \"2026-12-28T09:30:00Z\"\n}",
           "error": null
         },
         {
-          "call": "Json5Serializer.create().ws().unsortedProperties().build().write(item)",
+          "call": "Json5.create().ws().unsortedProperties().build().write(item)",
           "output": "{\n\tname: 'Widget',\n\tcreated: '2026-12-28',\n\tupdated: '2026-12-28T09:30:00Z',\n\tstatus: 'ACTIVE',\n\tnickname: 'w'\n}",
           "error": null
         },
         {
-          "call": "Json5Serializer.create().ws().build().write(item)",
+          "call": "Json5.create().ws().build().write(item)",
           "output": "{\n\tcreated: '2026-12-28',\n\tname: 'Widget',\n\tnickname: 'w',\n\tstatus: 'ACTIVE',\n\tupdated: '2026-12-28T09:30:00Z'\n}",
           "error": null
         },
         {
-          "call": "Json5Serializer.create().ws().keepNullProperties().unsortedProperties().build().write(item)",
+          "call": "Json5.create().ws().keepNullProperties().unsortedProperties().build().write(item)",
           "output": "{\n\tname: 'Widget',\n\tcreated: '2026-12-28',\n\tupdated: '2026-12-28T09:30:00Z',\n\tstatus: 'ACTIVE',\n\tnickname: 'w',\n\tnotes: null\n}",
           "error": null
         },
         {
-          "call": "Json5Serializer.create().ws().keepNullProperties().build().write(item)",
+          "call": "Json5.create().ws().keepNullProperties().build().write(item)",
           "output": "{\n\tcreated: '2026-12-28',\n\tname: 'Widget',\n\tnickname: 'w',\n\tnotes: null,\n\tstatus: 'ACTIVE',\n\tupdated: '2026-12-28T09:30:00Z'\n}",
           "error": null
         }
@@ -316,7 +316,7 @@
       },
       "results": [
         {
-          "call": "JsonlSerializer.create().unsortedProperties().build().write(item)",
+          "call": "Jsonl.create().unsortedProperties().build().write(item)",
           "output": "{\"name\":\"Widget\",\"created\":\"2026-12-28\",\"updated\":\"2026-12-28T09:30:00Z\",\"status\":\"ACTIVE\",\"nickname\":\"w\"}",
           "error": null
         },
@@ -326,32 +326,32 @@
           "error": null
         },
         {
-          "call": "JsonlSerializer.create().keepNullProperties().unsortedProperties().build().write(item)",
+          "call": "Jsonl.create().keepNullProperties().unsortedProperties().build().write(item)",
           "output": "{\"name\":\"Widget\",\"created\":\"2026-12-28\",\"updated\":\"2026-12-28T09:30:00Z\",\"status\":\"ACTIVE\",\"nickname\":\"w\",\"notes\":null}",
           "error": null
         },
         {
-          "call": "JsonlSerializer.create().keepNullProperties().build().write(item)",
+          "call": "Jsonl.create().keepNullProperties().build().write(item)",
           "output": "{\"created\":\"2026-12-28\",\"name\":\"Widget\",\"nickname\":\"w\",\"notes\":null,\"status\":\"ACTIVE\",\"updated\":\"2026-12-28T09:30:00Z\"}",
           "error": null
         },
         {
-          "call": "JsonlSerializer.create().sq().unsortedProperties().build().write(item)",
+          "call": "Jsonl.create().sq().unsortedProperties().build().write(item)",
           "output": "{'name':'Widget','created':'2026-12-28','updated':'2026-12-28T09:30:00Z','status':'ACTIVE','nickname':'w'}",
           "error": null
         },
         {
-          "call": "JsonlSerializer.create().sq().build().write(item)",
+          "call": "Jsonl.create().sq().build().write(item)",
           "output": "{'created':'2026-12-28','name':'Widget','nickname':'w','status':'ACTIVE','updated':'2026-12-28T09:30:00Z'}",
           "error": null
         },
         {
-          "call": "JsonlSerializer.create().sq().keepNullProperties().unsortedProperties().build().write(item)",
+          "call": "Jsonl.create().sq().keepNullProperties().unsortedProperties().build().write(item)",
           "output": "{'name':'Widget','created':'2026-12-28','updated':'2026-12-28T09:30:00Z','status':'ACTIVE','nickname':'w','notes':null}",
           "error": null
         },
         {
-          "call": "JsonlSerializer.create().sq().keepNullProperties().build().write(item)",
+          "call": "Jsonl.create().sq().keepNullProperties().build().write(item)",
           "output": "{'created':'2026-12-28','name':'Widget','nickname':'w','notes':null,'status':'ACTIVE','updated':'2026-12-28T09:30:00Z'}",
           "error": null
         }
@@ -398,7 +398,7 @@
       },
       "results": [
         {
-          "call": "Json5lSerializer.create().unsortedProperties().build().write(item)",
+          "call": "Json5l.create().unsortedProperties().build().write(item)",
           "output": "{\"name\":\"Widget\",\"created\":\"2026-12-28\",\"updated\":\"2026-12-28T09:30:00Z\",\"status\":\"ACTIVE\",\"nickname\":\"w\"}",
           "error": null
         },
@@ -408,32 +408,32 @@
           "error": null
         },
         {
-          "call": "Json5lSerializer.create().keepNullProperties().unsortedProperties().build().write(item)",
+          "call": "Json5l.create().keepNullProperties().unsortedProperties().build().write(item)",
           "output": "{\"name\":\"Widget\",\"created\":\"2026-12-28\",\"updated\":\"2026-12-28T09:30:00Z\",\"status\":\"ACTIVE\",\"nickname\":\"w\",\"notes\":null}",
           "error": null
         },
         {
-          "call": "Json5lSerializer.create().keepNullProperties().build().write(item)",
+          "call": "Json5l.create().keepNullProperties().build().write(item)",
           "output": "{\"created\":\"2026-12-28\",\"name\":\"Widget\",\"nickname\":\"w\",\"notes\":null,\"status\":\"ACTIVE\",\"updated\":\"2026-12-28T09:30:00Z\"}",
           "error": null
         },
         {
-          "call": "Json5lSerializer.create().sq().unsortedProperties().build().write(item)",
+          "call": "Json5l.create().sq().unsortedProperties().build().write(item)",
           "output": "{'name':'Widget','created':'2026-12-28','updated':'2026-12-28T09:30:00Z','status':'ACTIVE','nickname':'w'}",
           "error": null
         },
         {
-          "call": "Json5lSerializer.create().sq().build().write(item)",
+          "call": "Json5l.create().sq().build().write(item)",
           "output": "{'created':'2026-12-28','name':'Widget','nickname':'w','status':'ACTIVE','updated':'2026-12-28T09:30:00Z'}",
           "error": null
         },
         {
-          "call": "Json5lSerializer.create().sq().keepNullProperties().unsortedProperties().build().write(item)",
+          "call": "Json5l.create().sq().keepNullProperties().unsortedProperties().build().write(item)",
           "output": "{'name':'Widget','created':'2026-12-28','updated':'2026-12-28T09:30:00Z','status':'ACTIVE','nickname':'w','notes':null}",
           "error": null
         },
         {
-          "call": "Json5lSerializer.create().sq().keepNullProperties().build().write(item)",
+          "call": "Json5l.create().sq().keepNullProperties().build().write(item)",
           "output": "{'created':'2026-12-28','name':'Widget','nickname':'w','notes':null,'status':'ACTIVE','updated':'2026-12-28T09:30:00Z'}",
           "error": null
         }
@@ -467,7 +467,7 @@
           "error": null
         },
         {
-          "call": "JcsSerializer.create().keepNullProperties().build().write(item)",
+          "call": "Jcs.create().keepNullProperties().build().write(item)",
           "output": "{\"created\":\"2026-12-28\",\"name\":\"Widget\",\"nickname\":\"w\",\"notes\":null,\"status\":\"ACTIVE\",\"updated\":\"2026-12-28T09:30:00Z\"}",
           "error": null
         }
@@ -514,7 +514,7 @@
       },
       "results": [
         {
-          "call": "XmlSerializer.create().unsortedProperties().build().write(item)",
+          "call": "Xml.create().unsortedProperties().build().write(item)",
           "output": "<object><name>Widget</name><created>2026-12-28</created><updated>2026-12-28T09:30:00Z</updated><status>ACTIVE</status><nickname>w</nickname></object>",
           "error": null
         },
@@ -524,32 +524,32 @@
           "error": null
         },
         {
-          "call": "XmlSerializer.create().keepNullProperties().unsortedProperties().build().write(item)",
+          "call": "Xml.create().keepNullProperties().unsortedProperties().build().write(item)",
           "output": "<object><name>Widget</name><created>2026-12-28</created><updated>2026-12-28T09:30:00Z</updated><status>ACTIVE</status><nickname>w</nickname><notes _type=\"null\"/></object>",
           "error": null
         },
         {
-          "call": "XmlSerializer.create().keepNullProperties().build().write(item)",
+          "call": "Xml.create().keepNullProperties().build().write(item)",
           "output": "<object><created>2026-12-28</created><name>Widget</name><nickname>w</nickname><notes _type=\"null\"/><status>ACTIVE</status><updated>2026-12-28T09:30:00Z</updated></object>",
           "error": null
         },
         {
-          "call": "XmlSerializer.create().ws().unsortedProperties().build().write(item)",
+          "call": "Xml.create().ws().unsortedProperties().build().write(item)",
           "output": "<object>\n\t<name>Widget</name>\n\t<created>2026-12-28</created>\n\t<updated>2026-12-28T09:30:00Z</updated>\n\t<status>ACTIVE</status>\n\t<nickname>w</nickname>\n</object>",
           "error": null
         },
         {
-          "call": "XmlSerializer.create().ws().build().write(item)",
+          "call": "Xml.create().ws().build().write(item)",
           "output": "<object>\n\t<created>2026-12-28</created>\n\t<name>Widget</name>\n\t<nickname>w</nickname>\n\t<status>ACTIVE</status>\n\t<updated>2026-12-28T09:30:00Z</updated>\n</object>",
           "error": null
         },
         {
-          "call": "XmlSerializer.create().ws().keepNullProperties().unsortedProperties().build().write(item)",
+          "call": "Xml.create().ws().keepNullProperties().unsortedProperties().build().write(item)",
           "output": "<object>\n\t<name>Widget</name>\n\t<created>2026-12-28</created>\n\t<updated>2026-12-28T09:30:00Z</updated>\n\t<status>ACTIVE</status>\n\t<nickname>w</nickname>\n\t<notes _type=\"null\"/>\n</object>",
           "error": null
         },
         {
-          "call": "XmlSerializer.create().ws().keepNullProperties().build().write(item)",
+          "call": "Xml.create().ws().keepNullProperties().build().write(item)",
           "output": "<object>\n\t<created>2026-12-28</created>\n\t<name>Widget</name>\n\t<nickname>w</nickname>\n\t<notes _type=\"null\"/>\n\t<status>ACTIVE</status>\n\t<updated>2026-12-28T09:30:00Z</updated>\n</object>",
           "error": null
         }
@@ -596,7 +596,7 @@
       },
       "results": [
         {
-          "call": "HtmlSerializer.create().unsortedProperties().build().write(item)",
+          "call": "Html.create().unsortedProperties().build().write(item)",
           "output": "<table><tr><td>name</td><td>Widget</td></tr><tr><td>created</td><td>2026-12-28</td></tr><tr><td>updated</td><td>2026-12-28T09:30:00Z</td></tr><tr><td>status</td><td>ACTIVE</td></tr><tr><td>nickname</td><td>w</td></tr></table>",
           "error": null
         },
@@ -606,32 +606,32 @@
           "error": null
         },
         {
-          "call": "HtmlSerializer.create().keepNullProperties().unsortedProperties().build().write(item)",
+          "call": "Html.create().keepNullProperties().unsortedProperties().build().write(item)",
           "output": "<table><tr><td>name</td><td>Widget</td></tr><tr><td>created</td><td>2026-12-28</td></tr><tr><td>updated</td><td>2026-12-28T09:30:00Z</td></tr><tr><td>status</td><td>ACTIVE</td></tr><tr><td>nickname</td><td>w</td></tr><tr><td>notes</td><td><null/></td></tr></table>",
           "error": null
         },
         {
-          "call": "HtmlSerializer.create().keepNullProperties().build().write(item)",
+          "call": "Html.create().keepNullProperties().build().write(item)",
           "output": "<table><tr><td>created</td><td>2026-12-28</td></tr><tr><td>name</td><td>Widget</td></tr><tr><td>nickname</td><td>w</td></tr><tr><td>notes</td><td><null/></td></tr><tr><td>status</td><td>ACTIVE</td></tr><tr><td>updated</td><td>2026-12-28T09:30:00Z</td></tr></table>",
           "error": null
         },
         {
-          "call": "HtmlSerializer.create().ws().unsortedProperties().build().write(item)",
+          "call": "Html.create().ws().unsortedProperties().build().write(item)",
           "output": "<table>\n\t<tr>\n\t\t<td>name</td>\n\t\t<td>Widget</td>\n\t</tr>\n\t<tr>\n\t\t<td>created</td>\n\t\t<td>2026-12-28</td>\n\t</tr>\n\t<tr>\n\t\t<td>updated</td>\n\t\t<td>2026-12-28T09:30:00Z</td>\n\t</tr>\n\t<tr>\n\t\t<td>status</td>\n\t\t<td>ACTIVE</td>\n\t</tr>\n\t<tr>\n\t\t<td>nickname</td>\n\t\t<td>w</td>\n\t</tr>\n</table>",
           "error": null
         },
         {
-          "call": "HtmlSerializer.create().ws().build().write(item)",
+          "call": "Html.create().ws().build().write(item)",
           "output": "<table>\n\t<tr>\n\t\t<td>created</td>\n\t\t<td>2026-12-28</td>\n\t</tr>\n\t<tr>\n\t\t<td>name</td>\n\t\t<td>Widget</td>\n\t</tr>\n\t<tr>\n\t\t<td>nickname</td>\n\t\t<td>w</td>\n\t</tr>\n\t<tr>\n\t\t<td>status</td>\n\t\t<td>ACTIVE</td>\n\t</tr>\n\t<tr>\n\t\t<td>updated</td>\n\t\t<td>2026-12-28T09:30:00Z</td>\n\t</tr>\n</table>",
           "error": null
         },
         {
-          "call": "HtmlSerializer.create().ws().keepNullProperties().unsortedProperties().build().write(item)",
+          "call": "Html.create().ws().keepNullProperties().unsortedProperties().build().write(item)",
           "output": "<table>\n\t<tr>\n\t\t<td>name</td>\n\t\t<td>Widget</td>\n\t</tr>\n\t<tr>\n\t\t<td>created</td>\n\t\t<td>2026-12-28</td>\n\t</tr>\n\t<tr>\n\t\t<td>updated</td>\n\t\t<td>2026-12-28T09:30:00Z</td>\n\t</tr>\n\t<tr>\n\t\t<td>status</td>\n\t\t<td>ACTIVE</td>\n\t</tr>\n\t<tr>\n\t\t<td>nickname</td>\n\t\t<td>w</td>\n\t</tr>\n\t<tr>\n\t\t<td>notes</td>\n\t\t<td><null/></td>\n\t</tr>\n</table>",
           "error": null
         },
         {
-          "call": "HtmlSerializer.create().ws().keepNullProperties().build().write(item)",
+          "call": "Html.create().ws().keepNullProperties().build().write(item)",
           "output": "<table>\n\t<tr>\n\t\t<td>created</td>\n\t\t<td>2026-12-28</td>\n\t</tr>\n\t<tr>\n\t\t<td>name</td>\n\t\t<td>Widget</td>\n\t</tr>\n\t<tr>\n\t\t<td>nickname</td>\n\t\t<td>w</td>\n\t</tr>\n\t<tr>\n\t\t<td>notes</td>\n\t\t<td><null/></td>\n\t</tr>\n\t<tr>\n\t\t<td>status</td>\n\t\t<td>ACTIVE</td>\n\t</tr>\n\t<tr>\n\t\t<td>updated</td>\n\t\t<td>2026-12-28T09:30:00Z</td>\n\t</tr>\n</table>",
           "error": null
         }
@@ -668,7 +668,7 @@
       },
       "results": [
         {
-          "call": "YamlSerializer.create().unsortedProperties().build().write(item)",
+          "call": "Yaml.create().unsortedProperties().build().write(item)",
           "output": "name: Widget\ncreated: \"2026-12-28\"\nupdated: \"2026-12-28T09:30:00Z\"\nstatus: ACTIVE\nnickname: w",
           "error": null
         },
@@ -678,12 +678,12 @@
           "error": null
         },
         {
-          "call": "YamlSerializer.create().keepNullProperties().unsortedProperties().build().write(item)",
+          "call": "Yaml.create().keepNullProperties().unsortedProperties().build().write(item)",
           "output": "name: Widget\ncreated: \"2026-12-28\"\nupdated: \"2026-12-28T09:30:00Z\"\nstatus: ACTIVE\nnickname: w\nnotes: null",
           "error": null
         },
         {
-          "call": "YamlSerializer.create().keepNullProperties().build().write(item)",
+          "call": "Yaml.create().keepNullProperties().build().write(item)",
           "output": "created: \"2026-12-28\"\nname: Widget\nnickname: w\nnotes: null\nstatus: ACTIVE\nupdated: \"2026-12-28T09:30:00Z\"",
           "error": null
         }
@@ -720,7 +720,7 @@
       },
       "results": [
         {
-          "call": "TomlSerializer.create().unsortedProperties().build().write(item)",
+          "call": "Toml.create().unsortedProperties().build().write(item)",
           "output": "name = \"Widget\"\ncreated = \"2026-12-28\"\nupdated = \"2026-12-28T09:30:00Z\"\nstatus = \"ACTIVE\"\nnickname = \"Optional[w]\"",
           "error": null
         },
@@ -730,12 +730,12 @@
           "error": null
         },
         {
-          "call": "TomlSerializer.create().keepNullProperties().unsortedProperties().build().write(item)",
+          "call": "Toml.create().keepNullProperties().unsortedProperties().build().write(item)",
           "output": "name = \"Widget\"\ncreated = \"2026-12-28\"\nupdated = \"2026-12-28T09:30:00Z\"\nstatus = \"ACTIVE\"\nnickname = \"Optional[w]\"\nnotes = \"<NULL>\"",
           "error": null
         },
         {
-          "call": "TomlSerializer.create().keepNullProperties().build().write(item)",
+          "call": "Toml.create().keepNullProperties().build().write(item)",
           "output": "created = \"2026-12-28\"\nname = \"Widget\"\nnickname = \"Optional[w]\"\nnotes = \"<NULL>\"\nstatus = \"ACTIVE\"\nupdated = \"2026-12-28T09:30:00Z\"",
           "error": null
         }
@@ -818,147 +818,147 @@
       },
       "results": [
         {
-          "call": "HoconSerializer.create().useWhitespace(false).compact().useUnquotedKeys(false).useUnquotedStrings(false).unsortedProperties().build().write(item)",
+          "call": "Hocon.create().useWhitespace(false).compact().useUnquotedKeys(false).useUnquotedStrings(false).unsortedProperties().build().write(item)",
           "output": "\"name\" = \"Widget\",\"created\" = \"2026-12-28\",\"updated\" = \"2026-12-28T09:30:00Z\",\"status\" = \"ACTIVE\",\"nickname\" = \"w\"",
           "error": null
         },
         {
-          "call": "HoconSerializer.create().useWhitespace(false).compact().useUnquotedKeys(false).useUnquotedStrings(false).build().write(item)",
+          "call": "Hocon.create().useWhitespace(false).compact().useUnquotedKeys(false).useUnquotedStrings(false).build().write(item)",
           "output": "\"created\" = \"2026-12-28\",\"name\" = \"Widget\",\"nickname\" = \"w\",\"status\" = \"ACTIVE\",\"updated\" = \"2026-12-28T09:30:00Z\"",
           "error": null
         },
         {
-          "call": "HoconSerializer.create().useWhitespace(false).compact().useUnquotedKeys(false).useUnquotedStrings(false).keepNullProperties().unsortedProperties().build().write(item)",
+          "call": "Hocon.create().useWhitespace(false).compact().useUnquotedKeys(false).useUnquotedStrings(false).keepNullProperties().unsortedProperties().build().write(item)",
           "output": "\"name\" = \"Widget\",\"created\" = \"2026-12-28\",\"updated\" = \"2026-12-28T09:30:00Z\",\"status\" = \"ACTIVE\",\"nickname\" = \"w\",\"notes\" = null",
           "error": null
         },
         {
-          "call": "HoconSerializer.create().useWhitespace(false).compact().useUnquotedKeys(false).useUnquotedStrings(false).keepNullProperties().build().write(item)",
+          "call": "Hocon.create().useWhitespace(false).compact().useUnquotedKeys(false).useUnquotedStrings(false).keepNullProperties().build().write(item)",
           "output": "\"created\" = \"2026-12-28\",\"name\" = \"Widget\",\"nickname\" = \"w\",\"notes\" = null,\"status\" = \"ACTIVE\",\"updated\" = \"2026-12-28T09:30:00Z\"",
           "error": null
         },
         {
-          "call": "HoconSerializer.create().useWhitespace(false).compact().useUnquotedKeys(false).unsortedProperties().build().write(item)",
+          "call": "Hocon.create().useWhitespace(false).compact().useUnquotedKeys(false).unsortedProperties().build().write(item)",
           "output": "\"name\" = Widget,\"created\" = 2026-12-28,\"updated\" = \"2026-12-28T09:30:00Z\",\"status\" = ACTIVE,\"nickname\" = w",
           "error": null
         },
         {
-          "call": "HoconSerializer.create().useWhitespace(false).compact().useUnquotedKeys(false).build().write(item)",
+          "call": "Hocon.create().useWhitespace(false).compact().useUnquotedKeys(false).build().write(item)",
           "output": "\"created\" = 2026-12-28,\"name\" = Widget,\"nickname\" = w,\"status\" = ACTIVE,\"updated\" = \"2026-12-28T09:30:00Z\"",
           "error": null
         },
         {
-          "call": "HoconSerializer.create().useWhitespace(false).compact().useUnquotedKeys(false).keepNullProperties().unsortedProperties().build().write(item)",
+          "call": "Hocon.create().useWhitespace(false).compact().useUnquotedKeys(false).keepNullProperties().unsortedProperties().build().write(item)",
           "output": "\"name\" = Widget,\"created\" = 2026-12-28,\"updated\" = \"2026-12-28T09:30:00Z\",\"status\" = ACTIVE,\"nickname\" = w,\"notes\" = null",
           "error": null
         },
         {
-          "call": "HoconSerializer.create().useWhitespace(false).compact().useUnquotedKeys(false).keepNullProperties().build().write(item)",
+          "call": "Hocon.create().useWhitespace(false).compact().useUnquotedKeys(false).keepNullProperties().build().write(item)",
           "output": "\"created\" = 2026-12-28,\"name\" = Widget,\"nickname\" = w,\"notes\" = null,\"status\" = ACTIVE,\"updated\" = \"2026-12-28T09:30:00Z\"",
           "error": null
         },
         {
-          "call": "HoconSerializer.create().useWhitespace(false).compact().useUnquotedStrings(false).unsortedProperties().build().write(item)",
+          "call": "Hocon.create().useWhitespace(false).compact().useUnquotedStrings(false).unsortedProperties().build().write(item)",
           "output": "name = \"Widget\",created = \"2026-12-28\",updated = \"2026-12-28T09:30:00Z\",status = \"ACTIVE\",nickname = \"w\"",
           "error": null
         },
         {
-          "call": "HoconSerializer.create().useWhitespace(false).compact().useUnquotedStrings(false).build().write(item)",
+          "call": "Hocon.create().useWhitespace(false).compact().useUnquotedStrings(false).build().write(item)",
           "output": "created = \"2026-12-28\",name = \"Widget\",nickname = \"w\",status = \"ACTIVE\",updated = \"2026-12-28T09:30:00Z\"",
           "error": null
         },
         {
-          "call": "HoconSerializer.create().useWhitespace(false).compact().useUnquotedStrings(false).keepNullProperties().unsortedProperties().build().write(item)",
+          "call": "Hocon.create().useWhitespace(false).compact().useUnquotedStrings(false).keepNullProperties().unsortedProperties().build().write(item)",
           "output": "name = \"Widget\",created = \"2026-12-28\",updated = \"2026-12-28T09:30:00Z\",status = \"ACTIVE\",nickname = \"w\",notes = null",
           "error": null
         },
         {
-          "call": "HoconSerializer.create().useWhitespace(false).compact().useUnquotedStrings(false).keepNullProperties().build().write(item)",
+          "call": "Hocon.create().useWhitespace(false).compact().useUnquotedStrings(false).keepNullProperties().build().write(item)",
           "output": "created = \"2026-12-28\",name = \"Widget\",nickname = \"w\",notes = null,status = \"ACTIVE\",updated = \"2026-12-28T09:30:00Z\"",
           "error": null
         },
         {
-          "call": "HoconSerializer.create().useWhitespace(false).compact().unsortedProperties().build().write(item)",
+          "call": "Hocon.create().useWhitespace(false).compact().unsortedProperties().build().write(item)",
           "output": "name = Widget,created = 2026-12-28,updated = \"2026-12-28T09:30:00Z\",status = ACTIVE,nickname = w",
           "error": null
         },
         {
-          "call": "HoconSerializer.create().useWhitespace(false).compact().build().write(item)",
+          "call": "Hocon.create().useWhitespace(false).compact().build().write(item)",
           "output": "created = 2026-12-28,name = Widget,nickname = w,status = ACTIVE,updated = \"2026-12-28T09:30:00Z\"",
           "error": null
         },
         {
-          "call": "HoconSerializer.create().useWhitespace(false).compact().keepNullProperties().unsortedProperties().build().write(item)",
+          "call": "Hocon.create().useWhitespace(false).compact().keepNullProperties().unsortedProperties().build().write(item)",
           "output": "name = Widget,created = 2026-12-28,updated = \"2026-12-28T09:30:00Z\",status = ACTIVE,nickname = w,notes = null",
           "error": null
         },
         {
-          "call": "HoconSerializer.create().useWhitespace(false).compact().keepNullProperties().build().write(item)",
+          "call": "Hocon.create().useWhitespace(false).compact().keepNullProperties().build().write(item)",
           "output": "created = 2026-12-28,name = Widget,nickname = w,notes = null,status = ACTIVE,updated = \"2026-12-28T09:30:00Z\"",
           "error": null
         },
         {
-          "call": "HoconSerializer.create().ws().useUnquotedKeys(false).useUnquotedStrings(false).unsortedProperties().build().write(item)",
+          "call": "Hocon.create().useUnquotedKeys(false).useUnquotedStrings(false).unsortedProperties().build().write(item)",
           "output": "\n\"name\" = \"Widget\"\n\"created\" = \"2026-12-28\"\n\"updated\" = \"2026-12-28T09:30:00Z\"\n\"status\" = \"ACTIVE\"\n\"nickname\" = \"w\"",
           "error": null
         },
         {
-          "call": "HoconSerializer.create().ws().useUnquotedKeys(false).useUnquotedStrings(false).build().write(item)",
+          "call": "Hocon.create().useUnquotedKeys(false).useUnquotedStrings(false).build().write(item)",
           "output": "\n\"created\" = \"2026-12-28\"\n\"name\" = \"Widget\"\n\"nickname\" = \"w\"\n\"status\" = \"ACTIVE\"\n\"updated\" = \"2026-12-28T09:30:00Z\"",
           "error": null
         },
         {
-          "call": "HoconSerializer.create().ws().useUnquotedKeys(false).useUnquotedStrings(false).keepNullProperties().unsortedProperties().build().write(item)",
+          "call": "Hocon.create().useUnquotedKeys(false).useUnquotedStrings(false).keepNullProperties().unsortedProperties().build().write(item)",
           "output": "\n\"name\" = \"Widget\"\n\"created\" = \"2026-12-28\"\n\"updated\" = \"2026-12-28T09:30:00Z\"\n\"status\" = \"ACTIVE\"\n\"nickname\" = \"w\"\n\"notes\" = null",
           "error": null
         },
         {
-          "call": "HoconSerializer.create().ws().useUnquotedKeys(false).useUnquotedStrings(false).keepNullProperties().build().write(item)",
+          "call": "Hocon.create().useUnquotedKeys(false).useUnquotedStrings(false).keepNullProperties().build().write(item)",
           "output": "\n\"created\" = \"2026-12-28\"\n\"name\" = \"Widget\"\n\"nickname\" = \"w\"\n\"notes\" = null\n\"status\" = \"ACTIVE\"\n\"updated\" = \"2026-12-28T09:30:00Z\"",
           "error": null
         },
         {
-          "call": "HoconSerializer.create().ws().useUnquotedKeys(false).unsortedProperties().build().write(item)",
+          "call": "Hocon.create().useUnquotedKeys(false).unsortedProperties().build().write(item)",
           "output": "\n\"name\" = Widget\n\"created\" = 2026-12-28\n\"updated\" = \"2026-12-28T09:30:00Z\"\n\"status\" = ACTIVE\n\"nickname\" = w",
           "error": null
         },
         {
-          "call": "HoconSerializer.create().ws().useUnquotedKeys(false).build().write(item)",
+          "call": "Hocon.create().useUnquotedKeys(false).build().write(item)",
           "output": "\n\"created\" = 2026-12-28\n\"name\" = Widget\n\"nickname\" = w\n\"status\" = ACTIVE\n\"updated\" = \"2026-12-28T09:30:00Z\"",
           "error": null
         },
         {
-          "call": "HoconSerializer.create().ws().useUnquotedKeys(false).keepNullProperties().unsortedProperties().build().write(item)",
+          "call": "Hocon.create().useUnquotedKeys(false).keepNullProperties().unsortedProperties().build().write(item)",
           "output": "\n\"name\" = Widget\n\"created\" = 2026-12-28\n\"updated\" = \"2026-12-28T09:30:00Z\"\n\"status\" = ACTIVE\n\"nickname\" = w\n\"notes\" = null",
           "error": null
         },
         {
-          "call": "HoconSerializer.create().ws().useUnquotedKeys(false).keepNullProperties().build().write(item)",
+          "call": "Hocon.create().useUnquotedKeys(false).keepNullProperties().build().write(item)",
           "output": "\n\"created\" = 2026-12-28\n\"name\" = Widget\n\"nickname\" = w\n\"notes\" = null\n\"status\" = ACTIVE\n\"updated\" = \"2026-12-28T09:30:00Z\"",
           "error": null
         },
         {
-          "call": "HoconSerializer.create().ws().useUnquotedStrings(false).unsortedProperties().build().write(item)",
+          "call": "Hocon.create().useUnquotedStrings(false).unsortedProperties().build().write(item)",
           "output": "\nname = \"Widget\"\ncreated = \"2026-12-28\"\nupdated = \"2026-12-28T09:30:00Z\"\nstatus = \"ACTIVE\"\nnickname = \"w\"",
           "error": null
         },
         {
-          "call": "HoconSerializer.create().ws().useUnquotedStrings(false).build().write(item)",
+          "call": "Hocon.create().useUnquotedStrings(false).build().write(item)",
           "output": "\ncreated = \"2026-12-28\"\nname = \"Widget\"\nnickname = \"w\"\nstatus = \"ACTIVE\"\nupdated = \"2026-12-28T09:30:00Z\"",
           "error": null
         },
         {
-          "call": "HoconSerializer.create().ws().useUnquotedStrings(false).keepNullProperties().unsortedProperties().build().write(item)",
+          "call": "Hocon.create().useUnquotedStrings(false).keepNullProperties().unsortedProperties().build().write(item)",
           "output": "\nname = \"Widget\"\ncreated = \"2026-12-28\"\nupdated = \"2026-12-28T09:30:00Z\"\nstatus = \"ACTIVE\"\nnickname = \"w\"\nnotes = null",
           "error": null
         },
         {
-          "call": "HoconSerializer.create().ws().useUnquotedStrings(false).keepNullProperties().build().write(item)",
+          "call": "Hocon.create().useUnquotedStrings(false).keepNullProperties().build().write(item)",
           "output": "\ncreated = \"2026-12-28\"\nname = \"Widget\"\nnickname = \"w\"\nnotes = null\nstatus = \"ACTIVE\"\nupdated = \"2026-12-28T09:30:00Z\"",
           "error": null
         },
         {
-          "call": "HoconSerializer.create().ws().unsortedProperties().build().write(item)",
+          "call": "Hocon.create().unsortedProperties().build().write(item)",
           "output": "\nname = Widget\ncreated = 2026-12-28\nupdated = \"2026-12-28T09:30:00Z\"\nstatus = ACTIVE\nnickname = w",
           "error": null
         },
@@ -968,12 +968,12 @@
           "error": null
         },
         {
-          "call": "HoconSerializer.create().ws().keepNullProperties().unsortedProperties().build().write(item)",
+          "call": "Hocon.create().keepNullProperties().unsortedProperties().build().write(item)",
           "output": "\nname = Widget\ncreated = 2026-12-28\nupdated = \"2026-12-28T09:30:00Z\"\nstatus = ACTIVE\nnickname = w\nnotes = null",
           "error": null
         },
         {
-          "call": "HoconSerializer.create().ws().keepNullProperties().build().write(item)",
+          "call": "Hocon.create().keepNullProperties().build().write(item)",
           "output": "\ncreated = 2026-12-28\nname = Widget\nnickname = w\nnotes = null\nstatus = ACTIVE\nupdated = \"2026-12-28T09:30:00Z\"",
           "error": null
         }
@@ -1056,147 +1056,147 @@
       },
       "results": [
         {
-          "call": "HjsonSerializer.create().useWhitespace(false).compact().useQuotelessKeys(false).useQuotelessStrings(false).unsortedProperties().build().write(item)",
+          "call": "Hjson.create().useWhitespace(false).compact().useQuotelessKeys(false).useQuotelessStrings(false).unsortedProperties().build().write(item)",
           "output": "{\"name\":\"Widget\",\"created\":\"2026-12-28\",\"updated\":\"2026-12-28T09:30:00Z\",\"status\":\"ACTIVE\",\"nickname\":\"w\"}",
           "error": null
         },
         {
-          "call": "HjsonSerializer.create().useWhitespace(false).compact().useQuotelessKeys(false).useQuotelessStrings(false).build().write(item)",
+          "call": "Hjson.create().useWhitespace(false).compact().useQuotelessKeys(false).useQuotelessStrings(false).build().write(item)",
           "output": "{\"created\":\"2026-12-28\",\"name\":\"Widget\",\"nickname\":\"w\",\"status\":\"ACTIVE\",\"updated\":\"2026-12-28T09:30:00Z\"}",
           "error": null
         },
         {
-          "call": "HjsonSerializer.create().useWhitespace(false).compact().useQuotelessKeys(false).useQuotelessStrings(false).keepNullProperties().unsortedProperties().build().write(item)",
+          "call": "Hjson.create().useWhitespace(false).compact().useQuotelessKeys(false).useQuotelessStrings(false).keepNullProperties().unsortedProperties().build().write(item)",
           "output": "{\"name\":\"Widget\",\"created\":\"2026-12-28\",\"updated\":\"2026-12-28T09:30:00Z\",\"status\":\"ACTIVE\",\"nickname\":\"w\",\"notes\":null}",
           "error": null
         },
         {
-          "call": "HjsonSerializer.create().useWhitespace(false).compact().useQuotelessKeys(false).useQuotelessStrings(false).keepNullProperties().build().write(item)",
+          "call": "Hjson.create().useWhitespace(false).compact().useQuotelessKeys(false).useQuotelessStrings(false).keepNullProperties().build().write(item)",
           "output": "{\"created\":\"2026-12-28\",\"name\":\"Widget\",\"nickname\":\"w\",\"notes\":null,\"status\":\"ACTIVE\",\"updated\":\"2026-12-28T09:30:00Z\"}",
           "error": null
         },
         {
-          "call": "HjsonSerializer.create().useWhitespace(false).compact().useQuotelessKeys(false).unsortedProperties().build().write(item)",
+          "call": "Hjson.create().useWhitespace(false).compact().useQuotelessKeys(false).unsortedProperties().build().write(item)",
           "output": "{\"name\":Widget,\"created\":2026-12-28,\"updated\":\"2026-12-28T09:30:00Z\",\"status\":ACTIVE,\"nickname\":w}",
           "error": null
         },
         {
-          "call": "HjsonSerializer.create().useWhitespace(false).compact().useQuotelessKeys(false).build().write(item)",
+          "call": "Hjson.create().useWhitespace(false).compact().useQuotelessKeys(false).build().write(item)",
           "output": "{\"created\":2026-12-28,\"name\":Widget,\"nickname\":w,\"status\":ACTIVE,\"updated\":\"2026-12-28T09:30:00Z\"}",
           "error": null
         },
         {
-          "call": "HjsonSerializer.create().useWhitespace(false).compact().useQuotelessKeys(false).keepNullProperties().unsortedProperties().build().write(item)",
+          "call": "Hjson.create().useWhitespace(false).compact().useQuotelessKeys(false).keepNullProperties().unsortedProperties().build().write(item)",
           "output": "{\"name\":Widget,\"created\":2026-12-28,\"updated\":\"2026-12-28T09:30:00Z\",\"status\":ACTIVE,\"nickname\":w,\"notes\":null}",
           "error": null
         },
         {
-          "call": "HjsonSerializer.create().useWhitespace(false).compact().useQuotelessKeys(false).keepNullProperties().build().write(item)",
+          "call": "Hjson.create().useWhitespace(false).compact().useQuotelessKeys(false).keepNullProperties().build().write(item)",
           "output": "{\"created\":2026-12-28,\"name\":Widget,\"nickname\":w,\"notes\":null,\"status\":ACTIVE,\"updated\":\"2026-12-28T09:30:00Z\"}",
           "error": null
         },
         {
-          "call": "HjsonSerializer.create().useWhitespace(false).compact().useQuotelessStrings(false).unsortedProperties().build().write(item)",
+          "call": "Hjson.create().useWhitespace(false).compact().useQuotelessStrings(false).unsortedProperties().build().write(item)",
           "output": "{name:\"Widget\",created:\"2026-12-28\",updated:\"2026-12-28T09:30:00Z\",status:\"ACTIVE\",nickname:\"w\"}",
           "error": null
         },
         {
-          "call": "HjsonSerializer.create().useWhitespace(false).compact().useQuotelessStrings(false).build().write(item)",
+          "call": "Hjson.create().useWhitespace(false).compact().useQuotelessStrings(false).build().write(item)",
           "output": "{created:\"2026-12-28\",name:\"Widget\",nickname:\"w\",status:\"ACTIVE\",updated:\"2026-12-28T09:30:00Z\"}",
           "error": null
         },
         {
-          "call": "HjsonSerializer.create().useWhitespace(false).compact().useQuotelessStrings(false).keepNullProperties().unsortedProperties().build().write(item)",
+          "call": "Hjson.create().useWhitespace(false).compact().useQuotelessStrings(false).keepNullProperties().unsortedProperties().build().write(item)",
           "output": "{name:\"Widget\",created:\"2026-12-28\",updated:\"2026-12-28T09:30:00Z\",status:\"ACTIVE\",nickname:\"w\",notes:null}",
           "error": null
         },
         {
-          "call": "HjsonSerializer.create().useWhitespace(false).compact().useQuotelessStrings(false).keepNullProperties().build().write(item)",
+          "call": "Hjson.create().useWhitespace(false).compact().useQuotelessStrings(false).keepNullProperties().build().write(item)",
           "output": "{created:\"2026-12-28\",name:\"Widget\",nickname:\"w\",notes:null,status:\"ACTIVE\",updated:\"2026-12-28T09:30:00Z\"}",
           "error": null
         },
         {
-          "call": "HjsonSerializer.create().useWhitespace(false).compact().unsortedProperties().build().write(item)",
+          "call": "Hjson.create().useWhitespace(false).compact().unsortedProperties().build().write(item)",
           "output": "{name:Widget,created:2026-12-28,updated:\"2026-12-28T09:30:00Z\",status:ACTIVE,nickname:w}",
           "error": null
         },
         {
-          "call": "HjsonSerializer.create().useWhitespace(false).compact().build().write(item)",
+          "call": "Hjson.create().useWhitespace(false).compact().build().write(item)",
           "output": "{created:2026-12-28,name:Widget,nickname:w,status:ACTIVE,updated:\"2026-12-28T09:30:00Z\"}",
           "error": null
         },
         {
-          "call": "HjsonSerializer.create().useWhitespace(false).compact().keepNullProperties().unsortedProperties().build().write(item)",
+          "call": "Hjson.create().useWhitespace(false).compact().keepNullProperties().unsortedProperties().build().write(item)",
           "output": "{name:Widget,created:2026-12-28,updated:\"2026-12-28T09:30:00Z\",status:ACTIVE,nickname:w,notes:null}",
           "error": null
         },
         {
-          "call": "HjsonSerializer.create().useWhitespace(false).compact().keepNullProperties().build().write(item)",
+          "call": "Hjson.create().useWhitespace(false).compact().keepNullProperties().build().write(item)",
           "output": "{created:2026-12-28,name:Widget,nickname:w,notes:null,status:ACTIVE,updated:\"2026-12-28T09:30:00Z\"}",
           "error": null
         },
         {
-          "call": "HjsonSerializer.create().ws().useQuotelessKeys(false).useQuotelessStrings(false).unsortedProperties().build().write(item)",
+          "call": "Hjson.create().useQuotelessKeys(false).useQuotelessStrings(false).unsortedProperties().build().write(item)",
           "output": "{\n\"name\": \"Widget\"\n\"created\": \"2026-12-28\"\n\"updated\": \"2026-12-28T09:30:00Z\"\n\"status\": \"ACTIVE\"\n\"nickname\": \"w\"}",
           "error": null
         },
         {
-          "call": "HjsonSerializer.create().ws().useQuotelessKeys(false).useQuotelessStrings(false).build().write(item)",
+          "call": "Hjson.create().useQuotelessKeys(false).useQuotelessStrings(false).build().write(item)",
           "output": "{\n\"created\": \"2026-12-28\"\n\"name\": \"Widget\"\n\"nickname\": \"w\"\n\"status\": \"ACTIVE\"\n\"updated\": \"2026-12-28T09:30:00Z\"}",
           "error": null
         },
         {
-          "call": "HjsonSerializer.create().ws().useQuotelessKeys(false).useQuotelessStrings(false).keepNullProperties().unsortedProperties().build().write(item)",
+          "call": "Hjson.create().useQuotelessKeys(false).useQuotelessStrings(false).keepNullProperties().unsortedProperties().build().write(item)",
           "output": "{\n\"name\": \"Widget\"\n\"created\": \"2026-12-28\"\n\"updated\": \"2026-12-28T09:30:00Z\"\n\"status\": \"ACTIVE\"\n\"nickname\": \"w\"\n\"notes\": null}",
           "error": null
         },
         {
-          "call": "HjsonSerializer.create().ws().useQuotelessKeys(false).useQuotelessStrings(false).keepNullProperties().build().write(item)",
+          "call": "Hjson.create().useQuotelessKeys(false).useQuotelessStrings(false).keepNullProperties().build().write(item)",
           "output": "{\n\"created\": \"2026-12-28\"\n\"name\": \"Widget\"\n\"nickname\": \"w\"\n\"notes\": null\n\"status\": \"ACTIVE\"\n\"updated\": \"2026-12-28T09:30:00Z\"}",
           "error": null
         },
         {
-          "call": "HjsonSerializer.create().ws().useQuotelessKeys(false).unsortedProperties().build().write(item)",
+          "call": "Hjson.create().useQuotelessKeys(false).unsortedProperties().build().write(item)",
           "output": "{\n\"name\": Widget\n\"created\": 2026-12-28\n\"updated\": \"2026-12-28T09:30:00Z\"\n\"status\": ACTIVE\n\"nickname\": w}",
           "error": null
         },
         {
-          "call": "HjsonSerializer.create().ws().useQuotelessKeys(false).build().write(item)",
+          "call": "Hjson.create().useQuotelessKeys(false).build().write(item)",
           "output": "{\n\"created\": 2026-12-28\n\"name\": Widget\n\"nickname\": w\n\"status\": ACTIVE\n\"updated\": \"2026-12-28T09:30:00Z\"}",
           "error": null
         },
         {
-          "call": "HjsonSerializer.create().ws().useQuotelessKeys(false).keepNullProperties().unsortedProperties().build().write(item)",
+          "call": "Hjson.create().useQuotelessKeys(false).keepNullProperties().unsortedProperties().build().write(item)",
           "output": "{\n\"name\": Widget\n\"created\": 2026-12-28\n\"updated\": \"2026-12-28T09:30:00Z\"\n\"status\": ACTIVE\n\"nickname\": w\n\"notes\": null}",
           "error": null
         },
         {
-          "call": "HjsonSerializer.create().ws().useQuotelessKeys(false).keepNullProperties().build().write(item)",
+          "call": "Hjson.create().useQuotelessKeys(false).keepNullProperties().build().write(item)",
           "output": "{\n\"created\": 2026-12-28\n\"name\": Widget\n\"nickname\": w\n\"notes\": null\n\"status\": ACTIVE\n\"updated\": \"2026-12-28T09:30:00Z\"}",
           "error": null
         },
         {
-          "call": "HjsonSerializer.create().ws().useQuotelessStrings(false).unsortedProperties().build().write(item)",
+          "call": "Hjson.create().useQuotelessStrings(false).unsortedProperties().build().write(item)",
           "output": "{\nname: \"Widget\"\ncreated: \"2026-12-28\"\nupdated: \"2026-12-28T09:30:00Z\"\nstatus: \"ACTIVE\"\nnickname: \"w\"}",
           "error": null
         },
         {
-          "call": "HjsonSerializer.create().ws().useQuotelessStrings(false).build().write(item)",
+          "call": "Hjson.create().useQuotelessStrings(false).build().write(item)",
           "output": "{\ncreated: \"2026-12-28\"\nname: \"Widget\"\nnickname: \"w\"\nstatus: \"ACTIVE\"\nupdated: \"2026-12-28T09:30:00Z\"}",
           "error": null
         },
         {
-          "call": "HjsonSerializer.create().ws().useQuotelessStrings(false).keepNullProperties().unsortedProperties().build().write(item)",
+          "call": "Hjson.create().useQuotelessStrings(false).keepNullProperties().unsortedProperties().build().write(item)",
           "output": "{\nname: \"Widget\"\ncreated: \"2026-12-28\"\nupdated: \"2026-12-28T09:30:00Z\"\nstatus: \"ACTIVE\"\nnickname: \"w\"\nnotes: null}",
           "error": null
         },
         {
-          "call": "HjsonSerializer.create().ws().useQuotelessStrings(false).keepNullProperties().build().write(item)",
+          "call": "Hjson.create().useQuotelessStrings(false).keepNullProperties().build().write(item)",
           "output": "{\ncreated: \"2026-12-28\"\nname: \"Widget\"\nnickname: \"w\"\nnotes: null\nstatus: \"ACTIVE\"\nupdated: \"2026-12-28T09:30:00Z\"}",
           "error": null
         },
         {
-          "call": "HjsonSerializer.create().ws().unsortedProperties().build().write(item)",
+          "call": "Hjson.create().unsortedProperties().build().write(item)",
           "output": "{\nname: Widget\ncreated: 2026-12-28\nupdated: \"2026-12-28T09:30:00Z\"\nstatus: ACTIVE\nnickname: w}",
           "error": null
         },
@@ -1206,12 +1206,12 @@
           "error": null
         },
         {
-          "call": "HjsonSerializer.create().ws().keepNullProperties().unsortedProperties().build().write(item)",
+          "call": "Hjson.create().keepNullProperties().unsortedProperties().build().write(item)",
           "output": "{\nname: Widget\ncreated: 2026-12-28\nupdated: \"2026-12-28T09:30:00Z\"\nstatus: ACTIVE\nnickname: w\nnotes: null}",
           "error": null
         },
         {
-          "call": "HjsonSerializer.create().ws().keepNullProperties().build().write(item)",
+          "call": "Hjson.create().keepNullProperties().build().write(item)",
           "output": "{\ncreated: 2026-12-28\nname: Widget\nnickname: w\nnotes: null\nstatus: ACTIVE\nupdated: \"2026-12-28T09:30:00Z\"}",
           "error": null
         }
@@ -1258,7 +1258,7 @@
       },
       "results": [
         {
-          "call": "IniSerializer.create().unsortedProperties().build().write(item)",
+          "call": "Ini.create().unsortedProperties().build().write(item)",
           "output": "name = Widget\ncreated = 2026-12-28\nupdated = 2026-12-28T09:30:00Z\nstatus = ACTIVE\nnickname = Optional[w]",
           "error": null
         },
@@ -1268,32 +1268,32 @@
           "error": null
         },
         {
-          "call": "IniSerializer.create().keepNullProperties().unsortedProperties().build().write(item)",
+          "call": "Ini.create().keepNullProperties().unsortedProperties().build().write(item)",
           "output": "name = Widget\ncreated = 2026-12-28\nupdated = 2026-12-28T09:30:00Z\nstatus = ACTIVE\nnickname = Optional[w]\nnotes = null",
           "error": null
         },
         {
-          "call": "IniSerializer.create().keepNullProperties().build().write(item)",
+          "call": "Ini.create().keepNullProperties().build().write(item)",
           "output": "created = 2026-12-28\nname = Widget\nnickname = Optional[w]\nnotes = null\nstatus = ACTIVE\nupdated = 2026-12-28T09:30:00Z",
           "error": null
         },
         {
-          "call": "IniSerializer.create().addBeanTypes().unsortedProperties().build().write(item)",
+          "call": "Ini.create().addBeanTypes().unsortedProperties().build().write(item)",
           "output": "_type = Item\nname = Widget\ncreated = 2026-12-28\nupdated = 2026-12-28T09:30:00Z\nstatus = ACTIVE\nnickname = Optional[w]",
           "error": null
         },
         {
-          "call": "IniSerializer.create().addBeanTypes().build().write(item)",
+          "call": "Ini.create().addBeanTypes().build().write(item)",
           "output": "_type = Item\ncreated = 2026-12-28\nname = Widget\nnickname = Optional[w]\nstatus = ACTIVE\nupdated = 2026-12-28T09:30:00Z",
           "error": null
         },
         {
-          "call": "IniSerializer.create().addBeanTypes().keepNullProperties().unsortedProperties().build().write(item)",
+          "call": "Ini.create().addBeanTypes().keepNullProperties().unsortedProperties().build().write(item)",
           "output": "_type = Item\nname = Widget\ncreated = 2026-12-28\nupdated = 2026-12-28T09:30:00Z\nstatus = ACTIVE\nnickname = Optional[w]\nnotes = null",
           "error": null
         },
         {
-          "call": "IniSerializer.create().addBeanTypes().keepNullProperties().build().write(item)",
+          "call": "Ini.create().addBeanTypes().keepNullProperties().build().write(item)",
           "output": "_type = Item\ncreated = 2026-12-28\nname = Widget\nnickname = Optional[w]\nnotes = null\nstatus = ACTIVE\nupdated = 2026-12-28T09:30:00Z",
           "error": null
         }
@@ -1390,7 +1390,7 @@
       },
       "results": [
         {
-          "call": "UonSerializer.create().unsortedProperties().build().write(item)",
+          "call": "Uon.create().unsortedProperties().build().write(item)",
           "output": "(name=Widget,created=2026-12-28,updated=2026-12-28T09:30:00Z,status=ACTIVE,nickname=w)",
           "error": null
         },
@@ -1400,32 +1400,32 @@
           "error": null
         },
         {
-          "call": "UonSerializer.create().keepNullProperties().unsortedProperties().build().write(item)",
+          "call": "Uon.create().keepNullProperties().unsortedProperties().build().write(item)",
           "output": "(name=Widget,created=2026-12-28,updated=2026-12-28T09:30:00Z,status=ACTIVE,nickname=w,notes=null)",
           "error": null
         },
         {
-          "call": "UonSerializer.create().keepNullProperties().build().write(item)",
+          "call": "Uon.create().keepNullProperties().build().write(item)",
           "output": "(created=2026-12-28,name=Widget,nickname=w,notes=null,status=ACTIVE,updated=2026-12-28T09:30:00Z)",
           "error": null
         },
         {
-          "call": "UonSerializer.create().ws().unsortedProperties().build().write(item)",
+          "call": "Uon.create().ws().unsortedProperties().build().write(item)",
           "output": "(\n\tname=Widget,\n\tcreated=2026-12-28,\n\tupdated=2026-12-28T09:30:00Z,\n\tstatus=ACTIVE,\n\tnickname=w\n)",
           "error": null
         },
         {
-          "call": "UonSerializer.create().ws().build().write(item)",
+          "call": "Uon.create().ws().build().write(item)",
           "output": "(\n\tcreated=2026-12-28,\n\tname=Widget,\n\tnickname=w,\n\tstatus=ACTIVE,\n\tupdated=2026-12-28T09:30:00Z\n)",
           "error": null
         },
         {
-          "call": "UonSerializer.create().ws().keepNullProperties().unsortedProperties().build().write(item)",
+          "call": "Uon.create().ws().keepNullProperties().unsortedProperties().build().write(item)",
           "output": "(\n\tname=Widget,\n\tcreated=2026-12-28,\n\tupdated=2026-12-28T09:30:00Z,\n\tstatus=ACTIVE,\n\tnickname=w,\n\tnotes=null\n)",
           "error": null
         },
         {
-          "call": "UonSerializer.create().ws().keepNullProperties().build().write(item)",
+          "call": "Uon.create().ws().keepNullProperties().build().write(item)",
           "output": "(\n\tcreated=2026-12-28,\n\tname=Widget,\n\tnickname=w,\n\tnotes=null,\n\tstatus=ACTIVE,\n\tupdated=2026-12-28T09:30:00Z\n)",
           "error": null
         }
@@ -1472,7 +1472,7 @@
       },
       "results": [
         {
-          "call": "UrlEncodingSerializer.create().unsortedProperties().build().write(item)",
+          "call": "UrlEncoding.create().unsortedProperties().build().write(item)",
           "output": "name=Widget&created=2026-12-28&updated=2026-12-28T09:30:00Z&status=ACTIVE&nickname=w",
           "error": null
         },
@@ -1482,32 +1482,32 @@
           "error": null
         },
         {
-          "call": "UrlEncodingSerializer.create().keepNullProperties().unsortedProperties().build().write(item)",
+          "call": "UrlEncoding.create().keepNullProperties().unsortedProperties().build().write(item)",
           "output": "name=Widget&created=2026-12-28&updated=2026-12-28T09:30:00Z&status=ACTIVE&nickname=w&notes=null",
           "error": null
         },
         {
-          "call": "UrlEncodingSerializer.create().keepNullProperties().build().write(item)",
+          "call": "UrlEncoding.create().keepNullProperties().build().write(item)",
           "output": "created=2026-12-28&name=Widget&nickname=w&notes=null&status=ACTIVE&updated=2026-12-28T09:30:00Z",
           "error": null
         },
         {
-          "call": "UrlEncodingSerializer.create().ws().unsortedProperties().build().write(item)",
+          "call": "UrlEncoding.create().ws().unsortedProperties().build().write(item)",
           "output": "name=Widget\n&created=2026-12-28\n&updated=2026-12-28T09:30:00Z\n&status=ACTIVE\n&nickname=w",
           "error": null
         },
         {
-          "call": "UrlEncodingSerializer.create().ws().build().write(item)",
+          "call": "UrlEncoding.create().ws().build().write(item)",
           "output": "created=2026-12-28\n&name=Widget\n&nickname=w\n&status=ACTIVE\n&updated=2026-12-28T09:30:00Z",
           "error": null
         },
         {
-          "call": "UrlEncodingSerializer.create().ws().keepNullProperties().unsortedProperties().build().write(item)",
+          "call": "UrlEncoding.create().ws().keepNullProperties().unsortedProperties().build().write(item)",
           "output": "name=Widget\n&created=2026-12-28\n&updated=2026-12-28T09:30:00Z\n&status=ACTIVE\n&nickname=w\n&notes=null",
           "error": null
         },
         {
-          "call": "UrlEncodingSerializer.create().ws().keepNullProperties().build().write(item)",
+          "call": "UrlEncoding.create().ws().keepNullProperties().build().write(item)",
           "output": "created=2026-12-28\n&name=Widget\n&nickname=w\n&notes=null\n&status=ACTIVE\n&updated=2026-12-28T09:30:00Z",
           "error": null
         }
@@ -1546,7 +1546,7 @@
       },
       "results": [
         {
-          "call": "CsvSerializer.create().unsortedProperties().build().write(item)",
+          "call": "Csv.create().unsortedProperties().build().write(item)",
           "output": "name,created,updated,status,nickname,notes\nWidget,2026-12-28,2026-12-28T09:30:00Z,ACTIVE,Optional[w],<NULL>",
           "error": null
         },
@@ -1640,7 +1640,7 @@
       },
       "results": [
         {
-          "call": "MarkdownSerializer.create().unsortedProperties().build().write(item)",
+          "call": "Markdown.create().unsortedProperties().build().write(item)",
           "output": "| Property | Value |\n|---|---|\n| name | Widget |\n| created | 2026-12-28 |\n| updated | 2026-12-28T09:30:00Z |\n| status | ACTIVE |\n| nickname | `'w'` |\n| notes | *null* |",
           "error": null
         },
@@ -1674,7 +1674,7 @@
       },
       "results": [
         {
-          "call": "MarkdownDocSerializer.create().unsortedProperties().build().write(item)",
+          "call": "MarkdownDoc.create().unsortedProperties().build().write(item)",
           "output": "| Property | Value |\n|---|---|\n| name | Widget |\n| created | 2026-12-28 |\n| updated | 2026-12-28T09:30:00Z |\n| status | ACTIVE |\n| nickname | `'w'` |\n| notes | *null* |",
           "error": null
         },
@@ -1732,7 +1732,7 @@
       "call": "NTriple.of(item)",
       "language": "text",
       "binary": false,
-      "output": "_:B8ff0971eX2Dd8f9X2D4580X2D8a72X2D1bd0cfe1fdf1 <http://www.apache.org/juneaubp/created> \"2026-12-28\" .\n_:B8ff0971eX2Dd8f9X2D4580X2D8a72X2D1bd0cfe1fdf1 <http://www.apache.org/juneaubp/name> \"Widget\" .\n_:B8ff0971eX2Dd8f9X2D4580X2D8a72X2D1bd0cfe1fdf1 <http://www.apache.org/juneaubp/nickname> \"w\" .\n_:B8ff0971eX2Dd8f9X2D4580X2D8a72X2D1bd0cfe1fdf1 <http://www.apache.org/juneaubp/status> \"ACTIVE\" .\n_:B8ff0971eX2Dd8f9X2D4580X2D8a72X2D1bd0cfe1fdf1 <http://www.apache.org/juneaubp/updated> \"2026-12-28T09:30:00Z\" .",
+      "output": "_:Ba65188ddX2D68e1X2D4d79X2D8ca1X2D0a5c02f5ec56 <http://www.apache.org/juneaubp/created> \"2026-12-28\" .\n_:Ba65188ddX2D68e1X2D4d79X2D8ca1X2D0a5c02f5ec56 <http://www.apache.org/juneaubp/name> \"Widget\" .\n_:Ba65188ddX2D68e1X2D4d79X2D8ca1X2D0a5c02f5ec56 <http://www.apache.org/juneaubp/nickname> \"w\" .\n_:Ba65188ddX2D68e1X2D4d79X2D8ca1X2D0a5c02f5ec56 <http://www.apache.org/juneaubp/status> \"ACTIVE\" .\n_:Ba65188ddX2D68e1X2D4d79X2D8ca1X2D0a5c02f5ec56 <http://www.apache.org/juneaubp/updated> \"2026-12-28T09:30:00Z\" .",
       "error": null
     },
     {
@@ -1742,7 +1742,7 @@
       "call": "NQuads.of(item)",
       "language": "text",
       "binary": false,
-      "output": "_:B3c721f55X2Dcd4dX2D4a71X2D83c3X2D6eb0c7c52a36 <http://www.apache.org/juneaubp/created> \"2026-12-28\" .\n_:B3c721f55X2Dcd4dX2D4a71X2D83c3X2D6eb0c7c52a36 <http://www.apache.org/juneaubp/name> \"Widget\" .\n_:B3c721f55X2Dcd4dX2D4a71X2D83c3X2D6eb0c7c52a36 <http://www.apache.org/juneaubp/nickname> \"w\" .\n_:B3c721f55X2Dcd4dX2D4a71X2D83c3X2D6eb0c7c52a36 <http://www.apache.org/juneaubp/status> \"ACTIVE\" .\n_:B3c721f55X2Dcd4dX2D4a71X2D83c3X2D6eb0c7c52a36 <http://www.apache.org/juneaubp/updated> \"2026-12-28T09:30:00Z\" .",
+      "output": "_:B8ba2c2acX2Dc2e9X2D4ab9X2D84b3X2D93a744c79a69 <http://www.apache.org/juneaubp/created> \"2026-12-28\" .\n_:B8ba2c2acX2Dc2e9X2D4ab9X2D84b3X2D93a744c79a69 <http://www.apache.org/juneaubp/name> \"Widget\" .\n_:B8ba2c2acX2Dc2e9X2D4ab9X2D84b3X2D93a744c79a69 <http://www.apache.org/juneaubp/nickname> \"w\" .\n_:B8ba2c2acX2Dc2e9X2D4ab9X2D84b3X2D93a744c79a69 <http://www.apache.org/juneaubp/status> \"ACTIVE\" .\n_:B8ba2c2acX2Dc2e9X2D4ab9X2D84b3X2D93a744c79a69 <http://www.apache.org/juneaubp/updated> \"2026-12-28T09:30:00Z\" .",
       "error": null
     },
     {
@@ -1782,7 +1782,7 @@
       "call": "TriX.of(item)",
       "language": "xml",
       "binary": false,
-      "output": "<trix xmlns=\"http://www.w3.org/2004/03/trix/trix-1/\">\n  <graph>\n    <triple>\n      <id>817ef3bc-78d3-4f45-b95e-781887b7900a</id>\n      <uri>http://www.apache.org/juneaubp/created</uri>\n      <plainLiteral>2026-12-28</plainLiteral>\n    </triple>\n    <triple>\n      <id>817ef3bc-78d3-4f45-b95e-781887b7900a</id>\n      <uri>http://www.apache.org/juneaubp/name</uri>\n      <plainLiteral>Widget</plainLiteral>\n    </triple>\n    <triple>\n      <id>817ef3bc-78d3-4f45-b95e-781887b7900a</id>\n      <uri>http://www.apache.org/juneaubp/nickname</uri>\n      <plainLiteral>w</plainLiteral>\n    </triple>\n    <triple>\n      <id>817ef3bc-78d3-4f45-b95e-781887b7900a</id>\n      <uri>http://www.apache.org/juneaubp/status</uri>\n      <plainLiteral>ACTIVE</plainLiteral>\n    </triple>\n    <triple>\n      <id>817ef3bc-78d3-4f45-b95e-781887b7900a</id>\n      <uri>http://www.apache.org/juneaubp/updated</uri>\n      <plainLiteral>2026-12-28T09:30:00Z</plainLiteral>\n    </triple>\n  </graph>\n</trix>",
+      "output": "<trix xmlns=\"http://www.w3.org/2004/03/trix/trix-1/\">\n  <graph>\n    <triple>\n      <id>3d25699f-7b44-40fb-bf33-8b0e0659309d</id>\n      <uri>http://www.apache.org/juneaubp/created</uri>\n      <plainLiteral>2026-12-28</plainLiteral>\n    </triple>\n    <triple>\n      <id>3d25699f-7b44-40fb-bf33-8b0e0659309d</id>\n      <uri>http://www.apache.org/juneaubp/name</uri>\n      <plainLiteral>Widget</plainLiteral>\n    </triple>\n    <triple>\n      <id>3d25699f-7b44-40fb-bf33-8b0e0659309d</id>\n      <uri>http://www.apache.org/juneaubp/nickname</uri>\n      <plainLiteral>w</plainLiteral>\n    </triple>\n    <triple>\n      <id>3d25699f-7b44-40fb-bf33-8b0e0659309d</id>\n      <uri>http://www.apache.org/juneaubp/status</uri>\n      <plainLiteral>ACTIVE</plainLiteral>\n    </triple>\n    <triple>\n      <id>3d25699f-7b44-40fb-bf33-8b0e0659309d</id>\n      <uri>http://www.apache.org/juneaubp/updated</uri>\n      <plainLiteral>2026-12-28T09:30:00Z</plainLiteral>\n    </triple>\n  </graph>\n</trix>",
       "error": null
     },
     {
@@ -1792,7 +1792,7 @@
       "call": "JsonLd.of(item)",
       "language": "json",
       "binary": false,
-      "output": "{\n    \"@id\": \"_:22afd1db-ba3b-4508-a0ae-666f7d8985df\",\n    \"jp:created\": \"2026-12-28\",\n    \"jp:name\": \"Widget\",\n    \"jp:nickname\": \"w\",\n    \"jp:status\": \"ACTIVE\",\n    \"jp:updated\": \"2026-12-28T09:30:00Z\",\n    \"@context\": {\n        \"jp\": \"http://www.apache.org/juneaubp/\",\n        \"j\": \"http://www.apache.org/juneau/\"\n    }\n}",
+      "output": "{\n    \"@id\": \"_:9ca25038-d0da-4db4-9a41-8f2c416c681c\",\n    \"jp:created\": \"2026-12-28\",\n    \"jp:name\": \"Widget\",\n    \"jp:nickname\": \"w\",\n    \"jp:status\": \"ACTIVE\",\n    \"jp:updated\": \"2026-12-28T09:30:00Z\",\n    \"@context\": {\n        \"jp\": \"http://www.apache.org/juneaubp/\",\n        \"j\": \"http://www.apache.org/juneau/\"\n    }\n}",
       "error": null
     },
     {
@@ -1802,7 +1802,7 @@
       "call": "RdfJson.of(item)",
       "language": "json",
       "binary": false,
-      "output": "{ \n  \"_:34bebd40-9fa3-45b6-a1f8-5e4cd8034443\" : { \n    \"http://www.apache.org/juneaubp/name\" : [ { \n      \"type\" : \"literal\" ,\n      \"value\" : \"Widget\"\n    }\n     ] ,\n    \"http://www.apache.org/juneaubp/status\" : [ { \n      \"type\" : \"literal\" ,\n      \"value\" : \"ACTIVE\"\n    }\n     ] ,\n    \"http://www.apache.org/juneaubp/nickname\" : [ { \n      \"type\" : \"literal\" ,\n      \"value\" : \"w\"\n    }\n     ] ,\n    \"http://www.apache.org/juneaubp/updated\" : [ { \n      \"type\" : \"literal\" ,\n      \"value\" : \"2026-12-28T09:30:00Z\"\n    }\n     ] ,\n    \"http://www.apache.org/juneaubp/created\" : [ { \n      \"type\" : \"literal\" ,\n      \"value\" : \"2026-12-28\"\n    }\n     ]\n  }\n}",
+      "output": "{ \n  \"_:8ff7a185-6d49-486c-a9eb-ee587ec50ed8\" : { \n    \"http://www.apache.org/juneaubp/name\" : [ { \n      \"type\" : \"literal\" ,\n      \"value\" : \"Widget\"\n    }\n     ] ,\n    \"http://www.apache.org/juneaubp/status\" : [ { \n      \"type\" : \"literal\" ,\n      \"value\" : \"ACTIVE\"\n    }\n     ] ,\n    \"http://www.apache.org/juneaubp/nickname\" : [ { \n      \"type\" : \"literal\" ,\n      \"value\" : \"w\"\n    }\n     ] ,\n    \"http://www.apache.org/juneaubp/updated\" : [ { \n      \"type\" : \"literal\" ,\n      \"value\" : \"2026-12-28T09:30:00Z\"\n    }\n     ] ,\n    \"http://www.apache.org/juneaubp/created\" : [ { \n      \"type\" : \"literal\" ,\n      \"value\" : \"2026-12-28\"\n    }\n     ]\n  }\n}",
       "error": null
     },
     {
@@ -1812,7 +1812,7 @@
       "call": "RdfProto.of(item)",
       "language": "text",
       "binary": true,
-      "output": "27 0a 25 0a 02 6a 70 12 1f 68 74 74 70 3a 2f 2f 77 77 77 2e 61 70 61 63 68 65 2e 6f 72 67 2f 6a 75 6e 65 61 75 62 70 2f 24 0a 22 0a 01 6a 12 1d 68 74 74 70 3a 2f 2f 77 77 77 2e 61 70 61 63 68 65 2e 6f 72 67 2f 6a 75 6e 65 61 75 2f 6a 12 68 0a 28 12 26 0a 24 32 36 32 39 61 36 63 34 2d 38 ...",
+      "output": "27 0a 25 0a 02 6a 70 12 1f 68 74 74 70 3a 2f 2f 77 77 77 2e 61 70 61 63 68 65 2e 6f 72 67 2f 6a 75 6e 65 61 75 62 70 2f 24 0a 22 0a 01 6a 12 1d 68 74 74 70 3a 2f 2f 77 77 77 2e 61 70 61 63 68 65 2e 6f 72 67 2f 6a 75 6e 65 61 75 2f 6a 12 68 0a 28 12 26 0a 24 65 37 30 63 66 61 61 32 2d 33 ...",
       "error": null
     },
     {
@@ -1822,7 +1822,7 @@
       "call": "RdfThrift.of(item)",
       "language": "text",
       "binary": true,
-      "output": "1c 18 02 6a 70 18 1f 68 74 74 70 3a 2f 2f 77 77 77 2e 61 70 61 63 68 65 2e 6f 72 67 2f 6a 75 6e 65 61 75 62 70 2f 00 00 1c 18 01 6a 18 1d 68 74 74 70 3a 2f 2f 77 77 77 2e 61 70 61 63 68 65 2e 6f 72 67 2f 6a 75 6e 65 61 75 2f 00 00 2c 1c 2c 18 24 30 61 30 33 37 61 32 64 2d 34 39 63 61 2d ...",
+      "output": "1c 18 02 6a 70 18 1f 68 74 74 70 3a 2f 2f 77 77 77 2e 61 70 61 63 68 65 2e 6f 72 67 2f 6a 75 6e 65 61 75 62 70 2f 00 00 1c 18 01 6a 18 1d 68 74 74 70 3a 2f 2f 77 77 77 2e 61 70 61 63 68 65 2e 6f 72 67 2f 6a 75 6e 65 61 75 2f 00 00 2c 1c 2c 18 24 31 37 63 61 37 66 30 37 2d 32 61 65 62 2d ...",
       "error": null
     }
   ]

@@ -44,7 +44,7 @@
       },
       "results": [
         {
-          "call": "JsonSerializer.create().unsortedProperties().build().write(people)",
+          "call": "Json.create().unsortedProperties().build().write(people)",
           "output": "[{\"name\":\"Ada\",\"age\":36,\"city\":\"London\"},{\"name\":\"Alan\",\"age\":41,\"city\":\"Manchester\"}]",
           "error": null
         },
@@ -54,32 +54,32 @@
           "error": null
         },
         {
-          "call": "JsonSerializer.create().sq().unsortedProperties().build().write(people)",
+          "call": "Json.create().sq().unsortedProperties().build().write(people)",
           "output": "[{'name':'Ada','age':36,'city':'London'},{'name':'Alan','age':41,'city':'Manchester'}]",
           "error": null
         },
         {
-          "call": "JsonSerializer.create().sq().build().write(people)",
+          "call": "Json.create().sq().build().write(people)",
           "output": "[{'age':36,'city':'London','name':'Ada'},{'age':41,'city':'Manchester','name':'Alan'}]",
           "error": null
         },
         {
-          "call": "JsonSerializer.create().ws().unsortedProperties().build().write(people)",
+          "call": "Json.create().ws().unsortedProperties().build().write(people)",
           "output": "[\n\t{\n\t\t\"name\": \"Ada\",\n\t\t\"age\": 36,\n\t\t\"city\": \"London\"\n\t},\n\t{\n\t\t\"name\": \"Alan\",\n\t\t\"age\": 41,\n\t\t\"city\": \"Manchester\"\n\t}\n]",
           "error": null
         },
         {
-          "call": "JsonSerializer.create().ws().build().write(people)",
+          "call": "Json.create().ws().build().write(people)",
           "output": "[\n\t{\n\t\t\"age\": 36,\n\t\t\"city\": \"London\",\n\t\t\"name\": \"Ada\"\n\t},\n\t{\n\t\t\"age\": 41,\n\t\t\"city\": \"Manchester\",\n\t\t\"name\": \"Alan\"\n\t}\n]",
           "error": null
         },
         {
-          "call": "JsonSerializer.create().ws().sq().unsortedProperties().build().write(people)",
+          "call": "Json.create().ws().sq().unsortedProperties().build().write(people)",
           "output": "[\n\t{\n\t\t'name': 'Ada',\n\t\t'age': 36,\n\t\t'city': 'London'\n\t},\n\t{\n\t\t'name': 'Alan',\n\t\t'age': 41,\n\t\t'city': 'Manchester'\n\t}\n]",
           "error": null
         },
         {
-          "call": "JsonSerializer.create().ws().sq().build().write(people)",
+          "call": "Json.create().ws().sq().build().write(people)",
           "output": "[\n\t{\n\t\t'age': 36,\n\t\t'city': 'London',\n\t\t'name': 'Ada'\n\t},\n\t{\n\t\t'age': 41,\n\t\t'city': 'Manchester',\n\t\t'name': 'Alan'\n\t}\n]",
           "error": null
         }
@@ -126,17 +126,17 @@
       },
       "results": [
         {
-          "call": "Json5Serializer.create().quoteCharOverride('\"').unsortedProperties().build().write(people)",
+          "call": "Json5.create().quoteCharOverride('\"').unsortedProperties().build().write(people)",
           "output": "[{name:\"Ada\",age:36,city:\"London\"},{name:\"Alan\",age:41,city:\"Manchester\"}]",
           "error": null
         },
         {
-          "call": "Json5Serializer.create().quoteCharOverride('\"').build().write(people)",
+          "call": "Json5.create().quoteCharOverride('\"').build().write(people)",
           "output": "[{age:36,city:\"London\",name:\"Ada\"},{age:41,city:\"Manchester\",name:\"Alan\"}]",
           "error": null
         },
         {
-          "call": "Json5Serializer.create().unsortedProperties().build().write(people)",
+          "call": "Json5.create().unsortedProperties().build().write(people)",
           "output": "[{name:'Ada',age:36,city:'London'},{name:'Alan',age:41,city:'Manchester'}]",
           "error": null
         },
@@ -146,22 +146,22 @@
           "error": null
         },
         {
-          "call": "Json5Serializer.create().ws().quoteCharOverride('\"').unsortedProperties().build().write(people)",
+          "call": "Json5.create().ws().quoteCharOverride('\"').unsortedProperties().build().write(people)",
           "output": "[\n\t{\n\t\tname: \"Ada\",\n\t\tage: 36,\n\t\tcity: \"London\"\n\t},\n\t{\n\t\tname: \"Alan\",\n\t\tage: 41,\n\t\tcity: \"Manchester\"\n\t}\n]",
           "error": null
         },
         {
-          "call": "Json5Serializer.create().ws().quoteCharOverride('\"').build().write(people)",
+          "call": "Json5.create().ws().quoteCharOverride('\"').build().write(people)",
           "output": "[\n\t{\n\t\tage: 36,\n\t\tcity: \"London\",\n\t\tname: \"Ada\"\n\t},\n\t{\n\t\tage: 41,\n\t\tcity: \"Manchester\",\n\t\tname: \"Alan\"\n\t}\n]",
           "error": null
         },
         {
-          "call": "Json5Serializer.create().ws().unsortedProperties().build().write(people)",
+          "call": "Json5.create().ws().unsortedProperties().build().write(people)",
           "output": "[\n\t{\n\t\tname: 'Ada',\n\t\tage: 36,\n\t\tcity: 'London'\n\t},\n\t{\n\t\tname: 'Alan',\n\t\tage: 41,\n\t\tcity: 'Manchester'\n\t}\n]",
           "error": null
         },
         {
-          "call": "Json5Serializer.create().ws().build().write(people)",
+          "call": "Json5.create().ws().build().write(people)",
           "output": "[\n\t{\n\t\tage: 36,\n\t\tcity: 'London',\n\t\tname: 'Ada'\n\t},\n\t{\n\t\tage: 41,\n\t\tcity: 'Manchester',\n\t\tname: 'Alan'\n\t}\n]",
           "error": null
         }
@@ -198,7 +198,7 @@
       },
       "results": [
         {
-          "call": "JsonlSerializer.create().unsortedProperties().build().write(people)",
+          "call": "Jsonl.create().unsortedProperties().build().write(people)",
           "output": "{\"name\":\"Ada\",\"age\":36,\"city\":\"London\"}\n{\"name\":\"Alan\",\"age\":41,\"city\":\"Manchester\"}",
           "error": null
         },
@@ -208,12 +208,12 @@
           "error": null
         },
         {
-          "call": "JsonlSerializer.create().sq().unsortedProperties().build().write(people)",
+          "call": "Jsonl.create().sq().unsortedProperties().build().write(people)",
           "output": "{'name':'Ada','age':36,'city':'London'}\n{'name':'Alan','age':41,'city':'Manchester'}",
           "error": null
         },
         {
-          "call": "JsonlSerializer.create().sq().build().write(people)",
+          "call": "Jsonl.create().sq().build().write(people)",
           "output": "{'age':36,'city':'London','name':'Ada'}\n{'age':41,'city':'Manchester','name':'Alan'}",
           "error": null
         }
@@ -250,7 +250,7 @@
       },
       "results": [
         {
-          "call": "Json5lSerializer.create().unsortedProperties().build().write(people)",
+          "call": "Json5l.create().unsortedProperties().build().write(people)",
           "output": "{\"name\":\"Ada\",\"age\":36,\"city\":\"London\"}\n{\"name\":\"Alan\",\"age\":41,\"city\":\"Manchester\"}",
           "error": null
         },
@@ -260,12 +260,12 @@
           "error": null
         },
         {
-          "call": "Json5lSerializer.create().sq().unsortedProperties().build().write(people)",
+          "call": "Json5l.create().sq().unsortedProperties().build().write(people)",
           "output": "{'name':'Ada','age':36,'city':'London'}\n{'name':'Alan','age':41,'city':'Manchester'}",
           "error": null
         },
         {
-          "call": "Json5lSerializer.create().sq().build().write(people)",
+          "call": "Json5l.create().sq().build().write(people)",
           "output": "{'age':36,'city':'London','name':'Ada'}\n{'age':41,'city':'Manchester','name':'Alan'}",
           "error": null
         }
@@ -312,7 +312,7 @@
       },
       "results": [
         {
-          "call": "XmlSerializer.create().unsortedProperties().build().write(people)",
+          "call": "Xml.create().unsortedProperties().build().write(people)",
           "output": "<array><object><name>Ada</name><age>36</age><city>London</city></object><object><name>Alan</name><age>41</age><city>Manchester</city></object></array>",
           "error": null
         },
@@ -322,12 +322,12 @@
           "error": null
         },
         {
-          "call": "XmlSerializer.create().ws().unsortedProperties().build().write(people)",
+          "call": "Xml.create().ws().unsortedProperties().build().write(people)",
           "output": "<array>\n\t<object>\n\t\t<name>Ada</name>\n\t\t<age>36</age>\n\t\t<city>London</city>\n\t</object>\n\t<object>\n\t\t<name>Alan</name>\n\t\t<age>41</age>\n\t\t<city>Manchester</city>\n\t</object>\n</array>",
           "error": null
         },
         {
-          "call": "XmlSerializer.create().ws().build().write(people)",
+          "call": "Xml.create().ws().build().write(people)",
           "output": "<array>\n\t<object>\n\t\t<age>36</age>\n\t\t<city>London</city>\n\t\t<name>Ada</name>\n\t</object>\n\t<object>\n\t\t<age>41</age>\n\t\t<city>Manchester</city>\n\t\t<name>Alan</name>\n\t</object>\n</array>",
           "error": null
         }
@@ -374,7 +374,7 @@
       },
       "results": [
         {
-          "call": "HtmlSerializer.create().unsortedProperties().build().write(people)",
+          "call": "Html.create().unsortedProperties().build().write(people)",
           "output": "<table _type=\"array\"><tr><th>name</th><th>age</th><th>city</th></tr><tr><td>Ada</td><td>36</td><td>London</td></tr><tr><td>Alan</td><td>41</td><td>Manchester</td></tr></table>",
           "error": null
         },
@@ -384,32 +384,32 @@
           "error": null
         },
         {
-          "call": "HtmlSerializer.create().sq().unsortedProperties().build().write(people)",
+          "call": "Html.create().sq().unsortedProperties().build().write(people)",
           "output": "<table _type='array'><tr><th>name</th><th>age</th><th>city</th></tr><tr><td>Ada</td><td>36</td><td>London</td></tr><tr><td>Alan</td><td>41</td><td>Manchester</td></tr></table>",
           "error": null
         },
         {
-          "call": "HtmlSerializer.create().sq().build().write(people)",
+          "call": "Html.create().sq().build().write(people)",
           "output": "<table _type='array'><tr><th>age</th><th>city</th><th>name</th></tr><tr><td>36</td><td>London</td><td>Ada</td></tr><tr><td>41</td><td>Manchester</td><td>Alan</td></tr></table>",
           "error": null
         },
         {
-          "call": "HtmlSerializer.create().ws().unsortedProperties().build().write(people)",
+          "call": "Html.create().ws().unsortedProperties().build().write(people)",
           "output": "<table _type=\"array\">\n\t<tr>\n\t\t<th>name</th>\n\t\t<th>age</th>\n\t\t<th>city</th>\n\t</tr>\n\t<tr>\n\t\t<td>Ada</td>\n\t\t<td>36</td>\n\t\t<td>London</td>\n\t</tr>\n\t<tr>\n\t\t<td>Alan</td>\n\t\t<td>41</td>\n\t\t<td>Manchester</td>\n\t</tr>\n</table>",
           "error": null
         },
         {
-          "call": "HtmlSerializer.create().ws().build().write(people)",
+          "call": "Html.create().ws().build().write(people)",
           "output": "<table _type=\"array\">\n\t<tr>\n\t\t<th>age</th>\n\t\t<th>city</th>\n\t\t<th>name</th>\n\t</tr>\n\t<tr>\n\t\t<td>36</td>\n\t\t<td>London</td>\n\t\t<td>Ada</td>\n\t</tr>\n\t<tr>\n\t\t<td>41</td>\n\t\t<td>Manchester</td>\n\t\t<td>Alan</td>\n\t</tr>\n</table>",
           "error": null
         },
         {
-          "call": "HtmlSerializer.create().ws().sq().unsortedProperties().build().write(people)",
+          "call": "Html.create().ws().sq().unsortedProperties().build().write(people)",
           "output": "<table _type='array'>\n\t<tr>\n\t\t<th>name</th>\n\t\t<th>age</th>\n\t\t<th>city</th>\n\t</tr>\n\t<tr>\n\t\t<td>Ada</td>\n\t\t<td>36</td>\n\t\t<td>London</td>\n\t</tr>\n\t<tr>\n\t\t<td>Alan</td>\n\t\t<td>41</td>\n\t\t<td>Manchester</td>\n\t</tr>\n</table>",
           "error": null
         },
         {
-          "call": "HtmlSerializer.create().ws().sq().build().write(people)",
+          "call": "Html.create().ws().sq().build().write(people)",
           "output": "<table _type='array'>\n\t<tr>\n\t\t<th>age</th>\n\t\t<th>city</th>\n\t\t<th>name</th>\n\t</tr>\n\t<tr>\n\t\t<td>36</td>\n\t\t<td>London</td>\n\t\t<td>Ada</td>\n\t</tr>\n\t<tr>\n\t\t<td>41</td>\n\t\t<td>Manchester</td>\n\t\t<td>Alan</td>\n\t</tr>\n</table>",
           "error": null
         }
@@ -438,7 +438,7 @@
       },
       "results": [
         {
-          "call": "YamlSerializer.create().unsortedProperties().build().write(people)",
+          "call": "Yaml.create().unsortedProperties().build().write(people)",
           "output": "- name: Ada\n  age: 36\n  city: London\n- name: Alan\n  age: 41\n  city: Manchester",
           "error": null
         },
@@ -472,7 +472,7 @@
       },
       "results": [
         {
-          "call": "TomlSerializer.create().unsortedProperties().build().write(people)",
+          "call": "Toml.create().unsortedProperties().build().write(people)",
           "output": "_value = [{name = \"Ada\", age = 36, city = \"London\"}, {name = \"Alan\", age = 41, city = \"Manchester\"}]",
           "error": null
         },
@@ -538,77 +538,77 @@
       },
       "results": [
         {
-          "call": "HoconSerializer.create().useWhitespace(false).compact().useUnquotedKeys(false).useUnquotedStrings(false).unsortedProperties().build().write(people)",
+          "call": "Hocon.create().useWhitespace(false).compact().useUnquotedKeys(false).useUnquotedStrings(false).unsortedProperties().build().write(people)",
           "output": "[{\"name\" = \"Ada\",\"age\" = 36,\"city\" = \"London\"},{\"name\" = \"Alan\",\"age\" = 41,\"city\" = \"Manchester\"}]",
           "error": null
         },
         {
-          "call": "HoconSerializer.create().useWhitespace(false).compact().useUnquotedKeys(false).useUnquotedStrings(false).build().write(people)",
+          "call": "Hocon.create().useWhitespace(false).compact().useUnquotedKeys(false).useUnquotedStrings(false).build().write(people)",
           "output": "[{\"age\" = 36,\"city\" = \"London\",\"name\" = \"Ada\"},{\"age\" = 41,\"city\" = \"Manchester\",\"name\" = \"Alan\"}]",
           "error": null
         },
         {
-          "call": "HoconSerializer.create().useWhitespace(false).compact().useUnquotedKeys(false).unsortedProperties().build().write(people)",
+          "call": "Hocon.create().useWhitespace(false).compact().useUnquotedKeys(false).unsortedProperties().build().write(people)",
           "output": "[{\"name\" = Ada,\"age\" = 36,\"city\" = London},{\"name\" = Alan,\"age\" = 41,\"city\" = Manchester}]",
           "error": null
         },
         {
-          "call": "HoconSerializer.create().useWhitespace(false).compact().useUnquotedKeys(false).build().write(people)",
+          "call": "Hocon.create().useWhitespace(false).compact().useUnquotedKeys(false).build().write(people)",
           "output": "[{\"age\" = 36,\"city\" = London,\"name\" = Ada},{\"age\" = 41,\"city\" = Manchester,\"name\" = Alan}]",
           "error": null
         },
         {
-          "call": "HoconSerializer.create().useWhitespace(false).compact().useUnquotedStrings(false).unsortedProperties().build().write(people)",
+          "call": "Hocon.create().useWhitespace(false).compact().useUnquotedStrings(false).unsortedProperties().build().write(people)",
           "output": "[{name = \"Ada\",age = 36,city = \"London\"},{name = \"Alan\",age = 41,city = \"Manchester\"}]",
           "error": null
         },
         {
-          "call": "HoconSerializer.create().useWhitespace(false).compact().useUnquotedStrings(false).build().write(people)",
+          "call": "Hocon.create().useWhitespace(false).compact().useUnquotedStrings(false).build().write(people)",
           "output": "[{age = 36,city = \"London\",name = \"Ada\"},{age = 41,city = \"Manchester\",name = \"Alan\"}]",
           "error": null
         },
         {
-          "call": "HoconSerializer.create().useWhitespace(false).compact().unsortedProperties().build().write(people)",
+          "call": "Hocon.create().useWhitespace(false).compact().unsortedProperties().build().write(people)",
           "output": "[{name = Ada,age = 36,city = London},{name = Alan,age = 41,city = Manchester}]",
           "error": null
         },
         {
-          "call": "HoconSerializer.create().useWhitespace(false).compact().build().write(people)",
+          "call": "Hocon.create().useWhitespace(false).compact().build().write(people)",
           "output": "[{age = 36,city = London,name = Ada},{age = 41,city = Manchester,name = Alan}]",
           "error": null
         },
         {
-          "call": "HoconSerializer.create().ws().useUnquotedKeys(false).useUnquotedStrings(false).unsortedProperties().build().write(people)",
+          "call": "Hocon.create().useUnquotedKeys(false).useUnquotedStrings(false).unsortedProperties().build().write(people)",
           "output": "[\n\t\t{\n\n\t\t\t\"name\" = \"Ada\"\n\"age\" = 36\n\"city\" = \"London\"\n}\n{\n\n\t\t\t\"name\" = \"Alan\"\n\"age\" = 41\n\"city\" = \"Manchester\"\n}]",
           "error": null
         },
         {
-          "call": "HoconSerializer.create().ws().useUnquotedKeys(false).useUnquotedStrings(false).build().write(people)",
+          "call": "Hocon.create().useUnquotedKeys(false).useUnquotedStrings(false).build().write(people)",
           "output": "[\n\t\t{\n\n\t\t\t\"age\" = 36\n\"city\" = \"London\"\n\"name\" = \"Ada\"\n}\n{\n\n\t\t\t\"age\" = 41\n\"city\" = \"Manchester\"\n\"name\" = \"Alan\"\n}]",
           "error": null
         },
         {
-          "call": "HoconSerializer.create().ws().useUnquotedKeys(false).unsortedProperties().build().write(people)",
+          "call": "Hocon.create().useUnquotedKeys(false).unsortedProperties().build().write(people)",
           "output": "[\n\t\t{\n\n\t\t\t\"name\" = Ada\n\"age\" = 36\n\"city\" = London\n}\n{\n\n\t\t\t\"name\" = Alan\n\"age\" = 41\n\"city\" = Manchester\n}]",
           "error": null
         },
         {
-          "call": "HoconSerializer.create().ws().useUnquotedKeys(false).build().write(people)",
+          "call": "Hocon.create().useUnquotedKeys(false).build().write(people)",
           "output": "[\n\t\t{\n\n\t\t\t\"age\" = 36\n\"city\" = London\n\"name\" = Ada\n}\n{\n\n\t\t\t\"age\" = 41\n\"city\" = Manchester\n\"name\" = Alan\n}]",
           "error": null
         },
         {
-          "call": "HoconSerializer.create().ws().useUnquotedStrings(false).unsortedProperties().build().write(people)",
+          "call": "Hocon.create().useUnquotedStrings(false).unsortedProperties().build().write(people)",
           "output": "[\n\t\t{\n\n\t\t\tname = \"Ada\"\nage = 36\ncity = \"London\"\n}\n{\n\n\t\t\tname = \"Alan\"\nage = 41\ncity = \"Manchester\"\n}]",
           "error": null
         },
         {
-          "call": "HoconSerializer.create().ws().useUnquotedStrings(false).build().write(people)",
+          "call": "Hocon.create().useUnquotedStrings(false).build().write(people)",
           "output": "[\n\t\t{\n\n\t\t\tage = 36\ncity = \"London\"\nname = \"Ada\"\n}\n{\n\n\t\t\tage = 41\ncity = \"Manchester\"\nname = \"Alan\"\n}]",
           "error": null
         },
         {
-          "call": "HoconSerializer.create().ws().unsortedProperties().build().write(people)",
+          "call": "Hocon.create().unsortedProperties().build().write(people)",
           "output": "[\n\t\t{\n\n\t\t\tname = Ada\nage = 36\ncity = London\n}\n{\n\n\t\t\tname = Alan\nage = 41\ncity = Manchester\n}]",
           "error": null
         },
@@ -674,77 +674,77 @@
       },
       "results": [
         {
-          "call": "HjsonSerializer.create().useWhitespace(false).compact().useQuotelessKeys(false).useQuotelessStrings(false).unsortedProperties().build().write(people)",
+          "call": "Hjson.create().useWhitespace(false).compact().useQuotelessKeys(false).useQuotelessStrings(false).unsortedProperties().build().write(people)",
           "output": "[{\"name\":\"Ada\",\"age\":36,\"city\":\"London\"},{\"name\":\"Alan\",\"age\":41,\"city\":\"Manchester\"}]",
           "error": null
         },
         {
-          "call": "HjsonSerializer.create().useWhitespace(false).compact().useQuotelessKeys(false).useQuotelessStrings(false).build().write(people)",
+          "call": "Hjson.create().useWhitespace(false).compact().useQuotelessKeys(false).useQuotelessStrings(false).build().write(people)",
           "output": "[{\"age\":36,\"city\":\"London\",\"name\":\"Ada\"},{\"age\":41,\"city\":\"Manchester\",\"name\":\"Alan\"}]",
           "error": null
         },
         {
-          "call": "HjsonSerializer.create().useWhitespace(false).compact().useQuotelessKeys(false).unsortedProperties().build().write(people)",
+          "call": "Hjson.create().useWhitespace(false).compact().useQuotelessKeys(false).unsortedProperties().build().write(people)",
           "output": "[{\"name\":Ada,\"age\":36,\"city\":London},{\"name\":Alan,\"age\":41,\"city\":Manchester}]",
           "error": null
         },
         {
-          "call": "HjsonSerializer.create().useWhitespace(false).compact().useQuotelessKeys(false).build().write(people)",
+          "call": "Hjson.create().useWhitespace(false).compact().useQuotelessKeys(false).build().write(people)",
           "output": "[{\"age\":36,\"city\":London,\"name\":Ada},{\"age\":41,\"city\":Manchester,\"name\":Alan}]",
           "error": null
         },
         {
-          "call": "HjsonSerializer.create().useWhitespace(false).compact().useQuotelessStrings(false).unsortedProperties().build().write(people)",
+          "call": "Hjson.create().useWhitespace(false).compact().useQuotelessStrings(false).unsortedProperties().build().write(people)",
           "output": "[{name:\"Ada\",age:36,city:\"London\"},{name:\"Alan\",age:41,city:\"Manchester\"}]",
           "error": null
         },
         {
-          "call": "HjsonSerializer.create().useWhitespace(false).compact().useQuotelessStrings(false).build().write(people)",
+          "call": "Hjson.create().useWhitespace(false).compact().useQuotelessStrings(false).build().write(people)",
           "output": "[{age:36,city:\"London\",name:\"Ada\"},{age:41,city:\"Manchester\",name:\"Alan\"}]",
           "error": null
         },
         {
-          "call": "HjsonSerializer.create().useWhitespace(false).compact().unsortedProperties().build().write(people)",
+          "call": "Hjson.create().useWhitespace(false).compact().unsortedProperties().build().write(people)",
           "output": "[{name:Ada,age:36,city:London},{name:Alan,age:41,city:Manchester}]",
           "error": null
         },
         {
-          "call": "HjsonSerializer.create().useWhitespace(false).compact().build().write(people)",
+          "call": "Hjson.create().useWhitespace(false).compact().build().write(people)",
           "output": "[{age:36,city:London,name:Ada},{age:41,city:Manchester,name:Alan}]",
           "error": null
         },
         {
-          "call": "HjsonSerializer.create().ws().useQuotelessKeys(false).useQuotelessStrings(false).unsortedProperties().build().write(people)",
+          "call": "Hjson.create().useQuotelessKeys(false).useQuotelessStrings(false).unsortedProperties().build().write(people)",
           "output": "[\n\t\t{\n\t\t\t\"name\": \"Ada\"\n\"age\": 36\n\"city\": \"London\"}\n{\n\t\t\t\"name\": \"Alan\"\n\"age\": 41\n\"city\": \"Manchester\"}]",
           "error": null
         },
         {
-          "call": "HjsonSerializer.create().ws().useQuotelessKeys(false).useQuotelessStrings(false).build().write(people)",
+          "call": "Hjson.create().useQuotelessKeys(false).useQuotelessStrings(false).build().write(people)",
           "output": "[\n\t\t{\n\t\t\t\"age\": 36\n\"city\": \"London\"\n\"name\": \"Ada\"}\n{\n\t\t\t\"age\": 41\n\"city\": \"Manchester\"\n\"name\": \"Alan\"}]",
           "error": null
         },
         {
-          "call": "HjsonSerializer.create().ws().useQuotelessKeys(false).unsortedProperties().build().write(people)",
+          "call": "Hjson.create().useQuotelessKeys(false).unsortedProperties().build().write(people)",
           "output": "[\n\t\t{\n\t\t\t\"name\": Ada\n\"age\": 36\n\"city\": London}\n{\n\t\t\t\"name\": Alan\n\"age\": 41\n\"city\": Manchester}]",
           "error": null
         },
         {
-          "call": "HjsonSerializer.create().ws().useQuotelessKeys(false).build().write(people)",
+          "call": "Hjson.create().useQuotelessKeys(false).build().write(people)",
           "output": "[\n\t\t{\n\t\t\t\"age\": 36\n\"city\": London\n\"name\": Ada}\n{\n\t\t\t\"age\": 41\n\"city\": Manchester\n\"name\": Alan}]",
           "error": null
         },
         {
-          "call": "HjsonSerializer.create().ws().useQuotelessStrings(false).unsortedProperties().build().write(people)",
+          "call": "Hjson.create().useQuotelessStrings(false).unsortedProperties().build().write(people)",
           "output": "[\n\t\t{\n\t\t\tname: \"Ada\"\nage: 36\ncity: \"London\"}\n{\n\t\t\tname: \"Alan\"\nage: 41\ncity: \"Manchester\"}]",
           "error": null
         },
         {
-          "call": "HjsonSerializer.create().ws().useQuotelessStrings(false).build().write(people)",
+          "call": "Hjson.create().useQuotelessStrings(false).build().write(people)",
           "output": "[\n\t\t{\n\t\t\tage: 36\ncity: \"London\"\nname: \"Ada\"}\n{\n\t\t\tage: 41\ncity: \"Manchester\"\nname: \"Alan\"}]",
           "error": null
         },
         {
-          "call": "HjsonSerializer.create().ws().unsortedProperties().build().write(people)",
+          "call": "Hjson.create().unsortedProperties().build().write(people)",
           "output": "[\n\t\t{\n\t\t\tname: Ada\nage: 36\ncity: London}\n{\n\t\t\tname: Alan\nage: 41\ncity: Manchester}]",
           "error": null
         },
@@ -803,7 +803,7 @@
       "language": "text",
       "binary": false,
       "output": "",
-      "error": "SerializeException: java.util.ArrayList: Class is not a bean.  Reason='Known non-bean type'"
+      "error": "SerializeException: Protobuf binary serialization requires a bean root type, not a Collection (class 'ArrayList'). A protobuf message is a set of named, numbered fields, so a root list, array, map or "
     },
     {
       "id": "Prototext",
@@ -846,7 +846,7 @@
       },
       "results": [
         {
-          "call": "UonSerializer.create().unsortedProperties().build().write(people)",
+          "call": "Uon.create().unsortedProperties().build().write(people)",
           "output": "@((name=Ada,age=36,city=London),(name=Alan,age=41,city=Manchester))",
           "error": null
         },
@@ -856,12 +856,12 @@
           "error": null
         },
         {
-          "call": "UonSerializer.create().ws().unsortedProperties().build().write(people)",
+          "call": "Uon.create().ws().unsortedProperties().build().write(people)",
           "output": "@(\n\t(\n\t\tname=Ada,\n\t\tage=36,\n\t\tcity=London\n\t),\n\t(\n\t\tname=Alan,\n\t\tage=41,\n\t\tcity=Manchester\n\t)\n)",
           "error": null
         },
         {
-          "call": "UonSerializer.create().ws().build().write(people)",
+          "call": "Uon.create().ws().build().write(people)",
           "output": "@(\n\t(\n\t\tage=36,\n\t\tcity=London,\n\t\tname=Ada\n\t),\n\t(\n\t\tage=41,\n\t\tcity=Manchester,\n\t\tname=Alan\n\t)\n)",
           "error": null
         }
@@ -898,7 +898,7 @@
       },
       "results": [
         {
-          "call": "UrlEncodingSerializer.create().unsortedProperties().build().write(people)",
+          "call": "UrlEncoding.create().unsortedProperties().build().write(people)",
           "output": "0=(name=Ada,age=36,city=London)&1=(name=Alan,age=41,city=Manchester)",
           "error": null
         },
@@ -908,12 +908,12 @@
           "error": null
         },
         {
-          "call": "UrlEncodingSerializer.create().ws().unsortedProperties().build().write(people)",
+          "call": "UrlEncoding.create().ws().unsortedProperties().build().write(people)",
           "output": "0=(\n\tname=Ada,\n\tage=36,\n\tcity=London\n)\n&1=(\n\tname=Alan,\n\tage=41,\n\tcity=Manchester\n)",
           "error": null
         },
         {
-          "call": "UrlEncodingSerializer.create().ws().build().write(people)",
+          "call": "UrlEncoding.create().ws().build().write(people)",
           "output": "0=(\n\tage=36,\n\tcity=London,\n\tname=Ada\n)\n&1=(\n\tage=41,\n\tcity=Manchester,\n\tname=Alan\n)",
           "error": null
         }
@@ -952,7 +952,7 @@
       },
       "results": [
         {
-          "call": "CsvSerializer.create().unsortedProperties().build().write(people)",
+          "call": "Csv.create().unsortedProperties().build().write(people)",
           "output": "name,age,city\nAda,36,London\nAlan,41,Manchester",
           "error": null
         },
@@ -1046,7 +1046,7 @@
       },
       "results": [
         {
-          "call": "MarkdownSerializer.create().unsortedProperties().build().write(people)",
+          "call": "Markdown.create().unsortedProperties().build().write(people)",
           "output": "| name | age | city |\n|---|---|---|\n| Ada | 36 | London |\n| Alan | 41 | Manchester |",
           "error": null
         },
@@ -1080,7 +1080,7 @@
       },
       "results": [
         {
-          "call": "MarkdownDocSerializer.create().unsortedProperties().build().write(people)",
+          "call": "MarkdownDoc.create().unsortedProperties().build().write(people)",
           "output": "| name | age | city |\n|---|---|---|\n| Ada | 36 | London |\n| Alan | 41 | Manchester |",
           "error": null
         },
@@ -1138,7 +1138,7 @@
       "call": "NTriple.of(people)",
       "language": "text",
       "binary": false,
-      "output": "_:Bdd845f31X2D2e75X2D41c6X2D93f3X2D144c5e392fec <http://www.w3.org/1999/02/22-rdf-syntax-ns#_2> _:B03d608a9X2Ddb17X2D46b3X2Dae94X2D1b3dcefd3632 .\n_:Bdd845f31X2D2e75X2D41c6X2D93f3X2D144c5e392fec <http://www.w3.org/1999/02/22-rdf-syntax-ns#_1> _:B2a557a89X2D7a6cX2D4d22X2DaaabX2D149a9fdc11a3 .\n_:Bdd845f31X2D2e75X2D41c6X2D93f3X2D144c5e392fec <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/1999/02/22-rdf-syntax-ns#Seq> .\n_:B2a557a89X2D7a6cX2D4d22X2DaaabX2D149a9fdc11a3 <http://www.apache.org/juneaubp/age> \"36\" .\n_:B2a557a89X2D7a6cX2D4d22X2DaaabX2D149a9fdc11a3 <http://www.apache.org/juneaubp/city> \"London\" .\n_:B2a557a89X2D7a6cX2D4d22X2DaaabX2D149a9fdc11a3 <http://www.apache.org/juneaubp/name> \"Ada\" .\n_:B03d608a9X2Ddb17X2D46b3X2Dae94X2D1b3dcefd3632 <http://www.apache.org/juneaubp/age> \"41\" .\n_:B03d608a9X2Ddb17X2D46b3X2Dae94X2D1b3dcefd3632 <http://www.apache.org/juneaubp/city> \"Manchester\" .\n_:B03d608a9X2Ddb17X2D46b3X2Dae94X2D1b3dcefd3632 <http://www.apache.org/juneaubp/name> \"Alan\" .",
+      "output": "_:Bdb9c6465X2D9b3eX2D44b7X2D9532X2Da6e8a36b4289 <http://www.apache.org/juneaubp/age> \"41\" .\n_:Bdb9c6465X2D9b3eX2D44b7X2D9532X2Da6e8a36b4289 <http://www.apache.org/juneaubp/city> \"Manchester\" .\n_:Bdb9c6465X2D9b3eX2D44b7X2D9532X2Da6e8a36b4289 <http://www.apache.org/juneaubp/name> \"Alan\" .\n_:Bf0423485X2D30b3X2D40e5X2D864dX2D0c8f9978edea <http://www.w3.org/1999/02/22-rdf-syntax-ns#_2> _:Bdb9c6465X2D9b3eX2D44b7X2D9532X2Da6e8a36b4289 .\n_:Bf0423485X2D30b3X2D40e5X2D864dX2D0c8f9978edea <http://www.w3.org/1999/02/22-rdf-syntax-ns#_1> _:Bade51bf3X2D1f92X2D4e69X2Db07eX2D73b03108004c .\n_:Bf0423485X2D30b3X2D40e5X2D864dX2D0c8f9978edea <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/1999/02/22-rdf-syntax-ns#Seq> .\n_:Bade51bf3X2D1f92X2D4e69X2Db07eX2D73b03108004c <http://www.apache.org/juneaubp/age> \"36\" .\n_:Bade51bf3X2D1f92X2D4e69X2Db07eX2D73b03108004c <http://www.apache.org/juneaubp/city> \"London\" .\n_:Bade51bf3X2D1f92X2D4e69X2Db07eX2D73b03108004c <http://www.apache.org/juneaubp/name> \"Ada\" .",
       "error": null
     },
     {
@@ -1148,7 +1148,7 @@
       "call": "NQuads.of(people)",
       "language": "text",
       "binary": false,
-      "output": "_:B21070a6fX2Deec0X2D4003X2Dbef6X2D8c4005585591 <http://www.apache.org/juneaubp/age> \"36\" .\n_:B21070a6fX2Deec0X2D4003X2Dbef6X2D8c4005585591 <http://www.apache.org/juneaubp/city> \"London\" .\n_:B21070a6fX2Deec0X2D4003X2Dbef6X2D8c4005585591 <http://www.apache.org/juneaubp/name> \"Ada\" .\n_:Bf15bbf6bX2De628X2D44aeX2Da2f9X2Dbebe5fdb86b3 <http://www.apache.org/juneaubp/age> \"41\" .\n_:Bf15bbf6bX2De628X2D44aeX2Da2f9X2Dbebe5fdb86b3 <http://www.apache.org/juneaubp/city> \"Manchester\" .\n_:Bf15bbf6bX2De628X2D44aeX2Da2f9X2Dbebe5fdb86b3 <http://www.apache.org/juneaubp/name> \"Alan\" .\n_:Ba4023fc3X2Dc988X2D419eX2D8d1fX2D41643be1e4a2 <http://www.w3.org/1999/02/22-rdf-syntax-ns#_2> _:Bf15bbf6bX2De628X2D44aeX2Da2f9X2Dbebe5fdb86b3 .\n_:Ba4023fc3X2Dc988X2D419eX2D8d1fX2D41643be1e4a2 <http://www.w3.org/1999/02/22-rdf-syntax-ns#_1> _:B21070a6fX2Deec0X2D4003X2Dbef6X2D8c4005585591 .\n_:Ba4023fc3X2Dc988X2D419eX2D8d1fX2D41643be1e4a2 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/1999/02/22-rdf-syntax-ns#Seq> .",
+      "output": "_:B4b58fad6X2D5a55X2D4853X2D9559X2D979c18916dd8 <http://www.apache.org/juneaubp/age> \"36\" .\n_:B4b58fad6X2D5a55X2D4853X2D9559X2D979c18916dd8 <http://www.apache.org/juneaubp/city> \"London\" .\n_:B4b58fad6X2D5a55X2D4853X2D9559X2D979c18916dd8 <http://www.apache.org/juneaubp/name> \"Ada\" .\n_:Bacc9417cX2Db08fX2D4c10X2Daf2dX2Dc12aae668904 <http://www.apache.org/juneaubp/age> \"41\" .\n_:Bacc9417cX2Db08fX2D4c10X2Daf2dX2Dc12aae668904 <http://www.apache.org/juneaubp/city> \"Manchester\" .\n_:Bacc9417cX2Db08fX2D4c10X2Daf2dX2Dc12aae668904 <http://www.apache.org/juneaubp/name> \"Alan\" .\n_:B304ecb24X2Ddcc6X2D4906X2Db17bX2De63f1a862a8f <http://www.w3.org/1999/02/22-rdf-syntax-ns#_2> _:Bacc9417cX2Db08fX2D4c10X2Daf2dX2Dc12aae668904 .\n_:B304ecb24X2Ddcc6X2D4906X2Db17bX2De63f1a862a8f <http://www.w3.org/1999/02/22-rdf-syntax-ns#_1> _:B4b58fad6X2D5a55X2D4853X2D9559X2D979c18916dd8 .\n_:B304ecb24X2Ddcc6X2D4906X2Db17bX2De63f1a862a8f <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/1999/02/22-rdf-syntax-ns#Seq> .",
       "error": null
     },
     {
@@ -1188,7 +1188,7 @@
       "call": "TriX.of(people)",
       "language": "xml",
       "binary": false,
-      "output": "<trix xmlns=\"http://www.w3.org/2004/03/trix/trix-1/\">\n  <graph>\n    <triple>\n      <id>1b7fa3c7-30d2-48bd-a315-5fb997102a86</id>\n      <uri>http://www.apache.org/juneaubp/age</uri>\n      <plainLiteral>41</plainLiteral>\n    </triple>\n    <triple>\n      <id>1b7fa3c7-30d2-48bd-a315-5fb997102a86</id>\n      <uri>http://www.apache.org/juneaubp/city</uri>\n      <plainLiteral>Manchester</plainLiteral>\n    </triple>\n    <triple>\n      <id>1b7fa3c7-30d2-48bd-a315-5fb997102a86</id>\n      <uri>http://www.apache.org/juneaubp/name</uri>\n      <plainLiteral>Alan</plainLiteral>\n    </triple>\n    <triple>\n      <id>ff7cc5db-893e-487e-b190-6b2e3148739c</id>\n      <uri>http://www.w3.org/1999/02/22-rdf-syntax-ns#_2</uri>\n      <id>1b7fa3c7-30d2-48bd-a315-5fb997102a86</id>\n    </triple>\n    <triple>\n      <id>ff7cc5db-893e-487e-b190-6b2e3148739c</id>\n      <uri>http://www.w3.org/1999/02/22-rdf-syntax-ns#_1</uri>\n      <id>5220844d-4f39-4bc3-ab3a-ca42e5a05816</id>\n    </triple>\n    <triple>\n      <id>ff7cc5db-893e-487e-b190-6b2e3148739c</id>\n      <uri>http://www.w3.org/1999/02/22-rdf-syntax-ns#type</uri>\n      <uri>http://www.w3.org/1999/02/22-rdf-syntax-ns#Seq</uri>\n    </triple>\n    <triple>\n      <id>5220844d-4f39-4bc3-ab3a-ca42e5a05816</id>\n      <uri>http://www.apache.org/juneaubp/age</uri>\n      <plainLiteral>36</plainLiteral>\n    </triple>\n    <triple>\n      <id>5220844d-4f39-4bc3-ab3a-ca42e5a05816</id>\n      <uri>http://www.apache.org/juneaubp/city</uri>\n      <plainLiteral>London</plainLiteral>\n    </triple>\n    <triple>\n      <id>5220844d-4f39-4bc3-ab3a-ca42e5a05816</id>\n      <uri>http://www.apache.org/juneaubp/name</uri>\n      <plainLiteral>Ada</plainLiteral>\n    </triple>\n  </graph>\n</trix>",
+      "output": "<trix xmlns=\"http://www.w3.org/2004/03/trix/trix-1/\">\n  <graph>\n    <triple>\n      <id>1e670363-54ef-4366-8f93-9a7417e82e56</id>\n      <uri>http://www.apache.org/juneaubp/age</uri>\n      <plainLiteral>36</plainLiteral>\n    </triple>\n    <triple>\n      <id>1e670363-54ef-4366-8f93-9a7417e82e56</id>\n      <uri>http://www.apache.org/juneaubp/city</uri>\n      <plainLiteral>London</plainLiteral>\n    </triple>\n    <triple>\n      <id>1e670363-54ef-4366-8f93-9a7417e82e56</id>\n      <uri>http://www.apache.org/juneaubp/name</uri>\n      <plainLiteral>Ada</plainLiteral>\n    </triple>\n    <triple>\n      <id>cdb37a87-3411-4e2a-948b-28ad272a5905</id>\n      <uri>http://www.w3.org/1999/02/22-rdf-syntax-ns#_2</uri>\n      <id>4670ae84-a3b0-4fc1-a36e-cc79c904fb5b</id>\n    </triple>\n    <triple>\n      <id>cdb37a87-3411-4e2a-948b-28ad272a5905</id>\n      <uri>http://www.w3.org/1999/02/22-rdf-syntax-ns#_1</uri>\n      <id>1e670363-54ef-4366-8f93-9a7417e82e56</id>\n    </triple>\n    <triple>\n      <id>cdb37a87-3411-4e2a-948b-28ad272a5905</id>\n      <uri>http://www.w3.org/1999/02/22-rdf-syntax-ns#type</uri>\n      <uri>http://www.w3.org/1999/02/22-rdf-syntax-ns#Seq</uri>\n    </triple>\n    <triple>\n      <id>4670ae84-a3b0-4fc1-a36e-cc79c904fb5b</id>\n      <uri>http://www.apache.org/juneaubp/age</uri>\n      <plainLiteral>41</plainLiteral>\n    </triple>\n    <triple>\n      <id>4670ae84-a3b0-4fc1-a36e-cc79c904fb5b</id>\n      <uri>http://www.apache.org/juneaubp/city</uri>\n      <plainLiteral>Manchester</plainLiteral>\n    </triple>\n    <triple>\n      <id>4670ae84-a3b0-4fc1-a36e-cc79c904fb5b</id>\n      <uri>http://www.apache.org/juneaubp/name</uri>\n      <plainLiteral>Alan</plainLiteral>\n    </triple>\n  </graph>\n</trix>",
       "error": null
     },
     {
@@ -1198,7 +1198,7 @@
       "call": "JsonLd.of(people)",
       "language": "json",
       "binary": false,
-      "output": "{\n    \"@graph\": [\n        {\n            \"@id\": \"_:bd2f4915-6e24-49e0-b889-a7908a248519\",\n            \"http://www.w3.org/1999/02/22-rdf-syntax-ns#_2\": {\n                \"@id\": \"_:a3c2bea1-3fc7-4ead-96fe-e822d3edf46f\"\n            },\n            \"http://www.w3.org/1999/02/22-rdf-syntax-ns#_1\": {\n                \"@id\": \"_:90faf7fd-4368-403e-a66e-bc58e262c435\"\n            },\n            \"@type\": \"http://www.w3.org/1999/02/22-rdf-syntax-ns#Seq\"\n        },\n        {\n            \"@id\": \"_:a3c2bea1-3fc7-4ead-96fe-e822d3edf46f\",\n            \"jp:age\": \"41\",\n            \"jp:city\": \"Manchester\",\n            \"jp:name\": \"Alan\"\n        },\n        {\n            \"@id\": \"_:90faf7fd-4368-403e-a66e-bc58e262c435\",\n            \"jp:age\": \"36\",\n            \"jp:city\": \"London\",\n            \"jp:name\": \"Ada\"\n        }\n    ],\n    \"@context\": {\n        \"jp\": \"http://www.apache.org/juneaubp/\",\n        \"j\": \"http://www.apache.org/juneau/\"\n    }\n}",
+      "output": "{\n    \"@graph\": [\n        {\n            \"@id\": \"_:b3e2a519-fdaf-4feb-a7e9-992af30050dd\",\n            \"jp:age\": \"36\",\n            \"jp:city\": \"London\",\n            \"jp:name\": \"Ada\"\n        },\n        {\n            \"@id\": \"_:bc1cd9b1-abb7-46e7-bc8c-6dc58a50bbf4\",\n            \"http://www.w3.org/1999/02/22-rdf-syntax-ns#_2\": {\n                \"@id\": \"_:aad87b40-d4e3-4cc5-aacd-cda738e55d2d\"\n            },\n            \"http://www.w3.org/1999/02/22-rdf-syntax-ns#_1\": {\n                \"@id\": \"_:b3e2a519-fdaf-4feb-a7e9-992af30050dd\"\n            },\n            \"@type\": \"http://www.w3.org/1999/02/22-rdf-syntax-ns#Seq\"\n        },\n        {\n            \"@id\": \"_:aad87b40-d4e3-4cc5-aacd-cda738e55d2d\",\n            \"jp:age\": \"41\",\n            \"jp:city\": \"Manchester\",\n            \"jp:name\": \"Alan\"\n        }\n    ],\n    \"@context\": {\n        \"jp\": \"http://www.apache.org/juneaubp/\",\n        \"j\": \"http://www.apache.org/juneau/\"\n    }\n}",
       "error": null
     },
     {
@@ -1208,7 +1208,7 @@
       "call": "RdfJson.of(people)",
       "language": "json",
       "binary": false,
-      "output": "{ \n  \"_:902bab3b-f0f2-479c-8cc3-6bdee9a6bc2b\" : { \n    \"http://www.apache.org/juneaubp/name\" : [ { \n      \"type\" : \"literal\" ,\n      \"value\" : \"Alan\"\n    }\n     ] ,\n    \"http://www.apache.org/juneaubp/age\" : [ { \n      \"type\" : \"literal\" ,\n      \"value\" : \"41\"\n    }\n     ] ,\n    \"http://www.apache.org/juneaubp/city\" : [ { \n      \"type\" : \"literal\" ,\n      \"value\" : \"Manchester\"\n    }\n     ]\n  }\n   ,\n  \"_:0ada4557-14df-4b63-9ad4-0ede72db4a3d\" : { \n    \"http://www.w3.org/1999/02/22-rdf-syntax-ns#type\" : [ { \n      \"type\" : \"uri\" ,\n      \"value\" : \"http://www.w3.org/1999/02/22-rdf-syntax-ns#Seq\"\n    }\n     ] ,\n    \"http://www.w3.org/1999/02/22-rdf-syntax-ns#_1\" : [ { \n      \"type\" : \"bnode\" ,\n      \"value\" : \"_:9d7c68f4-1c99-4897-b5e9-8cfd4951d988\"\n    }\n     ] ,\n    \"http://www.w3.org/1999/02/22-rdf-syntax-ns#_2\" : [ { \n      \"type\" : \"bnode\" ,\n      \"value\" : \"_:902bab3b-f0f2-479c-8cc3-6bdee9a6bc2b\"\n    }\n     ]\n  }\n   ,\n  \"_:9d7c68f4-1c99-4897-b5e9-8cfd4951d988\" : { \n    \"http://www.apache.org/juneaubp/name\" : [ { \n      \"type\" : \"literal\" ,\n      \"value\" : \"Ada\"\n    }\n     ] ,\n    \"http://www.apache.org/juneaubp/age\" : [ { \n      \"type\" : \"literal\" ,\n      \"value\" : \"36\"\n    }\n     ] ,\n    \"http://www.apache.org/juneaubp/city\" : [ { \n      \"type\" : \"literal\" ,\n      \"value\" : \"London\"\n    }\n     ]\n  }\n}",
+      "output": "{ \n  \"_:649a9d3e-c54a-4e68-b072-855e65188c1e\" : { \n    \"http://www.apache.org/juneaubp/name\" : [ { \n      \"type\" : \"literal\" ,\n      \"value\" : \"Ada\"\n    }\n     ] ,\n    \"http://www.apache.org/juneaubp/age\" : [ { \n      \"type\" : \"literal\" ,\n      \"value\" : \"36\"\n    }\n     ] ,\n    \"http://www.apache.org/juneaubp/city\" : [ { \n      \"type\" : \"literal\" ,\n      \"value\" : \"London\"\n    }\n     ]\n  }\n   ,\n  \"_:009c2de1-4552-438a-9f6f-9e40fba532a3\" : { \n    \"http://www.apache.org/juneaubp/name\" : [ { \n      \"type\" : \"literal\" ,\n      \"value\" : \"Alan\"\n    }\n     ] ,\n    \"http://www.apache.org/juneaubp/age\" : [ { \n      \"type\" : \"literal\" ,\n      \"value\" : \"41\"\n    }\n     ] ,\n    \"http://www.apache.org/juneaubp/city\" : [ { \n      \"type\" : \"literal\" ,\n      \"value\" : \"Manchester\"\n    }\n     ]\n  }\n   ,\n  \"_:604ec648-686c-48d8-a828-0e7257383dde\" : { \n    \"http://www.w3.org/1999/02/22-rdf-syntax-ns#type\" : [ { \n      \"type\" : \"uri\" ,\n      \"value\" : \"http://www.w3.org/1999/02/22-rdf-syntax-ns#Seq\"\n    }\n     ] ,\n    \"http://www.w3.org/1999/02/22-rdf-syntax-ns#_1\" : [ { \n      \"type\" : \"bnode\" ,\n      \"value\" : \"_:649a9d3e-c54a-4e68-b072-855e65188c1e\"\n    }\n     ] ,\n    \"http://www.w3.org/1999/02/22-rdf-syntax-ns#_2\" : [ { \n      \"type\" : \"bnode\" ,\n      \"value\" : \"_:009c2de1-4552-438a-9f6f-9e40fba532a3\"\n    }\n     ]\n  }\n}",
       "error": null
     },
     {
@@ -1218,7 +1218,7 @@
       "call": "RdfProto.of(people)",
       "language": "text",
       "binary": true,
-      "output": "27 0a 25 0a 02 6a 70 12 1f 68 74 74 70 3a 2f 2f 77 77 77 2e 61 70 61 63 68 65 2e 6f 72 67 2f 6a 75 6e 65 61 75 62 70 2f 24 0a 22 0a 01 6a 12 1d 68 74 74 70 3a 2f 2f 77 77 77 2e 61 70 61 63 68 65 2e 6f 72 67 2f 6a 75 6e 65 61 75 2f 5e 12 5c 0a 28 12 26 0a 24 30 33 61 34 37 65 30 64 2d 38 ...",
+      "output": "27 0a 25 0a 02 6a 70 12 1f 68 74 74 70 3a 2f 2f 77 77 77 2e 61 70 61 63 68 65 2e 6f 72 67 2f 6a 75 6e 65 61 75 62 70 2f 24 0a 22 0a 01 6a 12 1d 68 74 74 70 3a 2f 2f 77 77 77 2e 61 70 61 63 68 65 2e 6f 72 67 2f 6a 75 6e 65 61 75 2f 5e 12 5c 0a 28 12 26 0a 24 37 31 35 36 34 31 62 33 2d 34 ...",
       "error": null
     },
     {
@@ -1228,7 +1228,7 @@
       "call": "RdfThrift.of(people)",
       "language": "text",
       "binary": true,
-      "output": "1c 18 02 6a 70 18 1f 68 74 74 70 3a 2f 2f 77 77 77 2e 61 70 61 63 68 65 2e 6f 72 67 2f 6a 75 6e 65 61 75 62 70 2f 00 00 1c 18 01 6a 18 1d 68 74 74 70 3a 2f 2f 77 77 77 2e 61 70 61 63 68 65 2e 6f 72 67 2f 6a 75 6e 65 61 75 2f 00 00 2c 1c 2c 18 24 35 62 63 37 32 37 62 61 2d 62 62 34 33 2d ...",
+      "output": "1c 18 02 6a 70 18 1f 68 74 74 70 3a 2f 2f 77 77 77 2e 61 70 61 63 68 65 2e 6f 72 67 2f 6a 75 6e 65 61 75 62 70 2f 00 00 1c 18 01 6a 18 1d 68 74 74 70 3a 2f 2f 77 77 77 2e 61 70 61 63 68 65 2e 6f 72 67 2f 6a 75 6e 65 61 75 2f 00 00 2c 1c 2c 18 24 30 39 37 36 65 32 63 61 2d 31 61 38 30 2d ...",
       "error": null
     }
   ]

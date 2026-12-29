@@ -80,7 +80,7 @@
       },
       "results": [
         {
-          "call": "JsonSerializer.create().unsortedProperties().build().write(profile)",
+          "call": "Json.create().unsortedProperties().build().write(profile)",
           "output": "{\"name\":\"Ada\",\"bio\":\"\",\"tags\":[],\"attributes\":{}}",
           "error": null
         },
@@ -90,152 +90,152 @@
           "error": null
         },
         {
-          "call": "JsonSerializer.create().trimEmptyCollections().trimEmptyMaps().unsortedProperties().build().write(profile)",
+          "call": "Json.create().trimEmptyCollections().trimEmptyMaps().unsortedProperties().build().write(profile)",
           "output": "{\"name\":\"Ada\",\"bio\":\"\"}",
           "error": null
         },
         {
-          "call": "JsonSerializer.create().trimEmptyCollections().trimEmptyMaps().build().write(profile)",
+          "call": "Json.create().trimEmptyCollections().trimEmptyMaps().build().write(profile)",
           "output": "{\"bio\":\"\",\"name\":\"Ada\"}",
           "error": null
         },
         {
-          "call": "JsonSerializer.create().keepNullProperties().unsortedProperties().build().write(profile)",
+          "call": "Json.create().keepNullProperties().unsortedProperties().build().write(profile)",
           "output": "{\"name\":\"Ada\",\"email\":null,\"bio\":\"\",\"tags\":[],\"attributes\":{}}",
           "error": null
         },
         {
-          "call": "JsonSerializer.create().keepNullProperties().build().write(profile)",
+          "call": "Json.create().keepNullProperties().build().write(profile)",
           "output": "{\"attributes\":{},\"bio\":\"\",\"email\":null,\"name\":\"Ada\",\"tags\":[]}",
           "error": null
         },
         {
-          "call": "JsonSerializer.create().keepNullProperties().trimEmptyCollections().trimEmptyMaps().unsortedProperties().build().write(profile)",
+          "call": "Json.create().keepNullProperties().trimEmptyCollections().trimEmptyMaps().unsortedProperties().build().write(profile)",
           "output": "{\"name\":\"Ada\",\"email\":null,\"bio\":\"\"}",
           "error": null
         },
         {
-          "call": "JsonSerializer.create().keepNullProperties().trimEmptyCollections().trimEmptyMaps().build().write(profile)",
+          "call": "Json.create().keepNullProperties().trimEmptyCollections().trimEmptyMaps().build().write(profile)",
           "output": "{\"bio\":\"\",\"email\":null,\"name\":\"Ada\"}",
           "error": null
         },
         {
-          "call": "JsonSerializer.create().sq().unsortedProperties().build().write(profile)",
+          "call": "Json.create().sq().unsortedProperties().build().write(profile)",
           "output": "{'name':'Ada','bio':'','tags':[],'attributes':{}}",
           "error": null
         },
         {
-          "call": "JsonSerializer.create().sq().build().write(profile)",
+          "call": "Json.create().sq().build().write(profile)",
           "output": "{'attributes':{},'bio':'','name':'Ada','tags':[]}",
           "error": null
         },
         {
-          "call": "JsonSerializer.create().sq().trimEmptyCollections().trimEmptyMaps().unsortedProperties().build().write(profile)",
+          "call": "Json.create().sq().trimEmptyCollections().trimEmptyMaps().unsortedProperties().build().write(profile)",
           "output": "{'name':'Ada','bio':''}",
           "error": null
         },
         {
-          "call": "JsonSerializer.create().sq().trimEmptyCollections().trimEmptyMaps().build().write(profile)",
+          "call": "Json.create().sq().trimEmptyCollections().trimEmptyMaps().build().write(profile)",
           "output": "{'bio':'','name':'Ada'}",
           "error": null
         },
         {
-          "call": "JsonSerializer.create().sq().keepNullProperties().unsortedProperties().build().write(profile)",
+          "call": "Json.create().sq().keepNullProperties().unsortedProperties().build().write(profile)",
           "output": "{'name':'Ada','email':null,'bio':'','tags':[],'attributes':{}}",
           "error": null
         },
         {
-          "call": "JsonSerializer.create().sq().keepNullProperties().build().write(profile)",
+          "call": "Json.create().sq().keepNullProperties().build().write(profile)",
           "output": "{'attributes':{},'bio':'','email':null,'name':'Ada','tags':[]}",
           "error": null
         },
         {
-          "call": "JsonSerializer.create().sq().keepNullProperties().trimEmptyCollections().trimEmptyMaps().unsortedProperties().build().write(profile)",
+          "call": "Json.create().sq().keepNullProperties().trimEmptyCollections().trimEmptyMaps().unsortedProperties().build().write(profile)",
           "output": "{'name':'Ada','email':null,'bio':''}",
           "error": null
         },
         {
-          "call": "JsonSerializer.create().sq().keepNullProperties().trimEmptyCollections().trimEmptyMaps().build().write(profile)",
+          "call": "Json.create().sq().keepNullProperties().trimEmptyCollections().trimEmptyMaps().build().write(profile)",
           "output": "{'bio':'','email':null,'name':'Ada'}",
           "error": null
         },
         {
-          "call": "JsonSerializer.create().ws().unsortedProperties().build().write(profile)",
+          "call": "Json.create().ws().unsortedProperties().build().write(profile)",
           "output": "{\n\t\"name\": \"Ada\",\n\t\"bio\": \"\",\n\t\"tags\": [\n\t],\n\t\"attributes\": {\n\t}\n}",
           "error": null
         },
         {
-          "call": "JsonSerializer.create().ws().build().write(profile)",
+          "call": "Json.create().ws().build().write(profile)",
           "output": "{\n\t\"attributes\": {\n\t},\n\t\"bio\": \"\",\n\t\"name\": \"Ada\",\n\t\"tags\": [\n\t]\n}",
           "error": null
         },
         {
-          "call": "JsonSerializer.create().ws().trimEmptyCollections().trimEmptyMaps().unsortedProperties().build().write(profile)",
+          "call": "Json.create().ws().trimEmptyCollections().trimEmptyMaps().unsortedProperties().build().write(profile)",
           "output": "{\n\t\"name\": \"Ada\",\n\t\"bio\": \"\"\n}",
           "error": null
         },
         {
-          "call": "JsonSerializer.create().ws().trimEmptyCollections().trimEmptyMaps().build().write(profile)",
+          "call": "Json.create().ws().trimEmptyCollections().trimEmptyMaps().build().write(profile)",
           "output": "{\n\t\"bio\": \"\",\n\t\"name\": \"Ada\"\n}",
           "error": null
         },
         {
-          "call": "JsonSerializer.create().ws().keepNullProperties().unsortedProperties().build().write(profile)",
+          "call": "Json.create().ws().keepNullProperties().unsortedProperties().build().write(profile)",
           "output": "{\n\t\"name\": \"Ada\",\n\t\"email\": null,\n\t\"bio\": \"\",\n\t\"tags\": [\n\t],\n\t\"attributes\": {\n\t}\n}",
           "error": null
         },
         {
-          "call": "JsonSerializer.create().ws().keepNullProperties().build().write(profile)",
+          "call": "Json.create().ws().keepNullProperties().build().write(profile)",
           "output": "{\n\t\"attributes\": {\n\t},\n\t\"bio\": \"\",\n\t\"email\": null,\n\t\"name\": \"Ada\",\n\t\"tags\": [\n\t]\n}",
           "error": null
         },
         {
-          "call": "JsonSerializer.create().ws().keepNullProperties().trimEmptyCollections().trimEmptyMaps().unsortedProperties().build().write(profile)",
+          "call": "Json.create().ws().keepNullProperties().trimEmptyCollections().trimEmptyMaps().unsortedProperties().build().write(profile)",
           "output": "{\n\t\"name\": \"Ada\",\n\t\"email\": null,\n\t\"bio\": \"\"\n}",
           "error": null
         },
         {
-          "call": "JsonSerializer.create().ws().keepNullProperties().trimEmptyCollections().trimEmptyMaps().build().write(profile)",
+          "call": "Json.create().ws().keepNullProperties().trimEmptyCollections().trimEmptyMaps().build().write(profile)",
           "output": "{\n\t\"bio\": \"\",\n\t\"email\": null,\n\t\"name\": \"Ada\"\n}",
           "error": null
         },
         {
-          "call": "JsonSerializer.create().ws().sq().unsortedProperties().build().write(profile)",
+          "call": "Json.create().ws().sq().unsortedProperties().build().write(profile)",
           "output": "{\n\t'name': 'Ada',\n\t'bio': '',\n\t'tags': [\n\t],\n\t'attributes': {\n\t}\n}",
           "error": null
         },
         {
-          "call": "JsonSerializer.create().ws().sq().build().write(profile)",
+          "call": "Json.create().ws().sq().build().write(profile)",
           "output": "{\n\t'attributes': {\n\t},\n\t'bio': '',\n\t'name': 'Ada',\n\t'tags': [\n\t]\n}",
           "error": null
         },
         {
-          "call": "JsonSerializer.create().ws().sq().trimEmptyCollections().trimEmptyMaps().unsortedProperties().build().write(profile)",
+          "call": "Json.create().ws().sq().trimEmptyCollections().trimEmptyMaps().unsortedProperties().build().write(profile)",
           "output": "{\n\t'name': 'Ada',\n\t'bio': ''\n}",
           "error": null
         },
         {
-          "call": "JsonSerializer.create().ws().sq().trimEmptyCollections().trimEmptyMaps().build().write(profile)",
+          "call": "Json.create().ws().sq().trimEmptyCollections().trimEmptyMaps().build().write(profile)",
           "output": "{\n\t'bio': '',\n\t'name': 'Ada'\n}",
           "error": null
         },
         {
-          "call": "JsonSerializer.create().ws().sq().keepNullProperties().unsortedProperties().build().write(profile)",
+          "call": "Json.create().ws().sq().keepNullProperties().unsortedProperties().build().write(profile)",
           "output": "{\n\t'name': 'Ada',\n\t'email': null,\n\t'bio': '',\n\t'tags': [\n\t],\n\t'attributes': {\n\t}\n}",
           "error": null
         },
         {
-          "call": "JsonSerializer.create().ws().sq().keepNullProperties().build().write(profile)",
+          "call": "Json.create().ws().sq().keepNullProperties().build().write(profile)",
           "output": "{\n\t'attributes': {\n\t},\n\t'bio': '',\n\t'email': null,\n\t'name': 'Ada',\n\t'tags': [\n\t]\n}",
           "error": null
         },
         {
-          "call": "JsonSerializer.create().ws().sq().keepNullProperties().trimEmptyCollections().trimEmptyMaps().unsortedProperties().build().write(profile)",
+          "call": "Json.create().ws().sq().keepNullProperties().trimEmptyCollections().trimEmptyMaps().unsortedProperties().build().write(profile)",
           "output": "{\n\t'name': 'Ada',\n\t'email': null,\n\t'bio': ''\n}",
           "error": null
         },
         {
-          "call": "JsonSerializer.create().ws().sq().keepNullProperties().trimEmptyCollections().trimEmptyMaps().build().write(profile)",
+          "call": "Json.create().ws().sq().keepNullProperties().trimEmptyCollections().trimEmptyMaps().build().write(profile)",
           "output": "{\n\t'bio': '',\n\t'email': null,\n\t'name': 'Ada'\n}",
           "error": null
         }
@@ -318,47 +318,47 @@
       },
       "results": [
         {
-          "call": "Json5Serializer.create().quoteCharOverride('\"').unsortedProperties().build().write(profile)",
+          "call": "Json5.create().quoteCharOverride('\"').unsortedProperties().build().write(profile)",
           "output": "{name:\"Ada\",bio:\"\",tags:[],attributes:{}}",
           "error": null
         },
         {
-          "call": "Json5Serializer.create().quoteCharOverride('\"').build().write(profile)",
+          "call": "Json5.create().quoteCharOverride('\"').build().write(profile)",
           "output": "{attributes:{},bio:\"\",name:\"Ada\",tags:[]}",
           "error": null
         },
         {
-          "call": "Json5Serializer.create().quoteCharOverride('\"').trimEmptyCollections().trimEmptyMaps().unsortedProperties().build().write(profile)",
+          "call": "Json5.create().quoteCharOverride('\"').trimEmptyCollections().trimEmptyMaps().unsortedProperties().build().write(profile)",
           "output": "{name:\"Ada\",bio:\"\"}",
           "error": null
         },
         {
-          "call": "Json5Serializer.create().quoteCharOverride('\"').trimEmptyCollections().trimEmptyMaps().build().write(profile)",
+          "call": "Json5.create().quoteCharOverride('\"').trimEmptyCollections().trimEmptyMaps().build().write(profile)",
           "output": "{bio:\"\",name:\"Ada\"}",
           "error": null
         },
         {
-          "call": "Json5Serializer.create().quoteCharOverride('\"').keepNullProperties().unsortedProperties().build().write(profile)",
+          "call": "Json5.create().quoteCharOverride('\"').keepNullProperties().unsortedProperties().build().write(profile)",
           "output": "{name:\"Ada\",email:null,bio:\"\",tags:[],attributes:{}}",
           "error": null
         },
         {
-          "call": "Json5Serializer.create().quoteCharOverride('\"').keepNullProperties().build().write(profile)",
+          "call": "Json5.create().quoteCharOverride('\"').keepNullProperties().build().write(profile)",
           "output": "{attributes:{},bio:\"\",email:null,name:\"Ada\",tags:[]}",
           "error": null
         },
         {
-          "call": "Json5Serializer.create().quoteCharOverride('\"').keepNullProperties().trimEmptyCollections().trimEmptyMaps().unsortedProperties().build().write(profile)",
+          "call": "Json5.create().quoteCharOverride('\"').keepNullProperties().trimEmptyCollections().trimEmptyMaps().unsortedProperties().build().write(profile)",
           "output": "{name:\"Ada\",email:null,bio:\"\"}",
           "error": null
         },
         {
-          "call": "Json5Serializer.create().quoteCharOverride('\"').keepNullProperties().trimEmptyCollections().trimEmptyMaps().build().write(profile)",
+          "call": "Json5.create().quoteCharOverride('\"').keepNullProperties().trimEmptyCollections().trimEmptyMaps().build().write(profile)",
           "output": "{bio:\"\",email:null,name:\"Ada\"}",
           "error": null
         },
         {
-          "call": "Json5Serializer.create().unsortedProperties().build().write(profile)",
+          "call": "Json5.create().unsortedProperties().build().write(profile)",
           "output": "{name:'Ada',bio:'',tags:[],attributes:{}}",
           "error": null
         },
@@ -368,112 +368,112 @@
           "error": null
         },
         {
-          "call": "Json5Serializer.create().trimEmptyCollections().trimEmptyMaps().unsortedProperties().build().write(profile)",
+          "call": "Json5.create().trimEmptyCollections().trimEmptyMaps().unsortedProperties().build().write(profile)",
           "output": "{name:'Ada',bio:''}",
           "error": null
         },
         {
-          "call": "Json5Serializer.create().trimEmptyCollections().trimEmptyMaps().build().write(profile)",
+          "call": "Json5.create().trimEmptyCollections().trimEmptyMaps().build().write(profile)",
           "output": "{bio:'',name:'Ada'}",
           "error": null
         },
         {
-          "call": "Json5Serializer.create().keepNullProperties().unsortedProperties().build().write(profile)",
+          "call": "Json5.create().keepNullProperties().unsortedProperties().build().write(profile)",
           "output": "{name:'Ada',email:null,bio:'',tags:[],attributes:{}}",
           "error": null
         },
         {
-          "call": "Json5Serializer.create().keepNullProperties().build().write(profile)",
+          "call": "Json5.create().keepNullProperties().build().write(profile)",
           "output": "{attributes:{},bio:'',email:null,name:'Ada',tags:[]}",
           "error": null
         },
         {
-          "call": "Json5Serializer.create().keepNullProperties().trimEmptyCollections().trimEmptyMaps().unsortedProperties().build().write(profile)",
+          "call": "Json5.create().keepNullProperties().trimEmptyCollections().trimEmptyMaps().unsortedProperties().build().write(profile)",
           "output": "{name:'Ada',email:null,bio:''}",
           "error": null
         },
         {
-          "call": "Json5Serializer.create().keepNullProperties().trimEmptyCollections().trimEmptyMaps().build().write(profile)",
+          "call": "Json5.create().keepNullProperties().trimEmptyCollections().trimEmptyMaps().build().write(profile)",
           "output": "{bio:'',email:null,name:'Ada'}",
           "error": null
         },
         {
-          "call": "Json5Serializer.create().ws().quoteCharOverride('\"').unsortedProperties().build().write(profile)",
+          "call": "Json5.create().ws().quoteCharOverride('\"').unsortedProperties().build().write(profile)",
           "output": "{\n\tname: \"Ada\",\n\tbio: \"\",\n\ttags: [\n\t],\n\tattributes: {\n\t}\n}",
           "error": null
         },
         {
-          "call": "Json5Serializer.create().ws().quoteCharOverride('\"').build().write(profile)",
+          "call": "Json5.create().ws().quoteCharOverride('\"').build().write(profile)",
           "output": "{\n\tattributes: {\n\t},\n\tbio: \"\",\n\tname: \"Ada\",\n\ttags: [\n\t]\n}",
           "error": null
         },
         {
-          "call": "Json5Serializer.create().ws().quoteCharOverride('\"').trimEmptyCollections().trimEmptyMaps().unsortedProperties().build().write(profile)",
+          "call": "Json5.create().ws().quoteCharOverride('\"').trimEmptyCollections().trimEmptyMaps().unsortedProperties().build().write(profile)",
           "output": "{\n\tname: \"Ada\",\n\tbio: \"\"\n}",
           "error": null
         },
         {
-          "call": "Json5Serializer.create().ws().quoteCharOverride('\"').trimEmptyCollections().trimEmptyMaps().build().write(profile)",
+          "call": "Json5.create().ws().quoteCharOverride('\"').trimEmptyCollections().trimEmptyMaps().build().write(profile)",
           "output": "{\n\tbio: \"\",\n\tname: \"Ada\"\n}",
           "error": null
         },
         {
-          "call": "Json5Serializer.create().ws().quoteCharOverride('\"').keepNullProperties().unsortedProperties().build().write(profile)",
+          "call": "Json5.create().ws().quoteCharOverride('\"').keepNullProperties().unsortedProperties().build().write(profile)",
           "output": "{\n\tname: \"Ada\",\n\temail: null,\n\tbio: \"\",\n\ttags: [\n\t],\n\tattributes: {\n\t}\n}",
           "error": null
         },
         {
-          "call": "Json5Serializer.create().ws().quoteCharOverride('\"').keepNullProperties().build().write(profile)",
+          "call": "Json5.create().ws().quoteCharOverride('\"').keepNullProperties().build().write(profile)",
           "output": "{\n\tattributes: {\n\t},\n\tbio: \"\",\n\temail: null,\n\tname: \"Ada\",\n\ttags: [\n\t]\n}",
           "error": null
         },
         {
-          "call": "Json5Serializer.create().ws().quoteCharOverride('\"').keepNullProperties().trimEmptyCollections().trimEmptyMaps().unsortedProperties().build().write(profile)",
+          "call": "Json5.create().ws().quoteCharOverride('\"').keepNullProperties().trimEmptyCollections().trimEmptyMaps().unsortedProperties().build().write(profile)",
           "output": "{\n\tname: \"Ada\",\n\temail: null,\n\tbio: \"\"\n}",
           "error": null
         },
         {
-          "call": "Json5Serializer.create().ws().quoteCharOverride('\"').keepNullProperties().trimEmptyCollections().trimEmptyMaps().build().write(profile)",
+          "call": "Json5.create().ws().quoteCharOverride('\"').keepNullProperties().trimEmptyCollections().trimEmptyMaps().build().write(profile)",
           "output": "{\n\tbio: \"\",\n\temail: null,\n\tname: \"Ada\"\n}",
           "error": null
         },
         {
-          "call": "Json5Serializer.create().ws().unsortedProperties().build().write(profile)",
+          "call": "Json5.create().ws().unsortedProperties().build().write(profile)",
           "output": "{\n\tname: 'Ada',\n\tbio: '',\n\ttags: [\n\t],\n\tattributes: {\n\t}\n}",
           "error": null
         },
         {
-          "call": "Json5Serializer.create().ws().build().write(profile)",
+          "call": "Json5.create().ws().build().write(profile)",
           "output": "{\n\tattributes: {\n\t},\n\tbio: '',\n\tname: 'Ada',\n\ttags: [\n\t]\n}",
           "error": null
         },
         {
-          "call": "Json5Serializer.create().ws().trimEmptyCollections().trimEmptyMaps().unsortedProperties().build().write(profile)",
+          "call": "Json5.create().ws().trimEmptyCollections().trimEmptyMaps().unsortedProperties().build().write(profile)",
           "output": "{\n\tname: 'Ada',\n\tbio: ''\n}",
           "error": null
         },
         {
-          "call": "Json5Serializer.create().ws().trimEmptyCollections().trimEmptyMaps().build().write(profile)",
+          "call": "Json5.create().ws().trimEmptyCollections().trimEmptyMaps().build().write(profile)",
           "output": "{\n\tbio: '',\n\tname: 'Ada'\n}",
           "error": null
         },
         {
-          "call": "Json5Serializer.create().ws().keepNullProperties().unsortedProperties().build().write(profile)",
+          "call": "Json5.create().ws().keepNullProperties().unsortedProperties().build().write(profile)",
           "output": "{\n\tname: 'Ada',\n\temail: null,\n\tbio: '',\n\ttags: [\n\t],\n\tattributes: {\n\t}\n}",
           "error": null
         },
         {
-          "call": "Json5Serializer.create().ws().keepNullProperties().build().write(profile)",
+          "call": "Json5.create().ws().keepNullProperties().build().write(profile)",
           "output": "{\n\tattributes: {\n\t},\n\tbio: '',\n\temail: null,\n\tname: 'Ada',\n\ttags: [\n\t]\n}",
           "error": null
         },
         {
-          "call": "Json5Serializer.create().ws().keepNullProperties().trimEmptyCollections().trimEmptyMaps().unsortedProperties().build().write(profile)",
+          "call": "Json5.create().ws().keepNullProperties().trimEmptyCollections().trimEmptyMaps().unsortedProperties().build().write(profile)",
           "output": "{\n\tname: 'Ada',\n\temail: null,\n\tbio: ''\n}",
           "error": null
         },
         {
-          "call": "Json5Serializer.create().ws().keepNullProperties().trimEmptyCollections().trimEmptyMaps().build().write(profile)",
+          "call": "Json5.create().ws().keepNullProperties().trimEmptyCollections().trimEmptyMaps().build().write(profile)",
           "output": "{\n\tbio: '',\n\temail: null,\n\tname: 'Ada'\n}",
           "error": null
         }
@@ -534,7 +534,7 @@
       },
       "results": [
         {
-          "call": "JsonlSerializer.create().unsortedProperties().build().write(profile)",
+          "call": "Jsonl.create().unsortedProperties().build().write(profile)",
           "output": "{\"name\":\"Ada\",\"bio\":\"\",\"tags\":[],\"attributes\":{}}",
           "error": null
         },
@@ -544,72 +544,72 @@
           "error": null
         },
         {
-          "call": "JsonlSerializer.create().trimEmptyCollections().trimEmptyMaps().unsortedProperties().build().write(profile)",
+          "call": "Jsonl.create().trimEmptyCollections().trimEmptyMaps().unsortedProperties().build().write(profile)",
           "output": "{\"name\":\"Ada\",\"bio\":\"\"}",
           "error": null
         },
         {
-          "call": "JsonlSerializer.create().trimEmptyCollections().trimEmptyMaps().build().write(profile)",
+          "call": "Jsonl.create().trimEmptyCollections().trimEmptyMaps().build().write(profile)",
           "output": "{\"bio\":\"\",\"name\":\"Ada\"}",
           "error": null
         },
         {
-          "call": "JsonlSerializer.create().keepNullProperties().unsortedProperties().build().write(profile)",
+          "call": "Jsonl.create().keepNullProperties().unsortedProperties().build().write(profile)",
           "output": "{\"name\":\"Ada\",\"email\":null,\"bio\":\"\",\"tags\":[],\"attributes\":{}}",
           "error": null
         },
         {
-          "call": "JsonlSerializer.create().keepNullProperties().build().write(profile)",
+          "call": "Jsonl.create().keepNullProperties().build().write(profile)",
           "output": "{\"attributes\":{},\"bio\":\"\",\"email\":null,\"name\":\"Ada\",\"tags\":[]}",
           "error": null
         },
         {
-          "call": "JsonlSerializer.create().keepNullProperties().trimEmptyCollections().trimEmptyMaps().unsortedProperties().build().write(profile)",
+          "call": "Jsonl.create().keepNullProperties().trimEmptyCollections().trimEmptyMaps().unsortedProperties().build().write(profile)",
           "output": "{\"name\":\"Ada\",\"email\":null,\"bio\":\"\"}",
           "error": null
         },
         {
-          "call": "JsonlSerializer.create().keepNullProperties().trimEmptyCollections().trimEmptyMaps().build().write(profile)",
+          "call": "Jsonl.create().keepNullProperties().trimEmptyCollections().trimEmptyMaps().build().write(profile)",
           "output": "{\"bio\":\"\",\"email\":null,\"name\":\"Ada\"}",
           "error": null
         },
         {
-          "call": "JsonlSerializer.create().sq().unsortedProperties().build().write(profile)",
+          "call": "Jsonl.create().sq().unsortedProperties().build().write(profile)",
           "output": "{'name':'Ada','bio':'','tags':[],'attributes':{}}",
           "error": null
         },
         {
-          "call": "JsonlSerializer.create().sq().build().write(profile)",
+          "call": "Jsonl.create().sq().build().write(profile)",
           "output": "{'attributes':{},'bio':'','name':'Ada','tags':[]}",
           "error": null
         },
         {
-          "call": "JsonlSerializer.create().sq().trimEmptyCollections().trimEmptyMaps().unsortedProperties().build().write(profile)",
+          "call": "Jsonl.create().sq().trimEmptyCollections().trimEmptyMaps().unsortedProperties().build().write(profile)",
           "output": "{'name':'Ada','bio':''}",
           "error": null
         },
         {
-          "call": "JsonlSerializer.create().sq().trimEmptyCollections().trimEmptyMaps().build().write(profile)",
+          "call": "Jsonl.create().sq().trimEmptyCollections().trimEmptyMaps().build().write(profile)",
           "output": "{'bio':'','name':'Ada'}",
           "error": null
         },
         {
-          "call": "JsonlSerializer.create().sq().keepNullProperties().unsortedProperties().build().write(profile)",
+          "call": "Jsonl.create().sq().keepNullProperties().unsortedProperties().build().write(profile)",
           "output": "{'name':'Ada','email':null,'bio':'','tags':[],'attributes':{}}",
           "error": null
         },
         {
-          "call": "JsonlSerializer.create().sq().keepNullProperties().build().write(profile)",
+          "call": "Jsonl.create().sq().keepNullProperties().build().write(profile)",
           "output": "{'attributes':{},'bio':'','email':null,'name':'Ada','tags':[]}",
           "error": null
         },
         {
-          "call": "JsonlSerializer.create().sq().keepNullProperties().trimEmptyCollections().trimEmptyMaps().unsortedProperties().build().write(profile)",
+          "call": "Jsonl.create().sq().keepNullProperties().trimEmptyCollections().trimEmptyMaps().unsortedProperties().build().write(profile)",
           "output": "{'name':'Ada','email':null,'bio':''}",
           "error": null
         },
         {
-          "call": "JsonlSerializer.create().sq().keepNullProperties().trimEmptyCollections().trimEmptyMaps().build().write(profile)",
+          "call": "Jsonl.create().sq().keepNullProperties().trimEmptyCollections().trimEmptyMaps().build().write(profile)",
           "output": "{'bio':'','email':null,'name':'Ada'}",
           "error": null
         }
@@ -670,7 +670,7 @@
       },
       "results": [
         {
-          "call": "Json5lSerializer.create().unsortedProperties().build().write(profile)",
+          "call": "Json5l.create().unsortedProperties().build().write(profile)",
           "output": "{\"name\":\"Ada\",\"bio\":\"\",\"tags\":[],\"attributes\":{}}",
           "error": null
         },
@@ -680,72 +680,72 @@
           "error": null
         },
         {
-          "call": "Json5lSerializer.create().trimEmptyCollections().trimEmptyMaps().unsortedProperties().build().write(profile)",
+          "call": "Json5l.create().trimEmptyCollections().trimEmptyMaps().unsortedProperties().build().write(profile)",
           "output": "{\"name\":\"Ada\",\"bio\":\"\"}",
           "error": null
         },
         {
-          "call": "Json5lSerializer.create().trimEmptyCollections().trimEmptyMaps().build().write(profile)",
+          "call": "Json5l.create().trimEmptyCollections().trimEmptyMaps().build().write(profile)",
           "output": "{\"bio\":\"\",\"name\":\"Ada\"}",
           "error": null
         },
         {
-          "call": "Json5lSerializer.create().keepNullProperties().unsortedProperties().build().write(profile)",
+          "call": "Json5l.create().keepNullProperties().unsortedProperties().build().write(profile)",
           "output": "{\"name\":\"Ada\",\"email\":null,\"bio\":\"\",\"tags\":[],\"attributes\":{}}",
           "error": null
         },
         {
-          "call": "Json5lSerializer.create().keepNullProperties().build().write(profile)",
+          "call": "Json5l.create().keepNullProperties().build().write(profile)",
           "output": "{\"attributes\":{},\"bio\":\"\",\"email\":null,\"name\":\"Ada\",\"tags\":[]}",
           "error": null
         },
         {
-          "call": "Json5lSerializer.create().keepNullProperties().trimEmptyCollections().trimEmptyMaps().unsortedProperties().build().write(profile)",
+          "call": "Json5l.create().keepNullProperties().trimEmptyCollections().trimEmptyMaps().unsortedProperties().build().write(profile)",
           "output": "{\"name\":\"Ada\",\"email\":null,\"bio\":\"\"}",
           "error": null
         },
         {
-          "call": "Json5lSerializer.create().keepNullProperties().trimEmptyCollections().trimEmptyMaps().build().write(profile)",
+          "call": "Json5l.create().keepNullProperties().trimEmptyCollections().trimEmptyMaps().build().write(profile)",
           "output": "{\"bio\":\"\",\"email\":null,\"name\":\"Ada\"}",
           "error": null
         },
         {
-          "call": "Json5lSerializer.create().sq().unsortedProperties().build().write(profile)",
+          "call": "Json5l.create().sq().unsortedProperties().build().write(profile)",
           "output": "{'name':'Ada','bio':'','tags':[],'attributes':{}}",
           "error": null
         },
         {
-          "call": "Json5lSerializer.create().sq().build().write(profile)",
+          "call": "Json5l.create().sq().build().write(profile)",
           "output": "{'attributes':{},'bio':'','name':'Ada','tags':[]}",
           "error": null
         },
         {
-          "call": "Json5lSerializer.create().sq().trimEmptyCollections().trimEmptyMaps().unsortedProperties().build().write(profile)",
+          "call": "Json5l.create().sq().trimEmptyCollections().trimEmptyMaps().unsortedProperties().build().write(profile)",
           "output": "{'name':'Ada','bio':''}",
           "error": null
         },
         {
-          "call": "Json5lSerializer.create().sq().trimEmptyCollections().trimEmptyMaps().build().write(profile)",
+          "call": "Json5l.create().sq().trimEmptyCollections().trimEmptyMaps().build().write(profile)",
           "output": "{'bio':'','name':'Ada'}",
           "error": null
         },
         {
-          "call": "Json5lSerializer.create().sq().keepNullProperties().unsortedProperties().build().write(profile)",
+          "call": "Json5l.create().sq().keepNullProperties().unsortedProperties().build().write(profile)",
           "output": "{'name':'Ada','email':null,'bio':'','tags':[],'attributes':{}}",
           "error": null
         },
         {
-          "call": "Json5lSerializer.create().sq().keepNullProperties().build().write(profile)",
+          "call": "Json5l.create().sq().keepNullProperties().build().write(profile)",
           "output": "{'attributes':{},'bio':'','email':null,'name':'Ada','tags':[]}",
           "error": null
         },
         {
-          "call": "Json5lSerializer.create().sq().keepNullProperties().trimEmptyCollections().trimEmptyMaps().unsortedProperties().build().write(profile)",
+          "call": "Json5l.create().sq().keepNullProperties().trimEmptyCollections().trimEmptyMaps().unsortedProperties().build().write(profile)",
           "output": "{'name':'Ada','email':null,'bio':''}",
           "error": null
         },
         {
-          "call": "Json5lSerializer.create().sq().keepNullProperties().trimEmptyCollections().trimEmptyMaps().build().write(profile)",
+          "call": "Json5l.create().sq().keepNullProperties().trimEmptyCollections().trimEmptyMaps().build().write(profile)",
           "output": "{'bio':'','email':null,'name':'Ada'}",
           "error": null
         }
@@ -787,17 +787,17 @@
           "error": null
         },
         {
-          "call": "JcsSerializer.create().trimEmptyCollections().trimEmptyMaps().build().write(profile)",
+          "call": "Jcs.create().trimEmptyCollections().trimEmptyMaps().build().write(profile)",
           "output": "{\"bio\":\"\",\"name\":\"Ada\"}",
           "error": null
         },
         {
-          "call": "JcsSerializer.create().keepNullProperties().build().write(profile)",
+          "call": "Jcs.create().keepNullProperties().build().write(profile)",
           "output": "{\"attributes\":{},\"bio\":\"\",\"email\":null,\"name\":\"Ada\",\"tags\":[]}",
           "error": null
         },
         {
-          "call": "JcsSerializer.create().keepNullProperties().trimEmptyCollections().trimEmptyMaps().build().write(profile)",
+          "call": "Jcs.create().keepNullProperties().trimEmptyCollections().trimEmptyMaps().build().write(profile)",
           "output": "{\"bio\":\"\",\"email\":null,\"name\":\"Ada\"}",
           "error": null
         }
@@ -858,7 +858,7 @@
       },
       "results": [
         {
-          "call": "XmlSerializer.create().unsortedProperties().build().write(profile)",
+          "call": "Xml.create().unsortedProperties().build().write(profile)",
           "output": "<object><name>Ada</name><bio>_xE000_</bio><tags></tags><attributes/></object>",
           "error": null
         },
@@ -868,72 +868,72 @@
           "error": null
         },
         {
-          "call": "XmlSerializer.create().trimEmptyCollections().trimEmptyMaps().unsortedProperties().build().write(profile)",
+          "call": "Xml.create().trimEmptyCollections().trimEmptyMaps().unsortedProperties().build().write(profile)",
           "output": "<object><name>Ada</name><bio>_xE000_</bio></object>",
           "error": null
         },
         {
-          "call": "XmlSerializer.create().trimEmptyCollections().trimEmptyMaps().build().write(profile)",
+          "call": "Xml.create().trimEmptyCollections().trimEmptyMaps().build().write(profile)",
           "output": "<object><bio>_xE000_</bio><name>Ada</name></object>",
           "error": null
         },
         {
-          "call": "XmlSerializer.create().keepNullProperties().unsortedProperties().build().write(profile)",
+          "call": "Xml.create().keepNullProperties().unsortedProperties().build().write(profile)",
           "output": "<object><name>Ada</name><email _type=\"null\"/><bio>_xE000_</bio><tags></tags><attributes/></object>",
           "error": null
         },
         {
-          "call": "XmlSerializer.create().keepNullProperties().build().write(profile)",
+          "call": "Xml.create().keepNullProperties().build().write(profile)",
           "output": "<object><attributes/><bio>_xE000_</bio><email _type=\"null\"/><name>Ada</name><tags></tags></object>",
           "error": null
         },
         {
-          "call": "XmlSerializer.create().keepNullProperties().trimEmptyCollections().trimEmptyMaps().unsortedProperties().build().write(profile)",
+          "call": "Xml.create().keepNullProperties().trimEmptyCollections().trimEmptyMaps().unsortedProperties().build().write(profile)",
           "output": "<object><name>Ada</name><email _type=\"null\"/><bio>_xE000_</bio></object>",
           "error": null
         },
         {
-          "call": "XmlSerializer.create().keepNullProperties().trimEmptyCollections().trimEmptyMaps().build().write(profile)",
+          "call": "Xml.create().keepNullProperties().trimEmptyCollections().trimEmptyMaps().build().write(profile)",
           "output": "<object><bio>_xE000_</bio><email _type=\"null\"/><name>Ada</name></object>",
           "error": null
         },
         {
-          "call": "XmlSerializer.create().ws().unsortedProperties().build().write(profile)",
+          "call": "Xml.create().ws().unsortedProperties().build().write(profile)",
           "output": "<object>\n\t<name>Ada</name>\n\t<bio>_xE000_</bio>\n\t<tags>\n\t</tags>\n\t<attributes/>\n</object>",
           "error": null
         },
         {
-          "call": "XmlSerializer.create().ws().build().write(profile)",
+          "call": "Xml.create().ws().build().write(profile)",
           "output": "<object>\n\t<attributes/>\n\t<bio>_xE000_</bio>\n\t<name>Ada</name>\n\t<tags>\n\t</tags>\n</object>",
           "error": null
         },
         {
-          "call": "XmlSerializer.create().ws().trimEmptyCollections().trimEmptyMaps().unsortedProperties().build().write(profile)",
+          "call": "Xml.create().ws().trimEmptyCollections().trimEmptyMaps().unsortedProperties().build().write(profile)",
           "output": "<object>\n\t<name>Ada</name>\n\t<bio>_xE000_</bio>\n</object>",
           "error": null
         },
         {
-          "call": "XmlSerializer.create().ws().trimEmptyCollections().trimEmptyMaps().build().write(profile)",
+          "call": "Xml.create().ws().trimEmptyCollections().trimEmptyMaps().build().write(profile)",
           "output": "<object>\n\t<bio>_xE000_</bio>\n\t<name>Ada</name>\n</object>",
           "error": null
         },
         {
-          "call": "XmlSerializer.create().ws().keepNullProperties().unsortedProperties().build().write(profile)",
+          "call": "Xml.create().ws().keepNullProperties().unsortedProperties().build().write(profile)",
           "output": "<object>\n\t<name>Ada</name>\n\t<email _type=\"null\"/>\n\t<bio>_xE000_</bio>\n\t<tags>\n\t</tags>\n\t<attributes/>\n</object>",
           "error": null
         },
         {
-          "call": "XmlSerializer.create().ws().keepNullProperties().build().write(profile)",
+          "call": "Xml.create().ws().keepNullProperties().build().write(profile)",
           "output": "<object>\n\t<attributes/>\n\t<bio>_xE000_</bio>\n\t<email _type=\"null\"/>\n\t<name>Ada</name>\n\t<tags>\n\t</tags>\n</object>",
           "error": null
         },
         {
-          "call": "XmlSerializer.create().ws().keepNullProperties().trimEmptyCollections().trimEmptyMaps().unsortedProperties().build().write(profile)",
+          "call": "Xml.create().ws().keepNullProperties().trimEmptyCollections().trimEmptyMaps().unsortedProperties().build().write(profile)",
           "output": "<object>\n\t<name>Ada</name>\n\t<email _type=\"null\"/>\n\t<bio>_xE000_</bio>\n</object>",
           "error": null
         },
         {
-          "call": "XmlSerializer.create().ws().keepNullProperties().trimEmptyCollections().trimEmptyMaps().build().write(profile)",
+          "call": "Xml.create().ws().keepNullProperties().trimEmptyCollections().trimEmptyMaps().build().write(profile)",
           "output": "<object>\n\t<bio>_xE000_</bio>\n\t<email _type=\"null\"/>\n\t<name>Ada</name>\n</object>",
           "error": null
         }
@@ -994,7 +994,7 @@
       },
       "results": [
         {
-          "call": "HtmlSerializer.create().unsortedProperties().build().write(profile)",
+          "call": "Html.create().unsortedProperties().build().write(profile)",
           "output": "<table><tr><td>name</td><td>Ada</td></tr><tr><td>bio</td><td><sp/></td></tr><tr><td>tags</td><td><ul></ul></td></tr><tr><td>attributes</td><td><table></table></td></tr></table>",
           "error": null
         },
@@ -1004,72 +1004,72 @@
           "error": null
         },
         {
-          "call": "HtmlSerializer.create().trimEmptyCollections().trimEmptyMaps().unsortedProperties().build().write(profile)",
+          "call": "Html.create().trimEmptyCollections().trimEmptyMaps().unsortedProperties().build().write(profile)",
           "output": "<table><tr><td>name</td><td>Ada</td></tr><tr><td>bio</td><td><sp/></td></tr></table>",
           "error": null
         },
         {
-          "call": "HtmlSerializer.create().trimEmptyCollections().trimEmptyMaps().build().write(profile)",
+          "call": "Html.create().trimEmptyCollections().trimEmptyMaps().build().write(profile)",
           "output": "<table><tr><td>bio</td><td><sp/></td></tr><tr><td>name</td><td>Ada</td></tr></table>",
           "error": null
         },
         {
-          "call": "HtmlSerializer.create().keepNullProperties().unsortedProperties().build().write(profile)",
+          "call": "Html.create().keepNullProperties().unsortedProperties().build().write(profile)",
           "output": "<table><tr><td>name</td><td>Ada</td></tr><tr><td>email</td><td><null/></td></tr><tr><td>bio</td><td><sp/></td></tr><tr><td>tags</td><td><ul></ul></td></tr><tr><td>attributes</td><td><table></table></td></tr></table>",
           "error": null
         },
         {
-          "call": "HtmlSerializer.create().keepNullProperties().build().write(profile)",
+          "call": "Html.create().keepNullProperties().build().write(profile)",
           "output": "<table><tr><td>attributes</td><td><table></table></td></tr><tr><td>bio</td><td><sp/></td></tr><tr><td>email</td><td><null/></td></tr><tr><td>name</td><td>Ada</td></tr><tr><td>tags</td><td><ul></ul></td></tr></table>",
           "error": null
         },
         {
-          "call": "HtmlSerializer.create().keepNullProperties().trimEmptyCollections().trimEmptyMaps().unsortedProperties().build().write(profile)",
+          "call": "Html.create().keepNullProperties().trimEmptyCollections().trimEmptyMaps().unsortedProperties().build().write(profile)",
           "output": "<table><tr><td>name</td><td>Ada</td></tr><tr><td>email</td><td><null/></td></tr><tr><td>bio</td><td><sp/></td></tr></table>",
           "error": null
         },
         {
-          "call": "HtmlSerializer.create().keepNullProperties().trimEmptyCollections().trimEmptyMaps().build().write(profile)",
+          "call": "Html.create().keepNullProperties().trimEmptyCollections().trimEmptyMaps().build().write(profile)",
           "output": "<table><tr><td>bio</td><td><sp/></td></tr><tr><td>email</td><td><null/></td></tr><tr><td>name</td><td>Ada</td></tr></table>",
           "error": null
         },
         {
-          "call": "HtmlSerializer.create().ws().unsortedProperties().build().write(profile)",
+          "call": "Html.create().ws().unsortedProperties().build().write(profile)",
           "output": "<table>\n\t<tr>\n\t\t<td>name</td>\n\t\t<td>Ada</td>\n\t</tr>\n\t<tr>\n\t\t<td>bio</td>\n\t\t<td><sp/></td>\n\t</tr>\n\t<tr>\n\t\t<td>tags</td>\n\t\t<td>\n\t\t\t<ul></ul>\n\t\t</td>\n\t</tr>\n\t<tr>\n\t\t<td>attributes</td>\n\t\t<td>\n\t\t\t<table>\n\t\t\t</table>\n\t\t</td>\n\t</tr>\n</table>",
           "error": null
         },
         {
-          "call": "HtmlSerializer.create().ws().build().write(profile)",
+          "call": "Html.create().ws().build().write(profile)",
           "output": "<table>\n\t<tr>\n\t\t<td>attributes</td>\n\t\t<td>\n\t\t\t<table>\n\t\t\t</table>\n\t\t</td>\n\t</tr>\n\t<tr>\n\t\t<td>bio</td>\n\t\t<td><sp/></td>\n\t</tr>\n\t<tr>\n\t\t<td>name</td>\n\t\t<td>Ada</td>\n\t</tr>\n\t<tr>\n\t\t<td>tags</td>\n\t\t<td>\n\t\t\t<ul></ul>\n\t\t</td>\n\t</tr>\n</table>",
           "error": null
         },
         {
-          "call": "HtmlSerializer.create().ws().trimEmptyCollections().trimEmptyMaps().unsortedProperties().build().write(profile)",
+          "call": "Html.create().ws().trimEmptyCollections().trimEmptyMaps().unsortedProperties().build().write(profile)",
           "output": "<table>\n\t<tr>\n\t\t<td>name</td>\n\t\t<td>Ada</td>\n\t</tr>\n\t<tr>\n\t\t<td>bio</td>\n\t\t<td><sp/></td>\n\t</tr>\n</table>",
           "error": null
         },
         {
-          "call": "HtmlSerializer.create().ws().trimEmptyCollections().trimEmptyMaps().build().write(profile)",
+          "call": "Html.create().ws().trimEmptyCollections().trimEmptyMaps().build().write(profile)",
           "output": "<table>\n\t<tr>\n\t\t<td>bio</td>\n\t\t<td><sp/></td>\n\t</tr>\n\t<tr>\n\t\t<td>name</td>\n\t\t<td>Ada</td>\n\t</tr>\n</table>",
           "error": null
         },
         {
-          "call": "HtmlSerializer.create().ws().keepNullProperties().unsortedProperties().build().write(profile)",
+          "call": "Html.create().ws().keepNullProperties().unsortedProperties().build().write(profile)",
           "output": "<table>\n\t<tr>\n\t\t<td>name</td>\n\t\t<td>Ada</td>\n\t</tr>\n\t<tr>\n\t\t<td>email</td>\n\t\t<td><null/></td>\n\t</tr>\n\t<tr>\n\t\t<td>bio</td>\n\t\t<td><sp/></td>\n\t</tr>\n\t<tr>\n\t\t<td>tags</td>\n\t\t<td>\n\t\t\t<ul></ul>\n\t\t</td>\n\t</tr>\n\t<tr>\n\t\t<td>attributes</td>\n\t\t<td>\n\t\t\t<table>\n\t\t\t</table>\n\t\t</td>\n\t</tr>\n</table>",
           "error": null
         },
         {
-          "call": "HtmlSerializer.create().ws().keepNullProperties().build().write(profile)",
+          "call": "Html.create().ws().keepNullProperties().build().write(profile)",
           "output": "<table>\n\t<tr>\n\t\t<td>attributes</td>\n\t\t<td>\n\t\t\t<table>\n\t\t\t</table>\n\t\t</td>\n\t</tr>\n\t<tr>\n\t\t<td>bio</td>\n\t\t<td><sp/></td>\n\t</tr>\n\t<tr>\n\t\t<td>email</td>\n\t\t<td><null/></td>\n\t</tr>\n\t<tr>\n\t\t<td>name</td>\n\t\t<td>Ada</td>\n\t</tr>\n\t<tr>\n\t\t<td>tags</td>\n\t\t<td>\n\t\t\t<ul></ul>\n\t\t</td>\n\t</tr>\n</table>",
           "error": null
         },
         {
-          "call": "HtmlSerializer.create().ws().keepNullProperties().trimEmptyCollections().trimEmptyMaps().unsortedProperties().build().write(profile)",
+          "call": "Html.create().ws().keepNullProperties().trimEmptyCollections().trimEmptyMaps().unsortedProperties().build().write(profile)",
           "output": "<table>\n\t<tr>\n\t\t<td>name</td>\n\t\t<td>Ada</td>\n\t</tr>\n\t<tr>\n\t\t<td>email</td>\n\t\t<td><null/></td>\n\t</tr>\n\t<tr>\n\t\t<td>bio</td>\n\t\t<td><sp/></td>\n\t</tr>\n</table>",
           "error": null
         },
         {
-          "call": "HtmlSerializer.create().ws().keepNullProperties().trimEmptyCollections().trimEmptyMaps().build().write(profile)",
+          "call": "Html.create().ws().keepNullProperties().trimEmptyCollections().trimEmptyMaps().build().write(profile)",
           "output": "<table>\n\t<tr>\n\t\t<td>bio</td>\n\t\t<td><sp/></td>\n\t</tr>\n\t<tr>\n\t\t<td>email</td>\n\t\t<td><null/></td>\n\t</tr>\n\t<tr>\n\t\t<td>name</td>\n\t\t<td>Ada</td>\n\t</tr>\n</table>",
           "error": null
         }
@@ -1116,7 +1116,7 @@
       },
       "results": [
         {
-          "call": "YamlSerializer.create().unsortedProperties().build().write(profile)",
+          "call": "Yaml.create().unsortedProperties().build().write(profile)",
           "output": "name: Ada\nbio: \"\"\ntags: []\nattributes: \n  {}",
           "error": null
         },
@@ -1126,32 +1126,32 @@
           "error": null
         },
         {
-          "call": "YamlSerializer.create().trimEmptyCollections().trimEmptyMaps().unsortedProperties().build().write(profile)",
+          "call": "Yaml.create().trimEmptyCollections().trimEmptyMaps().unsortedProperties().build().write(profile)",
           "output": "name: Ada\nbio: \"\"",
           "error": null
         },
         {
-          "call": "YamlSerializer.create().trimEmptyCollections().trimEmptyMaps().build().write(profile)",
+          "call": "Yaml.create().trimEmptyCollections().trimEmptyMaps().build().write(profile)",
           "output": "bio: \"\"\nname: Ada",
           "error": null
         },
         {
-          "call": "YamlSerializer.create().keepNullProperties().unsortedProperties().build().write(profile)",
+          "call": "Yaml.create().keepNullProperties().unsortedProperties().build().write(profile)",
           "output": "name: Ada\nemail: null\nbio: \"\"\ntags: []\nattributes: \n  {}",
           "error": null
         },
         {
-          "call": "YamlSerializer.create().keepNullProperties().build().write(profile)",
+          "call": "Yaml.create().keepNullProperties().build().write(profile)",
           "output": "attributes: \n  {}\nbio: \"\"\nemail: null\nname: Ada\ntags: []",
           "error": null
         },
         {
-          "call": "YamlSerializer.create().keepNullProperties().trimEmptyCollections().trimEmptyMaps().unsortedProperties().build().write(profile)",
+          "call": "Yaml.create().keepNullProperties().trimEmptyCollections().trimEmptyMaps().unsortedProperties().build().write(profile)",
           "output": "name: Ada\nemail: null\nbio: \"\"",
           "error": null
         },
         {
-          "call": "YamlSerializer.create().keepNullProperties().trimEmptyCollections().trimEmptyMaps().build().write(profile)",
+          "call": "Yaml.create().keepNullProperties().trimEmptyCollections().trimEmptyMaps().build().write(profile)",
           "output": "bio: \"\"\nemail: null\nname: Ada",
           "error": null
         }
@@ -1198,7 +1198,7 @@
       },
       "results": [
         {
-          "call": "TomlSerializer.create().unsortedProperties().build().write(profile)",
+          "call": "Toml.create().unsortedProperties().build().write(profile)",
           "output": "name = \"Ada\"\nbio = \"\"\ntags = []\n\n[attributes]",
           "error": null
         },
@@ -1208,32 +1208,32 @@
           "error": null
         },
         {
-          "call": "TomlSerializer.create().trimEmptyCollections().trimEmptyMaps().unsortedProperties().build().write(profile)",
+          "call": "Toml.create().trimEmptyCollections().trimEmptyMaps().unsortedProperties().build().write(profile)",
           "output": "name = \"Ada\"\nbio = \"\"",
           "error": null
         },
         {
-          "call": "TomlSerializer.create().trimEmptyCollections().trimEmptyMaps().build().write(profile)",
+          "call": "Toml.create().trimEmptyCollections().trimEmptyMaps().build().write(profile)",
           "output": "bio = \"\"\nname = \"Ada\"",
           "error": null
         },
         {
-          "call": "TomlSerializer.create().keepNullProperties().unsortedProperties().build().write(profile)",
+          "call": "Toml.create().keepNullProperties().unsortedProperties().build().write(profile)",
           "output": "name = \"Ada\"\nemail = \"<NULL>\"\nbio = \"\"\ntags = []\n\n[attributes]",
           "error": null
         },
         {
-          "call": "TomlSerializer.create().keepNullProperties().build().write(profile)",
+          "call": "Toml.create().keepNullProperties().build().write(profile)",
           "output": "bio = \"\"\nemail = \"<NULL>\"\nname = \"Ada\"\ntags = []\n\n[attributes]",
           "error": null
         },
         {
-          "call": "TomlSerializer.create().keepNullProperties().trimEmptyCollections().trimEmptyMaps().unsortedProperties().build().write(profile)",
+          "call": "Toml.create().keepNullProperties().trimEmptyCollections().trimEmptyMaps().unsortedProperties().build().write(profile)",
           "output": "name = \"Ada\"\nemail = \"<NULL>\"\nbio = \"\"",
           "error": null
         },
         {
-          "call": "TomlSerializer.create().keepNullProperties().trimEmptyCollections().trimEmptyMaps().build().write(profile)",
+          "call": "Toml.create().keepNullProperties().trimEmptyCollections().trimEmptyMaps().build().write(profile)",
           "output": "bio = \"\"\nemail = \"<NULL>\"\nname = \"Ada\"",
           "error": null
         }
@@ -1354,287 +1354,287 @@
       },
       "results": [
         {
-          "call": "HoconSerializer.create().useWhitespace(false).compact().useUnquotedKeys(false).useUnquotedStrings(false).unsortedProperties().build().write(profile)",
+          "call": "Hocon.create().useWhitespace(false).compact().useUnquotedKeys(false).useUnquotedStrings(false).unsortedProperties().build().write(profile)",
           "output": "\"name\" = \"Ada\",\"bio\" = \"\",\"tags\" = [],\"attributes\" {}",
           "error": null
         },
         {
-          "call": "HoconSerializer.create().useWhitespace(false).compact().useUnquotedKeys(false).useUnquotedStrings(false).build().write(profile)",
+          "call": "Hocon.create().useWhitespace(false).compact().useUnquotedKeys(false).useUnquotedStrings(false).build().write(profile)",
           "output": "\"attributes\" {},\"bio\" = \"\",\"name\" = \"Ada\",\"tags\" = []",
           "error": null
         },
         {
-          "call": "HoconSerializer.create().useWhitespace(false).compact().useUnquotedKeys(false).useUnquotedStrings(false).trimEmptyCollections().trimEmptyMaps().unsortedProperties().build().write(profile)",
+          "call": "Hocon.create().useWhitespace(false).compact().useUnquotedKeys(false).useUnquotedStrings(false).trimEmptyCollections().trimEmptyMaps().unsortedProperties().build().write(profile)",
           "output": "\"name\" = \"Ada\",\"bio\" = \"\"",
           "error": null
         },
         {
-          "call": "HoconSerializer.create().useWhitespace(false).compact().useUnquotedKeys(false).useUnquotedStrings(false).trimEmptyCollections().trimEmptyMaps().build().write(profile)",
+          "call": "Hocon.create().useWhitespace(false).compact().useUnquotedKeys(false).useUnquotedStrings(false).trimEmptyCollections().trimEmptyMaps().build().write(profile)",
           "output": "\"bio\" = \"\",\"name\" = \"Ada\"",
           "error": null
         },
         {
-          "call": "HoconSerializer.create().useWhitespace(false).compact().useUnquotedKeys(false).useUnquotedStrings(false).keepNullProperties().unsortedProperties().build().write(profile)",
+          "call": "Hocon.create().useWhitespace(false).compact().useUnquotedKeys(false).useUnquotedStrings(false).keepNullProperties().unsortedProperties().build().write(profile)",
           "output": "\"name\" = \"Ada\",\"email\" = null,\"bio\" = \"\",\"tags\" = [],\"attributes\" {}",
           "error": null
         },
         {
-          "call": "HoconSerializer.create().useWhitespace(false).compact().useUnquotedKeys(false).useUnquotedStrings(false).keepNullProperties().build().write(profile)",
+          "call": "Hocon.create().useWhitespace(false).compact().useUnquotedKeys(false).useUnquotedStrings(false).keepNullProperties().build().write(profile)",
           "output": "\"attributes\" {},\"bio\" = \"\",\"email\" = null,\"name\" = \"Ada\",\"tags\" = []",
           "error": null
         },
         {
-          "call": "HoconSerializer.create().useWhitespace(false).compact().useUnquotedKeys(false).useUnquotedStrings(false).keepNullProperties().trimEmptyCollections().trimEmptyMaps().unsortedProperties().build().write(profile)",
+          "call": "Hocon.create().useWhitespace(false).compact().useUnquotedKeys(false).useUnquotedStrings(false).keepNullProperties().trimEmptyCollections().trimEmptyMaps().unsortedProperties().build().write(profile)",
           "output": "\"name\" = \"Ada\",\"email\" = null,\"bio\" = \"\"",
           "error": null
         },
         {
-          "call": "HoconSerializer.create().useWhitespace(false).compact().useUnquotedKeys(false).useUnquotedStrings(false).keepNullProperties().trimEmptyCollections().trimEmptyMaps().build().write(profile)",
+          "call": "Hocon.create().useWhitespace(false).compact().useUnquotedKeys(false).useUnquotedStrings(false).keepNullProperties().trimEmptyCollections().trimEmptyMaps().build().write(profile)",
           "output": "\"bio\" = \"\",\"email\" = null,\"name\" = \"Ada\"",
           "error": null
         },
         {
-          "call": "HoconSerializer.create().useWhitespace(false).compact().useUnquotedKeys(false).unsortedProperties().build().write(profile)",
+          "call": "Hocon.create().useWhitespace(false).compact().useUnquotedKeys(false).unsortedProperties().build().write(profile)",
           "output": "\"name\" = Ada,\"bio\" = \"\",\"tags\" = [],\"attributes\" {}",
           "error": null
         },
         {
-          "call": "HoconSerializer.create().useWhitespace(false).compact().useUnquotedKeys(false).build().write(profile)",
+          "call": "Hocon.create().useWhitespace(false).compact().useUnquotedKeys(false).build().write(profile)",
           "output": "\"attributes\" {},\"bio\" = \"\",\"name\" = Ada,\"tags\" = []",
           "error": null
         },
         {
-          "call": "HoconSerializer.create().useWhitespace(false).compact().useUnquotedKeys(false).trimEmptyCollections().trimEmptyMaps().unsortedProperties().build().write(profile)",
+          "call": "Hocon.create().useWhitespace(false).compact().useUnquotedKeys(false).trimEmptyCollections().trimEmptyMaps().unsortedProperties().build().write(profile)",
           "output": "\"name\" = Ada,\"bio\" = \"\"",
           "error": null
         },
         {
-          "call": "HoconSerializer.create().useWhitespace(false).compact().useUnquotedKeys(false).trimEmptyCollections().trimEmptyMaps().build().write(profile)",
+          "call": "Hocon.create().useWhitespace(false).compact().useUnquotedKeys(false).trimEmptyCollections().trimEmptyMaps().build().write(profile)",
           "output": "\"bio\" = \"\",\"name\" = Ada",
           "error": null
         },
         {
-          "call": "HoconSerializer.create().useWhitespace(false).compact().useUnquotedKeys(false).keepNullProperties().unsortedProperties().build().write(profile)",
+          "call": "Hocon.create().useWhitespace(false).compact().useUnquotedKeys(false).keepNullProperties().unsortedProperties().build().write(profile)",
           "output": "\"name\" = Ada,\"email\" = null,\"bio\" = \"\",\"tags\" = [],\"attributes\" {}",
           "error": null
         },
         {
-          "call": "HoconSerializer.create().useWhitespace(false).compact().useUnquotedKeys(false).keepNullProperties().build().write(profile)",
+          "call": "Hocon.create().useWhitespace(false).compact().useUnquotedKeys(false).keepNullProperties().build().write(profile)",
           "output": "\"attributes\" {},\"bio\" = \"\",\"email\" = null,\"name\" = Ada,\"tags\" = []",
           "error": null
         },
         {
-          "call": "HoconSerializer.create().useWhitespace(false).compact().useUnquotedKeys(false).keepNullProperties().trimEmptyCollections().trimEmptyMaps().unsortedProperties().build().write(profile)",
+          "call": "Hocon.create().useWhitespace(false).compact().useUnquotedKeys(false).keepNullProperties().trimEmptyCollections().trimEmptyMaps().unsortedProperties().build().write(profile)",
           "output": "\"name\" = Ada,\"email\" = null,\"bio\" = \"\"",
           "error": null
         },
         {
-          "call": "HoconSerializer.create().useWhitespace(false).compact().useUnquotedKeys(false).keepNullProperties().trimEmptyCollections().trimEmptyMaps().build().write(profile)",
+          "call": "Hocon.create().useWhitespace(false).compact().useUnquotedKeys(false).keepNullProperties().trimEmptyCollections().trimEmptyMaps().build().write(profile)",
           "output": "\"bio\" = \"\",\"email\" = null,\"name\" = Ada",
           "error": null
         },
         {
-          "call": "HoconSerializer.create().useWhitespace(false).compact().useUnquotedStrings(false).unsortedProperties().build().write(profile)",
+          "call": "Hocon.create().useWhitespace(false).compact().useUnquotedStrings(false).unsortedProperties().build().write(profile)",
           "output": "name = \"Ada\",bio = \"\",tags = [],attributes {}",
           "error": null
         },
         {
-          "call": "HoconSerializer.create().useWhitespace(false).compact().useUnquotedStrings(false).build().write(profile)",
+          "call": "Hocon.create().useWhitespace(false).compact().useUnquotedStrings(false).build().write(profile)",
           "output": "attributes {},bio = \"\",name = \"Ada\",tags = []",
           "error": null
         },
         {
-          "call": "HoconSerializer.create().useWhitespace(false).compact().useUnquotedStrings(false).trimEmptyCollections().trimEmptyMaps().unsortedProperties().build().write(profile)",
+          "call": "Hocon.create().useWhitespace(false).compact().useUnquotedStrings(false).trimEmptyCollections().trimEmptyMaps().unsortedProperties().build().write(profile)",
           "output": "name = \"Ada\",bio = \"\"",
           "error": null
         },
         {
-          "call": "HoconSerializer.create().useWhitespace(false).compact().useUnquotedStrings(false).trimEmptyCollections().trimEmptyMaps().build().write(profile)",
+          "call": "Hocon.create().useWhitespace(false).compact().useUnquotedStrings(false).trimEmptyCollections().trimEmptyMaps().build().write(profile)",
           "output": "bio = \"\",name = \"Ada\"",
           "error": null
         },
         {
-          "call": "HoconSerializer.create().useWhitespace(false).compact().useUnquotedStrings(false).keepNullProperties().unsortedProperties().build().write(profile)",
+          "call": "Hocon.create().useWhitespace(false).compact().useUnquotedStrings(false).keepNullProperties().unsortedProperties().build().write(profile)",
           "output": "name = \"Ada\",email = null,bio = \"\",tags = [],attributes {}",
           "error": null
         },
         {
-          "call": "HoconSerializer.create().useWhitespace(false).compact().useUnquotedStrings(false).keepNullProperties().build().write(profile)",
+          "call": "Hocon.create().useWhitespace(false).compact().useUnquotedStrings(false).keepNullProperties().build().write(profile)",
           "output": "attributes {},bio = \"\",email = null,name = \"Ada\",tags = []",
           "error": null
         },
         {
-          "call": "HoconSerializer.create().useWhitespace(false).compact().useUnquotedStrings(false).keepNullProperties().trimEmptyCollections().trimEmptyMaps().unsortedProperties().build().write(profile)",
+          "call": "Hocon.create().useWhitespace(false).compact().useUnquotedStrings(false).keepNullProperties().trimEmptyCollections().trimEmptyMaps().unsortedProperties().build().write(profile)",
           "output": "name = \"Ada\",email = null,bio = \"\"",
           "error": null
         },
         {
-          "call": "HoconSerializer.create().useWhitespace(false).compact().useUnquotedStrings(false).keepNullProperties().trimEmptyCollections().trimEmptyMaps().build().write(profile)",
+          "call": "Hocon.create().useWhitespace(false).compact().useUnquotedStrings(false).keepNullProperties().trimEmptyCollections().trimEmptyMaps().build().write(profile)",
           "output": "bio = \"\",email = null,name = \"Ada\"",
           "error": null
         },
         {
-          "call": "HoconSerializer.create().useWhitespace(false).compact().unsortedProperties().build().write(profile)",
+          "call": "Hocon.create().useWhitespace(false).compact().unsortedProperties().build().write(profile)",
           "output": "name = Ada,bio = \"\",tags = [],attributes {}",
           "error": null
         },
         {
-          "call": "HoconSerializer.create().useWhitespace(false).compact().build().write(profile)",
+          "call": "Hocon.create().useWhitespace(false).compact().build().write(profile)",
           "output": "attributes {},bio = \"\",name = Ada,tags = []",
           "error": null
         },
         {
-          "call": "HoconSerializer.create().useWhitespace(false).compact().trimEmptyCollections().trimEmptyMaps().unsortedProperties().build().write(profile)",
+          "call": "Hocon.create().useWhitespace(false).compact().trimEmptyCollections().trimEmptyMaps().unsortedProperties().build().write(profile)",
           "output": "name = Ada,bio = \"\"",
           "error": null
         },
         {
-          "call": "HoconSerializer.create().useWhitespace(false).compact().trimEmptyCollections().trimEmptyMaps().build().write(profile)",
+          "call": "Hocon.create().useWhitespace(false).compact().trimEmptyCollections().trimEmptyMaps().build().write(profile)",
           "output": "bio = \"\",name = Ada",
           "error": null
         },
         {
-          "call": "HoconSerializer.create().useWhitespace(false).compact().keepNullProperties().unsortedProperties().build().write(profile)",
+          "call": "Hocon.create().useWhitespace(false).compact().keepNullProperties().unsortedProperties().build().write(profile)",
           "output": "name = Ada,email = null,bio = \"\",tags = [],attributes {}",
           "error": null
         },
         {
-          "call": "HoconSerializer.create().useWhitespace(false).compact().keepNullProperties().build().write(profile)",
+          "call": "Hocon.create().useWhitespace(false).compact().keepNullProperties().build().write(profile)",
           "output": "attributes {},bio = \"\",email = null,name = Ada,tags = []",
           "error": null
         },
         {
-          "call": "HoconSerializer.create().useWhitespace(false).compact().keepNullProperties().trimEmptyCollections().trimEmptyMaps().unsortedProperties().build().write(profile)",
+          "call": "Hocon.create().useWhitespace(false).compact().keepNullProperties().trimEmptyCollections().trimEmptyMaps().unsortedProperties().build().write(profile)",
           "output": "name = Ada,email = null,bio = \"\"",
           "error": null
         },
         {
-          "call": "HoconSerializer.create().useWhitespace(false).compact().keepNullProperties().trimEmptyCollections().trimEmptyMaps().build().write(profile)",
+          "call": "Hocon.create().useWhitespace(false).compact().keepNullProperties().trimEmptyCollections().trimEmptyMaps().build().write(profile)",
           "output": "bio = \"\",email = null,name = Ada",
           "error": null
         },
         {
-          "call": "HoconSerializer.create().ws().useUnquotedKeys(false).useUnquotedStrings(false).unsortedProperties().build().write(profile)",
+          "call": "Hocon.create().useUnquotedKeys(false).useUnquotedStrings(false).unsortedProperties().build().write(profile)",
           "output": "\n\"name\" = \"Ada\"\n\"bio\" = \"\"\n\"tags\" = []\n\"attributes\" {\n\n}",
           "error": null
         },
         {
-          "call": "HoconSerializer.create().ws().useUnquotedKeys(false).useUnquotedStrings(false).build().write(profile)",
+          "call": "Hocon.create().useUnquotedKeys(false).useUnquotedStrings(false).build().write(profile)",
           "output": "\n\"attributes\" {\n\n}\n\"bio\" = \"\"\n\"name\" = \"Ada\"\n\"tags\" = []",
           "error": null
         },
         {
-          "call": "HoconSerializer.create().ws().useUnquotedKeys(false).useUnquotedStrings(false).trimEmptyCollections().trimEmptyMaps().unsortedProperties().build().write(profile)",
+          "call": "Hocon.create().useUnquotedKeys(false).useUnquotedStrings(false).trimEmptyCollections().trimEmptyMaps().unsortedProperties().build().write(profile)",
           "output": "\n\"name\" = \"Ada\"\n\"bio\" = \"\"",
           "error": null
         },
         {
-          "call": "HoconSerializer.create().ws().useUnquotedKeys(false).useUnquotedStrings(false).trimEmptyCollections().trimEmptyMaps().build().write(profile)",
+          "call": "Hocon.create().useUnquotedKeys(false).useUnquotedStrings(false).trimEmptyCollections().trimEmptyMaps().build().write(profile)",
           "output": "\n\"bio\" = \"\"\n\"name\" = \"Ada\"",
           "error": null
         },
         {
-          "call": "HoconSerializer.create().ws().useUnquotedKeys(false).useUnquotedStrings(false).keepNullProperties().unsortedProperties().build().write(profile)",
+          "call": "Hocon.create().useUnquotedKeys(false).useUnquotedStrings(false).keepNullProperties().unsortedProperties().build().write(profile)",
           "output": "\n\"name\" = \"Ada\"\n\"email\" = null\n\"bio\" = \"\"\n\"tags\" = []\n\"attributes\" {\n\n}",
           "error": null
         },
         {
-          "call": "HoconSerializer.create().ws().useUnquotedKeys(false).useUnquotedStrings(false).keepNullProperties().build().write(profile)",
+          "call": "Hocon.create().useUnquotedKeys(false).useUnquotedStrings(false).keepNullProperties().build().write(profile)",
           "output": "\n\"attributes\" {\n\n}\n\"bio\" = \"\"\n\"email\" = null\n\"name\" = \"Ada\"\n\"tags\" = []",
           "error": null
         },
         {
-          "call": "HoconSerializer.create().ws().useUnquotedKeys(false).useUnquotedStrings(false).keepNullProperties().trimEmptyCollections().trimEmptyMaps().unsortedProperties().build().write(profile)",
+          "call": "Hocon.create().useUnquotedKeys(false).useUnquotedStrings(false).keepNullProperties().trimEmptyCollections().trimEmptyMaps().unsortedProperties().build().write(profile)",
           "output": "\n\"name\" = \"Ada\"\n\"email\" = null\n\"bio\" = \"\"",
           "error": null
         },
         {
-          "call": "HoconSerializer.create().ws().useUnquotedKeys(false).useUnquotedStrings(false).keepNullProperties().trimEmptyCollections().trimEmptyMaps().build().write(profile)",
+          "call": "Hocon.create().useUnquotedKeys(false).useUnquotedStrings(false).keepNullProperties().trimEmptyCollections().trimEmptyMaps().build().write(profile)",
           "output": "\n\"bio\" = \"\"\n\"email\" = null\n\"name\" = \"Ada\"",
           "error": null
         },
         {
-          "call": "HoconSerializer.create().ws().useUnquotedKeys(false).unsortedProperties().build().write(profile)",
+          "call": "Hocon.create().useUnquotedKeys(false).unsortedProperties().build().write(profile)",
           "output": "\n\"name\" = Ada\n\"bio\" = \"\"\n\"tags\" = []\n\"attributes\" {\n\n}",
           "error": null
         },
         {
-          "call": "HoconSerializer.create().ws().useUnquotedKeys(false).build().write(profile)",
+          "call": "Hocon.create().useUnquotedKeys(false).build().write(profile)",
           "output": "\n\"attributes\" {\n\n}\n\"bio\" = \"\"\n\"name\" = Ada\n\"tags\" = []",
           "error": null
         },
         {
-          "call": "HoconSerializer.create().ws().useUnquotedKeys(false).trimEmptyCollections().trimEmptyMaps().unsortedProperties().build().write(profile)",
+          "call": "Hocon.create().useUnquotedKeys(false).trimEmptyCollections().trimEmptyMaps().unsortedProperties().build().write(profile)",
           "output": "\n\"name\" = Ada\n\"bio\" = \"\"",
           "error": null
         },
         {
-          "call": "HoconSerializer.create().ws().useUnquotedKeys(false).trimEmptyCollections().trimEmptyMaps().build().write(profile)",
+          "call": "Hocon.create().useUnquotedKeys(false).trimEmptyCollections().trimEmptyMaps().build().write(profile)",
           "output": "\n\"bio\" = \"\"\n\"name\" = Ada",
           "error": null
         },
         {
-          "call": "HoconSerializer.create().ws().useUnquotedKeys(false).keepNullProperties().unsortedProperties().build().write(profile)",
+          "call": "Hocon.create().useUnquotedKeys(false).keepNullProperties().unsortedProperties().build().write(profile)",
           "output": "\n\"name\" = Ada\n\"email\" = null\n\"bio\" = \"\"\n\"tags\" = []\n\"attributes\" {\n\n}",
           "error": null
         },
         {
-          "call": "HoconSerializer.create().ws().useUnquotedKeys(false).keepNullProperties().build().write(profile)",
+          "call": "Hocon.create().useUnquotedKeys(false).keepNullProperties().build().write(profile)",
           "output": "\n\"attributes\" {\n\n}\n\"bio\" = \"\"\n\"email\" = null\n\"name\" = Ada\n\"tags\" = []",
           "error": null
         },
         {
-          "call": "HoconSerializer.create().ws().useUnquotedKeys(false).keepNullProperties().trimEmptyCollections().trimEmptyMaps().unsortedProperties().build().write(profile)",
+          "call": "Hocon.create().useUnquotedKeys(false).keepNullProperties().trimEmptyCollections().trimEmptyMaps().unsortedProperties().build().write(profile)",
           "output": "\n\"name\" = Ada\n\"email\" = null\n\"bio\" = \"\"",
           "error": null
         },
         {
-          "call": "HoconSerializer.create().ws().useUnquotedKeys(false).keepNullProperties().trimEmptyCollections().trimEmptyMaps().build().write(profile)",
+          "call": "Hocon.create().useUnquotedKeys(false).keepNullProperties().trimEmptyCollections().trimEmptyMaps().build().write(profile)",
           "output": "\n\"bio\" = \"\"\n\"email\" = null\n\"name\" = Ada",
           "error": null
         },
         {
-          "call": "HoconSerializer.create().ws().useUnquotedStrings(false).unsortedProperties().build().write(profile)",
+          "call": "Hocon.create().useUnquotedStrings(false).unsortedProperties().build().write(profile)",
           "output": "\nname = \"Ada\"\nbio = \"\"\ntags = []\nattributes {\n\n}",
           "error": null
         },
         {
-          "call": "HoconSerializer.create().ws().useUnquotedStrings(false).build().write(profile)",
+          "call": "Hocon.create().useUnquotedStrings(false).build().write(profile)",
           "output": "\nattributes {\n\n}\nbio = \"\"\nname = \"Ada\"\ntags = []",
           "error": null
         },
         {
-          "call": "HoconSerializer.create().ws().useUnquotedStrings(false).trimEmptyCollections().trimEmptyMaps().unsortedProperties().build().write(profile)",
+          "call": "Hocon.create().useUnquotedStrings(false).trimEmptyCollections().trimEmptyMaps().unsortedProperties().build().write(profile)",
           "output": "\nname = \"Ada\"\nbio = \"\"",
           "error": null
         },
         {
-          "call": "HoconSerializer.create().ws().useUnquotedStrings(false).trimEmptyCollections().trimEmptyMaps().build().write(profile)",
+          "call": "Hocon.create().useUnquotedStrings(false).trimEmptyCollections().trimEmptyMaps().build().write(profile)",
           "output": "\nbio = \"\"\nname = \"Ada\"",
           "error": null
         },
         {
-          "call": "HoconSerializer.create().ws().useUnquotedStrings(false).keepNullProperties().unsortedProperties().build().write(profile)",
+          "call": "Hocon.create().useUnquotedStrings(false).keepNullProperties().unsortedProperties().build().write(profile)",
           "output": "\nname = \"Ada\"\nemail = null\nbio = \"\"\ntags = []\nattributes {\n\n}",
           "error": null
         },
         {
-          "call": "HoconSerializer.create().ws().useUnquotedStrings(false).keepNullProperties().build().write(profile)",
+          "call": "Hocon.create().useUnquotedStrings(false).keepNullProperties().build().write(profile)",
           "output": "\nattributes {\n\n}\nbio = \"\"\nemail = null\nname = \"Ada\"\ntags = []",
           "error": null
         },
         {
-          "call": "HoconSerializer.create().ws().useUnquotedStrings(false).keepNullProperties().trimEmptyCollections().trimEmptyMaps().unsortedProperties().build().write(profile)",
+          "call": "Hocon.create().useUnquotedStrings(false).keepNullProperties().trimEmptyCollections().trimEmptyMaps().unsortedProperties().build().write(profile)",
           "output": "\nname = \"Ada\"\nemail = null\nbio = \"\"",
           "error": null
         },
         {
-          "call": "HoconSerializer.create().ws().useUnquotedStrings(false).keepNullProperties().trimEmptyCollections().trimEmptyMaps().build().write(profile)",
+          "call": "Hocon.create().useUnquotedStrings(false).keepNullProperties().trimEmptyCollections().trimEmptyMaps().build().write(profile)",
           "output": "\nbio = \"\"\nemail = null\nname = \"Ada\"",
           "error": null
         },
         {
-          "call": "HoconSerializer.create().ws().unsortedProperties().build().write(profile)",
+          "call": "Hocon.create().unsortedProperties().build().write(profile)",
           "output": "\nname = Ada\nbio = \"\"\ntags = []\nattributes {\n\n}",
           "error": null
         },
@@ -1644,32 +1644,32 @@
           "error": null
         },
         {
-          "call": "HoconSerializer.create().ws().trimEmptyCollections().trimEmptyMaps().unsortedProperties().build().write(profile)",
+          "call": "Hocon.create().trimEmptyCollections().trimEmptyMaps().unsortedProperties().build().write(profile)",
           "output": "\nname = Ada\nbio = \"\"",
           "error": null
         },
         {
-          "call": "HoconSerializer.create().ws().trimEmptyCollections().trimEmptyMaps().build().write(profile)",
+          "call": "Hocon.create().trimEmptyCollections().trimEmptyMaps().build().write(profile)",
           "output": "\nbio = \"\"\nname = Ada",
           "error": null
         },
         {
-          "call": "HoconSerializer.create().ws().keepNullProperties().unsortedProperties().build().write(profile)",
+          "call": "Hocon.create().keepNullProperties().unsortedProperties().build().write(profile)",
           "output": "\nname = Ada\nemail = null\nbio = \"\"\ntags = []\nattributes {\n\n}",
           "error": null
         },
         {
-          "call": "HoconSerializer.create().ws().keepNullProperties().build().write(profile)",
+          "call": "Hocon.create().keepNullProperties().build().write(profile)",
           "output": "\nattributes {\n\n}\nbio = \"\"\nemail = null\nname = Ada\ntags = []",
           "error": null
         },
         {
-          "call": "HoconSerializer.create().ws().keepNullProperties().trimEmptyCollections().trimEmptyMaps().unsortedProperties().build().write(profile)",
+          "call": "Hocon.create().keepNullProperties().trimEmptyCollections().trimEmptyMaps().unsortedProperties().build().write(profile)",
           "output": "\nname = Ada\nemail = null\nbio = \"\"",
           "error": null
         },
         {
-          "call": "HoconSerializer.create().ws().keepNullProperties().trimEmptyCollections().trimEmptyMaps().build().write(profile)",
+          "call": "Hocon.create().keepNullProperties().trimEmptyCollections().trimEmptyMaps().build().write(profile)",
           "output": "\nbio = \"\"\nemail = null\nname = Ada",
           "error": null
         }
@@ -1790,287 +1790,287 @@
       },
       "results": [
         {
-          "call": "HjsonSerializer.create().useWhitespace(false).compact().useQuotelessKeys(false).useQuotelessStrings(false).unsortedProperties().build().write(profile)",
+          "call": "Hjson.create().useWhitespace(false).compact().useQuotelessKeys(false).useQuotelessStrings(false).unsortedProperties().build().write(profile)",
           "output": "{\"name\":\"Ada\",\"bio\":\"\",\"tags\":[],\"attributes\":{}}",
           "error": null
         },
         {
-          "call": "HjsonSerializer.create().useWhitespace(false).compact().useQuotelessKeys(false).useQuotelessStrings(false).build().write(profile)",
+          "call": "Hjson.create().useWhitespace(false).compact().useQuotelessKeys(false).useQuotelessStrings(false).build().write(profile)",
           "output": "{\"attributes\":{},\"bio\":\"\",\"name\":\"Ada\",\"tags\":[]}",
           "error": null
         },
         {
-          "call": "HjsonSerializer.create().useWhitespace(false).compact().useQuotelessKeys(false).useQuotelessStrings(false).trimEmptyCollections().trimEmptyMaps().unsortedProperties().build().write(profile)",
+          "call": "Hjson.create().useWhitespace(false).compact().useQuotelessKeys(false).useQuotelessStrings(false).trimEmptyCollections().trimEmptyMaps().unsortedProperties().build().write(profile)",
           "output": "{\"name\":\"Ada\",\"bio\":\"\"}",
           "error": null
         },
         {
-          "call": "HjsonSerializer.create().useWhitespace(false).compact().useQuotelessKeys(false).useQuotelessStrings(false).trimEmptyCollections().trimEmptyMaps().build().write(profile)",
+          "call": "Hjson.create().useWhitespace(false).compact().useQuotelessKeys(false).useQuotelessStrings(false).trimEmptyCollections().trimEmptyMaps().build().write(profile)",
           "output": "{\"bio\":\"\",\"name\":\"Ada\"}",
           "error": null
         },
         {
-          "call": "HjsonSerializer.create().useWhitespace(false).compact().useQuotelessKeys(false).useQuotelessStrings(false).keepNullProperties().unsortedProperties().build().write(profile)",
+          "call": "Hjson.create().useWhitespace(false).compact().useQuotelessKeys(false).useQuotelessStrings(false).keepNullProperties().unsortedProperties().build().write(profile)",
           "output": "{\"name\":\"Ada\",\"email\":null,\"bio\":\"\",\"tags\":[],\"attributes\":{}}",
           "error": null
         },
         {
-          "call": "HjsonSerializer.create().useWhitespace(false).compact().useQuotelessKeys(false).useQuotelessStrings(false).keepNullProperties().build().write(profile)",
+          "call": "Hjson.create().useWhitespace(false).compact().useQuotelessKeys(false).useQuotelessStrings(false).keepNullProperties().build().write(profile)",
           "output": "{\"attributes\":{},\"bio\":\"\",\"email\":null,\"name\":\"Ada\",\"tags\":[]}",
           "error": null
         },
         {
-          "call": "HjsonSerializer.create().useWhitespace(false).compact().useQuotelessKeys(false).useQuotelessStrings(false).keepNullProperties().trimEmptyCollections().trimEmptyMaps().unsortedProperties().build().write(profile)",
+          "call": "Hjson.create().useWhitespace(false).compact().useQuotelessKeys(false).useQuotelessStrings(false).keepNullProperties().trimEmptyCollections().trimEmptyMaps().unsortedProperties().build().write(profile)",
           "output": "{\"name\":\"Ada\",\"email\":null,\"bio\":\"\"}",
           "error": null
         },
         {
-          "call": "HjsonSerializer.create().useWhitespace(false).compact().useQuotelessKeys(false).useQuotelessStrings(false).keepNullProperties().trimEmptyCollections().trimEmptyMaps().build().write(profile)",
+          "call": "Hjson.create().useWhitespace(false).compact().useQuotelessKeys(false).useQuotelessStrings(false).keepNullProperties().trimEmptyCollections().trimEmptyMaps().build().write(profile)",
           "output": "{\"bio\":\"\",\"email\":null,\"name\":\"Ada\"}",
           "error": null
         },
         {
-          "call": "HjsonSerializer.create().useWhitespace(false).compact().useQuotelessKeys(false).unsortedProperties().build().write(profile)",
+          "call": "Hjson.create().useWhitespace(false).compact().useQuotelessKeys(false).unsortedProperties().build().write(profile)",
           "output": "{\"name\":Ada,\"bio\":\"\",\"tags\":[],\"attributes\":{}}",
           "error": null
         },
         {
-          "call": "HjsonSerializer.create().useWhitespace(false).compact().useQuotelessKeys(false).build().write(profile)",
+          "call": "Hjson.create().useWhitespace(false).compact().useQuotelessKeys(false).build().write(profile)",
           "output": "{\"attributes\":{},\"bio\":\"\",\"name\":Ada,\"tags\":[]}",
           "error": null
         },
         {
-          "call": "HjsonSerializer.create().useWhitespace(false).compact().useQuotelessKeys(false).trimEmptyCollections().trimEmptyMaps().unsortedProperties().build().write(profile)",
+          "call": "Hjson.create().useWhitespace(false).compact().useQuotelessKeys(false).trimEmptyCollections().trimEmptyMaps().unsortedProperties().build().write(profile)",
           "output": "{\"name\":Ada,\"bio\":\"\"}",
           "error": null
         },
         {
-          "call": "HjsonSerializer.create().useWhitespace(false).compact().useQuotelessKeys(false).trimEmptyCollections().trimEmptyMaps().build().write(profile)",
+          "call": "Hjson.create().useWhitespace(false).compact().useQuotelessKeys(false).trimEmptyCollections().trimEmptyMaps().build().write(profile)",
           "output": "{\"bio\":\"\",\"name\":Ada}",
           "error": null
         },
         {
-          "call": "HjsonSerializer.create().useWhitespace(false).compact().useQuotelessKeys(false).keepNullProperties().unsortedProperties().build().write(profile)",
+          "call": "Hjson.create().useWhitespace(false).compact().useQuotelessKeys(false).keepNullProperties().unsortedProperties().build().write(profile)",
           "output": "{\"name\":Ada,\"email\":null,\"bio\":\"\",\"tags\":[],\"attributes\":{}}",
           "error": null
         },
         {
-          "call": "HjsonSerializer.create().useWhitespace(false).compact().useQuotelessKeys(false).keepNullProperties().build().write(profile)",
+          "call": "Hjson.create().useWhitespace(false).compact().useQuotelessKeys(false).keepNullProperties().build().write(profile)",
           "output": "{\"attributes\":{},\"bio\":\"\",\"email\":null,\"name\":Ada,\"tags\":[]}",
           "error": null
         },
         {
-          "call": "HjsonSerializer.create().useWhitespace(false).compact().useQuotelessKeys(false).keepNullProperties().trimEmptyCollections().trimEmptyMaps().unsortedProperties().build().write(profile)",
+          "call": "Hjson.create().useWhitespace(false).compact().useQuotelessKeys(false).keepNullProperties().trimEmptyCollections().trimEmptyMaps().unsortedProperties().build().write(profile)",
           "output": "{\"name\":Ada,\"email\":null,\"bio\":\"\"}",
           "error": null
         },
         {
-          "call": "HjsonSerializer.create().useWhitespace(false).compact().useQuotelessKeys(false).keepNullProperties().trimEmptyCollections().trimEmptyMaps().build().write(profile)",
+          "call": "Hjson.create().useWhitespace(false).compact().useQuotelessKeys(false).keepNullProperties().trimEmptyCollections().trimEmptyMaps().build().write(profile)",
           "output": "{\"bio\":\"\",\"email\":null,\"name\":Ada}",
           "error": null
         },
         {
-          "call": "HjsonSerializer.create().useWhitespace(false).compact().useQuotelessStrings(false).unsortedProperties().build().write(profile)",
+          "call": "Hjson.create().useWhitespace(false).compact().useQuotelessStrings(false).unsortedProperties().build().write(profile)",
           "output": "{name:\"Ada\",bio:\"\",tags:[],attributes:{}}",
           "error": null
         },
         {
-          "call": "HjsonSerializer.create().useWhitespace(false).compact().useQuotelessStrings(false).build().write(profile)",
+          "call": "Hjson.create().useWhitespace(false).compact().useQuotelessStrings(false).build().write(profile)",
           "output": "{attributes:{},bio:\"\",name:\"Ada\",tags:[]}",
           "error": null
         },
         {
-          "call": "HjsonSerializer.create().useWhitespace(false).compact().useQuotelessStrings(false).trimEmptyCollections().trimEmptyMaps().unsortedProperties().build().write(profile)",
+          "call": "Hjson.create().useWhitespace(false).compact().useQuotelessStrings(false).trimEmptyCollections().trimEmptyMaps().unsortedProperties().build().write(profile)",
           "output": "{name:\"Ada\",bio:\"\"}",
           "error": null
         },
         {
-          "call": "HjsonSerializer.create().useWhitespace(false).compact().useQuotelessStrings(false).trimEmptyCollections().trimEmptyMaps().build().write(profile)",
+          "call": "Hjson.create().useWhitespace(false).compact().useQuotelessStrings(false).trimEmptyCollections().trimEmptyMaps().build().write(profile)",
           "output": "{bio:\"\",name:\"Ada\"}",
           "error": null
         },
         {
-          "call": "HjsonSerializer.create().useWhitespace(false).compact().useQuotelessStrings(false).keepNullProperties().unsortedProperties().build().write(profile)",
+          "call": "Hjson.create().useWhitespace(false).compact().useQuotelessStrings(false).keepNullProperties().unsortedProperties().build().write(profile)",
           "output": "{name:\"Ada\",email:null,bio:\"\",tags:[],attributes:{}}",
           "error": null
         },
         {
-          "call": "HjsonSerializer.create().useWhitespace(false).compact().useQuotelessStrings(false).keepNullProperties().build().write(profile)",
+          "call": "Hjson.create().useWhitespace(false).compact().useQuotelessStrings(false).keepNullProperties().build().write(profile)",
           "output": "{attributes:{},bio:\"\",email:null,name:\"Ada\",tags:[]}",
           "error": null
         },
         {
-          "call": "HjsonSerializer.create().useWhitespace(false).compact().useQuotelessStrings(false).keepNullProperties().trimEmptyCollections().trimEmptyMaps().unsortedProperties().build().write(profile)",
+          "call": "Hjson.create().useWhitespace(false).compact().useQuotelessStrings(false).keepNullProperties().trimEmptyCollections().trimEmptyMaps().unsortedProperties().build().write(profile)",
           "output": "{name:\"Ada\",email:null,bio:\"\"}",
           "error": null
         },
         {
-          "call": "HjsonSerializer.create().useWhitespace(false).compact().useQuotelessStrings(false).keepNullProperties().trimEmptyCollections().trimEmptyMaps().build().write(profile)",
+          "call": "Hjson.create().useWhitespace(false).compact().useQuotelessStrings(false).keepNullProperties().trimEmptyCollections().trimEmptyMaps().build().write(profile)",
           "output": "{bio:\"\",email:null,name:\"Ada\"}",
           "error": null
         },
         {
-          "call": "HjsonSerializer.create().useWhitespace(false).compact().unsortedProperties().build().write(profile)",
+          "call": "Hjson.create().useWhitespace(false).compact().unsortedProperties().build().write(profile)",
           "output": "{name:Ada,bio:\"\",tags:[],attributes:{}}",
           "error": null
         },
         {
-          "call": "HjsonSerializer.create().useWhitespace(false).compact().build().write(profile)",
+          "call": "Hjson.create().useWhitespace(false).compact().build().write(profile)",
           "output": "{attributes:{},bio:\"\",name:Ada,tags:[]}",
           "error": null
         },
         {
-          "call": "HjsonSerializer.create().useWhitespace(false).compact().trimEmptyCollections().trimEmptyMaps().unsortedProperties().build().write(profile)",
+          "call": "Hjson.create().useWhitespace(false).compact().trimEmptyCollections().trimEmptyMaps().unsortedProperties().build().write(profile)",
           "output": "{name:Ada,bio:\"\"}",
           "error": null
         },
         {
-          "call": "HjsonSerializer.create().useWhitespace(false).compact().trimEmptyCollections().trimEmptyMaps().build().write(profile)",
+          "call": "Hjson.create().useWhitespace(false).compact().trimEmptyCollections().trimEmptyMaps().build().write(profile)",
           "output": "{bio:\"\",name:Ada}",
           "error": null
         },
         {
-          "call": "HjsonSerializer.create().useWhitespace(false).compact().keepNullProperties().unsortedProperties().build().write(profile)",
+          "call": "Hjson.create().useWhitespace(false).compact().keepNullProperties().unsortedProperties().build().write(profile)",
           "output": "{name:Ada,email:null,bio:\"\",tags:[],attributes:{}}",
           "error": null
         },
         {
-          "call": "HjsonSerializer.create().useWhitespace(false).compact().keepNullProperties().build().write(profile)",
+          "call": "Hjson.create().useWhitespace(false).compact().keepNullProperties().build().write(profile)",
           "output": "{attributes:{},bio:\"\",email:null,name:Ada,tags:[]}",
           "error": null
         },
         {
-          "call": "HjsonSerializer.create().useWhitespace(false).compact().keepNullProperties().trimEmptyCollections().trimEmptyMaps().unsortedProperties().build().write(profile)",
+          "call": "Hjson.create().useWhitespace(false).compact().keepNullProperties().trimEmptyCollections().trimEmptyMaps().unsortedProperties().build().write(profile)",
           "output": "{name:Ada,email:null,bio:\"\"}",
           "error": null
         },
         {
-          "call": "HjsonSerializer.create().useWhitespace(false).compact().keepNullProperties().trimEmptyCollections().trimEmptyMaps().build().write(profile)",
+          "call": "Hjson.create().useWhitespace(false).compact().keepNullProperties().trimEmptyCollections().trimEmptyMaps().build().write(profile)",
           "output": "{bio:\"\",email:null,name:Ada}",
           "error": null
         },
         {
-          "call": "HjsonSerializer.create().ws().useQuotelessKeys(false).useQuotelessStrings(false).unsortedProperties().build().write(profile)",
+          "call": "Hjson.create().useQuotelessKeys(false).useQuotelessStrings(false).unsortedProperties().build().write(profile)",
           "output": "{\n\"name\": \"Ada\"\n\"bio\": \"\"\n\"tags\": []\n\"attributes\": {}}",
           "error": null
         },
         {
-          "call": "HjsonSerializer.create().ws().useQuotelessKeys(false).useQuotelessStrings(false).build().write(profile)",
+          "call": "Hjson.create().useQuotelessKeys(false).useQuotelessStrings(false).build().write(profile)",
           "output": "{\n\"attributes\": {}\n\"bio\": \"\"\n\"name\": \"Ada\"\n\"tags\": []}",
           "error": null
         },
         {
-          "call": "HjsonSerializer.create().ws().useQuotelessKeys(false).useQuotelessStrings(false).trimEmptyCollections().trimEmptyMaps().unsortedProperties().build().write(profile)",
+          "call": "Hjson.create().useQuotelessKeys(false).useQuotelessStrings(false).trimEmptyCollections().trimEmptyMaps().unsortedProperties().build().write(profile)",
           "output": "{\n\"name\": \"Ada\"\n\"bio\": \"\"}",
           "error": null
         },
         {
-          "call": "HjsonSerializer.create().ws().useQuotelessKeys(false).useQuotelessStrings(false).trimEmptyCollections().trimEmptyMaps().build().write(profile)",
+          "call": "Hjson.create().useQuotelessKeys(false).useQuotelessStrings(false).trimEmptyCollections().trimEmptyMaps().build().write(profile)",
           "output": "{\n\"bio\": \"\"\n\"name\": \"Ada\"}",
           "error": null
         },
         {
-          "call": "HjsonSerializer.create().ws().useQuotelessKeys(false).useQuotelessStrings(false).keepNullProperties().unsortedProperties().build().write(profile)",
+          "call": "Hjson.create().useQuotelessKeys(false).useQuotelessStrings(false).keepNullProperties().unsortedProperties().build().write(profile)",
           "output": "{\n\"name\": \"Ada\"\n\"email\": null\n\"bio\": \"\"\n\"tags\": []\n\"attributes\": {}}",
           "error": null
         },
         {
-          "call": "HjsonSerializer.create().ws().useQuotelessKeys(false).useQuotelessStrings(false).keepNullProperties().build().write(profile)",
+          "call": "Hjson.create().useQuotelessKeys(false).useQuotelessStrings(false).keepNullProperties().build().write(profile)",
           "output": "{\n\"attributes\": {}\n\"bio\": \"\"\n\"email\": null\n\"name\": \"Ada\"\n\"tags\": []}",
           "error": null
         },
         {
-          "call": "HjsonSerializer.create().ws().useQuotelessKeys(false).useQuotelessStrings(false).keepNullProperties().trimEmptyCollections().trimEmptyMaps().unsortedProperties().build().write(profile)",
+          "call": "Hjson.create().useQuotelessKeys(false).useQuotelessStrings(false).keepNullProperties().trimEmptyCollections().trimEmptyMaps().unsortedProperties().build().write(profile)",
           "output": "{\n\"name\": \"Ada\"\n\"email\": null\n\"bio\": \"\"}",
           "error": null
         },
         {
-          "call": "HjsonSerializer.create().ws().useQuotelessKeys(false).useQuotelessStrings(false).keepNullProperties().trimEmptyCollections().trimEmptyMaps().build().write(profile)",
+          "call": "Hjson.create().useQuotelessKeys(false).useQuotelessStrings(false).keepNullProperties().trimEmptyCollections().trimEmptyMaps().build().write(profile)",
           "output": "{\n\"bio\": \"\"\n\"email\": null\n\"name\": \"Ada\"}",
           "error": null
         },
         {
-          "call": "HjsonSerializer.create().ws().useQuotelessKeys(false).unsortedProperties().build().write(profile)",
+          "call": "Hjson.create().useQuotelessKeys(false).unsortedProperties().build().write(profile)",
           "output": "{\n\"name\": Ada\n\"bio\": \"\"\n\"tags\": []\n\"attributes\": {}}",
           "error": null
         },
         {
-          "call": "HjsonSerializer.create().ws().useQuotelessKeys(false).build().write(profile)",
+          "call": "Hjson.create().useQuotelessKeys(false).build().write(profile)",
           "output": "{\n\"attributes\": {}\n\"bio\": \"\"\n\"name\": Ada\n\"tags\": []}",
           "error": null
         },
         {
-          "call": "HjsonSerializer.create().ws().useQuotelessKeys(false).trimEmptyCollections().trimEmptyMaps().unsortedProperties().build().write(profile)",
+          "call": "Hjson.create().useQuotelessKeys(false).trimEmptyCollections().trimEmptyMaps().unsortedProperties().build().write(profile)",
           "output": "{\n\"name\": Ada\n\"bio\": \"\"}",
           "error": null
         },
         {
-          "call": "HjsonSerializer.create().ws().useQuotelessKeys(false).trimEmptyCollections().trimEmptyMaps().build().write(profile)",
+          "call": "Hjson.create().useQuotelessKeys(false).trimEmptyCollections().trimEmptyMaps().build().write(profile)",
           "output": "{\n\"bio\": \"\"\n\"name\": Ada}",
           "error": null
         },
         {
-          "call": "HjsonSerializer.create().ws().useQuotelessKeys(false).keepNullProperties().unsortedProperties().build().write(profile)",
+          "call": "Hjson.create().useQuotelessKeys(false).keepNullProperties().unsortedProperties().build().write(profile)",
           "output": "{\n\"name\": Ada\n\"email\": null\n\"bio\": \"\"\n\"tags\": []\n\"attributes\": {}}",
           "error": null
         },
         {
-          "call": "HjsonSerializer.create().ws().useQuotelessKeys(false).keepNullProperties().build().write(profile)",
+          "call": "Hjson.create().useQuotelessKeys(false).keepNullProperties().build().write(profile)",
           "output": "{\n\"attributes\": {}\n\"bio\": \"\"\n\"email\": null\n\"name\": Ada\n\"tags\": []}",
           "error": null
         },
         {
-          "call": "HjsonSerializer.create().ws().useQuotelessKeys(false).keepNullProperties().trimEmptyCollections().trimEmptyMaps().unsortedProperties().build().write(profile)",
+          "call": "Hjson.create().useQuotelessKeys(false).keepNullProperties().trimEmptyCollections().trimEmptyMaps().unsortedProperties().build().write(profile)",
           "output": "{\n\"name\": Ada\n\"email\": null\n\"bio\": \"\"}",
           "error": null
         },
         {
-          "call": "HjsonSerializer.create().ws().useQuotelessKeys(false).keepNullProperties().trimEmptyCollections().trimEmptyMaps().build().write(profile)",
+          "call": "Hjson.create().useQuotelessKeys(false).keepNullProperties().trimEmptyCollections().trimEmptyMaps().build().write(profile)",
           "output": "{\n\"bio\": \"\"\n\"email\": null\n\"name\": Ada}",
           "error": null
         },
         {
-          "call": "HjsonSerializer.create().ws().useQuotelessStrings(false).unsortedProperties().build().write(profile)",
+          "call": "Hjson.create().useQuotelessStrings(false).unsortedProperties().build().write(profile)",
           "output": "{\nname: \"Ada\"\nbio: \"\"\ntags: []\nattributes: {}}",
           "error": null
         },
         {
-          "call": "HjsonSerializer.create().ws().useQuotelessStrings(false).build().write(profile)",
+          "call": "Hjson.create().useQuotelessStrings(false).build().write(profile)",
           "output": "{\nattributes: {}\nbio: \"\"\nname: \"Ada\"\ntags: []}",
           "error": null
         },
         {
-          "call": "HjsonSerializer.create().ws().useQuotelessStrings(false).trimEmptyCollections().trimEmptyMaps().unsortedProperties().build().write(profile)",
+          "call": "Hjson.create().useQuotelessStrings(false).trimEmptyCollections().trimEmptyMaps().unsortedProperties().build().write(profile)",
           "output": "{\nname: \"Ada\"\nbio: \"\"}",
           "error": null
         },
         {
-          "call": "HjsonSerializer.create().ws().useQuotelessStrings(false).trimEmptyCollections().trimEmptyMaps().build().write(profile)",
+          "call": "Hjson.create().useQuotelessStrings(false).trimEmptyCollections().trimEmptyMaps().build().write(profile)",
           "output": "{\nbio: \"\"\nname: \"Ada\"}",
           "error": null
         },
         {
-          "call": "HjsonSerializer.create().ws().useQuotelessStrings(false).keepNullProperties().unsortedProperties().build().write(profile)",
+          "call": "Hjson.create().useQuotelessStrings(false).keepNullProperties().unsortedProperties().build().write(profile)",
           "output": "{\nname: \"Ada\"\nemail: null\nbio: \"\"\ntags: []\nattributes: {}}",
           "error": null
         },
         {
-          "call": "HjsonSerializer.create().ws().useQuotelessStrings(false).keepNullProperties().build().write(profile)",
+          "call": "Hjson.create().useQuotelessStrings(false).keepNullProperties().build().write(profile)",
           "output": "{\nattributes: {}\nbio: \"\"\nemail: null\nname: \"Ada\"\ntags: []}",
           "error": null
         },
         {
-          "call": "HjsonSerializer.create().ws().useQuotelessStrings(false).keepNullProperties().trimEmptyCollections().trimEmptyMaps().unsortedProperties().build().write(profile)",
+          "call": "Hjson.create().useQuotelessStrings(false).keepNullProperties().trimEmptyCollections().trimEmptyMaps().unsortedProperties().build().write(profile)",
           "output": "{\nname: \"Ada\"\nemail: null\nbio: \"\"}",
           "error": null
         },
         {
-          "call": "HjsonSerializer.create().ws().useQuotelessStrings(false).keepNullProperties().trimEmptyCollections().trimEmptyMaps().build().write(profile)",
+          "call": "Hjson.create().useQuotelessStrings(false).keepNullProperties().trimEmptyCollections().trimEmptyMaps().build().write(profile)",
           "output": "{\nbio: \"\"\nemail: null\nname: \"Ada\"}",
           "error": null
         },
         {
-          "call": "HjsonSerializer.create().ws().unsortedProperties().build().write(profile)",
+          "call": "Hjson.create().unsortedProperties().build().write(profile)",
           "output": "{\nname: Ada\nbio: \"\"\ntags: []\nattributes: {}}",
           "error": null
         },
@@ -2080,32 +2080,32 @@
           "error": null
         },
         {
-          "call": "HjsonSerializer.create().ws().trimEmptyCollections().trimEmptyMaps().unsortedProperties().build().write(profile)",
+          "call": "Hjson.create().trimEmptyCollections().trimEmptyMaps().unsortedProperties().build().write(profile)",
           "output": "{\nname: Ada\nbio: \"\"}",
           "error": null
         },
         {
-          "call": "HjsonSerializer.create().ws().trimEmptyCollections().trimEmptyMaps().build().write(profile)",
+          "call": "Hjson.create().trimEmptyCollections().trimEmptyMaps().build().write(profile)",
           "output": "{\nbio: \"\"\nname: Ada}",
           "error": null
         },
         {
-          "call": "HjsonSerializer.create().ws().keepNullProperties().unsortedProperties().build().write(profile)",
+          "call": "Hjson.create().keepNullProperties().unsortedProperties().build().write(profile)",
           "output": "{\nname: Ada\nemail: null\nbio: \"\"\ntags: []\nattributes: {}}",
           "error": null
         },
         {
-          "call": "HjsonSerializer.create().ws().keepNullProperties().build().write(profile)",
+          "call": "Hjson.create().keepNullProperties().build().write(profile)",
           "output": "{\nattributes: {}\nbio: \"\"\nemail: null\nname: Ada\ntags: []}",
           "error": null
         },
         {
-          "call": "HjsonSerializer.create().ws().keepNullProperties().trimEmptyCollections().trimEmptyMaps().unsortedProperties().build().write(profile)",
+          "call": "Hjson.create().keepNullProperties().trimEmptyCollections().trimEmptyMaps().unsortedProperties().build().write(profile)",
           "output": "{\nname: Ada\nemail: null\nbio: \"\"}",
           "error": null
         },
         {
-          "call": "HjsonSerializer.create().ws().keepNullProperties().trimEmptyCollections().trimEmptyMaps().build().write(profile)",
+          "call": "Hjson.create().keepNullProperties().trimEmptyCollections().trimEmptyMaps().build().write(profile)",
           "output": "{\nbio: \"\"\nemail: null\nname: Ada}",
           "error": null
         }
@@ -2166,7 +2166,7 @@
       },
       "results": [
         {
-          "call": "IniSerializer.create().unsortedProperties().build().write(profile)",
+          "call": "Ini.create().unsortedProperties().build().write(profile)",
           "output": "name = Ada\nbio = ''\ntags = []\n\n[attributes]",
           "error": null
         },
@@ -2176,72 +2176,72 @@
           "error": null
         },
         {
-          "call": "IniSerializer.create().trimEmptyCollections().trimEmptyMaps().unsortedProperties().build().write(profile)",
+          "call": "Ini.create().trimEmptyCollections().trimEmptyMaps().unsortedProperties().build().write(profile)",
           "output": "name = Ada\nbio = ''",
           "error": null
         },
         {
-          "call": "IniSerializer.create().trimEmptyCollections().trimEmptyMaps().build().write(profile)",
+          "call": "Ini.create().trimEmptyCollections().trimEmptyMaps().build().write(profile)",
           "output": "bio = ''\nname = Ada",
           "error": null
         },
         {
-          "call": "IniSerializer.create().keepNullProperties().unsortedProperties().build().write(profile)",
+          "call": "Ini.create().keepNullProperties().unsortedProperties().build().write(profile)",
           "output": "name = Ada\nemail = null\nbio = ''\ntags = []\n\n[attributes]",
           "error": null
         },
         {
-          "call": "IniSerializer.create().keepNullProperties().build().write(profile)",
+          "call": "Ini.create().keepNullProperties().build().write(profile)",
           "output": "bio = ''\nemail = null\nname = Ada\ntags = []\n\n[attributes]",
           "error": null
         },
         {
-          "call": "IniSerializer.create().keepNullProperties().trimEmptyCollections().trimEmptyMaps().unsortedProperties().build().write(profile)",
+          "call": "Ini.create().keepNullProperties().trimEmptyCollections().trimEmptyMaps().unsortedProperties().build().write(profile)",
           "output": "name = Ada\nemail = null\nbio = ''",
           "error": null
         },
         {
-          "call": "IniSerializer.create().keepNullProperties().trimEmptyCollections().trimEmptyMaps().build().write(profile)",
+          "call": "Ini.create().keepNullProperties().trimEmptyCollections().trimEmptyMaps().build().write(profile)",
           "output": "bio = ''\nemail = null\nname = Ada",
           "error": null
         },
         {
-          "call": "IniSerializer.create().addBeanTypes().unsortedProperties().build().write(profile)",
+          "call": "Ini.create().addBeanTypes().unsortedProperties().build().write(profile)",
           "output": "_type = Profile\nname = Ada\nbio = ''\ntags = []\n\n[attributes]",
           "error": null
         },
         {
-          "call": "IniSerializer.create().addBeanTypes().build().write(profile)",
+          "call": "Ini.create().addBeanTypes().build().write(profile)",
           "output": "_type = Profile\nbio = ''\nname = Ada\ntags = []\n\n[attributes]",
           "error": null
         },
         {
-          "call": "IniSerializer.create().addBeanTypes().trimEmptyCollections().trimEmptyMaps().unsortedProperties().build().write(profile)",
+          "call": "Ini.create().addBeanTypes().trimEmptyCollections().trimEmptyMaps().unsortedProperties().build().write(profile)",
           "output": "_type = Profile\nname = Ada\nbio = ''",
           "error": null
         },
         {
-          "call": "IniSerializer.create().addBeanTypes().trimEmptyCollections().trimEmptyMaps().build().write(profile)",
+          "call": "Ini.create().addBeanTypes().trimEmptyCollections().trimEmptyMaps().build().write(profile)",
           "output": "_type = Profile\nbio = ''\nname = Ada",
           "error": null
         },
         {
-          "call": "IniSerializer.create().addBeanTypes().keepNullProperties().unsortedProperties().build().write(profile)",
+          "call": "Ini.create().addBeanTypes().keepNullProperties().unsortedProperties().build().write(profile)",
           "output": "_type = Profile\nname = Ada\nemail = null\nbio = ''\ntags = []\n\n[attributes]",
           "error": null
         },
         {
-          "call": "IniSerializer.create().addBeanTypes().keepNullProperties().build().write(profile)",
+          "call": "Ini.create().addBeanTypes().keepNullProperties().build().write(profile)",
           "output": "_type = Profile\nbio = ''\nemail = null\nname = Ada\ntags = []\n\n[attributes]",
           "error": null
         },
         {
-          "call": "IniSerializer.create().addBeanTypes().keepNullProperties().trimEmptyCollections().trimEmptyMaps().unsortedProperties().build().write(profile)",
+          "call": "Ini.create().addBeanTypes().keepNullProperties().trimEmptyCollections().trimEmptyMaps().unsortedProperties().build().write(profile)",
           "output": "_type = Profile\nname = Ada\nemail = null\nbio = ''",
           "error": null
         },
         {
-          "call": "IniSerializer.create().addBeanTypes().keepNullProperties().trimEmptyCollections().trimEmptyMaps().build().write(profile)",
+          "call": "Ini.create().addBeanTypes().keepNullProperties().trimEmptyCollections().trimEmptyMaps().build().write(profile)",
           "output": "_type = Profile\nbio = ''\nemail = null\nname = Ada",
           "error": null
         }
@@ -2374,47 +2374,47 @@
       },
       "results": [
         {
-          "call": "UonSerializer.create().quoteCharUon('\"').unsortedProperties().build().write(profile)",
+          "call": "Uon.create().quoteCharUon('\"').unsortedProperties().build().write(profile)",
           "output": "(name=Ada,bio=\"\",tags=@(),attributes=())",
           "error": null
         },
         {
-          "call": "UonSerializer.create().quoteCharUon('\"').build().write(profile)",
+          "call": "Uon.create().quoteCharUon('\"').build().write(profile)",
           "output": "(attributes=(),bio=\"\",name=Ada,tags=@())",
           "error": null
         },
         {
-          "call": "UonSerializer.create().quoteCharUon('\"').trimEmptyCollections().trimEmptyMaps().unsortedProperties().build().write(profile)",
+          "call": "Uon.create().quoteCharUon('\"').trimEmptyCollections().trimEmptyMaps().unsortedProperties().build().write(profile)",
           "output": "(name=Ada,bio=\"\")",
           "error": null
         },
         {
-          "call": "UonSerializer.create().quoteCharUon('\"').trimEmptyCollections().trimEmptyMaps().build().write(profile)",
+          "call": "Uon.create().quoteCharUon('\"').trimEmptyCollections().trimEmptyMaps().build().write(profile)",
           "output": "(bio=\"\",name=Ada)",
           "error": null
         },
         {
-          "call": "UonSerializer.create().quoteCharUon('\"').keepNullProperties().unsortedProperties().build().write(profile)",
+          "call": "Uon.create().quoteCharUon('\"').keepNullProperties().unsortedProperties().build().write(profile)",
           "output": "(name=Ada,email=null,bio=\"\",tags=@(),attributes=())",
           "error": null
         },
         {
-          "call": "UonSerializer.create().quoteCharUon('\"').keepNullProperties().build().write(profile)",
+          "call": "Uon.create().quoteCharUon('\"').keepNullProperties().build().write(profile)",
           "output": "(attributes=(),bio=\"\",email=null,name=Ada,tags=@())",
           "error": null
         },
         {
-          "call": "UonSerializer.create().quoteCharUon('\"').keepNullProperties().trimEmptyCollections().trimEmptyMaps().unsortedProperties().build().write(profile)",
+          "call": "Uon.create().quoteCharUon('\"').keepNullProperties().trimEmptyCollections().trimEmptyMaps().unsortedProperties().build().write(profile)",
           "output": "(name=Ada,email=null,bio=\"\")",
           "error": null
         },
         {
-          "call": "UonSerializer.create().quoteCharUon('\"').keepNullProperties().trimEmptyCollections().trimEmptyMaps().build().write(profile)",
+          "call": "Uon.create().quoteCharUon('\"').keepNullProperties().trimEmptyCollections().trimEmptyMaps().build().write(profile)",
           "output": "(bio=\"\",email=null,name=Ada)",
           "error": null
         },
         {
-          "call": "UonSerializer.create().unsortedProperties().build().write(profile)",
+          "call": "Uon.create().unsortedProperties().build().write(profile)",
           "output": "(name=Ada,bio='',tags=@(),attributes=())",
           "error": null
         },
@@ -2424,112 +2424,112 @@
           "error": null
         },
         {
-          "call": "UonSerializer.create().trimEmptyCollections().trimEmptyMaps().unsortedProperties().build().write(profile)",
+          "call": "Uon.create().trimEmptyCollections().trimEmptyMaps().unsortedProperties().build().write(profile)",
           "output": "(name=Ada,bio='')",
           "error": null
         },
         {
-          "call": "UonSerializer.create().trimEmptyCollections().trimEmptyMaps().build().write(profile)",
+          "call": "Uon.create().trimEmptyCollections().trimEmptyMaps().build().write(profile)",
           "output": "(bio='',name=Ada)",
           "error": null
         },
         {
-          "call": "UonSerializer.create().keepNullProperties().unsortedProperties().build().write(profile)",
+          "call": "Uon.create().keepNullProperties().unsortedProperties().build().write(profile)",
           "output": "(name=Ada,email=null,bio='',tags=@(),attributes=())",
           "error": null
         },
         {
-          "call": "UonSerializer.create().keepNullProperties().build().write(profile)",
+          "call": "Uon.create().keepNullProperties().build().write(profile)",
           "output": "(attributes=(),bio='',email=null,name=Ada,tags=@())",
           "error": null
         },
         {
-          "call": "UonSerializer.create().keepNullProperties().trimEmptyCollections().trimEmptyMaps().unsortedProperties().build().write(profile)",
+          "call": "Uon.create().keepNullProperties().trimEmptyCollections().trimEmptyMaps().unsortedProperties().build().write(profile)",
           "output": "(name=Ada,email=null,bio='')",
           "error": null
         },
         {
-          "call": "UonSerializer.create().keepNullProperties().trimEmptyCollections().trimEmptyMaps().build().write(profile)",
+          "call": "Uon.create().keepNullProperties().trimEmptyCollections().trimEmptyMaps().build().write(profile)",
           "output": "(bio='',email=null,name=Ada)",
           "error": null
         },
         {
-          "call": "UonSerializer.create().ws().quoteCharUon('\"').unsortedProperties().build().write(profile)",
+          "call": "Uon.create().ws().quoteCharUon('\"').unsortedProperties().build().write(profile)",
           "output": "(\n\tname=Ada,\n\tbio=\"\",\n\ttags=@(),\n\tattributes=()\n)",
           "error": null
         },
         {
-          "call": "UonSerializer.create().ws().quoteCharUon('\"').build().write(profile)",
+          "call": "Uon.create().ws().quoteCharUon('\"').build().write(profile)",
           "output": "(\n\tattributes=(),\n\tbio=\"\",\n\tname=Ada,\n\ttags=@()\n)",
           "error": null
         },
         {
-          "call": "UonSerializer.create().ws().quoteCharUon('\"').trimEmptyCollections().trimEmptyMaps().unsortedProperties().build().write(profile)",
+          "call": "Uon.create().ws().quoteCharUon('\"').trimEmptyCollections().trimEmptyMaps().unsortedProperties().build().write(profile)",
           "output": "(\n\tname=Ada,\n\tbio=\"\"\n)",
           "error": null
         },
         {
-          "call": "UonSerializer.create().ws().quoteCharUon('\"').trimEmptyCollections().trimEmptyMaps().build().write(profile)",
+          "call": "Uon.create().ws().quoteCharUon('\"').trimEmptyCollections().trimEmptyMaps().build().write(profile)",
           "output": "(\n\tbio=\"\",\n\tname=Ada\n)",
           "error": null
         },
         {
-          "call": "UonSerializer.create().ws().quoteCharUon('\"').keepNullProperties().unsortedProperties().build().write(profile)",
+          "call": "Uon.create().ws().quoteCharUon('\"').keepNullProperties().unsortedProperties().build().write(profile)",
           "output": "(\n\tname=Ada,\n\temail=null,\n\tbio=\"\",\n\ttags=@(),\n\tattributes=()\n)",
           "error": null
         },
         {
-          "call": "UonSerializer.create().ws().quoteCharUon('\"').keepNullProperties().build().write(profile)",
+          "call": "Uon.create().ws().quoteCharUon('\"').keepNullProperties().build().write(profile)",
           "output": "(\n\tattributes=(),\n\tbio=\"\",\n\temail=null,\n\tname=Ada,\n\ttags=@()\n)",
           "error": null
         },
         {
-          "call": "UonSerializer.create().ws().quoteCharUon('\"').keepNullProperties().trimEmptyCollections().trimEmptyMaps().unsortedProperties().build().write(profile)",
+          "call": "Uon.create().ws().quoteCharUon('\"').keepNullProperties().trimEmptyCollections().trimEmptyMaps().unsortedProperties().build().write(profile)",
           "output": "(\n\tname=Ada,\n\temail=null,\n\tbio=\"\"\n)",
           "error": null
         },
         {
-          "call": "UonSerializer.create().ws().quoteCharUon('\"').keepNullProperties().trimEmptyCollections().trimEmptyMaps().build().write(profile)",
+          "call": "Uon.create().ws().quoteCharUon('\"').keepNullProperties().trimEmptyCollections().trimEmptyMaps().build().write(profile)",
           "output": "(\n\tbio=\"\",\n\temail=null,\n\tname=Ada\n)",
           "error": null
         },
         {
-          "call": "UonSerializer.create().ws().unsortedProperties().build().write(profile)",
+          "call": "Uon.create().ws().unsortedProperties().build().write(profile)",
           "output": "(\n\tname=Ada,\n\tbio='',\n\ttags=@(),\n\tattributes=()\n)",
           "error": null
         },
         {
-          "call": "UonSerializer.create().ws().build().write(profile)",
+          "call": "Uon.create().ws().build().write(profile)",
           "output": "(\n\tattributes=(),\n\tbio='',\n\tname=Ada,\n\ttags=@()\n)",
           "error": null
         },
         {
-          "call": "UonSerializer.create().ws().trimEmptyCollections().trimEmptyMaps().unsortedProperties().build().write(profile)",
+          "call": "Uon.create().ws().trimEmptyCollections().trimEmptyMaps().unsortedProperties().build().write(profile)",
           "output": "(\n\tname=Ada,\n\tbio=''\n)",
           "error": null
         },
         {
-          "call": "UonSerializer.create().ws().trimEmptyCollections().trimEmptyMaps().build().write(profile)",
+          "call": "Uon.create().ws().trimEmptyCollections().trimEmptyMaps().build().write(profile)",
           "output": "(\n\tbio='',\n\tname=Ada\n)",
           "error": null
         },
         {
-          "call": "UonSerializer.create().ws().keepNullProperties().unsortedProperties().build().write(profile)",
+          "call": "Uon.create().ws().keepNullProperties().unsortedProperties().build().write(profile)",
           "output": "(\n\tname=Ada,\n\temail=null,\n\tbio='',\n\ttags=@(),\n\tattributes=()\n)",
           "error": null
         },
         {
-          "call": "UonSerializer.create().ws().keepNullProperties().build().write(profile)",
+          "call": "Uon.create().ws().keepNullProperties().build().write(profile)",
           "output": "(\n\tattributes=(),\n\tbio='',\n\temail=null,\n\tname=Ada,\n\ttags=@()\n)",
           "error": null
         },
         {
-          "call": "UonSerializer.create().ws().keepNullProperties().trimEmptyCollections().trimEmptyMaps().unsortedProperties().build().write(profile)",
+          "call": "Uon.create().ws().keepNullProperties().trimEmptyCollections().trimEmptyMaps().unsortedProperties().build().write(profile)",
           "output": "(\n\tname=Ada,\n\temail=null,\n\tbio=''\n)",
           "error": null
         },
         {
-          "call": "UonSerializer.create().ws().keepNullProperties().trimEmptyCollections().trimEmptyMaps().build().write(profile)",
+          "call": "Uon.create().ws().keepNullProperties().trimEmptyCollections().trimEmptyMaps().build().write(profile)",
           "output": "(\n\tbio='',\n\temail=null,\n\tname=Ada\n)",
           "error": null
         }
@@ -2590,7 +2590,7 @@
       },
       "results": [
         {
-          "call": "UrlEncodingSerializer.create().unsortedProperties().build().write(profile)",
+          "call": "UrlEncoding.create().unsortedProperties().build().write(profile)",
           "output": "name=Ada&bio=''&tags=@()&attributes=()",
           "error": null
         },
@@ -2600,72 +2600,72 @@
           "error": null
         },
         {
-          "call": "UrlEncodingSerializer.create().trimEmptyCollections().trimEmptyMaps().unsortedProperties().build().write(profile)",
+          "call": "UrlEncoding.create().trimEmptyCollections().trimEmptyMaps().unsortedProperties().build().write(profile)",
           "output": "name=Ada&bio=''",
           "error": null
         },
         {
-          "call": "UrlEncodingSerializer.create().trimEmptyCollections().trimEmptyMaps().build().write(profile)",
+          "call": "UrlEncoding.create().trimEmptyCollections().trimEmptyMaps().build().write(profile)",
           "output": "bio=''&name=Ada",
           "error": null
         },
         {
-          "call": "UrlEncodingSerializer.create().keepNullProperties().unsortedProperties().build().write(profile)",
+          "call": "UrlEncoding.create().keepNullProperties().unsortedProperties().build().write(profile)",
           "output": "name=Ada&email=null&bio=''&tags=@()&attributes=()",
           "error": null
         },
         {
-          "call": "UrlEncodingSerializer.create().keepNullProperties().build().write(profile)",
+          "call": "UrlEncoding.create().keepNullProperties().build().write(profile)",
           "output": "attributes=()&bio=''&email=null&name=Ada&tags=@()",
           "error": null
         },
         {
-          "call": "UrlEncodingSerializer.create().keepNullProperties().trimEmptyCollections().trimEmptyMaps().unsortedProperties().build().write(profile)",
+          "call": "UrlEncoding.create().keepNullProperties().trimEmptyCollections().trimEmptyMaps().unsortedProperties().build().write(profile)",
           "output": "name=Ada&email=null&bio=''",
           "error": null
         },
         {
-          "call": "UrlEncodingSerializer.create().keepNullProperties().trimEmptyCollections().trimEmptyMaps().build().write(profile)",
+          "call": "UrlEncoding.create().keepNullProperties().trimEmptyCollections().trimEmptyMaps().build().write(profile)",
           "output": "bio=''&email=null&name=Ada",
           "error": null
         },
         {
-          "call": "UrlEncodingSerializer.create().ws().unsortedProperties().build().write(profile)",
+          "call": "UrlEncoding.create().ws().unsortedProperties().build().write(profile)",
           "output": "name=Ada\n&bio=''\n&tags=@()\n&attributes=()",
           "error": null
         },
         {
-          "call": "UrlEncodingSerializer.create().ws().build().write(profile)",
+          "call": "UrlEncoding.create().ws().build().write(profile)",
           "output": "attributes=()\n&bio=''\n&name=Ada\n&tags=@()",
           "error": null
         },
         {
-          "call": "UrlEncodingSerializer.create().ws().trimEmptyCollections().trimEmptyMaps().unsortedProperties().build().write(profile)",
+          "call": "UrlEncoding.create().ws().trimEmptyCollections().trimEmptyMaps().unsortedProperties().build().write(profile)",
           "output": "name=Ada\n&bio=''",
           "error": null
         },
         {
-          "call": "UrlEncodingSerializer.create().ws().trimEmptyCollections().trimEmptyMaps().build().write(profile)",
+          "call": "UrlEncoding.create().ws().trimEmptyCollections().trimEmptyMaps().build().write(profile)",
           "output": "bio=''\n&name=Ada",
           "error": null
         },
         {
-          "call": "UrlEncodingSerializer.create().ws().keepNullProperties().unsortedProperties().build().write(profile)",
+          "call": "UrlEncoding.create().ws().keepNullProperties().unsortedProperties().build().write(profile)",
           "output": "name=Ada\n&email=null\n&bio=''\n&tags=@()\n&attributes=()",
           "error": null
         },
         {
-          "call": "UrlEncodingSerializer.create().ws().keepNullProperties().build().write(profile)",
+          "call": "UrlEncoding.create().ws().keepNullProperties().build().write(profile)",
           "output": "attributes=()\n&bio=''\n&email=null\n&name=Ada\n&tags=@()",
           "error": null
         },
         {
-          "call": "UrlEncodingSerializer.create().ws().keepNullProperties().trimEmptyCollections().trimEmptyMaps().unsortedProperties().build().write(profile)",
+          "call": "UrlEncoding.create().ws().keepNullProperties().trimEmptyCollections().trimEmptyMaps().unsortedProperties().build().write(profile)",
           "output": "name=Ada\n&email=null\n&bio=''",
           "error": null
         },
         {
-          "call": "UrlEncodingSerializer.create().ws().keepNullProperties().trimEmptyCollections().trimEmptyMaps().build().write(profile)",
+          "call": "UrlEncoding.create().ws().keepNullProperties().trimEmptyCollections().trimEmptyMaps().build().write(profile)",
           "output": "bio=''\n&email=null\n&name=Ada",
           "error": null
         }
@@ -2704,7 +2704,7 @@
       },
       "results": [
         {
-          "call": "CsvSerializer.create().unsortedProperties().build().write(profile)",
+          "call": "Csv.create().unsortedProperties().build().write(profile)",
           "output": "name,email,bio,tags,attributes\nAda,<NULL>,,[],{}",
           "error": null
         },
@@ -2798,7 +2798,7 @@
       },
       "results": [
         {
-          "call": "MarkdownSerializer.create().unsortedProperties().build().write(profile)",
+          "call": "Markdown.create().unsortedProperties().build().write(profile)",
           "output": "| Property | Value |\n|---|---|\n| name | Ada |\n| email | *null* |\n| bio | `''` |\n| tags | `[]` |\n| attributes | `{}` |",
           "error": null
         },
@@ -2832,7 +2832,7 @@
       },
       "results": [
         {
-          "call": "MarkdownDocSerializer.create().unsortedProperties().build().write(profile)",
+          "call": "MarkdownDoc.create().unsortedProperties().build().write(profile)",
           "output": "| Property | Value |\n|---|---|\n| name | Ada |\n| email | *null* |\n| bio | `''` |\n\n## tags\n\n\n## attributes\n\n| Key | Value |\n|---|---|",
           "error": null
         },
@@ -2890,7 +2890,7 @@
       "call": "NTriple.of(profile)",
       "language": "text",
       "binary": false,
-      "output": "_:B4130c011X2D0b51X2D48e7X2Db782X2D8be1c684b60c <http://www.apache.org/juneaubp/attributes> _:B9de7a077X2Dbf0aX2D4e23X2Da098X2Def5d37713b8c .\n_:B4130c011X2D0b51X2D48e7X2Db782X2D8be1c684b60c <http://www.apache.org/juneaubp/bio> \"\" .\n_:B4130c011X2D0b51X2D48e7X2Db782X2D8be1c684b60c <http://www.apache.org/juneaubp/name> \"Ada\" .\n_:B4130c011X2D0b51X2D48e7X2Db782X2D8be1c684b60c <http://www.apache.org/juneaubp/tags> _:B3009e8fdX2DcdccX2D44b6X2D80e0X2D69071875e86c .\n_:B3009e8fdX2DcdccX2D44b6X2D80e0X2D69071875e86c <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/1999/02/22-rdf-syntax-ns#Seq> .",
+      "output": "_:B30006f9bX2D71e1X2D4db1X2Db8e8X2D9d623e6caa74 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/1999/02/22-rdf-syntax-ns#Seq> .\n_:B5e10222aX2D75a6X2D4514X2D95a9X2D0a12b6291377 <http://www.apache.org/juneaubp/attributes> _:B3994864cX2D0023X2D45b2X2Da77cX2Da3e2b85cdade .\n_:B5e10222aX2D75a6X2D4514X2D95a9X2D0a12b6291377 <http://www.apache.org/juneaubp/bio> \"\" .\n_:B5e10222aX2D75a6X2D4514X2D95a9X2D0a12b6291377 <http://www.apache.org/juneaubp/name> \"Ada\" .\n_:B5e10222aX2D75a6X2D4514X2D95a9X2D0a12b6291377 <http://www.apache.org/juneaubp/tags> _:B30006f9bX2D71e1X2D4db1X2Db8e8X2D9d623e6caa74 .",
       "error": null
     },
     {
@@ -2900,7 +2900,7 @@
       "call": "NQuads.of(profile)",
       "language": "text",
       "binary": false,
-      "output": "_:Bafd150e6X2Dd3e7X2D40c7X2Db168X2Dcf91d79efb2f <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/1999/02/22-rdf-syntax-ns#Seq> .\n_:Be94bf067X2Dae83X2D4632X2Daf2aX2D2f44f590bdfa <http://www.apache.org/juneaubp/attributes> _:B35a1590eX2Df64eX2D49edX2D8892X2D1eb7bec2e04d .\n_:Be94bf067X2Dae83X2D4632X2Daf2aX2D2f44f590bdfa <http://www.apache.org/juneaubp/bio> \"\" .\n_:Be94bf067X2Dae83X2D4632X2Daf2aX2D2f44f590bdfa <http://www.apache.org/juneaubp/name> \"Ada\" .\n_:Be94bf067X2Dae83X2D4632X2Daf2aX2D2f44f590bdfa <http://www.apache.org/juneaubp/tags> _:Bafd150e6X2Dd3e7X2D40c7X2Db168X2Dcf91d79efb2f .",
+      "output": "_:B0a07373bX2D858bX2D4263X2D8646X2D91fc115ccb71 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/1999/02/22-rdf-syntax-ns#Seq> .\n_:B7714fa32X2De66eX2D4c7fX2D9e90X2D14f16c92c779 <http://www.apache.org/juneaubp/attributes> _:Bd8fc91b6X2D501bX2D4080X2Da7c6X2D79b09ebf523b .\n_:B7714fa32X2De66eX2D4c7fX2D9e90X2D14f16c92c779 <http://www.apache.org/juneaubp/bio> \"\" .\n_:B7714fa32X2De66eX2D4c7fX2D9e90X2D14f16c92c779 <http://www.apache.org/juneaubp/name> \"Ada\" .\n_:B7714fa32X2De66eX2D4c7fX2D9e90X2D14f16c92c779 <http://www.apache.org/juneaubp/tags> _:B0a07373bX2D858bX2D4263X2D8646X2D91fc115ccb71 .",
       "error": null
     },
     {
@@ -2940,7 +2940,7 @@
       "call": "TriX.of(profile)",
       "language": "xml",
       "binary": false,
-      "output": "<trix xmlns=\"http://www.w3.org/2004/03/trix/trix-1/\">\n  <graph>\n    <triple>\n      <id>5011a21f-82f0-448d-974f-4e98b06b4ff4</id>\n      <uri>http://www.w3.org/1999/02/22-rdf-syntax-ns#type</uri>\n      <uri>http://www.w3.org/1999/02/22-rdf-syntax-ns#Seq</uri>\n    </triple>\n    <triple>\n      <id>e76368c2-32b7-447a-8887-7b9f6cfd78d5</id>\n      <uri>http://www.apache.org/juneaubp/attributes</uri>\n      <id>bcc5ff45-0475-4ddd-b018-eede89c39e6b</id>\n    </triple>\n    <triple>\n      <id>e76368c2-32b7-447a-8887-7b9f6cfd78d5</id>\n      <uri>http://www.apache.org/juneaubp/bio</uri>\n      <plainLiteral></plainLiteral>\n    </triple>\n    <triple>\n      <id>e76368c2-32b7-447a-8887-7b9f6cfd78d5</id>\n      <uri>http://www.apache.org/juneaubp/name</uri>\n      <plainLiteral>Ada</plainLiteral>\n    </triple>\n    <triple>\n      <id>e76368c2-32b7-447a-8887-7b9f6cfd78d5</id>\n      <uri>http://www.apache.org/juneaubp/tags</uri>\n      <id>5011a21f-82f0-448d-974f-4e98b06b4ff4</id>\n    </triple>\n  </graph>\n</trix>",
+      "output": "<trix xmlns=\"http://www.w3.org/2004/03/trix/trix-1/\">\n  <graph>\n    <triple>\n      <id>c23d1194-e088-42b4-940b-d1df525fbfe2</id>\n      <uri>http://www.w3.org/1999/02/22-rdf-syntax-ns#type</uri>\n      <uri>http://www.w3.org/1999/02/22-rdf-syntax-ns#Seq</uri>\n    </triple>\n    <triple>\n      <id>fd8489c2-eb87-4d6e-a8a2-d504ab97ab27</id>\n      <uri>http://www.apache.org/juneaubp/attributes</uri>\n      <id>2b9ba5a7-01ab-40c3-ac39-b61a720a0f25</id>\n    </triple>\n    <triple>\n      <id>fd8489c2-eb87-4d6e-a8a2-d504ab97ab27</id>\n      <uri>http://www.apache.org/juneaubp/bio</uri>\n      <plainLiteral></plainLiteral>\n    </triple>\n    <triple>\n      <id>fd8489c2-eb87-4d6e-a8a2-d504ab97ab27</id>\n      <uri>http://www.apache.org/juneaubp/name</uri>\n      <plainLiteral>Ada</plainLiteral>\n    </triple>\n    <triple>\n      <id>fd8489c2-eb87-4d6e-a8a2-d504ab97ab27</id>\n      <uri>http://www.apache.org/juneaubp/tags</uri>\n      <id>c23d1194-e088-42b4-940b-d1df525fbfe2</id>\n    </triple>\n  </graph>\n</trix>",
       "error": null
     },
     {
@@ -2950,7 +2950,7 @@
       "call": "JsonLd.of(profile)",
       "language": "json",
       "binary": false,
-      "output": "{\n    \"@graph\": [\n        {\n            \"@id\": \"_:cb6fa0ec-abbf-414c-9c1e-caccbc2554d4\",\n            \"jp:attributes\": {\n                \"@id\": \"_:a928b9e6-5fc6-44d2-aeff-45dc94df0f13\"\n            },\n            \"jp:bio\": \"\",\n            \"jp:name\": \"Ada\",\n            \"jp:tags\": {\n                \"@id\": \"_:ea947f5e-3990-415c-8a73-d8b212895852\"\n            }\n        },\n        {\n            \"@id\": \"_:ea947f5e-3990-415c-8a73-d8b212895852\",\n            \"@type\": \"http://www.w3.org/1999/02/22-rdf-syntax-ns#Seq\"\n        }\n    ],\n    \"@context\": {\n        \"jp\": \"http://www.apache.org/juneaubp/\",\n        \"j\": \"http://www.apache.org/juneau/\"\n    }\n}",
+      "output": "{\n    \"@graph\": [\n        {\n            \"@id\": \"_:f4f47989-d908-4416-a68b-4a57e0292ce3\",\n            \"@type\": \"http://www.w3.org/1999/02/22-rdf-syntax-ns#Seq\"\n        },\n        {\n            \"@id\": \"_:cc057f77-74f8-47ec-a379-edd6aef27965\",\n            \"jp:attributes\": {\n                \"@id\": \"_:54dbf09a-9d6e-4d4c-9315-adebe78139c0\"\n            },\n            \"jp:bio\": \"\",\n            \"jp:name\": \"Ada\",\n            \"jp:tags\": {\n                \"@id\": \"_:f4f47989-d908-4416-a68b-4a57e0292ce3\"\n            }\n        }\n    ],\n    \"@context\": {\n        \"jp\": \"http://www.apache.org/juneaubp/\",\n        \"j\": \"http://www.apache.org/juneau/\"\n    }\n}",
       "error": null
     },
     {
@@ -2960,7 +2960,7 @@
       "call": "RdfJson.of(profile)",
       "language": "json",
       "binary": false,
-      "output": "{ \n  \"_:9f31fa07-a63a-4174-970a-b09f39ac40e9\" : { \n    \"http://www.w3.org/1999/02/22-rdf-syntax-ns#type\" : [ { \n      \"type\" : \"uri\" ,\n      \"value\" : \"http://www.w3.org/1999/02/22-rdf-syntax-ns#Seq\"\n    }\n     ]\n  }\n   ,\n  \"_:9ce6a3aa-af37-45ff-b5e6-398aacccd0b8\" : { \n    \"http://www.apache.org/juneaubp/attributes\" : [ { \n      \"type\" : \"bnode\" ,\n      \"value\" : \"_:46c2ffb4-18dd-4435-a0f7-e3d81be3cff6\"\n    }\n     ] ,\n    \"http://www.apache.org/juneaubp/name\" : [ { \n      \"type\" : \"literal\" ,\n      \"value\" : \"Ada\"\n    }\n     ] ,\n    \"http://www.apache.org/juneaubp/tags\" : [ { \n      \"type\" : \"bnode\" ,\n      \"value\" : \"_:9f31fa07-a63a-4174-970a-b09f39ac40e9\"\n    }\n     ] ,\n    \"http://www.apache.org/juneaubp/bio\" : [ { \n      \"type\" : \"literal\" ,\n      \"value\" : \"\"\n    }\n     ]\n  }\n}",
+      "output": "{ \n  \"_:3ce60574-9272-4eca-a9d7-3072b0226968\" : { \n    \"http://www.w3.org/1999/02/22-rdf-syntax-ns#type\" : [ { \n      \"type\" : \"uri\" ,\n      \"value\" : \"http://www.w3.org/1999/02/22-rdf-syntax-ns#Seq\"\n    }\n     ]\n  }\n   ,\n  \"_:7f892caf-6791-43a4-bb65-50492c1124c7\" : { \n    \"http://www.apache.org/juneaubp/attributes\" : [ { \n      \"type\" : \"bnode\" ,\n      \"value\" : \"_:b4b046a8-a7ba-4897-96d4-2f9524a16f49\"\n    }\n     ] ,\n    \"http://www.apache.org/juneaubp/name\" : [ { \n      \"type\" : \"literal\" ,\n      \"value\" : \"Ada\"\n    }\n     ] ,\n    \"http://www.apache.org/juneaubp/tags\" : [ { \n      \"type\" : \"bnode\" ,\n      \"value\" : \"_:3ce60574-9272-4eca-a9d7-3072b0226968\"\n    }\n     ] ,\n    \"http://www.apache.org/juneaubp/bio\" : [ { \n      \"type\" : \"literal\" ,\n      \"value\" : \"\"\n    }\n     ]\n  }\n}",
       "error": null
     },
     {
@@ -2970,7 +2970,7 @@
       "call": "RdfProto.of(profile)",
       "language": "text",
       "binary": true,
-      "output": "27 0a 25 0a 02 6a 70 12 1f 68 74 74 70 3a 2f 2f 77 77 77 2e 61 70 61 63 68 65 2e 6f 72 67 2f 6a 75 6e 65 61 75 62 70 2f 24 0a 22 0a 01 6a 12 1d 68 74 74 70 3a 2f 2f 77 77 77 2e 61 70 61 63 68 65 2e 6f 72 67 2f 6a 75 6e 65 61 75 2f 86 01 12 83 01 0a 28 12 26 0a 24 34 66 32 39 66 37 30 34 ...",
+      "output": "27 0a 25 0a 02 6a 70 12 1f 68 74 74 70 3a 2f 2f 77 77 77 2e 61 70 61 63 68 65 2e 6f 72 67 2f 6a 75 6e 65 61 75 62 70 2f 24 0a 22 0a 01 6a 12 1d 68 74 74 70 3a 2f 2f 77 77 77 2e 61 70 61 63 68 65 2e 6f 72 67 2f 6a 75 6e 65 61 75 2f 86 01 12 83 01 0a 28 12 26 0a 24 39 39 36 37 32 36 65 63 ...",
       "error": null
     },
     {
@@ -2980,7 +2980,7 @@
       "call": "RdfThrift.of(profile)",
       "language": "text",
       "binary": true,
-      "output": "1c 18 02 6a 70 18 1f 68 74 74 70 3a 2f 2f 77 77 77 2e 61 70 61 63 68 65 2e 6f 72 67 2f 6a 75 6e 65 61 75 62 70 2f 00 00 1c 18 01 6a 18 1d 68 74 74 70 3a 2f 2f 77 77 77 2e 61 70 61 63 68 65 2e 6f 72 67 2f 6a 75 6e 65 61 75 2f 00 00 2c 1c 2c 18 24 62 30 64 38 32 63 38 61 2d 35 66 37 33 2d ...",
+      "output": "1c 18 02 6a 70 18 1f 68 74 74 70 3a 2f 2f 77 77 77 2e 61 70 61 63 68 65 2e 6f 72 67 2f 6a 75 6e 65 61 75 62 70 2f 00 00 1c 18 01 6a 18 1d 68 74 74 70 3a 2f 2f 77 77 77 2e 61 70 61 63 68 65 2e 6f 72 67 2f 6a 75 6e 65 61 75 2f 00 00 2c 1c 2c 18 24 63 31 39 38 37 61 64 33 2d 34 62 33 66 2d ...",
       "error": null
     }
   ]

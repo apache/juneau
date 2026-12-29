@@ -34,7 +34,7 @@ LOADER = ("const j = require('jiti')(process.argv[1] + '/package.json');"
           "const m = j(process.argv[1] + '/sidebars.ts');"
           "console.log(JSON.stringify(m.default ?? m))")
 NUMBER_PREFIX = re.compile(r'^\d+(\.\d+)*\. ')
-TOP_LEVEL = ['Getting Started', 'Guides', 'Documentation', 'Developer Info', 'Articles', 'Release Notes']
+TOP_LEVEL = ['Getting Started', 'Examples', 'Guides', 'Documentation', 'Developer Info', 'Articles', 'Release Notes']
 
 
 @pytest.fixture(scope='module')

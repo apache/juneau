@@ -39,17 +39,17 @@
           "error": null
         },
         {
-          "call": "JsonSerializer.create().sq().build().write(scores)",
+          "call": "Json.create().sq().build().write(scores)",
           "output": "{'Ada':36,'Alan':41,'Grace':85}",
           "error": null
         },
         {
-          "call": "JsonSerializer.create().ws().build().write(scores)",
+          "call": "Json.create().ws().build().write(scores)",
           "output": "{\n\t\"Ada\": 36,\n\t\"Alan\": 41,\n\t\"Grace\": 85\n}",
           "error": null
         },
         {
-          "call": "JsonSerializer.create().ws().sq().build().write(scores)",
+          "call": "Json.create().ws().sq().build().write(scores)",
           "output": "{\n\t'Ada': 36,\n\t'Alan': 41,\n\t'Grace': 85\n}",
           "error": null
         }
@@ -83,7 +83,7 @@
           "error": null
         },
         {
-          "call": "Json5Serializer.create().ws().build().write(scores)",
+          "call": "Json5.create().ws().build().write(scores)",
           "output": "{\n\tAda: 36,\n\tAlan: 41,\n\tGrace: 85\n}",
           "error": null
         }
@@ -117,7 +117,7 @@
           "error": null
         },
         {
-          "call": "JsonlSerializer.create().sq().build().write(scores)",
+          "call": "Jsonl.create().sq().build().write(scores)",
           "output": "{'Ada':36,'Alan':41,'Grace':85}",
           "error": null
         }
@@ -151,7 +151,7 @@
           "error": null
         },
         {
-          "call": "Json5lSerializer.create().sq().build().write(scores)",
+          "call": "Json5l.create().sq().build().write(scores)",
           "output": "{'Ada':36,'Alan':41,'Grace':85}",
           "error": null
         }
@@ -203,17 +203,17 @@
           "error": null
         },
         {
-          "call": "XmlSerializer.create().sq().build().write(scores)",
+          "call": "Xml.create().sq().build().write(scores)",
           "output": "<object><Ada _type='number'>36</Ada><Alan _type='number'>41</Alan><Grace _type='number'>85</Grace></object>",
           "error": null
         },
         {
-          "call": "XmlSerializer.create().ws().build().write(scores)",
+          "call": "Xml.create().ws().build().write(scores)",
           "output": "<object>\n\t<Ada _type=\"number\">36</Ada>\n\t<Alan _type=\"number\">41</Alan>\n\t<Grace _type=\"number\">85</Grace>\n</object>",
           "error": null
         },
         {
-          "call": "XmlSerializer.create().ws().sq().build().write(scores)",
+          "call": "Xml.create().ws().sq().build().write(scores)",
           "output": "<object>\n\t<Ada _type='number'>36</Ada>\n\t<Alan _type='number'>41</Alan>\n\t<Grace _type='number'>85</Grace>\n</object>",
           "error": null
         }
@@ -247,7 +247,7 @@
           "error": null
         },
         {
-          "call": "HtmlSerializer.create().ws().build().write(scores)",
+          "call": "Html.create().ws().build().write(scores)",
           "output": "<table>\n\t<tr>\n\t\t<td>Ada</td>\n\t\t<td><number>36</number></td>\n\t</tr>\n\t<tr>\n\t\t<td>Alan</td>\n\t\t<td><number>41</number></td>\n\t</tr>\n\t<tr>\n\t\t<td>Grace</td>\n\t\t<td><number>85</number></td>\n\t</tr>\n</table>",
           "error": null
         }
@@ -304,17 +304,17 @@
       },
       "results": [
         {
-          "call": "HoconSerializer.create().useWhitespace(false).compact().useUnquotedKeys(false).build().write(scores)",
+          "call": "Hocon.create().useWhitespace(false).compact().useUnquotedKeys(false).build().write(scores)",
           "output": "\"Ada\" = 36,\"Alan\" = 41,\"Grace\" = 85",
           "error": null
         },
         {
-          "call": "HoconSerializer.create().useWhitespace(false).compact().build().write(scores)",
+          "call": "Hocon.create().useWhitespace(false).compact().build().write(scores)",
           "output": "Ada = 36,Alan = 41,Grace = 85",
           "error": null
         },
         {
-          "call": "HoconSerializer.create().ws().useUnquotedKeys(false).build().write(scores)",
+          "call": "Hocon.create().useUnquotedKeys(false).build().write(scores)",
           "output": "\n\"Ada\" = 36\n\"Alan\" = 41\n\"Grace\" = 85",
           "error": null
         },
@@ -356,17 +356,17 @@
       },
       "results": [
         {
-          "call": "HjsonSerializer.create().useWhitespace(false).compact().useQuotelessKeys(false).build().write(scores)",
+          "call": "Hjson.create().useWhitespace(false).compact().useQuotelessKeys(false).build().write(scores)",
           "output": "{\"Ada\":36,\"Alan\":41,\"Grace\":85}",
           "error": null
         },
         {
-          "call": "HjsonSerializer.create().useWhitespace(false).compact().build().write(scores)",
+          "call": "Hjson.create().useWhitespace(false).compact().build().write(scores)",
           "output": "{Ada:36,Alan:41,Grace:85}",
           "error": null
         },
         {
-          "call": "HjsonSerializer.create().ws().useQuotelessKeys(false).build().write(scores)",
+          "call": "Hjson.create().useQuotelessKeys(false).build().write(scores)",
           "output": "{\n\"Ada\": 36\n\"Alan\": 41\n\"Grace\": 85}",
           "error": null
         },
@@ -405,7 +405,7 @@
           "error": null
         },
         {
-          "call": "IniSerializer.create().addBeanTypes().build().write(scores)",
+          "call": "Ini.create().addBeanTypes().build().write(scores)",
           "output": "_type = LinkedHashMap\nAda = 36\nAlan = 41\nGrace = 85",
           "error": null
         }
@@ -449,7 +449,7 @@
       "language": "text",
       "binary": false,
       "output": "",
-      "error": "SerializeException: Protobuf binary serialization requires a bean root type, not a raw Map."
+      "error": "SerializeException: Protobuf binary serialization requires a bean root type, not a raw Map (class 'LinkedHashMap'). A protobuf message is a set of named, numbered fields, so a root list, array, map or"
     },
     {
       "id": "Prototext",
@@ -489,7 +489,7 @@
           "error": null
         },
         {
-          "call": "UonSerializer.create().ws().build().write(scores)",
+          "call": "Uon.create().ws().build().write(scores)",
           "output": "(\n\tAda=36,\n\tAlan=41,\n\tGrace=85\n)",
           "error": null
         }
@@ -523,7 +523,7 @@
           "error": null
         },
         {
-          "call": "UrlEncodingSerializer.create().ws().build().write(scores)",
+          "call": "UrlEncoding.create().ws().build().write(scores)",
           "output": "Ada=36\n&Alan=41\n&Grace=85",
           "error": null
         }
@@ -606,7 +606,7 @@
       "call": "Avro.of(scores)",
       "language": "text",
       "binary": true,
-      "output": "4f 62 6a 01 04 16 61 76 72 6f 2e 73 63 68 65 6d 61 4c 7b 22 74 79 70 65 22 3a 22 6d 61 70 22 2c 22 76 61 6c 75 65 73 22 3a 5b 22 6e 75 6c 6c 22 2c 22 69 6e 74 22 5d 7d 16 6a 75 6e 65 61 75 2e 72 6f 6f 74 0c 73 69 6e 67 6c 65 00 26 a0 34 c8 c9 5e 5c 81 01 52 70 a4 5f 48 74 b0 02 30 06 06 ...",
+      "output": "4f 62 6a 01 04 16 61 76 72 6f 2e 73 63 68 65 6d 61 4c 7b 22 74 79 70 65 22 3a 22 6d 61 70 22 2c 22 76 61 6c 75 65 73 22 3a 5b 22 6e 75 6c 6c 22 2c 22 69 6e 74 22 5d 7d 16 6a 75 6e 65 61 75 2e 72 6f 6f 74 0c 73 69 6e 67 6c 65 00 2a 79 69 ff cc 34 4d f4 3e 01 33 42 fe ad d3 42 02 30 06 06 ...",
       "error": null
     },
     {
@@ -676,7 +676,7 @@
       "call": "NTriple.of(scores)",
       "language": "text",
       "binary": false,
-      "output": "_:Bf126aadfX2D1d5aX2D4dd0X2Dbb07X2D4f6bb3c9261e <http://www.apache.org/juneaubp/Ada> \"36\" .\n_:Bf126aadfX2D1d5aX2D4dd0X2Dbb07X2D4f6bb3c9261e <http://www.apache.org/juneaubp/Alan> \"41\" .\n_:Bf126aadfX2D1d5aX2D4dd0X2Dbb07X2D4f6bb3c9261e <http://www.apache.org/juneaubp/Grace> \"85\" .",
+      "output": "_:Bafda12faX2D6392X2D4a19X2D94d9X2Dd73237611394 <http://www.apache.org/juneaubp/Ada> \"36\" .\n_:Bafda12faX2D6392X2D4a19X2D94d9X2Dd73237611394 <http://www.apache.org/juneaubp/Alan> \"41\" .\n_:Bafda12faX2D6392X2D4a19X2D94d9X2Dd73237611394 <http://www.apache.org/juneaubp/Grace> \"85\" .",
       "error": null
     },
     {
@@ -686,7 +686,7 @@
       "call": "NQuads.of(scores)",
       "language": "text",
       "binary": false,
-      "output": "_:B26b44a96X2Df434X2D458bX2Dbe75X2D76e10c40bad4 <http://www.apache.org/juneaubp/Ada> \"36\" .\n_:B26b44a96X2Df434X2D458bX2Dbe75X2D76e10c40bad4 <http://www.apache.org/juneaubp/Alan> \"41\" .\n_:B26b44a96X2Df434X2D458bX2Dbe75X2D76e10c40bad4 <http://www.apache.org/juneaubp/Grace> \"85\" .",
+      "output": "_:B17d0a012X2Df8e9X2D47f3X2D8d3eX2Dcc32155e694e <http://www.apache.org/juneaubp/Ada> \"36\" .\n_:B17d0a012X2Df8e9X2D47f3X2D8d3eX2Dcc32155e694e <http://www.apache.org/juneaubp/Alan> \"41\" .\n_:B17d0a012X2Df8e9X2D47f3X2D8d3eX2Dcc32155e694e <http://www.apache.org/juneaubp/Grace> \"85\" .",
       "error": null
     },
     {
@@ -726,7 +726,7 @@
       "call": "TriX.of(scores)",
       "language": "xml",
       "binary": false,
-      "output": "<trix xmlns=\"http://www.w3.org/2004/03/trix/trix-1/\">\n  <graph>\n    <triple>\n      <id>898e2553-8e22-41b6-a296-ffc3c874f1d9</id>\n      <uri>http://www.apache.org/juneaubp/Ada</uri>\n      <plainLiteral>36</plainLiteral>\n    </triple>\n    <triple>\n      <id>898e2553-8e22-41b6-a296-ffc3c874f1d9</id>\n      <uri>http://www.apache.org/juneaubp/Alan</uri>\n      <plainLiteral>41</plainLiteral>\n    </triple>\n    <triple>\n      <id>898e2553-8e22-41b6-a296-ffc3c874f1d9</id>\n      <uri>http://www.apache.org/juneaubp/Grace</uri>\n      <plainLiteral>85</plainLiteral>\n    </triple>\n  </graph>\n</trix>",
+      "output": "<trix xmlns=\"http://www.w3.org/2004/03/trix/trix-1/\">\n  <graph>\n    <triple>\n      <id>aba7980f-6e10-4251-bd2f-500863cda886</id>\n      <uri>http://www.apache.org/juneaubp/Ada</uri>\n      <plainLiteral>36</plainLiteral>\n    </triple>\n    <triple>\n      <id>aba7980f-6e10-4251-bd2f-500863cda886</id>\n      <uri>http://www.apache.org/juneaubp/Alan</uri>\n      <plainLiteral>41</plainLiteral>\n    </triple>\n    <triple>\n      <id>aba7980f-6e10-4251-bd2f-500863cda886</id>\n      <uri>http://www.apache.org/juneaubp/Grace</uri>\n      <plainLiteral>85</plainLiteral>\n    </triple>\n  </graph>\n</trix>",
       "error": null
     },
     {
@@ -736,7 +736,7 @@
       "call": "JsonLd.of(scores)",
       "language": "json",
       "binary": false,
-      "output": "{\n    \"@id\": \"_:3701462e-e5a6-4528-8f67-d00eebdd1091\",\n    \"jp:Ada\": \"36\",\n    \"jp:Alan\": \"41\",\n    \"jp:Grace\": \"85\",\n    \"@context\": {\n        \"jp\": \"http://www.apache.org/juneaubp/\",\n        \"j\": \"http://www.apache.org/juneau/\"\n    }\n}",
+      "output": "{\n    \"@id\": \"_:d5f68dcd-0e15-414f-86c0-18482ce56fc9\",\n    \"jp:Ada\": \"36\",\n    \"jp:Alan\": \"41\",\n    \"jp:Grace\": \"85\",\n    \"@context\": {\n        \"jp\": \"http://www.apache.org/juneaubp/\",\n        \"j\": \"http://www.apache.org/juneau/\"\n    }\n}",
       "error": null
     },
     {
@@ -746,7 +746,7 @@
       "call": "RdfJson.of(scores)",
       "language": "json",
       "binary": false,
-      "output": "{ \n  \"_:92d1ff2f-95a0-473b-9a5a-f2d8a3cae31e\" : { \n    \"http://www.apache.org/juneaubp/Ada\" : [ { \n      \"type\" : \"literal\" ,\n      \"value\" : \"36\"\n    }\n     ] ,\n    \"http://www.apache.org/juneaubp/Grace\" : [ { \n      \"type\" : \"literal\" ,\n      \"value\" : \"85\"\n    }\n     ] ,\n    \"http://www.apache.org/juneaubp/Alan\" : [ { \n      \"type\" : \"literal\" ,\n      \"value\" : \"41\"\n    }\n     ]\n  }\n}",
+      "output": "{ \n  \"_:2e2ff023-b63d-4dd7-bc0d-966a6a91df2e\" : { \n    \"http://www.apache.org/juneaubp/Ada\" : [ { \n      \"type\" : \"literal\" ,\n      \"value\" : \"36\"\n    }\n     ] ,\n    \"http://www.apache.org/juneaubp/Grace\" : [ { \n      \"type\" : \"literal\" ,\n      \"value\" : \"85\"\n    }\n     ] ,\n    \"http://www.apache.org/juneaubp/Alan\" : [ { \n      \"type\" : \"literal\" ,\n      \"value\" : \"41\"\n    }\n     ]\n  }\n}",
       "error": null
     },
     {
@@ -756,7 +756,7 @@
       "call": "RdfProto.of(scores)",
       "language": "text",
       "binary": true,
-      "output": "27 0a 25 0a 02 6a 70 12 1f 68 74 74 70 3a 2f 2f 77 77 77 2e 61 70 61 63 68 65 2e 6f 72 67 2f 6a 75 6e 65 61 75 62 70 2f 24 0a 22 0a 01 6a 12 1d 68 74 74 70 3a 2f 2f 77 77 77 2e 61 70 61 63 68 65 2e 6f 72 67 2f 6a 75 6e 65 61 75 2f 5e 12 5c 0a 28 12 26 0a 24 66 65 62 63 33 64 31 61 2d 32 ...",
+      "output": "27 0a 25 0a 02 6a 70 12 1f 68 74 74 70 3a 2f 2f 77 77 77 2e 61 70 61 63 68 65 2e 6f 72 67 2f 6a 75 6e 65 61 75 62 70 2f 24 0a 22 0a 01 6a 12 1d 68 74 74 70 3a 2f 2f 77 77 77 2e 61 70 61 63 68 65 2e 6f 72 67 2f 6a 75 6e 65 61 75 2f 5e 12 5c 0a 28 12 26 0a 24 33 62 35 37 36 62 62 31 2d 37 ...",
       "error": null
     },
     {
@@ -766,7 +766,7 @@
       "call": "RdfThrift.of(scores)",
       "language": "text",
       "binary": true,
-      "output": "1c 18 02 6a 70 18 1f 68 74 74 70 3a 2f 2f 77 77 77 2e 61 70 61 63 68 65 2e 6f 72 67 2f 6a 75 6e 65 61 75 62 70 2f 00 00 1c 18 01 6a 18 1d 68 74 74 70 3a 2f 2f 77 77 77 2e 61 70 61 63 68 65 2e 6f 72 67 2f 6a 75 6e 65 61 75 2f 00 00 2c 1c 2c 18 24 37 30 38 37 64 30 61 39 2d 36 32 33 32 2d ...",
+      "output": "1c 18 02 6a 70 18 1f 68 74 74 70 3a 2f 2f 77 77 77 2e 61 70 61 63 68 65 2e 6f 72 67 2f 6a 75 6e 65 61 75 62 70 2f 00 00 1c 18 01 6a 18 1d 68 74 74 70 3a 2f 2f 77 77 77 2e 61 70 61 63 68 65 2e 6f 72 67 2f 6a 75 6e 65 61 75 2f 00 00 2c 1c 2c 18 24 65 34 65 34 34 63 65 66 2d 39 64 61 39 2d ...",
       "error": null
     }
   ]

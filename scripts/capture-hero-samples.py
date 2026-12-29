@@ -145,24 +145,25 @@ def sse_call(expr, event):
 
 
 # 'facade': Json.create()...   'serializer': JsonSerializer.create()...   The ONE switch for the shown and run builder code.
-ENTRY_STYLE = 'serializer'
+ENTRY_STYLE = 'facade'
 FACADE_PKG = CORE_PKG   # the facades of the option-capable formats are all core
 
 OPTION_GROUPS = ['Layout', 'Quotes', 'Types and namespaces', 'Nulls and sorting']
 # Table order = order of `options` in the data, of fragments in a call, and of ids in the page's opts= parameter.
-# 'create' is the toggle's state in a serializer's own create(); 'on'/'off' are the chain fragments for the other state.
+# 'default' is the toggle's state in a facade's create() unless the format's `default` list adds it; 'on'/'off' are the chain
+# fragments that move a toggle away from the facade default.
 TOGGLES = [
-    {'id': 'ws', 'label': 'Pretty print', 'group': 'Layout', 'create': False, 'on': '.ws()'},
-    {'id': 'sq', 'label': 'Single quotes', 'group': 'Quotes', 'create': False, 'on': '.sq()'},
-    {'id': 'keys', 'label': 'Unquoted keys', 'group': 'Quotes', 'create': True, 'off': None},
-    {'id': 'strings', 'label': 'Unquoted strings', 'group': 'Quotes', 'create': True, 'off': None},
-    {'id': 'types', 'label': 'Type names', 'group': 'Types and namespaces', 'create': False, 'on': '.addBeanTypes()'},
-    {'id': 'ns', 'label': 'Namespaces', 'group': 'Types and namespaces', 'create': False, 'on': '.ns()'},
-    {'id': 'nulls', 'label': 'Keep null properties', 'group': 'Nulls and sorting', 'create': False, 'on': '.keepNullProperties()'},
-    {'id': 'trim', 'label': 'Trim empty collections and maps', 'group': 'Nulls and sorting', 'create': False,
+    {'id': 'ws', 'label': 'Pretty print', 'group': 'Layout', 'default': False, 'on': '.ws()'},
+    {'id': 'sq', 'label': 'Single quotes', 'group': 'Quotes', 'default': False, 'on': '.sq()'},
+    {'id': 'keys', 'label': 'Unquoted keys', 'group': 'Quotes', 'default': True, 'off': None},
+    {'id': 'strings', 'label': 'Unquoted strings', 'group': 'Quotes', 'default': True, 'off': None},
+    {'id': 'types', 'label': 'Type names', 'group': 'Types and namespaces', 'default': False, 'on': '.addBeanTypes()'},
+    {'id': 'ns', 'label': 'Namespaces', 'group': 'Types and namespaces', 'default': False, 'on': '.ns()'},
+    {'id': 'nulls', 'label': 'Keep null properties', 'group': 'Nulls and sorting', 'default': False, 'on': '.keepNullProperties()'},
+    {'id': 'trim', 'label': 'Trim empty collections and maps', 'group': 'Nulls and sorting', 'default': False,
      'on': '.trimEmptyCollections().trimEmptyMaps()'},
-    {'id': 'sort', 'label': 'Sort properties', 'group': 'Nulls and sorting', 'create': True, 'off': '.unsortedProperties()'},
-    {'id': 'sortcm', 'label': 'Sort collections and maps', 'group': 'Nulls and sorting', 'create': False,
+    {'id': 'sort', 'label': 'Sort properties', 'group': 'Nulls and sorting', 'default': True, 'off': '.unsortedProperties()'},
+    {'id': 'sortcm', 'label': 'Sort collections and maps', 'group': 'Nulls and sorting', 'default': False,
      'on': '.sortCollections().sortMaps()'},
 ]
 TOGGLE = {t['id']: t for t in TOGGLES}
@@ -180,22 +181,20 @@ def builder_call(facade, serializer, fragments, expr):
     return f'{create_entry(facade, serializer)}{"".join(fragments)}.build().write({expr})'
 
 
-def _fmt(ser, toggles, default=(), create=None, frag=None):
-    """A format's entry. `default` adds the toggles the facade's output has ON beyond those that are ON in create() anyway
-    (create() has sort, and where it applies keys and strings, on)."""
-    create = create or {}
-    on = {t for t in toggles if create.get(t, TOGGLE[t]['create'])}
-    return {'ser': f'org.apache.juneau.marshall.{ser}', 'toggles': toggles, 'default': on | set(default),
-            'create': create, 'frag': frag or {}}
+def _fmt(ser, toggles, default=(), frag=None):
+    """A format's entry. `default` adds the toggles the facade's output has ON beyond those that are ON in every facade
+    (sort); create() starts from the facade default, so a fragment is only ever the difference from that default."""
+    on = {t for t in toggles if TOGGLE[t]['default']}
+    return {'ser': f'org.apache.juneau.marshall.{ser}', 'toggles': toggles, 'default': on | set(default), 'frag': frag or {}}
 
 
 _DATA = ['types', 'nulls', 'trim', 'sort', 'sortcm']
-_WS_ON_BY_DEFAULT = {('ws', True): '.ws()', ('ws', False): '.useWhitespace(false).compact()'}
+_WS_OFF = {('ws', False): '.useWhitespace(false).compact()'}   # HOCON and HJSON are whitespace-on in the facade default
 # Candidate toggles per option-capable format, keyed by badge label. 'default' lists the toggles that are ON in the facade's
-# output; 'create' and 'frag' override a toggle's state in create() or a fragment. Formats not listed here have no options.
+# output (and so in its create()); 'frag' overrides the fragment that moves a toggle off its default. Formats not listed here have no options.
 FORMAT_OPTIONS = {
     'JSON': _fmt('json.JsonSerializer', ['ws', 'sq'] + _DATA),
-    'JSON5': _fmt('json5.Json5Serializer', ['ws', 'sq'] + _DATA, default=['sq'], create={'sq': True},
+    'JSON5': _fmt('json5.Json5Serializer', ['ws', 'sq'] + _DATA, default=['sq'],
                   frag={('sq', False): ".quoteCharOverride('\"')"}),
     'JSONL': _fmt('jsonl.JsonlSerializer', ['sq'] + _DATA),
     # Json5l keeps double quotes unless json5Sugar() is called, so single quotes are an ordinary opt-in here.
@@ -206,13 +205,13 @@ FORMAT_OPTIONS = {
     'YAML': _fmt('yaml.YamlSerializer', ['ws'] + _DATA),
     'TOML': _fmt('toml.TomlSerializer', ['ws'] + _DATA),
     'HOCON': _fmt('hocon.HoconSerializer', ['ws', 'keys', 'strings'] + _DATA, default=['ws', 'keys', 'strings'],
-                  frag={**_WS_ON_BY_DEFAULT, ('keys', False): '.useUnquotedKeys(false)',
+                  frag={**_WS_OFF, ('keys', False): '.useUnquotedKeys(false)',
                         ('strings', False): '.useUnquotedStrings(false)'}),
     'HJSON': _fmt('hjson.HjsonSerializer', ['ws', 'keys', 'strings'] + _DATA, default=['ws', 'keys', 'strings'],
-                  frag={**_WS_ON_BY_DEFAULT, ('keys', False): '.useQuotelessKeys(false)',
+                  frag={**_WS_OFF, ('keys', False): '.useQuotelessKeys(false)',
                         ('strings', False): '.useQuotelessStrings(false)'}),
     'INI': _fmt('ini.IniSerializer', ['ws'] + _DATA),
-    'UON': _fmt('uon.UonSerializer', ['ws', 'sq'] + _DATA, default=['sq'], create={'sq': True},
+    'UON': _fmt('uon.UonSerializer', ['ws', 'sq'] + _DATA, default=['sq'],
                 frag={('sq', False): ".quoteCharUon('\"')"}),
     'URL-Encoding': _fmt('urlencoding.UrlEncodingSerializer', ['ws', 'nulls', 'trim', 'sort', 'sortcm']),
     'CSV': _fmt('csv.CsvSerializer', ['ws', 'nulls', 'trim', 'sort', 'sortcm']),
@@ -222,12 +221,14 @@ FORMAT_OPTIONS = {
 
 
 def fragment(label, tid, state):
-    """The builder-chain text that puts toggle `tid` into `state` for this format ('' when that is the serializer's create() state)."""
+    """The builder-chain text that puts toggle `tid` into `state` for this format ('' when that is the facade's own state)."""
     spec = FORMAT_OPTIONS[label]
+    if tid not in spec['toggles']:
+        raise ValueError(f'{label}: {tid} is not a candidate toggle')
+    if state == (tid in spec['default']):
+        return ''
     if (tid, state) in spec['frag']:
         return spec['frag'][(tid, state)]
-    if state == spec['create'].get(tid, TOGGLE[tid]['create']):
-        return ''
     text = TOGGLE[tid].get('on' if state else 'off')
     if not text:
         raise ValueError(f'{label}: no fragment for {tid}={state}')
@@ -253,7 +254,7 @@ def default_mask(label):
 
 def variant_call(label, states, facade_call, expr):
     """The code line for a state: the facade call when every candidate is at its default, else the builder chain
-    (fragments for ALL candidates in table order, so a default that differs from create(), such as HOCON ws, is explicit)."""
+    (fragments for ALL candidates in table order; those at the facade default contribute nothing)."""
     toggles = FORMAT_OPTIONS[label]['toggles']
     if all(states.get(t, default_state(label, t)) == default_state(label, t) for t in toggles):
         return facade_call
@@ -582,7 +583,7 @@ def _normalized(kind, raw):
 
 
 def check_defaults(rows, probe):
-    """Self-check: each cell's default-state variant must equal the facade output (catches a wrong default or create entry)."""
+    """Self-check: each cell's default-state variant must equal the facade output (catches a wrong default entry)."""
     for ex_id, cells in probe.items():
         for label, results in cells.items():
             facade, variant = rows[ex_id][label], results[default_mask(label)]

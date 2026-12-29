@@ -40,7 +40,7 @@ def test_example_ids_are_the_thirteen_in_drop_down_order():
 
 
 def test_examples_page_lists_the_same_examples_in_the_same_order():
-    page = (cap.DOCS / 'src/pages/examples.tsx').read_text()
+    page = (cap.DOCS / 'src/components/ExamplesExplorer/index.tsx').read_text()
     listed = re.findall(r"\{id: '(\w+)', label: '([^']+)'\}", page)
     assert listed == [(e['id'], e['label']) for e in cap.EXAMPLES]
     assert all(f"import('@site/src/data/examples/{i}.json')" in page for i in IDS)
@@ -244,7 +244,7 @@ def test_candidate_lists_follow_the_spec_table():
     assert f['UON']['toggles'] == ['ws', 'sq', 'types', 'nulls', 'trim', 'sort', 'sortcm']
 
 
-def test_every_candidate_has_a_fragment_for_both_states_or_matches_create():
+def test_every_candidate_has_a_fragment_for_both_states_or_is_the_facade_default():
     for label, spec in cap.FORMAT_OPTIONS.items():
         for tid in spec['toggles']:
             for state in (False, True):
@@ -256,9 +256,9 @@ def test_fragment_examples():
     assert cap.fragment('JSON', 'ws', False) == ''
     assert cap.fragment('JSON', 'sort', False) == '.unsortedProperties()'
     assert cap.fragment('JSON', 'sort', True) == ''
-    assert cap.fragment('JSON5', 'sq', True) == ''                       # JSON5 starts single-quoted
+    assert cap.fragment('JSON5', 'sq', True) == ''                       # Json5.create() starts single-quoted
     assert cap.fragment('JSON5', 'sq', False) == ".quoteCharOverride('\"')"
-    assert cap.fragment('HOCON', 'ws', True) == '.ws()'                  # facade default is create().ws(), so both are explicit
+    assert cap.fragment('HOCON', 'ws', True) == ''                       # Hocon.create() already starts with whitespace on
     assert cap.fragment('HOCON', 'ws', False) == '.useWhitespace(false).compact()'
     assert cap.fragment('HOCON', 'keys', False) == '.useUnquotedKeys(false)'
     assert cap.fragment('HJSON', 'strings', False) == '.useQuotelessStrings(false)'
@@ -285,8 +285,8 @@ def test_variant_call_is_the_facade_call_at_the_defaults(monkeypatch):
     assert cap.variant_call('JSON', {}, 'Json.of(frame)', 'frame') == 'Json.of(frame)'
     assert cap.variant_call('JSON', {'sq': True, 'ws': True}, 'Json.of(frame)', 'frame') == \
         'Json.create().ws().sq().build().write(frame)'
-    # HOCON: the default state alone is the facade call; switching another toggle still needs the explicit ws() that DEFAULT has
-    assert cap.variant_call('HOCON', {'nulls': True}, 'Hocon.of(p)', 'p') == 'Hocon.create().ws().keepNullProperties().build().write(p)'
+    # HOCON: Hocon.create() starts from the facade default (whitespace on), so only the differences are shown
+    assert cap.variant_call('HOCON', {'nulls': True}, 'Hocon.of(p)', 'p') == 'Hocon.create().keepNullProperties().build().write(p)'
     assert cap.variant_call('HOCON', {'ws': False}, 'Hocon.of(p)', 'p') == \
         'Hocon.create().useWhitespace(false).compact().build().write(p)'
 
@@ -499,3 +499,16 @@ def test_self_check_fails_when_the_default_variant_differs_from_the_facade_outpu
     assert 'bean/JSON' in str(e.value)
     probe['bean']['JSON'][cap.default_mask('JSON')] = ('T', b'{"a":1}\n')
     cap.check_defaults(rows, probe)    # equal: passes
+
+
+def test_the_baseline_is_the_facade_default_and_the_old_serializer_overrides_are_gone():
+    assert not hasattr(cap, '_WS_ON_BY_DEFAULT')
+    assert all('create' not in t for t in cap.TOGGLES)
+    assert all('create' not in spec for spec in cap.FORMAT_OPTIONS.values())
+    for label in cap.FORMAT_OPTIONS:
+        for tid in cap.FORMAT_OPTIONS[label]['toggles']:
+            assert cap.fragment(label, tid, cap.default_state(label, tid)) == ''
+
+
+def test_the_entry_style_is_the_facade():
+    assert cap.ENTRY_STYLE == 'facade'
