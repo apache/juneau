@@ -29,7 +29,7 @@ import freemarker.template.*;
  *
  * <p>
  * {@code endpoint} is required and must be a same-origin path starting with {@code /} (the path a
- * {@link SearchMixin} is mounted at).  {@code minChars} (characters before a query is sent) and {@code limit} (hits
+ * {@link org.apache.juneau.console.views.SearchMixin} is mounted at).  {@code minChars} (characters before a query is sent) and {@code limit} (hits
  * per group) are optional whole numbers from 1 to 10; the client applies its own defaults when they are left out.
  * The directive has no body and may appear once per page, nested in {@code <@console>}.  A page without it has no
  * search trigger in its header.
