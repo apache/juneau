@@ -158,14 +158,14 @@ def test_nothing_to_commit_or_push_skips_both(docs):
 
 
 def test_push_plan_has_stage_rows_only_when_staging():
-    ids = lambda **kw: [id for id, _ in push.push_plan(argparse.Namespace(no_stage=kw['no_stage']))]
+    ids = lambda **kw: [id for id, _ in push.push_plan(argparse.Namespace(no_stage=kw['no_stage'], direct=True))]
     assert ids(no_stage=False)[-2:] == ['stage', 'url'] and 'commit' in ids(no_stage=False)
     assert 'stage' not in ids(no_stage=True) and ids(no_stage=True)[-2:] == ['commit', 'push']
 
 
 def test_dry_run_runs_the_prechecks_and_changes_nothing(docs, capsys):
     (docs / 'a.md').write_text('two\n', encoding='utf-8')
-    args = argparse.Namespace(no_stage=False, message='m')
+    args = argparse.Namespace(no_stage=False, direct=True, message='m')
     head = git(docs, 'rev-parse', 'HEAD')
 
     code = push.dry_run(args, terminal_view.View(), stage, docs)
@@ -411,3 +411,269 @@ def test_a_failed_run_unstages_new_javadoc_paths_but_not_operator_staged_ones(do
     assert push.push_steps(argparse.Namespace(), RecordingView(), stage, docs_jd, None) == 1
 
     assert git(docs_jd, 'diff', '--cached', '--name-only') == JD + 'B.html'
+
+
+# ---------------------------------------------------------------------------------------
+# The pull request flow (the default), --direct and --stage-only.
+# ---------------------------------------------------------------------------------------
+def pr_args(**kw):
+    values = dict(no_stage=False, direct=False, no_pr=False, branch=None, stage_only=False, message='Fix the thing\n\nMore detail')
+    values.update(kw)
+    return argparse.Namespace(**values)
+
+
+@pytest.fixture
+def no_gh(monkeypatch):
+    """gh is ready, and `gh pr create` is recorded instead of run."""
+    calls = []
+    monkeypatch.setattr(push, 'gh_problem', lambda: None)
+    real_run = subprocess.run
+
+    def fake_run(cmd, *a, **kw):
+        if cmd[:3] == ['gh', 'pr', 'create']:
+            calls.append(list(cmd))
+            return subprocess.CompletedProcess(cmd, 0, 'https://github.com/apache/juneau/pull/9\n', '')
+        return real_run(cmd, *a, **kw)
+    monkeypatch.setattr(push.subprocess, 'run', fake_run)
+    return calls
+
+
+def test_flow_is_pr_by_default():
+    assert push.flow(pr_args()) == 'pr'
+    assert push.flow(pr_args(direct=True)) == 'direct'
+    assert push.flow(pr_args(stage_only=True)) == 'stage-only'
+
+
+def test_the_pr_plan_has_branch_and_pr_rows_and_no_staging_rows():
+    ids = [id for id, _ in push.push_plan(pr_args())]
+    assert ids[-4:] == ['branch', 'commit', 'push', 'pr'] and 'stage' not in ids
+    assert [id for id, _ in push.push_plan(pr_args(no_pr=True))][-3:] == ['branch', 'commit', 'push']
+
+
+def test_the_stage_only_plan_is_just_the_build_and_the_staging_rows():
+    ids = [id for id, _ in push.push_plan(pr_args(stage_only=True))]
+    assert ids[0] == 'prechecks' and ids[-2:] == ['stage', 'url'] and 'commit' not in ids and push.AI_ROW not in ids
+
+
+def test_next_branch_name_counts_exact_jb_digits_locally_and_on_origin(docs, tmp_path):
+    assert push.next_branch_name(docs) == 'jb1'
+    git(docs, 'branch', 'jb3')
+    git(docs, 'branch', 'jb12-foo')
+    git(docs, 'push', '-q', 'origin', 'HEAD:refs/heads/jb7')
+    assert push.next_branch_name(docs) == 'jb8'
+
+
+def test_pr_mode_problem_picks_the_next_branch_and_honors_branch_and_no_pr(docs, no_gh):
+    args = pr_args()
+    assert push.pr_mode_problem(docs, args) is None and args.pr_branch == 'jb1'
+    named = pr_args(branch='my-docs')
+    assert push.pr_mode_problem(docs, named) is None and named.pr_branch == 'my-docs'
+    git(docs, 'branch', 'taken')
+    status, reason, _ = push.pr_mode_problem(docs, pr_args(branch='taken'))
+    assert status == 'fail' and 'already exists' in reason
+    status, reason, _ = push.pr_mode_problem(docs, pr_args(branch='bad name'))
+    assert status == 'fail' and 'not a valid branch name' in reason
+
+
+def test_pr_mode_problem_refuses_without_gh_unless_no_pr(docs, monkeypatch):
+    monkeypatch.setattr(push, 'gh_problem', lambda: 'the GitHub CLI (`gh`) is not on PATH.')
+    status, reason, _ = push.pr_mode_problem(docs, pr_args())
+    assert status == 'fail' and 'cannot open a pull request' in reason
+    assert push.pr_mode_problem(docs, pr_args(no_pr=True)) is None
+
+
+def test_pr_mode_problem_refuses_unpushed_docs_commits(docs, no_gh):
+    (docs / 'a.md').write_text('two\n', encoding='utf-8')
+    git(docs, 'commit', '-q', '-am', 'local only')
+    status, reason, _ = push.pr_mode_problem(docs, pr_args())
+    assert status == 'fail' and 'upstream does not have' in reason
+
+
+def test_the_pr_flow_branches_commits_pushes_the_branch_opens_the_pr_and_returns_to_docs(docs, tmp_path, no_gh):
+    (docs / 'a.md').write_text('two\n', encoding='utf-8')
+    git(docs, 'add', 'a.md')
+    args = pr_args()
+    assert push.pr_mode_problem(docs, args) is None
+    docs_head = git(docs, 'rev-parse', 'HEAD')
+    view = RecordingView()
+
+    assert push.pr_commit_and_push(view, docs, args, []) == 0
+
+    assert [id for id, _ in view.cmds] == ['branch', 'commit', 'push']
+    assert ['git', 'checkout', '-b', 'jb1', '--no-track'] in [c for _, c in view.cmds]
+    assert git(tmp_path / 'remote.git', 'rev-parse', 'jb1') == git(docs, 'rev-parse', 'jb1')
+    assert git(tmp_path / 'remote.git', 'rev-parse', 'docs') == docs_head       # docs itself was never pushed
+    assert git(docs, 'rev-parse', '--abbrev-ref', 'HEAD') == 'docs' and git(docs, 'rev-parse', 'HEAD') == docs_head
+    assert no_gh == [['gh', 'pr', 'create', '--base', 'docs', '--head', 'jb1', '--title', 'Fix the thing',
+                      '--body', 'More detail']]
+    assert any('pull/9' in line for line in view.said)
+
+
+def test_the_pr_branch_does_not_track_the_base(docs, no_gh):
+    (docs / 'a.md').write_text('two\n', encoding='utf-8')
+    git(docs, 'add', 'a.md')
+    args = pr_args(no_pr=True)
+    push.pr_mode_problem(docs, args)
+    assert push.pr_commit_and_push(RecordingView(), docs, args, []) == 0
+    assert subprocess.run(['git', 'config', '--get', 'branch.jb1.merge'], cwd=docs, capture_output=True).returncode != 0
+
+
+def test_no_pr_pushes_the_branch_and_opens_nothing(docs, no_gh):
+    (docs / 'a.md').write_text('two\n', encoding='utf-8')
+    git(docs, 'add', 'a.md')
+    args = pr_args(no_pr=True)
+    push.pr_mode_problem(docs, args)
+    view = RecordingView()
+    assert push.pr_commit_and_push(view, docs, args, []) == 0
+    assert no_gh == [] and any('no pull request opened' in line for line in view.said)
+    assert git(docs, 'rev-parse', '--abbrev-ref', 'HEAD') == 'docs'
+
+
+def test_nothing_staged_refuses_to_open_a_pr(docs, no_gh):
+    args = pr_args()
+    push.pr_mode_problem(docs, args)
+    view = RecordingView()
+    assert push.pr_commit_and_push(view, docs, args, []) == 1
+    assert view.cmds == [] and git(docs, 'branch', '--list', 'jb1') == ''
+
+
+def test_a_failed_pr_create_prints_the_recovery_and_returns_to_docs(docs, monkeypatch):
+    (docs / 'a.md').write_text('two\n', encoding='utf-8')
+    git(docs, 'add', 'a.md')
+    monkeypatch.setattr(push, 'gh_problem', lambda: None)
+    real_run = subprocess.run
+    monkeypatch.setattr(push.subprocess, 'run', lambda cmd, *a, **kw: subprocess.CompletedProcess(cmd, 1, '', 'boom')
+                        if cmd[:3] == ['gh', 'pr', 'create'] else real_run(cmd, *a, **kw))
+    args = pr_args()
+    push.pr_mode_problem(docs, args)
+    view = RecordingView()
+
+    assert push.pr_commit_and_push(view, docs, args, []) == 1
+
+    text = '\n'.join(view.said)
+    assert 'gh pr create failed: boom' in text and 'gh pr create --base docs --head jb1' in text
+    assert git(docs, 'rev-parse', '--abbrev-ref', 'HEAD') == 'docs'      # clean tree: back on docs
+
+
+def test_a_failed_branch_push_keeps_the_commit_on_the_branch_and_says_how_to_finish(docs, monkeypatch):
+    (docs / 'a.md').write_text('two\n', encoding='utf-8')
+    git(docs, 'add', 'a.md')
+    monkeypatch.setattr(push, 'gh_problem', lambda: None)
+
+    class FailingPush(RecordingView):
+        def cmd(self, cmd, **kw):
+            if kw['id'] == 'push':
+                raise subprocess.CalledProcessError(1, cmd)
+            super().cmd(cmd, **kw)
+    args = pr_args()
+    push.pr_mode_problem(docs, args)
+    view = FailingPush()
+
+    assert push.pr_commit_and_push(view, docs, args, []) == 1
+
+    text = '\n'.join(view.said)
+    assert 'git push origin jb1:jb1' in text and 'gh pr create' in text
+    assert git(docs, 'log', '-1', '--format=%s', 'jb1') == 'Fix the thing'
+
+
+def test_a_branch_taken_during_the_gates_is_renumbered_but_a_named_one_is_refused(docs):
+    args = pr_args()
+    args.pr_branch = 'jb1'
+    git(docs, 'branch', 'jb1')
+    push.ensure_free_branch(docs, args)
+    assert args.pr_branch == 'jb2'
+    named = pr_args(branch='jb1')
+    named.pr_branch = 'jb1'
+    with pytest.raises(RuntimeError):
+        push.ensure_free_branch(docs, named)
+
+
+def test_split_message_and_compare_url():
+    assert push.split_message('Title\n\nBody text') == ('Title', 'Body text')
+    assert push.split_message('Only a title') == ('Only a title', 'Only a title')
+    assert push.compare_url('git@github.com:apache/juneau.git', 'jb4') == \
+        'https://github.com/apache/juneau/compare/docs...jb4?expand=1'
+    assert push.compare_url('/tmp/remote.git', 'jb4') == ''
+
+
+def test_the_default_flow_never_stages_to_asf_staging(docs, monkeypatch):
+    monkeypatch.setattr(push, 'pr_commit_and_push', lambda *a: 0)
+    monkeypatch.setattr(push, 'regenerate_ai_artifacts', lambda *a: (0, []))
+    built = []
+    fake_stage = type('S', (), {'identity_problem': staticmethod(lambda d: None),
+                                'BUILD_SCRIPT': Path('missing'),
+                                'build_for_staging': staticmethod(lambda *a, **k: built.append(1)),
+                                'publish_build': staticmethod(lambda *a, **k: pytest.fail('staged'))})
+    monkeypatch.setattr(push, 'pr_mode_problem', lambda *a: None)
+    args = pr_args(juneau_root=None, console=None, stage_message='m')
+    assert push.push_steps(args, terminal_view.View(), fake_stage, docs, docs) == 0 and built == [1]
+
+
+def test_stage_only_builds_and_stages_without_committing_or_pushing(docs, tmp_path, monkeypatch):
+    calls = []
+    fake_stage = type('S', (), {'identity_problem': staticmethod(lambda d: None),
+                                'build_for_staging': staticmethod(lambda *a, **k: calls.append('build')),
+                                'publish_build': staticmethod(lambda sargs, view, d: calls.append(
+                                    ('publish', sargs.commit_message, sargs.no_push)) or 0)})
+    head = git(docs, 'rev-parse', 'HEAD')
+    args = pr_args(stage_only=True, juneau_root=None, console=None, stage_message='Stage it', no_push=False)
+
+    assert push.push_steps(args, terminal_view.View(), fake_stage, docs, docs) == 0
+
+    assert calls == ['build', ('publish', 'Stage it', False)]
+    assert git(docs, 'rev-parse', 'HEAD') == head and git(docs, 'branch', '--list', 'jb*') == ''
+
+
+def test_stage_only_still_refuses_unreviewed_changes(docs, tmp_path):
+    (docs / 'a.md').write_text('two\n', encoding='utf-8')
+    fake_stage = type('S', (), {'identity_problem': staticmethod(lambda d: None),
+                                'build_for_staging': staticmethod(lambda *a, **k: pytest.fail('built'))})
+    args = pr_args(stage_only=True, juneau_root=None, console=None, stage_message='m')
+    assert push.push_steps(args, terminal_view.View(), fake_stage, docs, docs) == 1
+
+
+def test_the_pr_dry_run_names_the_branch_and_pr_steps_and_no_staging(docs, capsys, no_gh):
+    code = push.dry_run(pr_args(message='m'), terminal_view.View(), stage, docs)
+    out = capsys.readouterr().out
+    assert code == 0 and 'gh pr create --base docs' in out and '--stage-only' in out and 'force-push' not in out
+
+
+def test_the_direct_dry_run_keeps_the_old_steps(docs, capsys):
+    push.dry_run(pr_args(direct=True, message='m'), terminal_view.View(), stage, docs)
+    out = capsys.readouterr().out
+    assert 'force-push asf-staging' in out and 'gh pr create' not in out
+
+
+def test_the_stage_only_dry_run_says_it_will_not_push_with_no_push(docs, capsys):
+    push.dry_run(pr_args(stage_only=True, no_push=True), terminal_view.View(), stage, docs)
+    out = capsys.readouterr().out
+    assert 'force-push' not in out and 'without pushing' in out
+
+
+def test_the_stage_only_dry_run_force_pushes_without_no_push(docs, capsys):
+    push.dry_run(pr_args(stage_only=True, no_push=False), terminal_view.View(), stage, docs)
+    assert 'force-push asf-staging' in capsys.readouterr().out
+
+
+def test_the_stage_only_dry_run_exits_1_when_a_precheck_fails(docs, capsys, monkeypatch):
+    monkeypatch.setattr(terminal_view.View, 'prechecks', lambda self, checks: False)
+    code = push.dry_run(pr_args(stage_only=True), terminal_view.View(), stage, docs)
+    assert code == 1
+
+
+def test_the_recovery_commit_command_keeps_the_message_body():
+    lines = push.recovery_lines('jb1', 'The title', 'The body', ['branch'], True)
+    assert "  git commit -m 'The title' -m 'The body'" in lines
+    lines = push.recovery_lines('jb1', 'The title', '', ['branch'], True)
+    assert "  git commit -m 'The title'" in lines
+
+
+def test_the_recovery_header_names_a_branch_only_when_one_was_created(monkeypatch):
+    said = []
+    view = type('V', (), {'say': lambda self, text, kind=None: said.append(text)})()
+    monkeypatch.setattr(push, 'git_out', lambda *a, **k: (0, '', ''))
+    push.say_recovery(view, '.', 'jb1', 't', 'b', [], True)
+    assert 'The work is on branch' not in said[0] and any('No branch was created' in s for s in said)
+    said.clear()
+    push.say_recovery(view, '.', 'jb1', 't', 'b', ['branch'], True)
+    assert 'The work is on branch jb1.' in said[0]
