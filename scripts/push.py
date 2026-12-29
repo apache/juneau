@@ -19,6 +19,7 @@ Full docs: push.md
 
 import argparse
 import importlib.util
+import json
 import os
 import re
 import shlex
@@ -43,6 +44,12 @@ By default this opens a pull request; it does not touch asf-staging.  Steps:
 4. Creates branch jb<N> (one past the highest jb<digits> branch, locally or on origin), commits whatever is staged
    (it stages nothing else), pushes jb<N>, opens a pull request against docs and switches back to docs
 Then, after the pull request merges and docs is pulled: python3 scripts/push.py --stage-only
+
+Run from a jb<N> branch that has an open pull request, it continues that pull request instead: the same Prechecks
+(the branch need not have an upstream), gates and commit, then a plain push of jb<N> (never forced) and the existing
+pull request's URL. It opens no pull request and stays on the branch. It refuses (exit 2) on a jb<N> branch with no open
+pull request or when gh fails, on any other branch, and with --branch, --direct or --stage-only. A branch behind origin/docs
+only gets a warning.
 
 --direct keeps the old flow: commit on docs, push docs to its upstream, then stage the build to asf-staging.
 
@@ -113,10 +120,23 @@ def unreviewed_paths(repo):
     return sorted(set(paths))
 
 
-def branch_problem(repo):
-    """None on branch docs; otherwise (status, reason, hints)."""
+def current_branch(repo):
+    """The checked-out branch name, or None on a detached HEAD."""
     code, out, _ = git_out(repo, 'symbolic-ref', '--short', '-q', 'HEAD')
-    branch = out.strip() if code == 0 else None
+    return out.strip() if code == 0 and out.strip() else None
+
+
+def continuing(args):
+    """True when this run continues the open pull request of the jb<N> branch it started on."""
+    return bool(getattr(args, 'pr_continue', None))
+
+
+def branch_problem(repo, args=None):
+    """None on branch docs (or, when the run continues a pull request, on its jb<N> branch); otherwise
+    (status, reason, hints)."""
+    branch = current_branch(repo)
+    if continuing(args) and branch == getattr(args, 'pr_branch', None):
+        return None
     if branch != REQUIRED_BRANCH:
         return ('fail', f"on {branch or 'a detached HEAD'}, not {REQUIRED_BRANCH}",
                 (f"git checkout {REQUIRED_BRANCH}",))
@@ -137,13 +157,14 @@ def unreviewed_problem(repo):
     return ('fail', f"{len(paths)} unreviewed path{'s' if len(paths) != 1 else ''} (not staged)", tuple(hint))
 
 
-def upstream_problem(repo):
-    """None when docs has an upstream it is not behind; otherwise (status, reason, hints)."""
+def upstream_problem(repo, args=None):
+    """None when docs has an upstream it is not behind; otherwise (status, reason, hints).  A continued jb<N> branch
+    need not have an upstream (it is pushed by explicit refspec), but it must not be behind the one it has."""
     warning = terminal_view.branch_warning(repo)
     if warning is not None:
         return ('fail', warning, ("git pull --rebase", "Nothing was built, committed or pushed."))
     code, _, _ = git_out(repo, 'rev-parse', '--abbrev-ref', '--symbolic-full-name', '@{upstream}')
-    if code != 0:
+    if code != 0 and not continuing(args):
         return ('fail', f"{REQUIRED_BRANCH} has no upstream", (f"git push -u origin {REQUIRED_BRANCH}",))
     return None
 
@@ -164,9 +185,9 @@ def flow(args):
 def precheck_list(stage, docs_dir, args=None):
     """The Prechecks row's (name, fn) pairs, in order; the pull request flow adds its own check."""
     checks = [("Git identity (apache.org email)", lambda: stage.identity_problem(docs_dir)),
-              ("Docs branch", lambda: branch_problem(docs_dir)),
+              ("Docs branch", lambda: branch_problem(docs_dir, args)),
               ("Unreviewed changes", lambda: unreviewed_problem(docs_dir)),
-              ("Upstream", lambda: upstream_problem(docs_dir))]
+              ("Upstream", lambda: upstream_problem(docs_dir, args))]
     if args is not None and flow(args) == 'pr':
         checks.append(("Pull request", lambda: pr_mode_problem(docs_dir, args)))
     return checks
@@ -178,6 +199,8 @@ def push_plan(args):
     if kind == 'stage-only':
         return [('prechecks', 'Prechecks'), *terminal_view.BUILD_ROWS, ('stage', 'Stage push'), ('url', 'URL')]
     plan = [('prechecks', 'Prechecks'), (AI_ROW, 'AI artifacts'), *terminal_view.BUILD_ROWS]
+    if kind == 'pr' and continuing(args):
+        return plan + [('branch', 'Use existing branch'), ('commit', 'Commit'), ('push', 'Push'), ('pr', 'Existing PR')]
     if kind == 'pr':
         plan += [('branch', 'Branch'), ('commit', 'Commit'), ('push', 'Push')]
         return plan if getattr(args, 'no_pr', False) else plan + [('pr', 'Open PR')]
@@ -227,7 +250,12 @@ def gh_problem():
 
 
 def pr_mode_problem(repo, args):
-    """None when the pull request flow can start; otherwise (status, reason, hints).  Sets args.pr_branch when fine."""
+    """None when the pull request flow can start; otherwise (status, reason, hints).  Sets args.pr_branch when fine.
+    On a jb<N> branch with an open pull request it continues that pull request instead (sets args.pr_continue)."""
+    current = current_branch(repo)
+    if current and JB_BRANCH.match(current):
+        message = continue_pr_problem(repo, args, current)
+        return ('fail', message, ()) if message else None
     if not getattr(args, 'no_pr', False):
         problem = gh_problem()
         if problem:
@@ -251,10 +279,77 @@ def pr_mode_problem(repo, args):
     return None
 
 
+def open_pull_requests(repo, branch):
+    """The open pull requests whose head is `branch`, as [{"number": n, "url": u}, ...]; RuntimeError when `gh` fails
+    or prints something else (fails closed: an unknown pull request state is not guessed)."""
+    result = subprocess.run(['gh', 'pr', 'list', '--head', branch, '--state', 'open', '--json', 'number,url'],
+                            cwd=repo, capture_output=True, text=True, check=False)
+    if result.returncode != 0:
+        detail = (result.stderr or result.stdout or '').strip() or f"exit {result.returncode}"
+        raise RuntimeError(f"`gh pr list --head {branch}` failed: {detail}")
+    try:
+        found = json.loads(result.stdout or '[]')
+    except ValueError as e:
+        raise RuntimeError(f"`gh pr list --head {branch}` printed something that is not JSON: {e}") from e
+    return [pr for pr in found if isinstance(pr, dict) and pr.get('url')]
+
+
+def continue_pr_problem(repo, args, current):
+    """Why a run on the jb<N> branch `current` cannot continue its pull request (a message), or None.  Sets
+    args.pr_branch and args.pr_continue (the pull request's URL) when it can."""
+    if getattr(args, 'branch', None):
+        return (f"--branch names a new branch, but this run continues the pull request of {current}. "
+                f"Switch to {BASE_BRANCH} to open a new one.")
+    if flow(args) != 'pr':
+        return (f"{current} is a pull request branch: --direct and --stage-only run from {BASE_BRANCH}. "
+                f"Switch to {BASE_BRANCH}.")
+    if continuing(args):
+        return None
+    problem = gh_problem()
+    if problem:
+        return f"cannot look up the pull request of {current}: {problem}"
+    try:
+        found = open_pull_requests(repo, current)
+    except RuntimeError as e:
+        return str(e)
+    if not found:
+        return (f"branch {current} has no open pull request, so there is nothing to continue. Switch to {BASE_BRANCH} "
+                "to open a new one.")
+    args.pr_branch = current
+    args.pr_continue = found[0]['url']
+    return None
+
+
+def start_refusal(repo, args):
+    """Why this run cannot start from the branch it is on (a message), or None; run before anything is changed.  On
+    docs the Prechecks decide; on a jb<N> branch it is the open pull request; anywhere else it is refused."""
+    current = current_branch(repo)
+    if current == REQUIRED_BRANCH:
+        return None
+    if current and JB_BRANCH.match(current):
+        return continue_pr_problem(repo, args, current)
+    where = f"branch {current}" if current else "a detached HEAD"
+    return (f"this starts from {BASE_BRANCH}, or from a jb<N> branch with an open pull request, but this is {where}. "
+            f"Switch to {BASE_BRANCH}.")
+
+
+def behind_base_warning(repo):
+    """A warning when origin/docs has commits the current branch lacks (a stale pull request branch), else None.  Best
+    effort: a failed fetch or git call gives None."""
+    if git_out(repo, 'fetch', '--quiet', 'origin', BASE_BRANCH)[0] != 0:
+        return None
+    code, out, _ = git_out(repo, 'rev-list', '--count', f"HEAD..origin/{BASE_BRANCH}")
+    behind = out.strip()
+    if code != 0 or not behind.isdigit() or int(behind) == 0:
+        return None
+    return (f"this branch is {behind} commit(s) behind origin/{BASE_BRANCH}. The push still goes ahead; "
+            f"merge or rebase {BASE_BRANCH} into it by hand when the pull request needs it.")
+
+
 def ensure_free_branch(repo, args):
     """Just before the branch is created (the gates take a long time): an automatically numbered name that was taken
-    meanwhile is renumbered; a --branch name that was taken is a RuntimeError."""
-    if not branch_exists(repo, args.pr_branch):
+    meanwhile is renumbered; a --branch name that was taken is a RuntimeError.  A continued branch is meant to exist."""
+    if continuing(args) or not branch_exists(repo, args.pr_branch):
         return
     if getattr(args, 'branch', None):
         raise RuntimeError(f"branch {args.pr_branch} now exists locally or on origin. Nothing was changed.")
@@ -285,8 +380,9 @@ def compare_url(remote_url, branch):
     return f"https://github.com/{m.group(1)}/compare/{BASE_BRANCH}...{branch}?expand=1" if m else ''
 
 
-def recovery_lines(branch, title, body, progress, no_pr):
-    """The by-hand finish after a failure: which branch holds the work and the exact commands that remain."""
+def recovery_lines(branch, title, body, progress, no_pr, existing=False):
+    """The by-hand finish after a failure: which branch holds the work and the exact commands that remain.  With
+    `existing` (a continued pull request) there is no pull request to open and nothing to switch back from."""
     if 'branch' not in progress:
         return ["No branch was created and nothing was committed; the staged work is untouched."]
     lines = []
@@ -297,16 +393,17 @@ def recovery_lines(branch, title, body, progress, no_pr):
         lines.append(f"Branch {branch} holds the work (committed).")
     if 'push' not in progress:
         lines.append(f"  {shlex.join(push_branch_command(branch))}")
-    if not no_pr:
+    if not no_pr and not existing:
         lines.append(f"  {shlex.join(pr_create_command(branch, title, body))}")
-    lines.append(f"  git checkout {BASE_BRANCH}")
+    if not existing:
+        lines.append(f"  git checkout {BASE_BRANCH}")
     return lines
 
 
-def say_recovery(view, repo, branch, title, body, progress, no_pr):
+def say_recovery(view, repo, branch, title, body, progress, no_pr, existing=False):
     """Print where the work is and how to finish; back to docs only when the working tree is clean (never deletes
     or resets anything)."""
-    if 'commit' in progress:
+    if 'commit' in progress and not existing:
         code, status, _ = git_out(repo, 'status', '--porcelain')
         _, current, _ = git_out(repo, 'symbolic-ref', '--short', '-q', 'HEAD')
         if code == 0 and not status.strip() and current.strip() == branch:
@@ -314,7 +411,7 @@ def say_recovery(view, repo, branch, title, body, progress, no_pr):
                 progress = [*progress, 'back']
     header = f"The work is on branch {branch}." if 'branch' in progress else "Nothing was published."
     view.say(f"\n⚠ {header} To finish by hand:", 'warn')
-    lines = recovery_lines(branch, title, body, progress, no_pr)
+    lines = recovery_lines(branch, title, body, progress, no_pr, existing)
     if 'back' in progress:
         lines = [line for line in lines if line != f"  git checkout {BASE_BRANCH}"]
         lines.append(f"(local {BASE_BRANCH} is already back at its original commit)")
@@ -362,9 +459,11 @@ def pr_commit_and_push(view, docs_dir, args, regenerated):
         staged = staged_paths(docs_dir)
     except RuntimeError as e:
         return fail(view, f"Could not read the index: {e}")
+    existing = continuing(args)
     if not staged:
-        view.skip('branch', 'Branch', "branch", "nothing staged")
-        return fail(view, "Nothing is staged, so there is nothing to open a pull request for.",
+        view.skip('branch', 'Use existing branch' if existing else 'Branch', "branch", "nothing staged")
+        return fail(view, "Nothing is staged, so there is nothing to " +
+                    ("add to the pull request." if existing else "open a pull request for."),
                     "Stage the changes you have reviewed, or use --stage-only to stage the current build.")
     try:
         ensure_free_branch(docs_dir, args)
@@ -375,8 +474,11 @@ def pr_commit_and_push(view, docs_dir, args, regenerated):
     no_pr = getattr(args, 'no_pr', False)
     progress = []
     try:
-        view.cmd(['git', 'checkout', '-b', branch, '--no-track'], cwd=docs_dir, id='branch', label='Branch',
-                 title=f"Branch {branch}", tool='generic')
+        if existing:
+            view.skip('branch', 'Use existing branch', f"Branch {branch}", "already checked out; it has an open pull request")
+        else:
+            view.cmd(['git', 'checkout', '-b', branch, '--no-track'], cwd=docs_dir, id='branch', label='Branch',
+                     title=f"Branch {branch}", tool='generic')
         progress.append('branch')
         regenerated.clear()   # the work now lives on the branch: a later failure must not unstage it
         view.cmd(['git', 'commit', '-q', '-m', args.message], cwd=docs_dir, id='commit', label='Commit',
@@ -388,9 +490,14 @@ def pr_commit_and_push(view, docs_dir, args, regenerated):
         progress.append('push')
     except subprocess.CalledProcessError as e:
         view.say(f"❌ Command failed (exit code: {e.returncode}): {' '.join(map(str, e.cmd))}", 'error')
-        say_recovery(view, docs_dir, branch, title, body, progress, no_pr)
+        say_recovery(view, docs_dir, branch, title, body, progress, no_pr, existing)
         return 1
 
+    if existing:
+        with view.stage('pr', 'Existing PR', "Existing pull request") as step:
+            step.summary = args.pr_continue
+        view.say(f"✅ Branch {branch} pushed; its pull request is updated: {args.pr_continue}")
+        return 0
     if no_pr:
         _, remote_url, _ = git_out(docs_dir, 'remote', 'get-url', 'origin')
         url = compare_url(remote_url, branch)
@@ -555,6 +662,10 @@ def _run_steps(args, view, stage, docs_dir, juneau_root, regenerated):
     view.banner("Prechecks")
     if not view.prechecks(precheck_list(stage, docs_dir, args)):
         return 1
+    if continuing(args):
+        behind = behind_base_warning(docs_dir)
+        if behind:
+            view.say(f"⚠ Warning: {behind}", 'warn')
 
     view.banner("AI artifacts")
     code, paths = regenerate_ai_artifacts(view, docs_dir, juneau_root)
@@ -599,7 +710,7 @@ def _run_steps(args, view, stage, docs_dir, juneau_root, regenerated):
     if built:
         view.say(f"⚠ The build left {len(built)} changed path{'s' if len(built) != 1 else ''} in the tree "
                  f"(not committed): {', '.join(built[:5])}{', ...' if len(built) > 5 else ''}", 'warn')
-    problem = upstream_problem(docs_dir)
+    problem = upstream_problem(docs_dir, args)
     if problem is not None:
         return fail(view, f"After the build: {problem[1]}", *problem[2])
 
@@ -633,7 +744,9 @@ def dry_run(args, view, stage, docs_dir):
         print("\nDry run complete. Use without --dry-run to execute.")
         return 0 if ok else 1
     extra = ", the GitHub CLI is ready, docs has no unpushed commits" if kind == 'pr' else ''
-    print(f"  1. Prechecks: identity {stage.REQUIRED_GIT_EMAIL}, branch {REQUIRED_BRANCH}, no unreviewed "
+    if continuing(args):
+        extra = f", branch {args.pr_branch} has an open pull request"
+    print(f"  1. Prechecks: identity {stage.REQUIRED_GIT_EMAIL}, branch {args.pr_branch if continuing(args) else REQUIRED_BRANCH}, no unreviewed "
           f"(unstaged/untracked) changes, not behind upstream{extra}")
     print(f"  2. python3 scripts/{AI_CHECK}; when stale, python3 scripts/{AI_GENERATE}, then stage only the "
           "files that run rewrote (static/llms.txt, static/ai/; refuses if it wrote anything else; unstaged again if "
@@ -642,7 +755,13 @@ def dry_run(args, view, stage, docs_dir):
           "(every docs check, then the Docusaurus build)")
     print(f"  3b. Stage the javadoc output the build wrote under {JAVADOC_PREFIX} (unstaged again if the run fails "
           "before the commit; other build output is left unstaged)")
-    if kind == 'pr':
+    if kind == 'pr' and continuing(args):
+        branch = args.pr_branch
+        print(f"  4. Use existing branch {branch} (it has an open pull request), then commit whatever is staged: "
+              f"git commit -m \"{args.message}\" (stages nothing else)")
+        print(f"  5. {shlex.join(push_branch_command(branch))} (no force)")
+        print(f"  6. Existing PR: report {args.pr_continue}; no new pull request, stay on {branch}")
+    elif kind == 'pr':
         branch = getattr(args, 'branch', None) or 'jb<N>'
         print(f"  4. git checkout -b {branch} --no-track, then commit whatever is staged: git commit -m "
               f"\"{args.message}\" (stages nothing else)")
@@ -720,6 +839,12 @@ def main():
         print("❌ A staged push needs the Juneau checkout for the Maven site and javadocs; "
               "pass --juneau-root or use --no-stage (not with --stage-only).")
         sys.exit(1)
+    args.pr_branch = None
+    args.pr_continue = None
+    refusal = start_refusal(docs_dir, args)
+    if refusal:
+        print(f"❌ ERROR: {refusal} Nothing was changed.", file=sys.stderr)
+        sys.exit(2)
     view = terminal_view.open_view(juneau_root, args.console, plain=args.dry_run, args=args, title='push juneau-docs')
 
     if args.dry_run:
@@ -728,7 +853,7 @@ def main():
     args.message = args.stage_message if args.stage_only else resolve_message(args.message)
 
     if view.live:
-        header = ["Juneau Docs", REQUIRED_BRANCH]
+        header = ["Juneau Docs", args.pr_branch if continuing(args) else REQUIRED_BRANCH]
         if args.stage_only:
             header.append("--stage-only")
         elif args.direct and args.no_stage:
