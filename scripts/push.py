@@ -239,13 +239,15 @@ def branch_exists(repo, name):
     return name in local or name in remote
 
 
-def gh_problem():
-    """Why `gh pr create` cannot run (not installed, or not logged in), or None when it can."""
+def gh_problem(continuing=False):
+    """Why `gh pr create` cannot run (not installed, or not logged in), or None when it can.  `continuing` is for a
+    run on a jb<N> branch, where --no-pr does not skip the lookup and --direct is refused: only switching helps."""
+    remedy = f"or switch to {BASE_BRANCH} and use --direct" if continuing else "or use --no-pr or --direct"
     if shutil.which('gh') is None:
-        return "the GitHub CLI (`gh`) is not on PATH. Install it (https://cli.github.com), or use --no-pr or --direct."
+        return f"the GitHub CLI (`gh`) is not on PATH. Install it (https://cli.github.com), {remedy}."
     result = subprocess.run(['gh', 'auth', 'status'], capture_output=True, text=True, check=False)
     if result.returncode != 0:
-        return "the GitHub CLI is not logged in (`gh auth status` failed). Run `gh auth login`, or use --no-pr or --direct."
+        return f"the GitHub CLI is not logged in (`gh auth status` failed). Run `gh auth login`, {remedy}."
     return None
 
 
@@ -291,6 +293,8 @@ def open_pull_requests(repo, branch):
         found = json.loads(result.stdout or '[]')
     except ValueError as e:
         raise RuntimeError(f"`gh pr list --head {branch}` printed something that is not JSON: {e}") from e
+    if not isinstance(found, list):
+        raise RuntimeError(f"`gh pr list --head {branch}` printed JSON that is not a list: {type(found).__name__}")
     return [pr for pr in found if isinstance(pr, dict) and pr.get('url')]
 
 
@@ -305,7 +309,7 @@ def continue_pr_problem(repo, args, current):
                 f"Switch to {BASE_BRANCH}.")
     if continuing(args):
         return None
-    problem = gh_problem()
+    problem = gh_problem(continuing=True)
     if problem:
         return f"cannot look up the pull request of {current}: {problem}"
     try:
@@ -834,17 +838,17 @@ def main():
     stage = load_sibling('release-docs-stage.py')
     docs_dir = Path(__file__).parent.absolute().parent
     juneau_root = find_juneau_root(docs_dir, args.juneau_root, allow_missing=True, validate=False)
-    needs_site = args.stage_only or not args.no_stage
-    if needs_site and (juneau_root is None or not Path(juneau_root).is_dir()):
-        print("❌ A staged push needs the Juneau checkout for the Maven site and javadocs; "
-              "pass --juneau-root or use --no-stage (not with --stage-only).")
-        sys.exit(1)
     args.pr_branch = None
     args.pr_continue = None
     refusal = start_refusal(docs_dir, args)
     if refusal:
         print(f"❌ ERROR: {refusal} Nothing was changed.", file=sys.stderr)
         sys.exit(2)
+    needs_site = args.stage_only or not args.no_stage
+    if needs_site and (juneau_root is None or not Path(juneau_root).is_dir()):
+        print("❌ A staged push needs the Juneau checkout for the Maven site and javadocs; "
+              "pass --juneau-root or use --no-stage (not with --stage-only).")
+        sys.exit(1)
     view = terminal_view.open_view(juneau_root, args.console, plain=args.dry_run, args=args, title='push juneau-docs')
 
     if args.dry_run:
