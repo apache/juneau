@@ -21,9 +21,11 @@ import static org.apache.juneau.commons.utils.Shorts.*;
 import static org.apache.juneau.commons.utils.StringUtils.isEmpty;
 
 import java.io.*;
+import java.math.*;
 import java.time.temporal.*;
 import java.util.*;
 import java.util.Map.*;
+import java.util.regex.*;
 
 import org.apache.juneau.commons.bean.*;
 import org.apache.juneau.commons.reflect.*;
@@ -302,10 +304,13 @@ public class TomlParserSession extends ReaderParserSession implements RecordRead
 			if (isDateLikeString(noUnderscore))
 				return s;
 			if (s.contains(".") || s.toLowerCase(Locale.ROOT).contains("e"))
-				return Double.parseDouble(noUnderscore);
+				return parseFloatLiteral(noUnderscore);
 			try {
 				return Long.parseLong(noUnderscore);
 			} catch (@SuppressWarnings("unused") NumberFormatException e) {
+				// Integer literal beyond the 64-bit range: keep every digit.
+				if (BIG_INTEGER.matcher(noUnderscore).matches())
+					return new BigInteger(noUnderscore);
 				// May be date/time string that slipped through (e.g. LocalDate, LocalTime)
 				if (s.contains("-") || s.contains(":"))
 					return s;
@@ -352,6 +357,17 @@ public class TomlParserSession extends ReaderParserSession implements RecordRead
 			sb.append((char) t.read());
 		}
 		return sb.isEmpty() ? null : sb.toString().trim();
+	}
+
+	private static final Pattern BIG_INTEGER = Pattern.compile("[+-]?\\d+");
+
+	// Returns a Double unless doing so would lose digits, in which case the exact BigDecimal is returned.
+	private static Number parseFloatLiteral(String s) {
+		double d = Double.parseDouble(s);
+		if (Double.isInfinite(d) || Double.isNaN(d))
+			return new BigDecimal(s);
+		var exact = new BigDecimal(s);
+		return exact.compareTo(new BigDecimal(Double.toString(d))) == 0 ? (Number)d : exact;
 	}
 
 	private static Number readSpecialFloat(String s) {

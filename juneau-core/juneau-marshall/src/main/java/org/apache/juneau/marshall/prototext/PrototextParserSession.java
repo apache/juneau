@@ -21,6 +21,7 @@ import static org.apache.juneau.commons.utils.Shorts.*;
 import static org.apache.juneau.commons.utils.StringUtils.isEmpty;
 
 import java.io.*;
+import java.math.*;
 import java.util.*;
 import java.util.Map.*;
 
@@ -275,7 +276,7 @@ public class PrototextParserSession extends ReaderParserSession implements Recor
 		}
 		return switch (tok.type()) {
 			case DEC_INT, OCT_INT, HEX_INT -> tok.numberValue();
-			case FLOAT -> tok.numberValue().doubleValue();
+			case FLOAT -> tok.numberValue() instanceof BigDecimal ? tok.numberValue() : (Object)tok.numberValue().doubleValue();
 			case IDENT -> {
 				var s = tok.stringValue();
 				if (s == null) yield null;

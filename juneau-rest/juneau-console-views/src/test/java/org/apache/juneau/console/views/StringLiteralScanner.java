@@ -85,7 +85,7 @@ final class StringLiteralScanner {
 
 	private static final Pattern LETTERS = Pattern.compile("[A-Za-z]{2,}");
 
-	private static final Pattern TWO_WORDS = Pattern.compile("(?<![A-Za-z])(?:[A-Za-z]{2,}+\\s++[A-Za-z]|[A-Za-z]++\\s++[A-Za-z]{2})");
+	private static final Pattern TWO_WORDS = Pattern.compile("(?<![A-Za-z])(?:[A-Za-z]{2,}+\\s++[A-Za-z]|[A-Za-z]\\s++[A-Za-z]{2})");
 
 	private static final Pattern ERROR_CODE = Pattern.compile("E-[A-Z]++-\\d++.*+");
 
@@ -425,7 +425,7 @@ final class StringLiteralScanner {
 			return false;
 		var classish = false;
 		var all = true;
-		for (var w : text.trim().split("\\s+")) {
+		for (var w : text.trim().split("\\s++")) {
 			if (! CLASSISH_WORD.matcher(w).matches()) { all = false; break; }
 			if (CLASSISH_MARK.matcher(w).find() || w.startsWith("juneau")) classish = true;
 		}
@@ -440,7 +440,7 @@ final class StringLiteralScanner {
 				var name = f.callee;
 				if (! f.member && (name.equals("t") || name.equals("tn") || name.equals("subst")))
 					return new Decision(Ctx.CATALOG, null);
-				if (name.equals("fail") || name.matches("\\w*Error") || f.member && "console".equals(f.receiver) && CONSOLE_METHODS.contains(name))
+				if (name.equals("fail") || name.endsWith("Error") || f.member && "console".equals(f.receiver) && CONSOLE_METHODS.contains(name))
 					return new Decision(Ctx.DEV, null);
 				if (SINK_CALLS.contains(name) || name.equals("insertAdjacentText") && f.argIndex == 1 || name.equals("setAttribute") && f.argIndex == 1 && f.arg0 != null && ARIA_ATTRS.contains(f.arg0))
 					return new Decision(Ctx.SINK, null);

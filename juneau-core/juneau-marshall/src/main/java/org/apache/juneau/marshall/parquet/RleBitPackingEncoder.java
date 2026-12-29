@@ -57,19 +57,28 @@ final class RleBitPackingEncoder {
 	}
 
 	private void flushRun() {
-		if (runLength >= 8) {
-			writeRleRun(lastValue, runLength);
+		// Any values already waiting in the bit-packed buffer come first, so the output keeps the value order.
+		int remaining = runLength;
+		while (bitPackedCount > 0 && remaining > 0) {
+			addBitPacked(lastValue);
+			remaining--;
+		}
+		if (remaining >= 8) {
+			writeRleRun(lastValue, remaining);
 		} else {
-			for (int i = 0; i < runLength; i++) {
-				bitPackedBuffer[bitPackedCount++] = lastValue;
-				if (bitPackedCount == 8) {
-					writeBitPackedRun(bitPackedBuffer, 8);
-					bitPackedCount = 0;
-				}
-			}
+			for (int i = 0; i < remaining; i++)
+				addBitPacked(lastValue);
 		}
 		runLength = 0;
 		lastValue = -1;
+	}
+
+	private void addBitPacked(int value) {
+		bitPackedBuffer[bitPackedCount++] = value;
+		if (bitPackedCount == 8) {
+			writeBitPackedRun(bitPackedBuffer, 8);
+			bitPackedCount = 0;
+		}
 	}
 
 	private void writeRleRun(int value, int count) {
@@ -115,13 +124,14 @@ final class RleBitPackingEncoder {
 	 * Finalizes and returns the encoded bytes.
 	 */
 	byte[] toByteArray() {
-		if (runLength > 0) {
-			for (int i = 0; i < runLength; i++)
-				bitPackedBuffer[bitPackedCount++] = lastValue;
-			runLength = 0;
+		for (int i = 0; i < runLength; i++)
+			addBitPacked(lastValue);
+		runLength = 0;
+		if (bitPackedCount > 0) {
 			while (bitPackedCount < 8)
 				bitPackedBuffer[bitPackedCount++] = 0;
 			writeBitPackedRun(bitPackedBuffer, 8);
+			bitPackedCount = 0;
 		}
 		return out.toByteArray();
 	}

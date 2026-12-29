@@ -19,6 +19,7 @@ package org.apache.juneau.marshall.prototext;
 import static org.apache.juneau.commons.utils.Shorts.*;
 
 import java.io.*;
+import java.math.*;
 import java.util.*;
 
 import org.apache.juneau.marshall.parser.*;
@@ -235,20 +236,20 @@ class PrototextTokenizer {
 				return new PrototextToken(PrototextToken.TokenType.OCT_INT, neg ? -val : val);
 			}
 			if (next == '.' || next == 'e' || next == 'E' || next == 'f' || next == 'F') {
-				double val = readFloatLiteral(neg, "0");
+				Number val = readFloatLiteral(neg, "0");
 				return new PrototextToken(PrototextToken.TokenType.FLOAT, val);
 			}
 			return new PrototextToken(PrototextToken.TokenType.DEC_INT, 0L);
 		}
 		if (c == '.') {
-			double val = readFloatLiteral(neg, "");
+			Number val = readFloatLiteral(neg, "");
 			return new PrototextToken(PrototextToken.TokenType.FLOAT, val);
 		}
 		if (c == 'i' || c == 'I' || c == 'n' || c == 'N')
 			return readSpecialFloatOrIdent(neg);
 		var result = readDecimalOrFloat(neg);
-		if (result instanceof Double result2)
-			return new PrototextToken(PrototextToken.TokenType.FLOAT, result2);
+		if (result instanceof Double || result instanceof BigDecimal)
+			return new PrototextToken(PrototextToken.TokenType.FLOAT, result);
 		return new PrototextToken(PrototextToken.TokenType.DEC_INT, result);
 	}
 
@@ -308,6 +309,11 @@ class PrototextTokenizer {
 			var s = sb.toString();
 			try {
 				double val = Double.parseDouble(s);
+				if (sb.charAt(sb.length() - 1) == 'f' || sb.charAt(sb.length() - 1) == 'F')
+					return neg ? -val : val;
+				var n = exactFloat(s, val);
+				if (n instanceof BigDecimal n2)
+					return neg ? n2.negate() : n2;
 				return neg ? -val : val;
 			} catch (@SuppressWarnings("unused") NumberFormatException e) {
 				throw parseException("Invalid float: " + s);
@@ -329,7 +335,9 @@ class PrototextTokenizer {
 		try {
 			return neg ? -Long.parseLong(s) : Long.parseLong(s);
 		} catch (@SuppressWarnings("unused") NumberFormatException e) {
-			throw parseException("Integer overflow: " + s);
+			// Beyond the 64-bit range: keep every digit.
+			var big = new BigInteger(s);
+			return neg ? big.negate() : big;
 		}
 	}
 
@@ -366,7 +374,7 @@ class PrototextTokenizer {
 	 * @throws IOException If the reader cannot be read.
 	 * @throws ParseException If the assembled literal is not a valid float.
 	 */
-	private double readFloatLiteral(boolean neg, String prefix) throws IOException, ParseException {
+	private Number readFloatLiteral(boolean neg, String prefix) throws IOException, ParseException {
 		var sb = new StringBuilder(neg ? "-" : "");
 		sb.append(prefix);
 		if (peekChar() == '.') {
@@ -387,14 +395,24 @@ class PrototextTokenizer {
 					sb.append((char) ch);
 			}
 		}
-		if (peekChar() == 'f' || peekChar() == 'F')
+		boolean single = peekChar() == 'f' || peekChar() == 'F';
+		if (single)
 			readChar();
 		var s = sb.toString();
 		try {
-			return Double.parseDouble(s);
+			double d = Double.parseDouble(s);
+			return single ? (Number)d : exactFloat(s, d);
 		} catch (@SuppressWarnings("unused") NumberFormatException e) {
 			throw parseException("Invalid float: " + s);
 		}
+	}
+
+	// Returns the double unless that would lose digits, in which case the exact BigDecimal is returned.
+	private static Number exactFloat(String s, double d) {
+		if (Double.isInfinite(d) || Double.isNaN(d))
+			return d;
+		var exact = new BigDecimal(s);
+		return exact.compareTo(new BigDecimal(Double.toString(d))) == 0 ? (Number)d : exact;
 	}
 
 	String readIdentifier() throws IOException, ParseException {
