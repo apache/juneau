@@ -292,7 +292,7 @@ def recovery_lines(branch, title, body, progress, no_pr):
     lines = []
     if 'commit' not in progress:
         lines += [f"Branch {branch} exists and holds your staged (uncommitted) work.",
-                  f"  git commit -m {shlex.quote(title)}"]
+                  f"  git commit -m {shlex.quote(title)}" + (f" -m {shlex.quote(body)}" if body else '')]
     else:
         lines.append(f"Branch {branch} holds the work (committed).")
     if 'push' not in progress:
@@ -312,7 +312,8 @@ def say_recovery(view, repo, branch, title, body, progress, no_pr):
         if code == 0 and not status.strip() and current.strip() == branch:
             if git_out(repo, 'checkout', BASE_BRANCH)[0] == 0:
                 progress = [*progress, 'back']
-    view.say(f"\n⚠ The work is on branch {branch}. To finish by hand:", 'warn')
+    header = f"The work is on branch {branch}." if 'branch' in progress else "Nothing was published."
+    view.say(f"\n⚠ {header} To finish by hand:", 'warn')
     lines = recovery_lines(branch, title, body, progress, no_pr)
     if 'back' in progress:
         lines = [line for line in lines if line != f"  git checkout {BASE_BRANCH}"]
@@ -624,11 +625,13 @@ def dry_run(args, view, stage, docs_dir):
         print(f"  1. Prechecks: identity {stage.REQUIRED_GIT_EMAIL}, branch {REQUIRED_BRANCH}, no unreviewed "
               "(unstaged/untracked) changes, not behind upstream")
         print("  2. python3 scripts/build-docs.py --staging (every docs check, then the Docusaurus build)")
-        print("  3. Stage that build: fetch ../asf-staging, copy build/, commit, force-push asf-staging "
+        publish = ("commit it locally without pushing (--no-push)" if getattr(args, 'no_push', False)
+                   else "commit, force-push asf-staging")
+        print(f"  3. Stage that build: fetch ../asf-staging, copy build/, {publish} "
               "(nothing is committed or pushed on docs)")
-        view.prechecks(precheck_list(stage, docs_dir))
+        ok = view.prechecks(precheck_list(stage, docs_dir))
         print("\nDry run complete. Use without --dry-run to execute.")
-        return 0
+        return 0 if ok else 1
     extra = ", the GitHub CLI is ready, docs has no unpushed commits" if kind == 'pr' else ''
     print(f"  1. Prechecks: identity {stage.REQUIRED_GIT_EMAIL}, branch {REQUIRED_BRANCH}, no unreviewed "
           f"(unstaged/untracked) changes, not behind upstream{extra}")

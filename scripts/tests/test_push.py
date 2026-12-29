@@ -642,3 +642,38 @@ def test_the_direct_dry_run_keeps_the_old_steps(docs, capsys):
     push.dry_run(pr_args(direct=True, message='m'), terminal_view.View(), stage, docs)
     out = capsys.readouterr().out
     assert 'force-push asf-staging' in out and 'gh pr create' not in out
+
+
+def test_the_stage_only_dry_run_says_it_will_not_push_with_no_push(docs, capsys):
+    push.dry_run(pr_args(stage_only=True, no_push=True), terminal_view.View(), stage, docs)
+    out = capsys.readouterr().out
+    assert 'force-push' not in out and 'without pushing' in out
+
+
+def test_the_stage_only_dry_run_force_pushes_without_no_push(docs, capsys):
+    push.dry_run(pr_args(stage_only=True, no_push=False), terminal_view.View(), stage, docs)
+    assert 'force-push asf-staging' in capsys.readouterr().out
+
+
+def test_the_stage_only_dry_run_exits_1_when_a_precheck_fails(docs, capsys, monkeypatch):
+    monkeypatch.setattr(terminal_view.View, 'prechecks', lambda self, checks: False)
+    code = push.dry_run(pr_args(stage_only=True), terminal_view.View(), stage, docs)
+    assert code == 1
+
+
+def test_the_recovery_commit_command_keeps_the_message_body():
+    lines = push.recovery_lines('jb1', 'The title', 'The body', ['branch'], True)
+    assert "  git commit -m 'The title' -m 'The body'" in lines
+    lines = push.recovery_lines('jb1', 'The title', '', ['branch'], True)
+    assert "  git commit -m 'The title'" in lines
+
+
+def test_the_recovery_header_names_a_branch_only_when_one_was_created(monkeypatch):
+    said = []
+    view = type('V', (), {'say': lambda self, text, kind=None: said.append(text)})()
+    monkeypatch.setattr(push, 'git_out', lambda *a, **k: (0, '', ''))
+    push.say_recovery(view, '.', 'jb1', 't', 'b', [], True)
+    assert 'The work is on branch' not in said[0] and any('No branch was created' in s for s in said)
+    said.clear()
+    push.say_recovery(view, '.', 'jb1', 't', 'b', ['branch'], True)
+    assert 'The work is on branch jb1.' in said[0]
