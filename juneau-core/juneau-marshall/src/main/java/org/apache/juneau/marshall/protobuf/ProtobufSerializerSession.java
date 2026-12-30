@@ -27,6 +27,7 @@ import java.util.*;
 import org.apache.juneau.commons.bean.*;
 import org.apache.juneau.commons.utils.*;
 import org.apache.juneau.marshall.*;
+import org.apache.juneau.marshall.annotated.*;
 import org.apache.juneau.marshall.serializer.*;
 import org.apache.juneau.marshall.swap.spi.*;
 
@@ -48,7 +49,7 @@ import org.apache.juneau.marshall.swap.spi.*;
 	"resource", // Output streams managed by calling code
 	"unchecked" // Raw Map passed to forEachEntry requires an unchecked conversion to Map<K,V>
 })
-public class ProtobufSerializerSession extends OutputStreamSerializerSession {
+public class ProtobufSerializerSession extends OutputStreamSerializerSession implements BinaryAnnotatable {
 
 	/**
 	 * Builder class.
@@ -85,7 +86,14 @@ public class ProtobufSerializerSession extends OutputStreamSerializerSession {
 		return new Builder(reqnn("ctx", ctx));
 	}
 
+	/** Roles and labels of the tag and the value of the next field written. */
+	private record Slot(BinaryRole headerRole, String headerLabel, BinaryRole valueRole, String valueLabel) {}
+
+	private static final Slot NO_SLOT = new Slot(BinaryRole.STRUCTURE, null, BinaryRole.STRUCTURE, null);
+
 	private final ProtobufSerializer ctx;
+	private BinaryTracer tracer;
+	private Slot slot = NO_SLOT;
 
 	/**
 	 * Constructor.
@@ -97,7 +105,38 @@ public class ProtobufSerializerSession extends OutputStreamSerializerSession {
 		ctx = builder.ctx;
 	}
 
-	private static ProtobufWriter getProtobufWriter(SerializerPipe out) throws IOException {
+	/**
+	 * Serializes the specified object and reports what each byte range of the output means.
+	 *
+	 * <p>
+	 * The bytes are identical to those written by {@link #write(Object, Object)}.
+	 *
+	 * @param o The object to serialize.
+	 * @return The bytes together with their segments.  Never <jk>null</jk>.
+	 * @throws SerializeException If a problem occurred trying to convert the output.
+	 */
+	@Override /* BinaryAnnotatable */
+	public AnnotatedBinary annotate(Object o) throws SerializeException {
+		var segments = new ArrayList<BinarySegment>();
+		var baos = new ByteArrayOutputStream();
+		tracer = new BinaryTracer(segments::add);
+		try {
+			write(o, baos);
+		} catch (IOException e) {
+			throw new SerializeException(this, e);
+		} finally {
+			tracer.finish();
+			tracer = null;
+		}
+		return new AnnotatedBinary("protobuf", baos.toByteArray(), segments);
+	}
+
+	private ProtobufWriter getProtobufWriter(SerializerPipe out) throws IOException {
+		if (nn(tracer)) {
+			var w = new ProtobufWriter(out.getOutputStream(), tracer);
+			out.setOutputStream(w);
+			return w;
+		}
 		var output = out.getRawOutput();
 		if (output instanceof ProtobufWriter output2)
 			return output2;
@@ -151,6 +190,7 @@ public class ProtobufSerializerSession extends OutputStreamSerializerSession {
 			var value = values.get(entry.name());
 			if (value == null)
 				continue;
+			slot = slotOf(BinaryRole.FIELD_NAME, entry.name(), BinaryRole.VALUE, entry.name());
 			writeField(out, entry, value);
 		}
 	}
@@ -161,7 +201,7 @@ public class ProtobufSerializerSession extends OutputStreamSerializerSession {
 			case SCALAR, MESSAGE -> writeSingle(out, fn, entry.scalarType(), value, entry.propertyType());
 			case PACKED_REPEATED -> writePackedField(out, fn, entry, value);
 			case TAGGED_REPEATED -> writeTaggedRepeatedField(out, fn, entry, value);
-			case MAP -> writeMapField(out, fn, (Map)value, entry.propertyType());
+			case MAP -> writeMapField(out, fn, entry.name(), (Map)value, entry.propertyType());
 		}
 	}
 
@@ -244,10 +284,12 @@ public class ProtobufSerializerSession extends OutputStreamSerializerSession {
 				var mapType = declaredType != null && declaredType.isMap() ? declaredType : rType;
 				writeMapMessage(out, fn, (Map)value, mapType);
 			} else {
+				var s = slot;
 				var block = new ByteArrayOutputStream();
-				writeBean(new ProtobufWriter(block), toBeanMap(value), aType);
-				out.writeTag(fn, WireType.LEN);
-				out.writeLenDelimited(block.toByteArray());
+				var bw = out.scratch(block);
+				writeBean(bw, toBeanMap(value), aType);
+				writeTag(out, fn, WireType.LEN, s);
+				out.writeBlock(block.toByteArray(), "message", bw);
 			}
 		} finally {
 			pop();
@@ -269,18 +311,39 @@ public class ProtobufSerializerSession extends OutputStreamSerializerSession {
 		var valueType = mapType.getValueType();
 		var keySt = ProtobufClassMeta.defaultScalarType(keyType);
 		var valSt = ProtobufClassMeta.defaultScalarType(valueType);
+		var s = slot;
 		var block = new ByteArrayOutputStream();
-		var bw = new ProtobufWriter(block);
+		var bw = out.scratch(block);
 		forEachEntry(map, e -> {
 			var k = e.getKey();
 			var v = e.getValue();
 			if (k == null || v == null)
 				return;
-			writeSingle(bw, 1, keySt, k, keyType);
-			writeSingle(bw, 2, valSt, v, valueType);
+			writeEntry(bw, keySt, k, keyType, valSt, v, valueType);
 		});
-		out.writeTag(fn, WireType.LEN);
-		out.writeLenDelimited(block.toByteArray());
+		writeTag(out, fn, WireType.LEN, s);
+		out.writeBlock(block.toByteArray(), "message", bw);
+	}
+
+	/** Writes a map entry's key (field 1) and value (field 2). */
+	private void writeEntry(ProtobufWriter bw, ProtobufScalarType keySt, Object k, ClassMeta<?> keyType, ProtobufScalarType valSt, Object v, ClassMeta<?> valueType) throws SerializeException {
+		var label = bw.isTracing() ? String.valueOf(k) : null;
+		slot = slotOf(BinaryRole.MAP_KEY, label, BinaryRole.MAP_KEY, label);
+		writeSingle(bw, 1, keySt, k, keyType);
+		slot = slotOf(BinaryRole.VALUE, label, BinaryRole.VALUE, label);
+		writeSingle(bw, 2, valSt, v, valueType);
+	}
+
+	/** Returns the slot to label with, or the empty slot when tracing is off so that nothing is allocated. */
+	private Slot slotOf(BinaryRole headerRole, String headerLabel, BinaryRole valueRole, String valueLabel) {
+		return nn(tracer) ? new Slot(headerRole, headerLabel, valueRole, valueLabel) : NO_SLOT;
+	}
+
+	/** Writes a field tag, labeling the tag and the value that follows it. */
+	private static void writeTag(ProtobufWriter out, int fn, WireType wt, Slot s) {
+		out.label(s.headerRole(), s.headerLabel());
+		out.writeTag(fn, wt);
+		out.label(s.valueRole(), s.valueLabel());
 	}
 
 	private void writePackedField(ProtobufWriter out, int fn, ProtobufFieldEntry entry, Object value) throws SerializeException {
@@ -289,28 +352,35 @@ public class ProtobufSerializerSession extends OutputStreamSerializerSession {
 			return;
 		var st = entry.scalarType();
 		var elType = entry.propertyType().getElementType();
+		var s = slot;
 		var block = new ByteArrayOutputStream();
-		var bw = new ProtobufWriter(block);
+		var bw = out.scratch(block);
+		var i = 0;
 		for (var el : elements) {
 			if (el == null)
 				continue;
+			bw.label(BinaryRole.ELEMENT, bw.isTracing() ? "[" + i + "]" : null);
 			encodeScalarValue(bw, st, el, elType);
+			i++;
 		}
-		out.writeTag(fn, WireType.LEN);
-		out.writeLenDelimited(block.toByteArray());
+		writeTag(out, fn, WireType.LEN, s);
+		out.writeBlock(block.toByteArray(), "packed", bw);
 	}
 
 	private void writeTaggedRepeatedField(ProtobufWriter out, int fn, ProtobufFieldEntry entry, Object value) throws SerializeException {
 		var elements = toElementList(value);
 		var elType = entry.propertyType().getElementType();
+		var i = 0;
 		for (var el : elements) {
 			if (el == null)
 				continue;
+			slot = slotOf(BinaryRole.FIELD_NAME, entry.name(), BinaryRole.ELEMENT, out.isTracing() ? "[" + i + "]" : null);
 			writeSingle(out, fn, entry.scalarType(), el, elType);
+			i++;
 		}
 	}
 
-	private void writeMapField(ProtobufWriter out, int fn, Map map, ClassMeta<?> mapType) throws SerializeException {
+	private void writeMapField(ProtobufWriter out, int fn, String name, Map map, ClassMeta<?> mapType) throws SerializeException {
 		var keyType = mapType.getKeyType();
 		var valueType = mapType.getValueType();
 		var keySt = ProtobufClassMeta.defaultScalarType(keyType);
@@ -321,22 +391,22 @@ public class ProtobufSerializerSession extends OutputStreamSerializerSession {
 			if (k == null || v == null)
 				return;
 			var block = new ByteArrayOutputStream();
-			var bw = new ProtobufWriter(block);
+			var bw = out.scratch(block);
 			// Entry message:  key=field 1, value=field 2.  Keys and values honor any registered swap.
-			writeSingle(bw, 1, keySt, k, keyType);
-			writeSingle(bw, 2, valSt, v, valueType);
-			out.writeTag(fn, WireType.LEN);
-			out.writeLenDelimited(block.toByteArray());
+			writeEntry(bw, keySt, k, keyType, valSt, v, valueType);
+			writeTag(out, fn, WireType.LEN, slotOf(BinaryRole.FIELD_NAME, name, BinaryRole.VALUE, name));
+			out.writeBlock(block.toByteArray(), "message", bw);
 		});
 	}
 
 	private void writeScalarField(ProtobufWriter out, int fn, ProtobufScalarType scalarType, Object value, ClassMeta<?> cm) throws SerializeException {
 		var st = scalarType;
-		out.writeTag(fn, st.wireType());
+		writeTag(out, fn, st.wireType(), slot);
 		encodeScalarValue(out, st, value, cm);
 	}
 
 	private void encodeScalarValue(ProtobufWriter out, ProtobufScalarType st, Object value, ClassMeta<?> cm) throws SerializeException {
+		var t = out.begin();
 		switch (st) {
 			case BOOL -> out.writeVarint(toBoolean(value) ? 1 : 0);
 			case INT32 -> out.writeVarint(((Number)value).intValue());
@@ -354,6 +424,21 @@ public class ProtobufSerializerSession extends OutputStreamSerializerSession {
 			case ENUM_INT -> out.writeVarint(((Enum<?>)value).ordinal());
 			case ENUM_STRING -> out.writeString(((Enum<?>)value).name());
 			default -> out.writeString(toString(value));  // HTT: AUTO is resolved to a concrete type before reaching here.
+		}
+		if (out.isTracing())
+			endScalar(out, t, st, value);
+	}
+
+	/** Reports a fixed-size or varint scalar.  Length-delimited scalars report themselves. */
+	private static void endScalar(ProtobufWriter out, long start, ProtobufScalarType st, Object value) {
+		switch (st) {
+			case BOOL -> out.end(start, BinaryKind.BOOLEAN, "bool", String.valueOf(toBoolean(value)));
+			case INT32, INT64, UINT32, UINT64, SINT32, SINT64, FIXED32, SFIXED32, FIXED64, SFIXED64 ->
+				out.end(start, BinaryKind.INTEGER, st.name().toLowerCase(Locale.ROOT), String.valueOf(value));
+			case FLOAT -> out.end(start, BinaryKind.FLOAT, "float", String.valueOf(((Number)value).floatValue()));
+			case DOUBLE -> out.end(start, BinaryKind.FLOAT, "double", String.valueOf(((Number)value).doubleValue()));
+			case ENUM_INT -> out.end(start, BinaryKind.INTEGER, "enum", ((Enum<?>)value).name() + " = " + ((Enum<?>)value).ordinal());
+			default -> { /* STRING, BYTES, ENUM_STRING and AUTO are length-delimited and reported by the writer. */ }
 		}
 	}
 

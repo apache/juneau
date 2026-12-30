@@ -24,6 +24,7 @@ import java.io.*;
 import java.math.*;
 import java.util.concurrent.atomic.*;
 
+import org.apache.juneau.marshall.annotated.*;
 import org.apache.juneau.marshall.serializer.*;
 
 /**
@@ -48,6 +49,7 @@ import org.apache.juneau.marshall.serializer.*;
 public class MsgPackOutputStream extends OutputStream {
 
 	private final OutputStream os;
+	private final BinaryTracer tracer;
 
 	private static final long L2X31 = ((long)(1 << 30)) * 2;
 
@@ -57,7 +59,57 @@ public class MsgPackOutputStream extends OutputStream {
 	 * @param os The output stream being wrapped.
 	 */
 	protected MsgPackOutputStream(OutputStream os) {
-		this.os = os;
+		this(os, null, 0);
+	}
+
+	/**
+	 * Constructor.
+	 *
+	 * @param os The output stream being wrapped.
+	 * @param tracer The tracer that reports what each byte range means.  <jk>null</jk> to turn tracing off.
+	 * @param startOffset The offset of the first byte this stream will write, in the tracer's output.
+	 */
+	protected MsgPackOutputStream(OutputStream os, BinaryTracer tracer, long startOffset) {
+		this.os = tracer == null ? os : tracer.wrap(os, startOffset);
+		this.tracer = tracer;
+	}
+
+	/**
+	 * Returns <jk>true</jk> if this stream reports a trace.
+	 *
+	 * @return <jk>true</jk> if this stream reports a trace.
+	 */
+	boolean isTracing() {
+		return tracer != null;
+	}
+
+	/**
+	 * Arms the role and label for the next token.  Does nothing when tracing is off.
+	 *
+	 * @param role The role of the next token.
+	 * @param label The Java-side name of the slot.  May be <jk>null</jk>.
+	 */
+	void label(BinaryRole role, String label) {
+		if (tracer != null)
+			tracer.label(role, label);
+	}
+
+	/**
+	 * Reports any bytes written since the last token.  Does nothing when tracing is off.
+	 */
+	void finishTrace() {
+		if (tracer != null)
+			tracer.finish();
+	}
+
+	private long begin() {
+		return tracer == null ? 0 : tracer.begin();
+	}
+
+	private MsgPackOutputStream end(long start, BinaryKind kind, String detail, String value) {
+		if (tracer != null)
+			tracer.end(start, kind, detail, value);
+		return this;
 	}
 
 	@Override /* Overridden from OutputStream */
@@ -195,26 +247,42 @@ public class MsgPackOutputStream extends OutputStream {
 	 * @return This stream.
 	 */
 	MsgPackOutputStream writeExt(int type, byte[] payload) {
+		var t = begin();
+		writeExtBytes(type, payload);
+		return end(t, BinaryKind.EXTENSION, "ext(" + type + ")", tracer == null ? null : BinaryTracer.bytes(payload));
+	}
+
+	private void writeExtBytes(int type, byte[] payload) {
 		var n = payload.length;
 		switch (n) {
-			case 1: return append1(FIXEXT1).append1(type).append(payload);
-			case 2: return append1(FIXEXT2).append1(type).append(payload);
-			case 4: return append1(FIXEXT4).append1(type).append(payload);
-			case 8: return append1(FIXEXT8).append1(type).append(payload);
-			case 16: return append1(FIXEXT16).append1(type).append(payload);
+			case 1: append1(FIXEXT1).append1(type).append(payload); return;
+			case 2: append1(FIXEXT2).append1(type).append(payload); return;
+			case 4: append1(FIXEXT4).append1(type).append(payload); return;
+			case 8: append1(FIXEXT8).append1(type).append(payload); return;
+			case 16: append1(FIXEXT16).append1(type).append(payload); return;
 			default: break;
 		}
 		if (n < (1 << 8))
-			return append1(EXT8).append1(n).append1(type).append(payload);
-		if (n < (1 << 16))
-			return append1(EXT16).append2(n).append1(type).append(payload);
-		return append1(EXT32).append4(n).append1(type).append(payload);
+			append1(EXT8).append1(n).append1(type).append(payload);
+		else if (n < (1 << 16))
+			append1(EXT16).append2(n).append1(type).append(payload);
+		else
+			append1(EXT32).append4(n).append1(type).append(payload);
 	}
 
 	/**
 	 * Appends a binary field to the stream.
 	 */
 	MsgPackOutputStream appendBinary(byte[] b) {
+		var t = begin();
+		appendBinaryBytes(b);
+		if (tracer == null)
+			return this;
+		var d = binName(b.length);
+		return end(t, BinaryKind.BINARY, d + "(" + b.length + ")", BinaryTracer.bytes(b));
+	}
+
+	private MsgPackOutputStream appendBinaryBytes(byte[] b) {
 		// bin 8 stores a byte array whose length is up to (2^8)-1 bytes:
 		// +--------+--------+========+
 		// |  0xc4  |XXXXXXXX|  data  |
@@ -247,47 +315,20 @@ public class MsgPackOutputStream extends OutputStream {
 	 * Appends a binary field to the stream.
 	 */
 	MsgPackOutputStream appendBinary(InputStream is) {
-
 		var baos = new ByteArrayOutputStream();
 		pipe(is, baos, x -> {
 			throw new SerializeException(x);
 		});
-
-		var b = baos.toByteArray();
-
-		// bin 8 stores a byte array whose length is up to (2^8)-1 bytes:
-		// +--------+--------+========+
-		// | 0xc4   |XXXXXXXX|  data  |
-		// +--------+--------+========+
-		//
-		// bin 16 stores a byte array whose length is up to (2^16)-1 bytes:
-		// +--------+--------+--------+========+
-		// | 0xc5   |YYYYYYYY|YYYYYYYY|  data  |
-		// +--------+--------+--------+========+
-		//
-		// bin 32 stores a byte array whose length is up to (2^32)-1 bytes:
-		// +--------+--------+--------+--------+--------+========+
-		// | 0xc6   |ZZZZZZZZ|ZZZZZZZZ|ZZZZZZZZ|ZZZZZZZZ|  data  |
-		// +--------+--------+--------+--------+--------+========+
-		//
-		// where
-		// * XXXXXXXX is a 8-bit unsigned integer which represents N
-		// * YYYYYYYY_YYYYYYYY is a 16-bit big-endian unsigned integer which represents N
-		// * ZZZZZZZZ_ZZZZZZZZ_ZZZZZZZZ_ZZZZZZZZ is a 32-bit big-endian unsigned integer which represents N
-		// * N is the length of data
-
-		if (b.length < (1 << 8))
-			return append1(BIN8).append1(b.length).append(b);
-		if (b.length < (1 << 16))
-			return append1(BIN16).append2(b.length).append(b);
-		return append1(BIN32).append4(b.length).append(b);
+		return appendBinary(baos.toByteArray());
 	}
 
 	/**
 	 * Appends a boolean to the stream.
 	 */
 	MsgPackOutputStream appendBoolean(boolean b) {
-		return append1(b ? TRUE : FALSE);
+		var t = begin();
+		append1(b ? TRUE : FALSE);
+		return end(t, BinaryKind.BOOLEAN, String.valueOf(b), null);
 	}
 
 	/**
@@ -295,7 +336,9 @@ public class MsgPackOutputStream extends OutputStream {
 	 */
 	MsgPackOutputStream appendDouble(double d) {
 		// FLOAT64      = 0xCB,  //   float 64       11001011     0xcb
-		return append1(FLOAT64).append8(Double.doubleToLongBits(d));
+		var t = begin();
+		append1(FLOAT64).append8(Double.doubleToLongBits(d));
+		return end(t, BinaryKind.FLOAT, "float64", tracer == null ? null : String.valueOf(d));
 	}
 
 	/**
@@ -303,7 +346,9 @@ public class MsgPackOutputStream extends OutputStream {
 	 */
 	MsgPackOutputStream appendFloat(float f) {
 		// FLOAT32      = 0xCA,  //   float 32       11001010     0xca
-		return append1(FLOAT32).append4(Float.floatToIntBits(f));
+		var t = begin();
+		append1(FLOAT32).append4(Float.floatToIntBits(f));
+		return end(t, BinaryKind.FLOAT, "float32", tracer == null ? null : String.valueOf(f));
 
 	}
 
@@ -314,6 +359,41 @@ public class MsgPackOutputStream extends OutputStream {
 		"java:S125" // MsgPack format type byte reference - documentation, not commented-out code
 	})
 	MsgPackOutputStream appendInt(int i) {
+		var t = begin();
+		appendIntBytes(i);
+		if (tracer == null)
+			return this;
+		return end(t, BinaryKind.INTEGER, intName(i), String.valueOf(i));
+	}
+
+	private static String binName(int length) {
+		if (length < (1 << 8))
+			return "bin8";
+		return length < (1 << 16) ? "bin16" : "bin32";
+	}
+
+	private static String intName(int i) {
+		if (i >= 0) {
+			if (i < (1 << 7))
+				return "fixint";
+			return i < (1 << 15) ? "int16" : "int32";
+		}
+		if (i >= -32)
+			return "fixint";
+		if (i > -(1 << 7))
+			return "int8";
+		return i > -(1 << 15) ? "int16" : "int32";
+	}
+
+	private static String strName(int length) {
+		if (length < 32)
+			return "fixstr";
+		if (length < (1 << 8))
+			return "str8";
+		return length < (1 << 16) ? "str16" : "str32";
+	}
+
+	private MsgPackOutputStream appendIntBytes(int i) {
 		// POSFIXINT_L  = 0x00,  pos fixint     0xxxxxxx     0x00 - 0x7f
 		// POSFIXINT_U  = 0x7F
 		// UINT8        = 0xCC   uint 8         11001100     0xcc
@@ -333,8 +413,8 @@ public class MsgPackOutputStream extends OutputStream {
 				return append1(INT16).append2(i);
 			return append1(INT32).append4(i);
 		}
-		if (i > -(1 << 6))
-			return append((byte)(0xE0 | -i));
+		if (i >= -32)
+			return append((byte)i);
 		if (i >= -(1 << 7))
 			return append1(INT8).append1(i);
 		if (i > -(1 << 15))
@@ -348,14 +428,18 @@ public class MsgPackOutputStream extends OutputStream {
 	MsgPackOutputStream appendLong(long l) {
 		if (l < L2X31 && l > -(L2X31))
 			return appendInt((int)l);
-		return append1(INT64).append8(l);
+		var t = begin();
+		append1(INT64).append8(l);
+		return end(t, BinaryKind.INTEGER, "int64", String.valueOf(l));
 	}
 
 	/**
 	 * Appends a NULL flag to the stream.
 	 */
 	MsgPackOutputStream appendNull() {
-		return append1(NIL);
+		var t = begin();
+		append1(NIL);
+		return end(t, BinaryKind.NULL, "nil", null);
 	}
 
 	/**
@@ -395,7 +479,11 @@ public class MsgPackOutputStream extends OutputStream {
 		if (value.bitLength() < 64)
 			return appendLong(value.longValue());
 		if (value.signum() > 0 && value.bitLength() == 64)
-			return append1(UINT64).append8(value.longValue());
+		{
+			var t = begin();
+			append1(UINT64).append8(value.longValue());
+			return end(t, BinaryKind.INTEGER, "uint64", value.toString());
+		}
 		throw new SerializeException("BigInteger value '%s' is outside the range supported by MessagePack integer types (64-bit).", value);
 	}
 
@@ -430,6 +518,7 @@ public class MsgPackOutputStream extends OutputStream {
 		// * AAAAAAAA_AAAAAAAA_AAAAAAAA_AAAAAAAA is a 32-bit big-endian unsigned integer which represents N
 		// * N is the length of data
 
+		var t = begin();
 		int length = getUtf8ByteLength(cs);
 		if (length < 32)
 			append1(0xA0 + length);
@@ -445,7 +534,10 @@ public class MsgPackOutputStream extends OutputStream {
 		if (length != length2)
 			throw new SerializeException("Unexpected length.  Expected=%s, Actual=%s", length, length2);
 
-		return this;
+		if (tracer == null)
+			return this;
+		var d = strName(length);
+		return end(t, BinaryKind.STRING, d + "(" + length + ")", BinaryTracer.text(cs));
 	}
 
 	/**
@@ -473,11 +565,48 @@ public class MsgPackOutputStream extends OutputStream {
 		// * ZZZZZZZZ_ZZZZZZZZ_ZZZZZZZZ_ZZZZZZZZ is a 32-bit big-endian unsigned integer which represents N
 		//     N is the size of a array
 
-		if (size < 16)
-			return append1(0x90 + size);
-		if (size < (1 << 16))
-			return append1(ARRAY16).append2(size);
-		return append1(ARRAY32).append4(size);
+		return head(size, false, size);
+	}
+
+	/**
+	 * Writes an array head and reports it as an array whose children are reported separately (by a merged fork).
+	 *
+	 * @param size The number of elements.
+	 * @return This stream.
+	 */
+	MsgPackOutputStream startArrayHead(int size) {
+		return head(size, false, 0);
+	}
+
+	/**
+	 * Writes a map head and reports it as a map whose children are reported separately (by a merged fork).
+	 *
+	 * @param size The number of entries.
+	 * @return This stream.
+	 */
+	MsgPackOutputStream startMapHead(int size) {
+		return head(size, true, 0);
+	}
+
+	@SuppressWarnings({
+		"java:S3776" // Three size classes times map/array make the branching inherent to the header encoding.
+	})
+	private MsgPackOutputStream head(int size, boolean map, int children) {
+		var t = begin();
+		String d;
+		if (size < 16) {
+			append1((map ? 0x80 : 0x90) + size);
+			d = map ? "fixmap" : "fixarray";
+		} else if (size < (1 << 16)) {
+			append1(map ? MAP16 : ARRAY16).append2(size);
+			d = map ? "map16" : "array16";
+		} else {
+			append1(map ? MAP32 : ARRAY32).append4(size);
+			d = map ? "map32" : "array32";
+		}
+		if (tracer != null)
+			tracer.open(t, map ? BinaryKind.MAP : BinaryKind.ARRAY, d + "(" + size + ")", children);
+		return this;
 	}
 
 	/**
@@ -507,10 +636,6 @@ public class MsgPackOutputStream extends OutputStream {
 		// * odd elements in objects are keys of a map
 		// * the next element of a key is its associated value
 
-		if (size < 16)
-			return append1(0x80 + size);
-		if (size < (1 << 16))
-			return append1(MAP16).append2(size);
-		return append1(MAP32).append4(size);
+		return head(size, true, size * 2);
 	}
 }

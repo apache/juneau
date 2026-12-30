@@ -20,6 +20,7 @@ import static org.apache.juneau.commons.utils.Shorts.*;
 
 import java.io.*;
 import java.lang.reflect.*;
+import java.math.*;
 import java.time.*;
 import java.time.temporal.*;
 import java.util.*;
@@ -306,7 +307,11 @@ public class TomlSerializerSession extends WriterSerializerSession implements Re
 		} else if (aType.isMap()) {
 			writeInlineTable(w, (Map<?,?>)value);
 		} else if (aType.isNumber()) {
-			if (value instanceof Float || value instanceof Double)
+			if (value instanceof BigDecimal value2)
+				w.w(value2.toString());
+			else if (value instanceof BigInteger value2)
+				w.w(value2.toString());
+			else if (value instanceof Float || value instanceof Double)
 				w.floatValue(((Number)value).doubleValue());
 			else
 				w.integerValue(((Number)value).longValue());

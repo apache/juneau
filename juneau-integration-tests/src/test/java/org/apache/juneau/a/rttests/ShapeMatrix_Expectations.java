@@ -125,14 +125,12 @@ public final class ShapeMatrix_Expectations {
 		unsupported("Jcs", "NaN is not permitted", "propSpecialDoubles");
 		broken("Hjson", Outcome.MISMATCH, "swapped bean value reads back as null", "swapSurrogateProp");
 		broken("Hjson", Outcome.MISMATCH, "big number loses precision or wraps on read back", "propBigDecimal");
-		broken("Hocon", Outcome.PARSE_ERROR, "parsing crashes with a ClassCastException", "rootMapStringBean", "rootMapIntBean", "swapStringMapValue");
 		broken("Hocon", Outcome.PARSE_ERROR, "root list or array is written but cannot be parsed back", "rootListOfBeans", "rootListMixedSubclasses", "rootListOfMaps", "rootListOfLists", "rootByteArray", "rootIntArray", "rootStringArray", "rootObjectArray", "rootIntArray2d", "rootEmptyIntArray", "swapStringListElement", "rootOptionalString", "rootListWithNullElement");
 		broken("Hocon", Outcome.MISMATCH, "swapped bean value reads back as null", "swapSurrogateProp");
 		broken("Hocon", Outcome.MISMATCH, "value reads back differently (null or extra null entries)", "rootOptionalEmpty");
 		broken("Hocon", Outcome.MISMATCH, "big number loses precision or wraps on read back", "propBigDecimal");
 		broken("Toml", Outcome.PARSE_ERROR, "parsing crashes with an IllegalArgumentException", "rootListMixedSubclasses");
 		broken("Toml", Outcome.MISMATCH, "swapped bean value reads back as null", "swapSurrogateProp");
-		broken("Toml", Outcome.MISMATCH, "big number loses precision or wraps on read back", "propBigDecimal", "propBigIntegerBeyondLong");
 		broken("Toml", Outcome.MISMATCH, "negative zero reads back as positive zero", "propSpecialDoubles");
 		unsupported("Ini", "INI format requires a bean or Map", "rootListOfBeans", "rootListMixedSubclasses", "rootListMixedSubclassesNoTypes", "rootListOfMaps", "rootListOfLists", "rootByteArray", "rootIntArray", "rootStringArray", "rootObjectArray", "rootIntArray2d", "rootEmptyIntArray", "swapStringListElement", "rootOptionalBean", "rootOptionalString", "rootOptionalEmpty", "rootListWithNullElement");
 		broken("Ini", Outcome.LEAK, "Optional property is written with its toString form", "propOptionals");

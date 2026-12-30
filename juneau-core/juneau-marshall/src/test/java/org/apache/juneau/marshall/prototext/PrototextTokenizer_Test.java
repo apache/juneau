@@ -19,6 +19,8 @@ package org.apache.juneau.marshall.prototext;
 import static org.junit.jupiter.api.Assertions.*;
 import static org.apache.juneau.bct.BctAssertions.assertSize;
 
+import java.math.*;
+
 import org.apache.juneau.marshall.collections.*;
 import org.apache.juneau.marshall.parser.*;
 import org.junit.jupiter.api.*;
@@ -515,9 +517,9 @@ class PrototextTokenizer_Test {
 	}
 
 	@Test void b44_integerOverflow() {
-		// Hits the integer-overflow error in readDecimalOrFloat (line 331).
-		assertThrows(ParseException.class, () ->
-			PrototextParser.DEFAULT.read("n: 99999999999999999999999", JsonMap.class));
+		// A decimal integer beyond the 64-bit range keeps every digit.
+		var m = PrototextParser.DEFAULT.read("n: 99999999999999999999999", JsonMap.class);
+		assertEquals(new BigInteger("99999999999999999999999"), m.get("n"));
 	}
 
 	@Test void b45_hexOverflow() {

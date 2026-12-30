@@ -392,17 +392,26 @@ public final class ParquetSchemaBuilder {
 		if (vt == null)
 			vt = marshallingContext.getClassMeta(Object.class);
 		var mapPath = parentPath != null ? parentPath + "." + name : name;
-		// A map value that is itself a repeated column (collection or array, other than byte[]) would need two
-		// repetition levels; that layout isn't supported, so fail clearly instead of writing a file that cannot be read.
+		// A map value that is itself a repeated column (collection or array, other than byte[]) needs two repetition
+		// levels.  That layout is supported only for a list of scalars held by a direct property of the root bean;
+		// anything else fails clearly instead of writing a file that cannot be read.
 		var inner = vt;
 		while (inner.isOptional())
 			inner = inner.getElementType();
-		if (inner.isCollection() || (inner.isArray() && !inner.isByteArray()))
-			throw new SerializeException("Parquet does not support map values of collection or array type at '%s'. Wrap the values in a bean or use another format.", mapPath);
+		if ((inner.isCollection() || (inner.isArray() && !inner.isByteArray())) && !isSupportedMapListValue(vt, parentPath))
+			throw new SerializeException("Parquet does not support map values of collection or array type at '%s' unless the property is a map of lists of simple values. Wrap the values in a bean or use another format.", mapPath);
 		elements.add(new ParquetSchemaElement(name, null, null, isRoot ? null : OPTIONAL, 1, CONVERTED_MAP, null, null, null, null));
 		elements.add(new ParquetSchemaElement("key_value", null, null, REPEATED, 2, null, null, null, null, null));
 		elements.add(new ParquetSchemaElement("key", TYPE_BYTE_ARRAY, null, REQUIRED, null, CONVERTED_UTF8, LOGICAL_TYPE_STRING, null, null, mapPath + ".key_value.key"));
 		addSchemaElements(elements, vt, "value", mapPath + ".key_value", false, null, typesInProgress);
+	}
+
+	/** A map value list is supported when it is a plain list of scalars (no Optional) under a direct property of the root bean. */
+	private static boolean isSupportedMapListValue(ClassMeta<?> valueType, String parentPath) {
+		if (!"root".equals(parentPath) || valueType.isOptional())
+			return false;
+		var et = valueType.getElementType();
+		return et != null && isScalarForm(et) && !et.isByteArray();
 	}
 
 	private void addLeafSchema(List<ParquetSchemaElement> elements, ClassMeta<?> cm, String name, String parentPath, boolean isRoot) {

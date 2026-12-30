@@ -526,9 +526,12 @@ public class HoconParserSession extends ReaderParserSession implements RecordRea
 			return null;
 		if (type == null)
 			type = object();
-		var casted = cast((MarshalledMap) map, null, type);
-		if (casted != map)
-			return casted;
+		// A typed root map (e.g. Map<String,Bean>) has already been converted to a plain Map by hoconToMap.
+		if (map instanceof MarshalledMap map2) {
+			var casted = cast(map2, null, type);
+			if (casted != map)
+				return casted;
+		}
 		if (!type.isObject()) {
 			var swap = type.getSwap(this);
 			if (nn(swap)) {
@@ -537,8 +540,8 @@ public class HoconParserSession extends ReaderParserSession implements RecordRea
 				return unswap(swap, swapped, type);
 			}
 			var result = convertToMemberType(null, map, type);
-			if (type.isBean() && result != null)
-				injectAnnotations((MarshalledMap) map, result);
+			if (type.isBean() && result != null && map instanceof MarshalledMap map2)
+				injectAnnotations(map2, result);
 			return result;
 		}
 		return map;

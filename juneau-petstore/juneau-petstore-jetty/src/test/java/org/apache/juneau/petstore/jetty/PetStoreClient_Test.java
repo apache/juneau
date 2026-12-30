@@ -101,9 +101,9 @@ class PetStoreClient_Test {
 			var deals = svc.getDeals();
 			assertFalse(deals.isEmpty());
 			var deal = svc.getDeal(deals.get(0).getId());
-			assertEquals(deals.get(0).getName(), deal.getName());
-			assertFalse(deal.getLines().isEmpty());
-			assertEquals(deal.getLines().size(), svc.getLines(deal.getId()).size());
+			assertEquals(deals.get(0).getName(), deal.name);
+			assertFalse(deal.lines.isEmpty());
+			assertEquals(deal.lines.size(), svc.getLines(deal.id).size());
 		}
 	}
 

@@ -111,7 +111,7 @@ def packaging_tools_on_path(monkeypatch):
 def gh_ready(push_module):
     """Report `gh` as installed and logged in, so PR mode (the default) does not refuse on a machine without it.
     TestPrModeRefusals exercises the real detection."""
-    push_module.gh_problem = lambda: None
+    push_module.gh_problem = lambda continuing=False: None
 
 
 @pytest.fixture(autouse=True)
@@ -1979,14 +1979,14 @@ class TestPrModeRefusals:
         assert flow("msg", "--direct") == 0
 
     def test_gh_missing_is_refused_before_anything_runs(self, flow, push_module, monkeypatch, capsys):
-        monkeypatch.setattr(push_module, "gh_problem", lambda: "the GitHub CLI (`gh`) is not on PATH.")
+        monkeypatch.setattr(push_module, "gh_problem", lambda continuing=False: "the GitHub CLI (`gh`) is not on PATH.")
         assert flow("msg") == 2
         assert flow.gates == []
         assert "cannot open a pull request" in capsys.readouterr().err
 
     @pytest.mark.parametrize("flag", ["--no-pr", "--direct"])
     def test_gh_is_not_needed_with_no_pr_or_direct(self, flow, push_module, monkeypatch, flag):
-        monkeypatch.setattr(push_module, "gh_problem", lambda: "gone")
+        monkeypatch.setattr(push_module, "gh_problem", lambda continuing=False: "gone")
         assert flow("msg", flag) == 0
 
     def test_direct_with_branch_or_no_pr_is_an_argument_error(self, push_module):
@@ -2011,6 +2011,16 @@ class TestPrModeRefusals:
         assert seen == [["gh", "auth", "status"]]
         monkeypatch.setattr(push_module.subprocess, "run", lambda cmd, *a, **k: subprocess.CompletedProcess(cmd, 0, "", ""))
         assert push_module.gh_problem() is None
+
+    def test_gh_remedy_names_no_pr_only_when_it_helps(self, push_module, monkeypatch):
+        push_module = _load_push_module()
+        monkeypatch.setattr(push_module.shutil, "which", lambda tool, *a, **k: None)
+        assert "--no-pr" in push_module.gh_problem()
+        assert "--no-pr" not in push_module.gh_problem(continuing=True)
+        monkeypatch.setattr(push_module.shutil, "which", lambda tool, *a, **k: "/bin/gh")
+        monkeypatch.setattr(push_module.subprocess, "run", lambda cmd, *a, **k: subprocess.CompletedProcess(cmd, 1, "", "no"))
+        assert "--no-pr" in push_module.gh_problem()
+        assert "--no-pr" not in push_module.gh_problem(continuing=True)
 
 
 class TestDryRunPlansThePr:
@@ -2243,7 +2253,7 @@ class TestContinueExistingPr:
 
     def test_gh_missing_is_refused_on_a_jb_branch(self, flow, push_module, monkeypatch, repo, capsys):
         self._on_branch(push_module, repo, monkeypatch)
-        monkeypatch.setattr(push_module, "gh_problem", lambda: "the GitHub CLI (`gh`) is not on PATH.")
+        monkeypatch.setattr(push_module, "gh_problem", lambda continuing=False: "the GitHub CLI (`gh`) is not on PATH.")
         assert flow("msg") == 2
         assert "cannot look up the pull request of jb3" in capsys.readouterr().err
 

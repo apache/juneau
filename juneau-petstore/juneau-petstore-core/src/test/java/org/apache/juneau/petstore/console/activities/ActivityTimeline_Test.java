@@ -230,9 +230,8 @@ class ActivityTimeline_Test extends TestBase {
 	}
 
 	@Test void d04_aViewerCannotCompose() throws Exception {
-		var code = as("petstore-viewer").post("/console/activities/for/deal/" + aDeal().getId(), "{\"kind\":\"NOTE\",\"subject\":\"nope\"}")
-			.contentType("application/json").run().getStatusCode();
-		assertTrue(code == 401 || code == 403, "status " + code);
+		as("petstore-viewer").post("/console/activities/for/deal/" + aDeal().getId(), "{\"kind\":\"NOTE\",\"subject\":\"nope\"}")
+			.contentType("application/json").run().assertStatus(403);
 	}
 
 	@Test void d05_unknownScopeOrRecordIs404() throws Exception {

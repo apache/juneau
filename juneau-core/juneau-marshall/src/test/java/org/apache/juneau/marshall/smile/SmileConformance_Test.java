@@ -20,6 +20,7 @@ import static org.apache.juneau.marshall.smile.SmileVectors.*;
 import static org.junit.jupiter.api.Assertions.*;
 
 import java.math.*;
+import java.nio.charset.*;
 import java.security.*;
 import java.util.*;
 
@@ -272,6 +273,18 @@ class SmileConformance_Test extends TestBase {
 		var b = NAMES.write(List.of(map(name, 1), map(name, 2)));
 		assertTrue(b.length < 2 * name.length());
 		assertEquals(List.of(map(name, 1), map(name, 2)), SmileParser.DEFAULT.read(b, Object.class));
+	}
+
+	@Test
+	void e02b_nameLengthBoundariesAreSharedLikeTheReferenceWriter() throws Exception {
+		// The reference writer back-references names of any length (see e02), so the 64/65 byte boundary that applies
+		// to string values does not apply to names.  Each case: first use written in full, second use a one-byte reference.
+		for (var name : new String[]{ascii(64), ascii(65), uni(32), uni(35), uni(70)}) {
+			var b = NAMES.write(List.of(map(name, 1), map(name, 2)));
+			var nameBytes = name.getBytes(StandardCharsets.UTF_8).length;
+			assertTrue(b.length < 2 * nameBytes, "name of " + nameBytes + " bytes was repeated in full");
+			assertEquals(List.of(map(name, 1), map(name, 2)), SmileParser.DEFAULT.read(b, Object.class));
+		}
 	}
 
 	@Test

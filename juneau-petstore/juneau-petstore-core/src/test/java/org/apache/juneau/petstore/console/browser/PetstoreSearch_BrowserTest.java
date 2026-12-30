@@ -178,6 +178,8 @@ class PetstoreSearch_BrowserTest extends TestBase {
 	@Test void c01_aRecordHitOpensFromTheKeyboard() {
 		var c = assertClean(report, "open-record");
 		assertEquals("/console/accounts", query(c, "path"));
+		// The page-tab directive now precedes the search directive, so don't assume search is the first one.
+		assertContains("state=", String.valueOf(query(c, "search")));
 		assertContains("search(", String.valueOf(query(c, "search")));
 		assertContains("Accounts", String.valueOf(query(c, "groups")));
 	}

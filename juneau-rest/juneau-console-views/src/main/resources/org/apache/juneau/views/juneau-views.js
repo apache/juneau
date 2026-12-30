@@ -1057,6 +1057,10 @@
 				deps.warn("Juneau view: unknown render id '" + spec.id + "' - falling back to raw value.");
 			}
 			const meta = mergeMeta(spec.meta, col);
+			if (spec.id === "pill") {
+				const pairs = pillLabelPairs(meta.labels);
+				if (pairs) def.juneauPillLabels = pairs;
+			}
 			// The renderer's `class` facet rides onto the column's cells, which is how the named emitters (progress /
 			// pill / tag / linked) carry the `juneau-cell-wrap` opt-out out of the table's clip/ellipsis default.
 			// Appended to any author className rather than replacing it, so a column class and a renderer class
@@ -1147,6 +1151,58 @@
 		return html + '<button type="button" class="jc-cell-popover-trigger"'
 			+ ' aria-expanded="false" aria-haspopup="dialog" aria-label="' + viewEscAttr(name) + '"'
 			+ ' data-juneau-popover="1" data-juneau-popover-col="' + viewEscAttr(colData) + '"></button>';
+	}
+
+	// ---------------------------------------------------------------------------------------------------------------
+	// Pill labels in filters and search.  A pill column may show translated text (`meta.labels`, raw value -> text)
+	// while every filter, search term and export stays on the stored value.  So what the user types in the shown
+	// language is mapped back to the stored value before it is compiled (client-filtered tables) or sent (server
+	// tables).  The map is `juneauPillLabels` on the column def: `[{label, raw}]`, longest label first.
+	// ---------------------------------------------------------------------------------------------------------------
+
+	/** The `[{label, raw}]` pairs of a pill's `meta.labels` (own, non-empty string entries that differ from the raw value), or null. */
+	function pillLabelPairs(labels) {
+		if (!labels || typeof labels !== "object") return null;
+		const out = [];
+		for (const raw of Object.keys(labels)) {
+			const label = labels[raw];
+			if (typeof label === "string" && label.trim() !== "" && label.toLowerCase() !== raw.toLowerCase())
+				out.push({ label: label.trim(), raw: raw });
+		}
+		out.sort(function (a, b) { return b.label.length - a.label.length; });
+		return out.length ? out : null;
+	}
+
+	/**
+	 * Replaces each shown label in {@code text} (a column expression or a search term) with its stored value.  Matching is
+	 * case-insensitive and whole-token: a label is not replaced inside a longer word, or after a {@code $} (an operator name).
+	 * One pass, so a stored value that equals another label is not translated twice.
+	 */
+	function translatePillLabels(text, pairs) {
+		if (text == null || !pairs?.length) return text;
+		const byLabel = new Map();
+		pairs.forEach(function (p) { byLabel.set(p.label.toLowerCase(), p.raw); });
+		const alt = pairs.map(function (p) { return p.label.replace(/[.*+?^${}()|[\]\\]/g, "\\$&"); }).join("|");
+		const re = new RegExp("(?<![\\p{L}\\p{N}_$])(?:" + alt + ")(?![\\p{L}\\p{N}_])", "giu");
+		return String(text).replace(re, function (m) { return byLabel.has(m.toLowerCase()) ? byLabel.get(m.toLowerCase()) : m; });
+	}
+
+	/** Maps the typed search of a server request to stored values: each labelled column's own search, and a global term that is exactly a shown label. */
+	function translateServerSearch(opts, d) {
+		const cols = opts?.columns || [];
+		(d.columns || []).forEach(function (c, i) {
+			const pairs = cols[i]?.juneauPillLabels;
+			if (pairs && c?.search?.value) c.search.value = translatePillLabels(c.search.value, pairs);
+		});
+		const term = d.search?.value == null ? "" : String(d.search.value).trim().toLowerCase();
+		if (term === "") return;
+		for (const def of cols) {
+			const hit = (def?.juneauPillLabels || []).find(function (p) { return p.label.toLowerCase() === term; });
+			if (hit) {
+				d.search.value = hit.raw;
+				return;
+			}
+		}
 	}
 
 	/** Merges a column's render.meta with runtime column context (href is needed by the `linked` renderer). */
@@ -1411,6 +1467,7 @@
 	 * catalog-only one.  Returns `d`.
 	 */
 	function buildServerRequest(opts, viewDef, deps, d) {
+		translateServerSearch(opts, d);
 		const ribbon = NS.ribbon;
 		if (!ribbon) {
 			return d;
@@ -2171,7 +2228,7 @@
 		if (!type) return null;
 		const def = typeof col.index === "function" ? (ctx.optsColumns || [])[col.index()] : null;
 		if (def?.data == null) return null;
-		return { meta: meta, type: type, data: String(def.data) };
+		return { meta: meta, type: type, data: String(def.data), labels: def.juneauPillLabels || null };
 	}
 
 	/**
@@ -2189,7 +2246,7 @@
 	 * with no registered client predicate is rejected, and warned about once per name.
 	 */
 	function compileColumnExpr(_ctx, info, raw) {
-		const c = NS.search.compile(raw, info.type, { column: info.data, allowRegex: columnAllowsRegex(info.meta), viewer: viewerId() });
+		const c = NS.search.compile(translatePillLabels(raw, info.labels), info.type, { column: info.data, allowRegex: columnAllowsRegex(info.meta), viewer: viewerId() });
 		if (!c.ok && c.error?.code === "UNKNOWN_OPERATOR") warnUnregisteredCustoms(info.meta);
 		return c;
 	}
@@ -16988,6 +17045,7 @@
 		buildOptions: buildOptions,
 		// Server export seams (the ribbon's buttons reach the runner through ctx.runServerExport).
 		buildServerRequest: buildServerRequest,
+		translatePillLabels: translatePillLabels,
 		installServerExport: installServerExport,
 		releaseServerExport: releaseServerExport,
 		runServerExport: runServerExport,

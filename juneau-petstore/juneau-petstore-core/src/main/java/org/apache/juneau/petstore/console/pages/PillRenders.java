@@ -28,6 +28,8 @@ public final class PillRenders {
 	/** The {@link #lineApproval()} cell value of a line whose discount awaits a manager. */
 	public static final String APPROVAL_PENDING = "PENDING";
 
+	private static final String ACTIVE = "ACTIVE";
+
 	/** The {@link #lineApproval()} cell value of a discounted line a manager has approved. */
 	public static final String APPROVAL_APPROVED = "APPROVED";
 
@@ -105,7 +107,7 @@ public final class PillRenders {
 	/** Contact status: ACTIVE / INACTIVE. */
 	static Render contactStatus() {
 		return Render.pill()
-			.tone("ACTIVE", StatusTone.SUCCESS)
+			.tone(ACTIVE, StatusTone.SUCCESS)
 			.tone("INACTIVE", StatusTone.NEUTRAL);
 	}
 
@@ -132,7 +134,7 @@ public final class PillRenders {
 	static Render accountStatus() {
 		return Render.pill()
 			.tone("PROSPECT", StatusTone.INFO)
-			.tone("ACTIVE", StatusTone.SUCCESS)
+			.tone(ACTIVE, StatusTone.SUCCESS)
 			.tone("DORMANT", StatusTone.NEUTRAL);
 	}
 
@@ -160,6 +162,112 @@ public final class PillRenders {
 		if (line.isPendingApproval())
 			return APPROVAL_PENDING;
 		return line.getDiscountPct() > 0 ? APPROVAL_APPROVED : "";
+	}
+
+
+	/**
+	 * The petStatus pill with its chip text from a label source.
+	 *
+	 * @param labels The labels for the request's language, or <jk>null</jk> to show the stored values.
+	 * @return A new renderer.
+	 */
+	static Render petStatus(LabelSource labels) {
+		return labelled(petStatus(), labels, "petstore.pill.petStatus.", "AVAILABLE", APPROVAL_PENDING, "SOLD");
+	}
+
+	/**
+	 * The changeState pill with its chip text from a label source.
+	 *
+	 * @param labels The labels for the request's language, or <jk>null</jk> to show the stored values.
+	 * @return A new renderer.
+	 */
+	static Render changeState(LabelSource labels) {
+		return labelled(changeState(), labels, "petstore.pill.changeState.", APPROVAL_PENDING, "APPLIED", "FAILED");
+	}
+
+	/**
+	 * The jobState pill with its chip text from a label source.
+	 *
+	 * @param labels The labels for the request's language, or <jk>null</jk> to show the stored values.
+	 * @return A new renderer.
+	 */
+	static Render jobState(LabelSource labels) {
+		return labelled(jobState(), labels, "petstore.pill.jobState.", "RUNNING", "DONE", "EXPIRED");
+	}
+
+	/**
+	 * The auditAction pill with its chip text from a label source.
+	 *
+	 * @param labels The labels for the request's language, or <jk>null</jk> to show the stored values.
+	 * @return A new renderer.
+	 */
+	static Render auditAction(LabelSource labels) {
+		return labelled(auditAction(), labels, "petstore.pill.auditAction.", "CREATE", "UPDATE", "DELETE", "DISCARD", "RESTOCK");
+	}
+
+	/**
+	 * The dealStage pill with its chip text from a label source.
+	 *
+	 * @param labels The labels for the request's language, or <jk>null</jk> to show the stored values.
+	 * @return A new renderer.
+	 */
+	static Render dealStage(LabelSource labels) {
+		return labelled(dealStage(), labels, "petstore.deals.stage.", "LEAD", "QUALIFIED", "PROPOSAL", "NEGOTIATION", "WON", "LOST");
+	}
+
+	/**
+	 * The contactStatus pill with its chip text from a label source.
+	 *
+	 * @param labels The labels for the request's language, or <jk>null</jk> to show the stored values.
+	 * @return A new renderer.
+	 */
+	static Render contactStatus(LabelSource labels) {
+		return labelled(contactStatus(), labels, "petstore.pill.contactStatus.", ACTIVE, "INACTIVE");
+	}
+
+	/**
+	 * The activityKind pill with its chip text from a label source.
+	 *
+	 * @param labels The labels for the request's language, or <jk>null</jk> to show the stored values.
+	 * @return A new renderer.
+	 */
+	static Render activityKind(LabelSource labels) {
+		return labelled(activityKind(), labels, "petstore.pill.activityKind.", "CALL", "EMAIL", "MEETING", "NOTE", "TASK", "CHANGE");
+	}
+
+	/**
+	 * The accountTier pill with its chip text from a label source.
+	 *
+	 * @param labels The labels for the request's language, or <jk>null</jk> to show the stored values.
+	 * @return A new renderer.
+	 */
+	static Render accountTier(LabelSource labels) {
+		return labelled(accountTier(), labels, "petstore.pill.accountTier.", "GOLD", "SILVER", "BRONZE");
+	}
+
+	/**
+	 * The accountStatus pill with its chip text from a label source.
+	 *
+	 * @param labels The labels for the request's language, or <jk>null</jk> to show the stored values.
+	 * @return A new renderer.
+	 */
+	static Render accountStatus(LabelSource labels) {
+		return labelled(accountStatus(), labels, "petstore.pill.accountStatus.", "PROSPECT", ACTIVE, "DORMANT");
+	}
+
+	/**
+	 * The lineApproval pill with its chip text from a label source.
+	 *
+	 * @param labels The labels for the request's language, or <jk>null</jk> to show the stored values.
+	 * @return A new renderer.
+	 */
+	static Render lineApproval(LabelSource labels) {
+		return labelled(lineApproval(), labels, "petstore.pill.lineApproval.", APPROVAL_PENDING, APPROVAL_APPROVED);
+	}
+
+	/** Applies the labels found under {@code keyPrefix}; a null source leaves the chip raw. */
+	private static Render labelled(Render r, LabelSource labels, String keyPrefix, String...values) {
+		return labels == null ? r : r.labels(labels, keyPrefix, values);
 	}
 
 	private PillRenders() {}

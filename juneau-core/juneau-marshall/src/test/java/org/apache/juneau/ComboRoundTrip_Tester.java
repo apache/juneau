@@ -25,6 +25,7 @@ import java.lang.reflect.*;
 import java.util.*;
 import java.util.function.*;
 
+import org.junit.jupiter.api.*;
 import org.apache.juneau.commons.function.*;
 import org.apache.juneau.marshall.*;
 import org.apache.juneau.marshall.csv.*;
@@ -293,6 +294,16 @@ public class ComboRoundTrip_Tester<T> {
 		}
 	}
 
+	/**
+	 * Reports the test as skipped (not passed) when no expectation was configured for this serializer.
+	 *
+	 * <p>
+	 * Must run outside the <c>try</c> blocks, which wrap every exception, so the abort reaches JUnit.
+	 */
+	private void assumeExpected(String testName, String exp) {
+		Assumptions.assumeFalse(exp == null, "No expectation set for " + label + "/" + testName);
+	}
+
 	private boolean isSkipped(String testName, String expected) {
 		return expected == null || eq(expected, "SKIP") || skipTest.test(testName);
 	}
@@ -300,6 +311,7 @@ public class ComboRoundTrip_Tester<T> {
 	public void testSerialize(String testName) throws Exception {
 		var s = serializers.get(testName);
 		var exp = expected.get(testName);
+		assumeExpected(testName, exp);
 		try {
 			if (isSkipped(testName + "-serialize", exp)) return;
 
@@ -327,6 +339,7 @@ public class ComboRoundTrip_Tester<T> {
 		var s = serializers.get(testName);
 		var exp = expected.get(testName);
 		var p = parsers.get(testName);
+		assumeExpected(testName, exp);
 		try {
 			if (isSkipped(testName + "-parse", exp)) return;
 
@@ -350,6 +363,7 @@ public class ComboRoundTrip_Tester<T> {
 	public void testParseVerify(String testName) throws Exception {
 		var s = serializers.get(testName);
 		var p = parsers.get(testName);
+		assumeExpected(testName, expected.get(testName));
 		try {
 			if (isSkipped(testName + "verify", expected.get(testName))) return;
 
@@ -372,6 +386,7 @@ public class ComboRoundTrip_Tester<T> {
 		var s = serializers.get(testName);
 		var exp = expected.get("json");
 		var p = parsers.get(testName);
+		assumeExpected(testName, expected.get(testName));
 		try {
 			if (isSkipped(testName + "-parseJsonEquivalency", expected.get(testName))) return;
 

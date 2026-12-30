@@ -48,10 +48,74 @@ public class ParquetLeftovers_Test extends TestBase {
 	}
 
 	@Test
-	void b01_mapOfListsPropertyFailsClearly() {
+	void b01_mapOfListsPropertyRoundTrips() throws Exception {
 		var in = new ListMapHolder();
 		in.m = new LinkedHashMap<>();
 		in.m.put("a", new ArrayList<>(List.of("x", "y")));
+		in.m.put("b", new ArrayList<>());
+		in.m.put("c", null);
+		in.m.put("d", new ArrayList<>(Arrays.asList("p", null, "q")));
+		var out = ParquetParser.DEFAULT.read(ParquetSerializer.DEFAULT.write(in), ListMapHolder.class);
+		assertEquals(in.m, out.m);
+	}
+
+	public static class MapListRow {
+		public String id;
+		public Map<String,List<Integer>> counts;
+		public Map<String,String[]> tags;
+		public String last;
+	}
+
+	private static MapListRow row(String id, Map<String,List<Integer>> counts, Map<String,String[]> tags) {
+		var r = new MapListRow();
+		r.id = id;
+		r.counts = counts;
+		r.tags = tags;
+		r.last = "end-" + id;
+		return r;
+	}
+
+	@Test
+	void b03_mapOfListsRowsStayAligned() throws Exception {
+		var rows = new ArrayList<MapListRow>();
+		rows.add(row("r1", new LinkedHashMap<>(Map.of("a", List.of(1, 2, 3))), new LinkedHashMap<>(Map.of("t", new String[]{"u", "v"}))));
+		rows.add(row("r2", null, null));
+		rows.add(row("r3", new LinkedHashMap<>(), new LinkedHashMap<>()));
+		var m4 = new LinkedHashMap<String,List<Integer>>();
+		m4.put("x", Arrays.asList(7, null));
+		m4.put("y", List.of());
+		m4.put("z", List.of(9));
+		rows.add(row("r4", m4, new LinkedHashMap<>(Map.of("k", new String[0]))));
+		var bytes = ParquetSerializer.DEFAULT.write(rows);
+		var o = (List<MapListRow>) ParquetParser.DEFAULT.read(bytes, List.class, MapListRow.class);
+		assertEquals(4, o.size());
+		assertEquals("r1", o.get(0).id);
+		assertEquals(rows.get(0).counts, o.get(0).counts);
+		assertArrayEquals(new String[]{"u", "v"}, o.get(0).tags.get("t"));
+		assertEquals("end-r1", o.get(0).last);
+		assertEquals("r2", o.get(1).id);
+		assertNull(o.get(1).counts);
+		assertNull(o.get(1).tags);
+		assertEquals("end-r2", o.get(1).last);
+		assertEquals("r3", o.get(2).id);
+		assertEquals(Map.of(), o.get(2).counts);
+		assertEquals(Map.of(), o.get(2).tags);
+		assertEquals("r4", o.get(3).id);
+		assertEquals(m4, o.get(3).counts);
+		assertEquals(0, o.get(3).tags.get("k").length);
+		assertEquals("end-r4", o.get(3).last);
+	}
+
+	public static class NestedMapListHolder {
+		public ListMapHolder inner;
+	}
+
+	@Test
+	void b04_mapOfListsBelowRootPropertyFailsClearly() {
+		var in = new NestedMapListHolder();
+		in.inner = new ListMapHolder();
+		in.inner.m = new LinkedHashMap<>();
+		in.inner.m.put("a", new ArrayList<>(List.of("x")));
 		var e = assertThrows(SerializeException.class, () -> ParquetSerializer.DEFAULT.write(in));
 		assertTrue(e.getMessage().contains("map values of collection or array type"), e.getMessage());
 	}
@@ -67,6 +131,24 @@ public class ParquetLeftovers_Test extends TestBase {
 		in.m.put("a", Optional.of(new ArrayList<>(List.of("x", "y"))));
 		var e = assertThrows(SerializeException.class, () -> ParquetSerializer.DEFAULT.write(in));
 		assertTrue(e.getMessage().contains("map values of collection or array type"), e.getMessage());
+	}
+
+	public static class OptionalStringMapHolder {
+		public Map<String,Optional<String>> m;
+	}
+
+	@Test
+	void b03_mapOfOptionalStringsRoundTrips() throws Exception {
+		var in = new OptionalStringMapHolder();
+		in.m = new LinkedHashMap<>();
+		in.m.put("a", Optional.of("x"));
+		in.m.put("b", Optional.empty());
+		in.m.put("c", Optional.of("z"));
+		var out = ParquetParser.DEFAULT.read(ParquetSerializer.DEFAULT.write(in), OptionalStringMapHolder.class);
+		assertEquals(3, out.m.size());
+		assertEquals(Optional.of("x"), out.m.get("a"));
+		assertTrue(out.m.get("b") == null || out.m.get("b").isEmpty());
+		assertEquals(Optional.of("z"), out.m.get("c"));
 	}
 
 	@Test

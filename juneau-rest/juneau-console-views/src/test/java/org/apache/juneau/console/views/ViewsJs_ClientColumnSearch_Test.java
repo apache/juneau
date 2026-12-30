@@ -347,4 +347,16 @@ class ViewsJs_ClientColumnSearch_Test extends TestBase {
 		assertEquals(List.of(0, 1, 2, 3), r.get("noViewerRows"));
 		assertEquals(true, r.get("noViewerDraftRejected"));
 	}
+
+	@Test void z10_pillLabels_filtersAndSearchRunOnStoredValues() {
+		var r = report();
+		assertEquals(List.of("En n\u00e9gociation=NEGOTIATION", "Gagn\u00e9e=WON", "Perdue=LOST"),
+			((List<?>)r.get("pillLabelsPairs")).stream().map(Object::toString).sorted().toList());
+		assertEquals(true, r.get("pillLabelsAbsentWithoutLabels"));
+		assertEquals(List.of("WON", "$eq(WON)", "$in(WON, LOST)", "NEGOTIATION", "Perdues", "$eq(WON)"), r.get("pillLabelsTranslate"));
+		assertEquals(true, r.get("pillLabelsClientOk"));
+		assertEquals(List.of(true, true, false), r.get("pillLabelsClientRows"));
+		assertEquals(List.of("WON", "$eq(LOST)", "Perdue"), r.get("pillLabelsServer"));
+		assertEquals("something else", r.get("pillLabelsServerOtherTerm"));
+	}
 }

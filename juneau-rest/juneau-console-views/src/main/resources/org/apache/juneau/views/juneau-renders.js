@@ -493,6 +493,9 @@
 	// handler (juneau-views.js) dispatches - no handler is bound here, no second action protocol.  The display facet
 	// returns an escaped string (like `tag`); it never assigns innerHTML.
 	//
+	// `meta.labels` (raw value -> text, resolved per request on the server) replaces only the VISIBLE text; the stored
+	// value still drives the class tokens, tone and the filter/search facets, which also carry the label.
+	//
 	// `meta.tone` is the closed five-value status palette below - the same names QuickStats paints with, so one tone
 	// name is one colour across the toolkit.  This is NOT the `progress` renderer's `warn`/`exceeds` meta, which are
 	// numeric THRESHOLDS rather than tones and share no vocabulary with this map.
@@ -534,6 +537,15 @@
 		return (tones || cats) ? " is-neutral" : "";
 	}
 
+	// The chip text for a value: `meta.labels[value]` when the server shipped a non-empty string for it, else the raw value.
+	// Only the visible text uses it; class tokens, tone/category lookups and the row data keep the stored value.
+	function pillText(value, meta) {
+		const labels = meta?.labels;
+		if (labels && typeof labels === "object" && Object.hasOwn(labels, value)
+			&& typeof labels[value] === "string" && labels[value] !== "") return labels[value];
+		return value;
+	}
+
 	function pillMarkup(cellData, meta, allowAction) {
 		if (cellData == null || cellData === "") return "";
 		const value = String(cellData);
@@ -550,11 +562,17 @@
 		const actionAttrs = action
 			? ' role="button" tabindex="0" data-juneau-action="' + escAttr(action) + '"'
 			: "";
-		return '<span class="' + escAttr(cls) + '" data-juneau-pill' + actionAttrs + '>' + dot + escHtml(value) + "</span>";
+		return '<span class="' + escAttr(cls) + '" data-juneau-pill' + actionAttrs + '>' + dot + escHtml(pillText(value, meta)) + "</span>";
 	}
 
 	registerRenderer("pill", {
 		display: function (cellData, rowData, meta) { return pillMarkup(cellData, meta, true); },
+		// Client-side global search matches the stored value and, on a labelled column, the shown text too.
+		filter: function (cellData, rowData, meta) {
+			if (cellData == null || cellData === "") return "";
+			const value = String(cellData), text = pillText(value, meta);
+			return text === value ? value : value + " " + text;
+		},
 		// `juneau-cell-wrap` opts the cell out of the clip/ellipsis default - a pill is a chip affordance, and a
 		// multi-pill cell needs to wrap rather than ellipsise.
 		"class": function () { return "pill-cell juneau-cell-wrap"; }

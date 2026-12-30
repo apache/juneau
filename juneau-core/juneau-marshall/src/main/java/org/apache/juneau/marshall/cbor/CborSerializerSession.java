@@ -21,13 +21,17 @@ import static org.apache.juneau.commons.utils.IoUtils.*;
 import static org.apache.juneau.commons.utils.Shorts.*;
 
 import java.io.*;
+import java.math.*;
+import java.net.*;
 import java.time.*;
 import java.time.temporal.*;
 import java.util.*;
 import java.util.function.*;
+import java.util.regex.*;
 
 import org.apache.juneau.commons.bean.*;
 import org.apache.juneau.marshall.*;
+import org.apache.juneau.marshall.annotated.*;
 import org.apache.juneau.marshall.serializer.*;
 import org.apache.juneau.marshall.stream.*;
 
@@ -49,12 +53,14 @@ import org.apache.juneau.marshall.stream.*;
 	"resource", // Output streams managed by calling code
 	"unchecked" // Type erasure requires unchecked operations
 })
-public class CborSerializerSession extends OutputStreamSerializerSession implements TokenWritable, ArrayRecordWritable {
+public class CborSerializerSession extends OutputStreamSerializerSession implements TokenWritable, ArrayRecordWritable, BinaryAnnotatable {
 
 	/**
 	 * Builder class.
 	 */
 	public static class Builder extends OutputStreamSerializerSession.Builder<Builder> {
+
+		private final boolean useTags;
 
 		/**
 		 * Constructor
@@ -64,6 +70,7 @@ public class CborSerializerSession extends OutputStreamSerializerSession impleme
 		 */
 		protected Builder(CborSerializer ctx) {
 			super(reqnn("ctx", ctx));
+			this.useTags = ctx.useTags;
 		}
 
 		@Override
@@ -74,6 +81,11 @@ public class CborSerializerSession extends OutputStreamSerializerSession impleme
 	}
 
 	private record SimpleMapEntry(Object key, Object value) {}
+
+	// RFC 3339 date-time: full date, 'T', time with optional fraction, and 'Z' or a numeric offset.
+	private static final Pattern RFC3339 = Pattern.compile("\\d{4}-\\d{2}-\\d{2}[Tt]\\d{2}:\\d{2}:\\d{2}(\\.\\d+)?([Zz]|[+-]\\d{2}:\\d{2})");
+
+	private final boolean useTags;
 
 	/**
 	 * Creates a new builder for this object.
@@ -105,6 +117,31 @@ public class CborSerializerSession extends OutputStreamSerializerSession impleme
 	 */
 	protected CborSerializerSession(Builder builder) {
 		super(builder);
+		useTags = builder.useTags;
+	}
+
+	/**
+	 * Serializes the specified object and reports what each byte range of the output means.
+	 *
+	 * <p>
+	 * The bytes are identical to those written by {@link #write(Object, Object)}.
+	 *
+	 * @param o The object to serialize.
+	 * @return The bytes together with their segments.  Never <jk>null</jk>.
+	 * @throws SerializeException If a problem occurred trying to convert the output.
+	 */
+	@Override /* BinaryAnnotatable */
+	public AnnotatedBinary annotate(Object o) throws SerializeException {
+		var segments = new ArrayList<BinarySegment>();
+		var baos = new ByteArrayOutputStream();
+		var out = new CborOutputStream(baos, new BinaryTracer(segments::add));
+		try {
+			write(o, out);
+		} catch (IOException e) {
+			throw new SerializeException(this, e);
+		}
+		out.finishTrace();
+		return new AnnotatedBinary("cbor", baos.toByteArray(), segments);
 	}
 
 	/**
@@ -227,15 +264,17 @@ public class CborSerializerSession extends OutputStreamSerializerSession impleme
 		} else if (sType.isBoolean()) {
 			out.appendBoolean((Boolean)o);
 		} else if (sType.isNumber()) {
-			out.appendNumber((Number)o);
+			writeNumber(out, (Number)o);
 		} else if (sType.isUri() || (nn(pMeta) && pMeta.isUri())) {
+			if (useTags && (o instanceof URI || o instanceof URL))
+				out.writeTag(32);
 			out.appendString(resolveUri(o.toString()));
 		} else if (sType.isDate()) {
-			out.appendString(writeDate((Date)o, sType));
+			writeDateTime(out, writeDate((Date)o, sType), true);
 		} else if (sType.isCalendar()) {
-			out.appendString(writeCalendar(o, sType));
+			writeDateTime(out, writeCalendar(o, sType), o instanceof Calendar);
 		} else if (sType.isTemporal()) {
-			out.appendString(writeTemporal((TemporalAccessor)o, sType));
+			writeDateTime(out, writeTemporal((TemporalAccessor)o, sType), o instanceof Instant || o instanceof OffsetDateTime || o instanceof ZonedDateTime);
 		} else if (sType.isDuration()) {
 			appendDuration(out, (Duration)o);
 		} else if (sType.isPeriod()) {
@@ -243,14 +282,43 @@ public class CborSerializerSession extends OutputStreamSerializerSession impleme
 		} else if (sType.isStreamable()) {
 			writeCollection(out, toListFromStreamable(o, sType), eType);
 		} else if (sType.isReader()) {
-			pipe((Reader)o, out, SerializerSession::handleThrown);
+			out.appendString(read((Reader)o, SerializerSession::handleThrown));
 		} else if (sType.isInputStream()) {
-			pipe((InputStream)o, out, SerializerSession::handleThrown);
+			try {
+				out.appendBinary(readBytes((InputStream)o));
+			} catch (IOException e) {
+				handleThrown(e);
+			}
+		} else if (useTags && o instanceof UUID u) {
+			out.appendUuid(u);
 		} else
 			out.appendString(toString(o));
 
 		pop();
 		return out;
+	}
+
+	/*
+	 * Writes a number.  With useTags, BigInteger values beyond the native integer range become tag 2/3
+	 * bignums and BigDecimal values become tag 4 decimal fractions.
+	 */
+	private void writeNumber(CborOutputStream out, Number n) {
+		if (useTags && n instanceof BigDecimal bd)
+			out.appendDecimalFraction(bd);
+		else if (useTags && n instanceof BigInteger bi)
+			out.appendBigInteger(bi, true);
+		else
+			out.appendNumber(n);
+	}
+
+	/*
+	 * Writes a formatted date/time string, prefixed with tag 0 when useTags is on, the type carries an offset
+	 * and the configured format actually produced an RFC 3339 date-time (the tag must not misdescribe its content).
+	 */
+	private void writeDateTime(CborOutputStream out, String s, boolean taggable) {
+		if (useTags && taggable && nn(s) && RFC3339.matcher(s).matches())
+			out.writeTag(0);
+		out.appendString(s);
 	}
 
 	private void writeBeanMap(CborOutputStream out, BeanMap<?> m, String typeName) throws SerializeException {
@@ -286,7 +354,11 @@ public class CborSerializerSession extends OutputStreamSerializerSession impleme
 				ClassMeta<?> cMeta = (ClassMeta<?>) x.getBeanInfo();
 				String key = x.getName();
 				Object value = x.getValue();
+				if (out.isTracing())
+					out.label(BinaryRole.FIELD_NAME, key);
 				writeAnything(out, key, null, null, null);
+				if (out.isTracing())
+					out.label(BinaryRole.VALUE, key);
 				writeAnything(out, value, cMeta, key, pMeta);
 			}
 		});
@@ -298,7 +370,11 @@ public class CborSerializerSession extends OutputStreamSerializerSession impleme
 		c = sort(c);
 		l.addAll(c);
 		out.startArray(l.size());
-		l.forEach(x -> writeAnything(out, x, elementType, "<iterator>", null));
+		for (var i = 0; i < l.size(); i++) {
+			if (out.isTracing())
+				out.label(BinaryRole.ELEMENT, "[" + i + "]");
+			writeAnything(out, l.get(i), elementType, "<iterator>", null);
+		}
 	}
 
 	private void writeMap(CborOutputStream out, Map m, ClassMeta<?> type) throws SerializeException {
@@ -316,7 +392,11 @@ public class CborSerializerSession extends OutputStreamSerializerSession impleme
 		entries.forEach(x -> {
 			Object value = x.value();
 			Object key = generalize(x.key(), keyType);
+			if (out.isTracing())
+				out.label(BinaryRole.MAP_KEY, String.valueOf(key));
 			writeAnything(out, key, keyType, null, null);
+			if (out.isTracing())
+				out.label(BinaryRole.VALUE, String.valueOf(key));
 			writeAnything(out, value, valueType, null, null);
 		});
 	}
@@ -329,7 +409,10 @@ public class CborSerializerSession extends OutputStreamSerializerSession impleme
 
 	@Override /* Overridden from SerializerSession */
 	protected void doWrite(SerializerPipe out, Object o) throws IOException, SerializeException {
-		writeAnything(getCborOutputStream(out), o, getExpectedRootType(o), "root", null);
+		var os = getCborOutputStream(out);
+		if (os.isTracing())
+			os.label(BinaryRole.ROOT, null);
+		writeAnything(os, o, getExpectedRootType(o), "root", null);
 	}
 
 	private void appendDuration(CborOutputStream out, Duration value) {

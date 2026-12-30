@@ -17,6 +17,7 @@
 package org.apache.juneau.petstore.console.accounts;
 
 import static org.apache.juneau.commons.utils.Shorts.*;
+import static org.apache.juneau.console.views.ConsoleDsl.*;
 
 import java.time.*;
 import java.util.*;
@@ -208,20 +209,20 @@ public class AccountsRest extends PetstoreConsolePage implements RowDetailMixin 
 	public ModalDef form(RestRequest req, @Query("id") Long id) {
 		ConsoleWrites.requireRole(req, PetstoreRoles.MANAGER);
 		var a = id == null ? new Account().setTier(AccountTier.BRONZE).setStatus(AccountStatus.PROSPECT).setOwner(ConsoleWrites.currentUser(req)) : require(id);
-		var form = FormDef.create()
-			.field(FormDef.Input.of("name", "Name", "text").required().value(a.getName()))
+		var form = formDef()
+			.field(formInput("name", "Name", "text").required().value(a.getName()))
 			.field(select("industry", "Industry", AccountIndustry.values(), a.getIndustry(), true))
 			.field(select("tier", "Tier", AccountTier.values(), a.getTier(), false))
-			.field(FormDef.Input.of("city", "City", "text").value(a.getCity()))
-			.field(FormDef.Input.of("region", "Region", "text").value(a.getRegion()))
-			.field(FormDef.Input.of("owner", "Owner", "text").value(a.getOwner()))
+			.field(formInput("city", "City", "text").value(a.getCity()))
+			.field(formInput("region", "Region", "text").value(a.getRegion()))
+			.field(formInput("owner", "Owner", "text").value(a.getOwner()))
 			.field(select("status", "Status", AccountStatus.values(), a.getStatus(), false))
-			.field(FormDef.Input.of("annualRevenue", "Annual revenue (USD)", "text").value(id == null ? "" : String.valueOf(a.getAnnualRevenue())));
-		return ModalDef.create(id == null ? labels(req).text("petstore.accounts.dialog.add") : f(labels(req).text("petstore.accounts.dialog.edit"), a.getName())).form(form);
+			.field(formInput("annualRevenue", "Annual revenue (USD)", "text").value(id == null ? "" : String.valueOf(a.getAnnualRevenue())));
+		return modalDef(id == null ? labels(req).text("petstore.accounts.dialog.add") : f(labels(req).text("petstore.accounts.dialog.edit"), a.getName())).form(form);
 	}
 
 	private static FormDef.Input select(String name, String label, Enum<?>[] values, Enum<?> current, boolean required) {
-		var in = FormDef.Input.of(name, label, "select");
+		var in = formInput(name, label, "select");
 		if (required)
 			in.required();
 		for (var v : values)

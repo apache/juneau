@@ -55,6 +55,13 @@
 			<artifactId>juneau-console</artifactId>
 			<version>${project.version}</version>
 		</dependency>
+		<!-- Optional: only the bus aliases in ConsoleDsl (serverBus, busPolicy, rowFrames) need it; adopters that call them supply it. -->
+		<dependency>
+			<groupId>org.apache.juneau</groupId>
+			<artifactId>juneau-console-bus</artifactId>
+			<version>${project.version}</version>
+			<optional>true</optional>
+		</dependency>
 
 		<!-- Test scope -->
 		<dependency>

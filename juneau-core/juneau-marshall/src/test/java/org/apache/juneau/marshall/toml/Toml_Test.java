@@ -20,6 +20,7 @@ import static org.apache.juneau.commons.utils.Shorts.*;
 import static org.junit.jupiter.api.Assertions.*;
 import static org.apache.juneau.bct.BctAssertions.assertSize;
 
+import java.math.*;
 import java.time.*;
 import java.util.*;
 
@@ -620,6 +621,40 @@ class Toml_Test {
 		var toml = "x = -inf\n";
 		JsonMap parsed = Toml.to(toml, JsonMap.class);
 		assertEquals(Double.NEGATIVE_INFINITY, (Double) parsed.get("x"));
+	}
+
+	public static class BigNumbers {
+		public BigDecimal d;
+		public BigInteger i;
+		public BigInteger neg;
+		public BigDecimal negD;
+	}
+
+	@Test
+	void p05_bigNumbersRoundTripExactly() throws Exception {
+		var in = new BigNumbers();
+		in.d = new BigDecimal("12345678901234567890.123");
+		in.i = new BigInteger("123456789012345678901234567890");
+		in.neg = new BigInteger("-123456789012345678901234567890");
+		in.negD = new BigDecimal("-0.1234567890123456789012345");
+		var toml = Toml.of(in);
+		assertTrue(toml.contains("12345678901234567890.123"), toml);
+		assertTrue(toml.contains("123456789012345678901234567890"), toml);
+		var out = Toml.to(toml, BigNumbers.class);
+		assertEquals(in.d, out.d);
+		assertEquals(in.i, out.i);
+		assertEquals(in.neg, out.neg);
+		assertEquals(in.negD, out.negD);
+	}
+
+	@Test
+	void p06_smallBigNumbersStillParse() throws Exception {
+		var in = new BigNumbers();
+		in.d = new BigDecimal("1.5");
+		in.i = BigInteger.valueOf(42);
+		var out = Toml.to(Toml.of(in), BigNumbers.class);
+		assertEquals(0, in.d.compareTo(out.d));
+		assertEquals(in.i, out.i);
 	}
 
 	@Test

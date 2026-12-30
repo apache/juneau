@@ -19,7 +19,9 @@ package org.apache.juneau.marshall.cbor;
 
 import java.io.*;
 import java.math.*;
+import java.util.*;
 
+import org.apache.juneau.marshall.annotated.*;
 import org.apache.juneau.marshall.stream.*;
 import static org.apache.juneau.commons.utils.Shorts.*;
 
@@ -52,11 +54,21 @@ public class CborTokenWriter implements TokenWriter {
 	 *
 	 * @param walk The {@link org.apache.juneau.marshall.stream.PojoWalker.Options walk options} used by
 	 * 	{@link #object(Object)} when walking a value graph.
+	 * @param trace Receives a {@link BinarySegment} for each byte range the writer produces.  <jk>null</jk> to turn tracing off.
 	 */
-	public record Settings(PojoWalker.Options walk) {
+	public record Settings(PojoWalker.Options walk, BinaryTraceListener trace) {
 
-		/** Default canonical setting: default walk options. */
+		/** Default canonical setting: default walk options and no tracing. */
 		public static final Settings DEFAULT = new Settings(PojoWalker.Options.DEFAULT);
+
+		/**
+		 * Constructor with tracing off.
+		 *
+		 * @param walk The walk options.
+		 */
+		public Settings(PojoWalker.Options walk) {
+			this(walk, null);
+		}
 	}
 
 	private final CborOutputStream out;
@@ -70,6 +82,9 @@ public class CborTokenWriter implements TokenWriter {
 	// Map state: track whether we're emitting a key (true) or a value (false) at the current
 	// map level.
 	private boolean[] stackAwaitingKey = new boolean[16];
+	// Trace labels: the pending field name of each open map and the next element index of each open array.
+	private String[] stackField = new String[16];
+	private int[] stackIndex = new int[16];
 
 	private boolean closed;
 
@@ -96,7 +111,7 @@ public class CborTokenWriter implements TokenWriter {
 		reqnn("out", out);
 		reqnn("settings", settings);
 		this.raw = out;
-		this.out = new CborOutputStream(out);
+		this.out = nn(settings.trace()) ? new CborOutputStream(out, new BinaryTracer(settings.trace())) : new CborOutputStream(out);
 		this.owned = owned;
 		this.settings = settings;
 	}
@@ -105,8 +120,7 @@ public class CborTokenWriter implements TokenWriter {
 	public TokenWriter startObject() throws IOException {
 		assertOpen();
 		preValueWrite();
-		// 0xBF = indefinite-length map start.
-		raw.write(0xBF);
+		out.startIndefiniteMap();
 		pushContainer(true);
 		return this;
 	}
@@ -115,8 +129,7 @@ public class CborTokenWriter implements TokenWriter {
 	public TokenWriter endObject() throws IOException {
 		assertOpen();
 		popContainer(true);
-		// 0xFF = BREAK (closes both indefinite arrays and maps).
-		raw.write(0xFF);
+		out.writeBreak();
 		afterValue();
 		return this;
 	}
@@ -125,8 +138,7 @@ public class CborTokenWriter implements TokenWriter {
 	public TokenWriter startArray() throws IOException {
 		assertOpen();
 		preValueWrite();
-		// 0x9F = indefinite-length array start.
-		raw.write(0x9F);
+		out.startIndefiniteArray();
 		pushContainer(false);
 		return this;
 	}
@@ -135,7 +147,7 @@ public class CborTokenWriter implements TokenWriter {
 	public TokenWriter endArray() throws IOException {
 		assertOpen();
 		popContainer(false);
-		raw.write(0xFF);
+		out.writeBreak();
 		afterValue();
 		return this;
 	}
@@ -148,6 +160,10 @@ public class CborTokenWriter implements TokenWriter {
 			throw new IllegalStateException("field called outside an object");
 		if (!stackAwaitingKey[depth - 1])
 			throw new IllegalStateException("field called twice without an intervening value");
+		if (out.isTracing()) {
+			out.label(BinaryRole.FIELD_NAME, name);
+			stackField[depth - 1] = name;
+		}
 		out.appendString(name);
 		stackAwaitingKey[depth - 1] = false;
 		return this;
@@ -279,6 +295,7 @@ public class CborTokenWriter implements TokenWriter {
 
 	@Override /* TokenWriter */
 	public void flush() throws IOException {
+		out.finishTrace();
 		raw.flush();
 	}
 
@@ -288,6 +305,7 @@ public class CborTokenWriter implements TokenWriter {
 			return;
 		closed = true;
 		try {
+			out.finishTrace();
 			raw.flush();
 		} finally {
 			if (owned != null)
@@ -310,11 +328,20 @@ public class CborTokenWriter implements TokenWriter {
 	}
 
 	private void preValueWrite() {
-		if (depth == 0)
+		if (depth == 0) {
+			if (out.isTracing())
+				out.label(BinaryRole.ROOT, null);
 			return;
+		}
 		if (stackIsMap[depth - 1] && stackAwaitingKey[depth - 1])
 			throw new IllegalStateException(
 				"Value emitted at map-key position without preceding field(...).");
+		if (out.isTracing()) {
+			if (stackIsMap[depth - 1])
+				out.label(BinaryRole.VALUE, stackField[depth - 1]);
+			else
+				out.label(BinaryRole.ELEMENT, "[" + stackIndex[depth - 1] + "]");
+		}
 	}
 
 	private void afterValue() {
@@ -322,6 +349,8 @@ public class CborTokenWriter implements TokenWriter {
 			return;
 		if (stackIsMap[depth - 1])
 			stackAwaitingKey[depth - 1] = true;  // next emit inside this map should be a key
+		else
+			stackIndex[depth - 1]++;
 	}
 
 	@SuppressWarnings({
@@ -336,7 +365,11 @@ public class CborTokenWriter implements TokenWriter {
 			System.arraycopy(stackAwaitingKey, 0, nk, 0, depth);
 			stackIsMap = nm;
 			stackAwaitingKey = nk;
+			stackField = Arrays.copyOf(stackField, n);
+			stackIndex = Arrays.copyOf(stackIndex, n);
 		}
+		stackField[depth] = null;
+		stackIndex[depth] = 0;
 		stackIsMap[depth] = isMap;
 		stackAwaitingKey[depth] = isMap;  // map starts awaiting a key
 		depth++;
