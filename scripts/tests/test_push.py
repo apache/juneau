@@ -16,6 +16,7 @@
 import argparse
 import subprocess
 import sys
+from types import SimpleNamespace
 from pathlib import Path
 
 import pytest
@@ -426,7 +427,7 @@ def pr_args(**kw):
 def no_gh(monkeypatch):
     """gh is ready, and `gh pr create` is recorded instead of run."""
     calls = []
-    monkeypatch.setattr(push, 'gh_problem', lambda: None)
+    monkeypatch.setattr(push, 'gh_problem', lambda continuing=False: None)
     real_run = subprocess.run
 
     def fake_run(cmd, *a, **kw):
@@ -476,7 +477,7 @@ def test_pr_mode_problem_picks_the_next_branch_and_honors_branch_and_no_pr(docs,
 
 
 def test_pr_mode_problem_refuses_without_gh_unless_no_pr(docs, monkeypatch):
-    monkeypatch.setattr(push, 'gh_problem', lambda: 'the GitHub CLI (`gh`) is not on PATH.')
+    monkeypatch.setattr(push, 'gh_problem', lambda continuing=False: 'the GitHub CLI (`gh`) is not on PATH.')
     status, reason, _ = push.pr_mode_problem(docs, pr_args())
     assert status == 'fail' and 'cannot open a pull request' in reason
     assert push.pr_mode_problem(docs, pr_args(no_pr=True)) is None
@@ -540,7 +541,7 @@ def test_nothing_staged_refuses_to_open_a_pr(docs, no_gh):
 def test_a_failed_pr_create_prints_the_recovery_and_returns_to_docs(docs, monkeypatch):
     (docs / 'a.md').write_text('two\n', encoding='utf-8')
     git(docs, 'add', 'a.md')
-    monkeypatch.setattr(push, 'gh_problem', lambda: None)
+    monkeypatch.setattr(push, 'gh_problem', lambda continuing=False: None)
     real_run = subprocess.run
     monkeypatch.setattr(push.subprocess, 'run', lambda cmd, *a, **kw: subprocess.CompletedProcess(cmd, 1, '', 'boom')
                         if cmd[:3] == ['gh', 'pr', 'create'] else real_run(cmd, *a, **kw))
@@ -558,7 +559,7 @@ def test_a_failed_pr_create_prints_the_recovery_and_returns_to_docs(docs, monkey
 def test_a_failed_branch_push_keeps_the_commit_on_the_branch_and_says_how_to_finish(docs, monkeypatch):
     (docs / 'a.md').write_text('two\n', encoding='utf-8')
     git(docs, 'add', 'a.md')
-    monkeypatch.setattr(push, 'gh_problem', lambda: None)
+    monkeypatch.setattr(push, 'gh_problem', lambda continuing=False: None)
 
     class FailingPush(RecordingView):
         def cmd(self, cmd, **kw):
@@ -677,3 +678,209 @@ def test_the_recovery_header_names_a_branch_only_when_one_was_created(monkeypatc
     said.clear()
     push.say_recovery(view, '.', 'jb1', 't', 'b', ['branch'], True)
     assert 'The work is on branch jb1.' in said[0]
+
+
+# ---------------------------------------------------------------------------------------
+# Continuing an existing pull request from its jb<N> branch.
+# ---------------------------------------------------------------------------------------
+PR_URL = 'https://github.com/apache/juneau/pull/7'
+
+
+@pytest.fixture
+def on_jb3(docs):
+    """docs checked out on a local jb3 branch that is not pushed (no upstream), with a change staged."""
+    git(docs, 'checkout', '-q', '-b', 'jb3', '--no-track')
+    (docs / 'a.md').write_text('two\n', encoding='utf-8')
+    git(docs, 'add', 'a.md')
+    return docs
+
+
+def fake_gh_list(monkeypatch, prs=None, code=0, err=''):
+    """gh is ready; `gh pr list` answers with prs (or fails); returns the recorded gh calls."""
+    calls = []
+    monkeypatch.setattr(push, 'gh_problem', lambda continuing=False: None)
+    real_run = subprocess.run
+
+    def fake_run(cmd, *a, **kw):
+        if cmd[:3] == ['gh', 'pr', 'list']:
+            calls.append(list(cmd))
+            return subprocess.CompletedProcess(cmd, code, push.json.dumps(prs if prs is not None else []), err)
+        return real_run(cmd, *a, **kw)
+    monkeypatch.setattr(push.subprocess, 'run', fake_run)
+    return calls
+
+
+OPEN_PR = [{'number': 7, 'url': PR_URL}]
+
+
+def test_a_jb_branch_with_an_open_pr_continues_it(on_jb3, monkeypatch):
+    calls = fake_gh_list(monkeypatch, OPEN_PR)
+    args = pr_args()
+    assert push.start_refusal(on_jb3, args) is None
+    assert args.pr_branch == 'jb3' and args.pr_continue == PR_URL
+    assert calls == [['gh', 'pr', 'list', '--head', 'jb3', '--state', 'open', '--json', 'number,url']]
+    assert push.pr_mode_problem(on_jb3, args) is None and len(calls) == 1   # the Prechecks do not ask gh again
+    assert push.branch_problem(on_jb3, args) is None
+    assert push.upstream_problem(on_jb3, args) is None
+
+
+def test_docs_is_unchanged_and_never_asks_gh_about_prs(docs, monkeypatch, no_gh):
+    calls = fake_gh_list(monkeypatch, OPEN_PR)
+    args = pr_args()
+    assert push.start_refusal(docs, args) is None
+    assert push.pr_mode_problem(docs, args) is None and args.pr_branch == 'jb1'
+    assert calls == [] and not push.continuing(args)
+    assert push.branch_problem(docs, args) is None
+    assert push.upstream_problem(docs, args) is None
+
+
+def test_without_continuing_a_jb_branch_still_fails_the_branch_and_upstream_prechecks(on_jb3):
+    assert push.branch_problem(on_jb3)[0] == 'fail'
+    assert 'no upstream' in push.upstream_problem(on_jb3)[1]
+
+
+def test_a_jb_branch_without_an_open_pr_is_refused(on_jb3, monkeypatch):
+    fake_gh_list(monkeypatch, [])
+    reason = push.start_refusal(on_jb3, pr_args())
+    assert 'branch jb3 has no open pull request' in reason
+
+
+def test_a_failing_gh_lookup_is_refused(on_jb3, monkeypatch):
+    fake_gh_list(monkeypatch, code=1, err='no network')
+    assert 'gh pr list --head jb3` failed: no network' in push.start_refusal(on_jb3, pr_args())
+
+
+def test_missing_gh_is_refused_on_a_jb_branch(on_jb3, monkeypatch):
+    monkeypatch.setattr(push, 'gh_problem', lambda continuing=False: 'the GitHub CLI (`gh`) is not on PATH.')
+    assert 'cannot look up the pull request of jb3' in push.start_refusal(on_jb3, pr_args())
+
+
+def test_branch_direct_and_stage_only_are_refused_when_on_a_jb_branch(on_jb3, monkeypatch):
+    calls = fake_gh_list(monkeypatch, OPEN_PR)
+    assert 'continues the pull request of jb3' in push.start_refusal(on_jb3, pr_args(branch='other'))
+    assert 'run from docs' in push.start_refusal(on_jb3, pr_args(direct=True))
+    assert 'run from docs' in push.start_refusal(on_jb3, pr_args(stage_only=True))
+    assert calls == []
+
+
+def test_other_branches_and_a_detached_head_are_refused(docs, monkeypatch):
+    calls = fake_gh_list(monkeypatch, OPEN_PR)
+    git(docs, 'checkout', '-q', '-b', 'jb3-foo')
+    assert 'branch jb3-foo' in push.start_refusal(docs, pr_args())
+    git(docs, 'checkout', '-q', '--detach')
+    assert 'a detached HEAD' in push.start_refusal(docs, pr_args())
+    assert calls == []
+
+
+def test_the_continued_plan_names_the_existing_branch_and_pr_rows():
+    plan = dict(push.push_plan(pr_args(pr_continue=PR_URL, pr_branch='jb3', no_pr=True)))
+    assert plan['branch'] == 'Use existing branch' and plan['pr'] == 'Existing PR'
+    assert 'Open PR' not in plan.values()
+    assert dict(push.push_plan(pr_args()))['branch'] == 'Branch'
+
+
+def test_a_continued_run_commits_on_the_branch_pushes_without_force_and_opens_no_pr(on_jb3, tmp_path, monkeypatch):
+    fake_gh_list(monkeypatch, OPEN_PR)
+    args = pr_args()
+    assert push.start_refusal(on_jb3, args) is None
+    created = []
+    real_run = subprocess.run
+    monkeypatch.setattr(push.subprocess, 'run',
+                        lambda cmd, *a, **kw: created.append(cmd) or real_run(cmd, *a, **kw)
+                        if cmd[:3] == ['gh', 'pr', 'create'] else real_run(cmd, *a, **kw))
+    view = RecordingView()
+
+    assert push.pr_commit_and_push(view, on_jb3, args, []) == 0
+
+    ids = [i for i, _ in view.cmds]
+    assert ids == ['commit', 'push'] and ('branch', 'already checked out; it has an open pull request') in view.skips
+    assert ['git', 'push', 'origin', 'jb3:jb3'] in [c for _, c in view.cmds]
+    assert not any('--force' in c or '-f' in c for _, c in view.cmds)
+    assert created == []
+    assert git(on_jb3, 'branch', '--show-current') == 'jb3'
+    assert git(tmp_path / 'remote.git', 'log', '-1', '--format=%s', 'jb3') == 'Fix the thing'
+    assert any(PR_URL in line for line in view.said)
+
+
+def test_a_continued_run_with_nothing_staged_is_refused(on_jb3, monkeypatch):
+    fake_gh_list(monkeypatch, OPEN_PR)
+    git(on_jb3, 'restore', '--staged', 'a.md')
+    git(on_jb3, 'checkout', '--', 'a.md')
+    args = pr_args()
+    push.start_refusal(on_jb3, args)
+    view = RecordingView()
+    assert push.pr_commit_and_push(view, on_jb3, args, []) == 1
+    assert any('add to the pull request' in line for line in view.said)
+
+
+def test_a_failed_push_of_a_continued_run_prints_only_the_push_and_stays_on_the_branch(on_jb3, monkeypatch):
+    fake_gh_list(monkeypatch, OPEN_PR)
+    args = pr_args()
+    push.start_refusal(on_jb3, args)
+
+    class FailingPush(RecordingView):
+        def cmd(self, cmd, **kw):
+            if kw['id'] == 'push':
+                raise subprocess.CalledProcessError(1, cmd)
+            super().cmd(cmd, **kw)
+
+    view = FailingPush()
+    assert push.pr_commit_and_push(view, on_jb3, args, []) == 1
+    text = '\n'.join(view.said)
+    assert 'git push origin jb3:jb3' in text and 'gh pr create' not in text and 'git checkout docs' not in text
+    assert git(on_jb3, 'branch', '--show-current') == 'jb3'
+
+
+def test_the_recovery_of_a_continued_run_has_no_pr_or_checkout_line():
+    lines = push.recovery_lines('jb3', 'T', 'B', ['branch', 'commit'], False, existing=True)
+    assert lines == ["Branch jb3 holds the work (committed).", "  git push origin jb3:jb3"]
+
+
+def test_the_continued_dry_run_names_the_existing_branch_and_pr(on_jb3, capsys, monkeypatch):
+    fake_gh_list(monkeypatch, OPEN_PR)
+    args = pr_args(message='m')
+    push.start_refusal(on_jb3, args)
+    push.dry_run(args, terminal_view.View(), stage, on_jb3)
+    out = capsys.readouterr().out
+    assert 'Use existing branch jb3' in out and f'Existing PR: report {PR_URL}' in out
+    assert 'git push origin jb3:jb3 (no force)' in out
+    assert 'gh pr create' not in out and 'checkout -b' not in out
+
+
+def test_the_behind_base_warning_counts_commits_the_branch_lacks(on_jb3, tmp_path):
+    assert push.behind_base_warning(on_jb3) is None
+    other = tmp_path / 'other'
+    git(tmp_path, 'clone', '-q', str(tmp_path / 'remote.git'), str(other))
+    git(other, 'config', 'user.email', 'x@example.com')
+    git(other, 'config', 'user.name', 'X')
+    (other / 'b.md').write_text('b\n', encoding='utf-8')
+    git(other, 'add', 'b.md')
+    git(other, 'commit', '-q', '-m', 'more')
+    git(other, 'push', '-q', 'origin', 'docs')
+    warning = push.behind_base_warning(on_jb3)
+    assert '1 commit(s) behind origin/docs' in warning and 'still goes ahead' in warning
+
+
+def test_open_pull_requests_rejects_json_that_is_not_a_list(monkeypatch):
+    for printed in ('null', '{"url": "u"}', '"text"'):
+        monkeypatch.setattr(push.subprocess, 'run', lambda *a, _p=printed, **k: SimpleNamespace(returncode=0, stdout=_p, stderr=''))
+        with pytest.raises(RuntimeError, match='not a list'):
+            push.open_pull_requests('.', 'jb1')
+
+
+def test_gh_remedy_names_no_pr_only_when_it_helps(monkeypatch):
+    monkeypatch.setattr(push.shutil, 'which', lambda name: None)
+    assert '--no-pr' in push.gh_problem()
+    continuing = push.gh_problem(continuing=True)
+    assert '--no-pr' not in continuing
+    assert f'switch to {push.BASE_BRANCH} and use --direct' in continuing
+
+
+def test_main_refuses_a_bad_starting_branch_before_it_looks_for_the_juneau_checkout(monkeypatch, capsys):
+    monkeypatch.setattr(push, 'find_juneau_root', lambda *a, **k: None)
+    monkeypatch.setattr(push, 'start_refusal', lambda repo, args: 'branch topic is not docs.')
+    monkeypatch.setattr(sys, 'argv', ['push.py', 'message'])
+    with pytest.raises(SystemExit) as raised:
+        push.main()
+    assert raised.value.code == 2
+    assert 'branch topic is not docs.' in capsys.readouterr().err
