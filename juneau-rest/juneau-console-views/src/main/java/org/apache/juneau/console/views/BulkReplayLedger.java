@@ -44,7 +44,8 @@ import java.util.regex.*;
  * 		that key while the first is still running is refused with {@link Rejected#CONFLICT}; the caller retries.  If the
  * 		apply function throws, the entry is dropped so a retry can run again.
  * 	<li><b>Bounded.</b>  An entry expires after the {@link #ttl(Duration) ttl}.  A principal holds at most
- * 		{@code maxPerPrincipal} entries and the ledger at most {@code maxEntries}; one more evicts the oldest.
+ * 		{@code maxPerPrincipal} entries and the ledger at most {@code maxEntries}; one more evicts the oldest finished entry (an entry still running is never
+ * 		evicted, so the caps can be exceeded briefly).
  * 	<li><b>Valid keys.</b>  A key is 1 to {@value #MAX_KEY_LENGTH} characters from {@code [A-Za-z0-9._:-]}; anything else is
  * 		refused with {@link Rejected#BAD_REQUEST}.
  * </ul>
@@ -134,7 +135,8 @@ public final class BulkReplayLedger {
 		final String principal;
 		final String fingerprint;
 		final Instant expiresAt;
-		BulkResult result;   // null while in flight; guarded by the ledger's monitor
+		BulkResult result;   // may be null for a finished request; guarded by the ledger's monitor
+		boolean done;        // false while in flight; guarded by the ledger's monitor
 
 		Entry(String principal, String fingerprint, Instant expiresAt) {
 			this.principal = principal;
@@ -226,11 +228,13 @@ public final class BulkReplayLedger {
 			return new Outcome(resultOf(mine), true);
 
 		BulkResult result;
+		var finished = false;
 		try {
 			result = apply.get();
-		} catch (RuntimeException | Error e) {
-			abandon(address, mine);
-			throw e;
+			finished = true;
+		} finally {
+			if (! finished)
+				abandon(address, mine);  // apply threw: drop the entry so a retry can run, and let the throwable propagate
 		}
 		finish(mine, result);
 		return new Outcome(result, false);
@@ -246,16 +250,20 @@ public final class BulkReplayLedger {
 		if (known != null) {
 			if (neq(known.fingerprint, fingerprint))
 				throw new Rejected(Rejected.UNPROCESSABLE, "This key was already used for a different request");
-			if (known.result == null)
+			if (! known.done)
 				throw new Rejected(Rejected.CONFLICT, "A request with this key is still running");
 			return new Begun(known, true);
 		}
 		var mine = new Entry(principal, fingerprint, now.plus(ttl));
 		entries.put(address, mine);
-		while (count(principal) > maxPerPrincipal)
-			evictOldest(principal);
-		while (entries.size() > maxEntries)
-			evictOldest(null);
+		while (count(principal) > maxPerPrincipal) {
+			if (! evictOldest(principal))
+				break;
+		}
+		while (entries.size() > maxEntries) {
+			if (! evictOldest(null))
+				break;
+		}
 		return new Begun(mine, false);
 	}
 
@@ -265,6 +273,7 @@ public final class BulkReplayLedger {
 
 	private synchronized void finish(Entry mine, BulkResult result) {
 		mine.result = result;
+		mine.done = true;
 	}
 
 	private synchronized void abandon(String address, Entry mine) {
@@ -279,16 +288,25 @@ public final class BulkReplayLedger {
 		return n;
 	}
 
-	/** Drops the oldest entry, of one principal or (when <jk>null</jk>) of any. */
-	private void evictOldest(String principal) {
+	/**
+	 * Drops the oldest finished entry, of one principal or (when <jk>null</jk>) of any.
+	 *
+	 * <p>
+	 * An in-flight entry is never evicted, since a retry would then run the apply function a second time while the first
+	 * still runs.  If every candidate is in flight, nothing is dropped and the cap is exceeded until one finishes.
+	 *
+	 * @return <jk>true</jk> if an entry was dropped.
+	 */
+	private boolean evictOldest(String principal) {
 		var it = entries.values().iterator();
 		while (it.hasNext()) {
 			var e = it.next();
-			if (principal == null || eq(e.principal, principal)) {
+			if (e.done && (principal == null || eq(e.principal, principal))) {
 				it.remove();
-				return;
+				return true;
 			}
 		}
+		return false;
 	}
 
 	private static String validKey(String key) {

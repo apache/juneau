@@ -318,7 +318,7 @@ class FormDef_Test extends TestBase {
 	}
 
 	@Test void lookupHit_a01_builderAndValidation() {
-		var h = LookupHit.of("42", "Acme").detail("Retail, Austin");
+		var h = LookupHit.of("42", "Acme").withDetail("Retail, Austin");
 		assertBean(h, "value,label,detail", "42,Acme,Retail, Austin");
 		assertRejected(() -> LookupHit.of(null, "x"), "value must not be null");
 		assertRejected(() -> LookupHit.of("1", " "), "label must not be null or blank");

@@ -113,8 +113,9 @@ class BulkReplayLedger_Test extends TestBase {
 
 	@Test void b01_aThrowingApplyClearsTheEntry() {
 		var l = BulkReplayLedger.create();
-		assertThrows(IllegalStateException.class, () -> l.run("ann", "x", req("k1", "1"), () -> { throw new IllegalStateException("boom"); }));
-		var again = l.run("ann", "x", req("k1", "1"), () -> ok("1"));
+		var body = req("k1", "1");
+		assertThrows(IllegalStateException.class, () -> l.run("ann", "x", body, () -> { throw new IllegalStateException("boom"); }));
+		var again = l.run("ann", "x", body, () -> ok("1"));
 		assertFalse(again.replayed());
 	}
 
@@ -148,6 +149,43 @@ class BulkReplayLedger_Test extends TestBase {
 			latch.await(10, TimeUnit.SECONDS);
 		} catch (InterruptedException e) {
 			Thread.currentThread().interrupt();
+		}
+	}
+
+	@Test void b03_aNullResultIsReplayedNotConflict() {
+		var l = BulkReplayLedger.create();
+		var runs = new AtomicInteger();
+		var body = req("k1", "1");
+		l.run("ann", "x", body, () -> { runs.incrementAndGet(); return null; });
+		var again = l.run("ann", "x", body, () -> { runs.incrementAndGet(); return ok(); });
+		assertTrue(again.replayed());
+		assertNull(again.result());
+		assertEquals(1, runs.get());
+	}
+
+	@Test void b04_anInFlightEntryIsNeverEvictedByTheCap() throws Exception {
+		var l = BulkReplayLedger.create().maxEntries(1);
+		var entered = new CountDownLatch(1);
+		var release = new CountDownLatch(1);
+		var runs = new AtomicInteger();
+		var pool = Executors.newSingleThreadExecutor();
+		try {
+			var first = pool.submit(() -> l.run("ann", "x", req("k1", "1"), () -> {
+				runs.incrementAndGet();
+				entered.countDown();
+				await(release);
+				return ok("1");
+			}));
+			assertTrue(entered.await(10, TimeUnit.SECONDS));
+			l.run("bob", "x", req("k2", "2"), () -> ok("2"));   // would have evicted k1 before the fix
+			var retry = req("k1", "1");
+			assertEquals(BulkReplayLedger.Rejected.CONFLICT, rejectedStatus(() -> l.run("ann", "x", retry, () -> { runs.incrementAndGet(); return ok(); })));
+			release.countDown();
+			first.get(10, TimeUnit.SECONDS);
+			assertEquals(1, runs.get());
+		} finally {
+			release.countDown();
+			pool.shutdownNow();
 		}
 	}
 

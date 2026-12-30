@@ -204,7 +204,7 @@ public class AccountsRest extends PetstoreConsolePage implements RowDetailMixin 
 	 *
 	 * @param q The search text; blank returns nothing.
 	 * @param limit The most hits to return, clamped to 1..50; 20 when absent.
-	 * @return The hits, each carrying the account id as its value, the name as its label, and the industry and city as its detail.
+	 * @return The hits, each carrying the account id as its value, the name as its label (the id when the account has no name), and the industry and city as its detail.
 	 */
 	@RestGet(path="/lookup")
 	public List<LookupHit> lookup(@Query("q") @Schema(aev=true) String q, @Query("limit") Integer limit) {
@@ -218,7 +218,7 @@ public class AccountsRest extends PetstoreConsolePage implements RowDetailMixin 
 			.filter(a -> (a.getName() != null && a.getName().toLowerCase(Locale.ROOT).contains(needle)) || (digits && String.valueOf(a.getId()).equals(text)))
 			.sorted(Comparator.comparing((Account a) -> a.getName() == null ? "" : a.getName(), String.CASE_INSENSITIVE_ORDER).thenComparingLong(Account::getId))
 			.limit(max)
-			.map(a -> LookupHit.of(String.valueOf(a.getId()), a.getName()).detail(detail(a)))
+			.map(a -> LookupHit.of(String.valueOf(a.getId()), ib(a.getName()) ? String.valueOf(a.getId()) : a.getName()).withDetail(detail(a)))
 			.toList();
 	}
 

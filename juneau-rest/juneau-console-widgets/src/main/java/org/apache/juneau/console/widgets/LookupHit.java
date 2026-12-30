@@ -30,7 +30,7 @@ import org.apache.juneau.commons.bean.*;
  *
  * <h2 class='section'>Example:</h2>
  * <p class='bjava'>
- * 	LookupHit <jv>hit</jv> = LookupHit.<jsm>of</jsm>(<js>"42"</js>, <js>"Acme Pet Supply"</js>).detail(<js>"Retail, Austin"</js>);
+ * 	LookupHit <jv>hit</jv> = LookupHit.<jsm>of</jsm>(<js>"42"</js>, <js>"Acme Pet Supply"</js>).withDetail(<js>"Retail, Austin"</js>);
  * </p>
  *
  * <h2 class='section'>See Also:</h2>
@@ -75,7 +75,7 @@ public class LookupHit {
 	 * @param value The detail text.  Can be <jk>null</jk> to unset.
 	 * @return This object.
 	 */
-	public LookupHit detail(String value) {
+	public LookupHit withDetail(String value) {
 		detail = value;
 		return this;
 	}
