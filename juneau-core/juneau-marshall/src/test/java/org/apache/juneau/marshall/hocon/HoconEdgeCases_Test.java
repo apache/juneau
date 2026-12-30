@@ -19,6 +19,7 @@ package org.apache.juneau.marshall.hocon;
 import static org.apache.juneau.bct.BctAssertions.*;
 import static org.junit.jupiter.api.Assertions.*;
 
+import java.math.*;
 import java.util.*;
 
 import org.apache.juneau.*;
@@ -142,5 +143,11 @@ class HoconEdgeCases_Test extends TestBase {
 	void j04_unexpectedTokenInValuePositionThrows() {
 		var ex = assertThrows(Exception.class, () -> HoconParser.DEFAULT.read("key = }", Map.class, String.class, Object.class));
 		assertTrue(ex.getMessage().contains("Unexpected token"));
+	}
+
+	@Test
+	void overflowingDecimal_keepsFiniteValueAsBigDecimal() throws Exception {
+		var r = (Map<String,Object>) HoconParser.DEFAULT.read("a = 1e999", Map.class, String.class, Object.class);
+		assertEquals(new BigDecimal("1e999"), r.get("a"));
 	}
 }

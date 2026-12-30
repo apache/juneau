@@ -23,6 +23,7 @@ import static org.apache.juneau.commons.utils.StringUtils.isEmpty;
 import java.io.*;
 import java.math.*;
 import java.time.temporal.*;
+import java.math.*;
 import java.util.*;
 import java.util.Map.*;
 import java.util.regex.*;
@@ -550,6 +551,22 @@ public class TomlParserSession extends ReaderParserSession implements RecordRead
 		if (val instanceof String val2 && nv != null && eq(val2, nv))
 			return null;
 		if (val instanceof Map val2) {
+			var swap = targetType.getSwap(this);
+			if (nn(swap)) {
+				var swapped = convertValue(val2, swap.getSwapClassMeta(this));
+				return unswap(swap, swapped, targetType);
+			}
+		}
+		if (val instanceof Map val2) {
+			var typeKey = getBeanTypePropertyName(targetType);
+			if (val2.get(typeKey) instanceof String typeName) {
+				var resolved = getClassMeta(typeName, null, targetType);
+				if (nn(resolved) && !eq(resolved, targetType)) {
+					var typed = new LinkedHashMap<String,Object>(val2);
+					typed.remove(typeKey);
+					return convertValue(typed, resolved);
+				}
+			}
 			if (JsonMap.class.isAssignableFrom(targetType.inner()))
 				return toJsonMap(val2);
 			if (targetType.isBean()) {

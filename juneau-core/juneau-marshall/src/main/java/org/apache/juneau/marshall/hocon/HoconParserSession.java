@@ -106,18 +106,23 @@ public class HoconParserSession extends ReaderParserSession implements RecordRea
 		if (trimmed.isEmpty())
 			return null;
 		var tokenizer = new HoconTokenizer(new StringReader(inputStr));
-		var root = readRoot(tokenizer);
+		var root = readRoot(tokenizer, type);
 		if (root == null)
 			return null;
-		if (hoconParser.resolveSubstitutions) {
-			var resolver = new HoconResolver(root);
+		if (hoconParser.resolveSubstitutions && root instanceof HoconValue.HoconObject rootObj) {
+			var resolver = new HoconResolver(rootObj);
 			resolver.resolve();
 		}
 		var map = hoconToMap(root, type);
 		return (T) convertToBean(map, type);
 	}
 
-	private HoconValue.HoconObject readRoot(HoconTokenizer t) throws IOException, ParseException {
+	/*
+	 * Reads the document root.  The root is normally an object (braced or braceless), but a root that starts
+	 * with '[' is an array, and a root scalar (as written for a root string, byte[] or Optional value) is read
+	 * as a single value when the target type is neither a bean, a map nor Object.
+	 */
+	private HoconValue readRoot(HoconTokenizer t, ClassMeta<?> type) throws IOException, ParseException {
 		t.skipWhitespaceAndComments();
 		var peek = t.peek();
 		if (peek.type() == HoconTokenizer.TokenType.EOF)
@@ -126,7 +131,27 @@ public class HoconParserSession extends ReaderParserSession implements RecordRea
 			t.read();
 			return readObject(t, null, new String[0]);
 		}
+		if (peek.type() == HoconTokenizer.TokenType.LBRACKET)
+			return readValueOrConcat(t);
+		if (isScalarRootType(type) && isScalarToken(peek.type()))
+			return readValueOrConcat(t);
 		return readRootBraceless(t);
+	}
+
+	private static boolean isScalarToken(HoconTokenizer.TokenType tt) {
+		return switch (tt) {
+			case UNQUOTED_STRING, QUOTED_STRING, TRIPLE_QUOTED, NUMBER, TRUE, FALSE, NULL -> true;
+			default -> false;
+		};
+	}
+
+	private static boolean isScalarRootType(ClassMeta<?> type) {
+		if (type == null || type.isObject())
+			return false;
+		var t = type;
+		if (t.isOptional() && t.getElementType() != null)
+			t = t.getElementType();
+		return ! (t.isBean() || t.isMap() || t.isObject());
 	}
 
 	private HoconValue.HoconObject readRootBraceless(HoconTokenizer t) throws IOException, ParseException {
@@ -494,11 +519,17 @@ public class HoconParserSession extends ReaderParserSession implements RecordRea
 						var pMeta = beanMeta.getPropertyMeta(key);
 						if (pMeta != null) {
 							var cm = (ClassMeta<?>) pMeta.getBeanInfo();
-							if (cm != null && (cm.isMap() || cm.isCollectionOrArray()))
+							if (cm != null && (cm.isMap() || cm.isCollectionOrArray() || cm.getSwap(this) != null))
 								childType = cm;
 						}
 					}
-					map.put(key, hoconToMap(e.getValue(), childType));
+					var child = hoconToMap(e.getValue(), childType);
+					// A swapped bean property arrives as the swap's surrogate form; unswap it here since the
+					// bean binder only sees the already-generic map.
+					var childSwap = childType.isObject() ? null : childType.getSwap(this);
+					if (nn(childSwap) && child instanceof Map && ! childType.isMap() && ! childType.isCollectionOrArray())
+						child = unswap(childSwap, convertToMemberType(null, child, childSwap.getSwapClassMeta(this)), childType);
+					map.put(key, child);
 				}
 				yield map;
 			}
@@ -526,11 +557,13 @@ public class HoconParserSession extends ReaderParserSession implements RecordRea
 			return null;
 		if (type == null)
 			type = object();
-		// A typed root map (e.g. Map<String,Bean>) has already been converted to a plain Map by hoconToMap.
-		if (map instanceof MarshalledMap map2) {
-			var casted = cast(map2, null, type);
+		if (map instanceof MarshalledMap mm) {
+			var casted = cast(mm, null, type);
 			if (casted != map)
 				return casted;
+		} else if (map instanceof Map) {
+			// Already converted to the typed map by hoconToMap.
+			return map;
 		}
 		if (!type.isObject()) {
 			var swap = type.getSwap(this);
@@ -540,8 +573,8 @@ public class HoconParserSession extends ReaderParserSession implements RecordRea
 				return unswap(swap, swapped, type);
 			}
 			var result = convertToMemberType(null, map, type);
-			if (type.isBean() && result != null && map instanceof MarshalledMap map2)
-				injectAnnotations(map2, result);
+			if (type.isBean() && result != null && map instanceof MarshalledMap mm2)
+				injectAnnotations(mm2, result);
 			return result;
 		}
 		return map;

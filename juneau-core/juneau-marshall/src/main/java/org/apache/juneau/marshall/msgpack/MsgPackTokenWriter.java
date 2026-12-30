@@ -325,7 +325,7 @@ public class MsgPackTokenWriter implements TokenWriter {
 		preValueCheck();
 		var s = stream();
 		armValue(s);
-		s.appendDouble(value.doubleValue());
+		s.appendBigDecimal(value);
 		track();
 		afterValue();
 		return this;

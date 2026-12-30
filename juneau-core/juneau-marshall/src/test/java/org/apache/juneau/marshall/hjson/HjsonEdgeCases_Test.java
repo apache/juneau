@@ -20,6 +20,7 @@ import static org.apache.juneau.BasicTestUtils.*;
 import static org.apache.juneau.bct.BctAssertions.*;
 import static org.junit.jupiter.api.Assertions.*;
 
+import java.math.*;
 import java.util.*;
 
 import org.apache.juneau.*;
@@ -183,5 +184,11 @@ class HjsonEdgeCases_Test extends TestBase {
 		assertThrowsWithMessage(ParseException.class, "Unexpected end of input", ()->HjsonParser.DEFAULT.read("[", List.class, Object.class));
 		assertThrowsWithMessage(ParseException.class, "Unexpected end of input", ()->HjsonParser.DEFAULT.read("[1", List.class, Object.class));
 		assertThrowsWithMessage(ParseException.class, "Unexpected end of input", ()->HjsonParser.DEFAULT.read("[1,", List.class, Object.class));
+	}
+
+	@Test
+	void overflowingDecimal_keepsFiniteValueAsBigDecimal() throws Exception {
+		var r = (List<Object>) HjsonParser.DEFAULT.read("[1e999]", List.class, Object.class);
+		assertEquals(new BigDecimal("1e999"), r.get(0));
 	}
 }

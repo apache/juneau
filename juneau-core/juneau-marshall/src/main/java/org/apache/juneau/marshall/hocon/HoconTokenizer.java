@@ -20,6 +20,7 @@ import static org.apache.juneau.commons.utils.Shorts.*;
 import static org.apache.juneau.commons.utils.StringUtils.*;
 
 import java.io.*;
+import java.math.*;
 import java.util.Locale;
 
 /**
@@ -444,7 +445,7 @@ public class HoconTokenizer {
 			var numStr = raw;
 			try {
 				if (numStr.contains(".") || numStr.toLowerCase(Locale.ROOT).contains("e"))
-					return Token.number(Double.parseDouble(numStr));
+					return Token.number(parseDecimal(numStr));
 				return parseIntegerOrLongToken(numStr);
 			} catch (@SuppressWarnings("unused") NumberFormatException e) {
 				// Number too large for Long or other parse failure; fall through to unquoted
@@ -452,6 +453,24 @@ public class HoconTokenizer {
 		}
 
 		return Token.string(raw);
+	}
+
+	/*
+	 * Parses a decimal as a Double when that is lossless, otherwise as a BigDecimal so that values with more
+	 * significant digits than a double can hold (or beyond its range) keep their precision.
+	 */
+	private static Number parseDecimal(String numStr) {
+		var d = Double.parseDouble(numStr);
+		BigDecimal bd;
+		try {
+			bd = new BigDecimal(numStr);
+		} catch (@SuppressWarnings("unused") NumberFormatException e) {
+			// Exponent beyond BigDecimal range; the double (possibly infinite) is the best available value.
+			return d;
+		}
+		if (! Double.isInfinite(d) && bd.compareTo(new BigDecimal(Double.toString(d))) == 0)
+			return d;
+		return bd;
 	}
 
 	private static Token parseIntegerOrLongToken(String numStr) {

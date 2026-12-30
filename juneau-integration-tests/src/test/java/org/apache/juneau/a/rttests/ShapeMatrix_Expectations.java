@@ -117,22 +117,13 @@ public final class ShapeMatrix_Expectations {
 	}
 
 	static {
-		broken("Json", Outcome.MISMATCH, "non-finite doubles read back as zero", "propSpecialDoubles");
-		broken("Jsonl", Outcome.MISMATCH, "non-finite doubles read back as zero", "propSpecialDoubles");
-		broken("Json5l", Outcome.MISMATCH, "non-finite doubles read back as zero", "propSpecialDoubles");
-		broken("Jcs", Outcome.MISMATCH, "big number loses precision or wraps on read back", "propBigDecimal");
+		unsupported("Json", "cannot be represented in JSON", "propSpecialDoubles");
+		unsupported("Jsonl", "cannot be represented in JSON", "propSpecialDoubles");
+		unsupported("Json5l", "cannot be represented in JSON", "propSpecialDoubles");
+		unsupported("Jcs", "BigDecimal value exceeds", "propBigDecimal");
 		unsupported("Jcs", "BigInteger value exceeds", "propBigIntegerBeyondLong");
 		unsupported("Jcs", "NaN is not permitted", "propSpecialDoubles");
-		broken("Hjson", Outcome.MISMATCH, "swapped bean value reads back as null", "swapSurrogateProp");
-		broken("Hjson", Outcome.MISMATCH, "big number loses precision or wraps on read back", "propBigDecimal");
-		broken("Hocon", Outcome.PARSE_ERROR, "root list or array is written but cannot be parsed back", "rootListOfBeans", "rootListMixedSubclasses", "rootListOfMaps", "rootListOfLists", "rootByteArray", "rootIntArray", "rootStringArray", "rootObjectArray", "rootIntArray2d", "rootEmptyIntArray", "swapStringListElement", "rootOptionalString", "rootListWithNullElement");
-		broken("Hocon", Outcome.MISMATCH, "swapped bean value reads back as null", "swapSurrogateProp");
-		broken("Hocon", Outcome.MISMATCH, "value reads back differently (null or extra null entries)", "rootOptionalEmpty");
-		broken("Hocon", Outcome.MISMATCH, "big number loses precision or wraps on read back", "propBigDecimal");
 		broken("Yaml", Outcome.PARSE_ERROR, "rows of mixed subclasses or wrapped values cannot be parsed back", "propOptionals");
-		broken("Toml", Outcome.PARSE_ERROR, "parsing crashes with an IllegalArgumentException", "rootListMixedSubclasses");
-		broken("Toml", Outcome.MISMATCH, "swapped bean value reads back as null", "swapSurrogateProp");
-		broken("Toml", Outcome.MISMATCH, "negative zero reads back as positive zero", "propSpecialDoubles");
 		unsupported("Ini", "INI format requires a bean or Map", "rootListOfBeans", "rootListMixedSubclasses", "rootListMixedSubclassesNoTypes", "rootListOfMaps", "rootListOfLists", "rootByteArray", "rootIntArray", "rootStringArray", "rootObjectArray", "rootIntArray2d", "rootEmptyIntArray", "swapStringListElement", "rootOptionalBean", "rootOptionalString", "rootOptionalEmpty", "rootListWithNullElement");
 		unsupported("Csv", "CSV rows must all be of the same bean type", "rootListMixedSubclasses", "rootListMixedSubclassesNoTypes");
 		broken("Markdown", Outcome.PARSE_ERROR, "parsing crashes with a ClassCastException", "rootMapIntBean");
@@ -152,7 +143,7 @@ public final class ShapeMatrix_Expectations {
 		broken("HtmlStrippedDoc", Outcome.MISMATCH, "value reads back differently (null or extra null entries)", "rootListOfMaps");
 		broken("HtmlStrippedDoc", Outcome.MISMATCH, "value reads back differently (null or extra null entries)", "rootEmptyIntArray");
 		broken("UrlEncoding", Outcome.PARSE_ERROR, "rows of mixed subclasses or wrapped values cannot be parsed back", "rootOptionalBean");
-		broken("MsgPack", Outcome.MISMATCH, "big number loses precision or wraps on read back", "propBigDecimal");
+		unsupported("MsgPack", "outside the precision supported by MessagePack", "propBigDecimal");
 		unsupported("MsgPack", "outside the range supported by MessagePack", "propBigIntegerBeyondLong");
 		broken("Parquet", Outcome.LEAK, "bean value is written with its toString form", "rootMapStringBean", "rootMapIntBean", "swapSurrogateProp");
 		broken("Parquet", Outcome.PARSE_ERROR, "value is read back as a different type", "rootListOfBeans", "rootListMixedSubclasses", "rootByteArray", "rootIntArray", "rootIntArray2d", "rootEmptyIntArray", "swapStringListElement");

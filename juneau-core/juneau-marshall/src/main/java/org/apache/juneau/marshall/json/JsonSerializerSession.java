@@ -127,14 +127,15 @@ public class JsonSerializerSession extends WriterSerializerSession implements To
 	}
 
 	/**
-	 * Returns <jk>true</jk> if non-finite floating-point numbers are written as <c>null</c>.
+	 * Returns <jk>true</jk> if non-finite floating-point numbers are rejected with a {@link SerializeException}.
 	 *
 	 * <p>
-	 * Strict JSON has no representation for them.  Subclasses with their own number handling can override.
+	 * Strict JSON has no representation for them, and writing <c>null</c> instead would lose the value silently.
+	 * Subclasses with their own number handling can override.
 	 *
-	 * @return <jk>true</jk> if non-finite values are written as <c>null</c>.
+	 * @return <jk>true</jk> if non-finite values are rejected.
 	 */
-	protected boolean isNonFiniteWrittenAsNull() {
+	protected boolean isNonFiniteRejected() {
 		return ! isSimpleAttrs();
 	}
 
@@ -426,12 +427,11 @@ public class JsonSerializerSession extends WriterSerializerSession implements To
 		} else if (sType.isArray()) {
 			writeCollection(out, toList(sType.inner(), o), eType);
 		} else if (sType.isNumber() || sType.isBoolean()) {
-			// Non-finite floating-point values have no strict JSON representation; they are written as null
-			// (the JSON.stringify convention).  JSON5 output keeps the NaN/Infinity literals.
-			if (isNonFinite(o) && isNonFiniteWrittenAsNull())
-				out.append("null");
-			else
-				out.append(o);
+			// Non-finite floating-point values have no strict JSON representation.
+			// JSON5 output keeps the NaN/Infinity literals.
+			if (isNonFinite(o) && isNonFiniteRejected())
+				throw new SerializeException("Non-finite number " + o + " cannot be represented in JSON.");
+			out.append(o);
 		} else if (sType.isUri() || (nn(pMeta) && pMeta.isUri())) {
 			out.uriValue(o);
 		} else if (sType.isDate()) {

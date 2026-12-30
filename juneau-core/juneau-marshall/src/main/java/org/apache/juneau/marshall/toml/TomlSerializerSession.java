@@ -286,9 +286,12 @@ public class TomlSerializerSession extends WriterSerializerSession implements Re
 		// List<Locale> elements where the bean-property swap is on the List, not on Locale).
 		// Without this, Locale list-elements wire as Locale.toString() ("en_US") regardless of
 		// the configured LocaleFormat, breaking BCP_47 round-trips on the parser side.
+		var declaredType = aType;
 		var rType = getClassMetaForObject(value, aType);
+		var typeName = rType.isBean() ? getBeanTypeName(this, declaredType, rType, pMeta) : null;
 		var swap = rType.getSwap(this);
 		if (nn(swap)) {
+			typeName = null;
 			value = swap(swap, value);
 			rType = swap.getSwapClassMeta(this);
 			if (rType.isObject())
@@ -303,7 +306,7 @@ public class TomlSerializerSession extends WriterSerializerSession implements Re
 		}
 		// A bean or map in value position (after '=' or inside an array) can only be an inline table.
 		if (aType.isBean()) {
-			writeInlineTable(w, toBeanMap(value));
+			writeInlineTable(w, toBeanMap(value), typeName);
 		} else if (aType.isMap()) {
 			writeInlineTable(w, (Map<?,?>)value);
 		} else if (aType.isNumber()) {
@@ -313,6 +316,10 @@ public class TomlSerializerSession extends WriterSerializerSession implements Re
 				w.w(value2.toString());
 			else if (value instanceof Float || value instanceof Double)
 				w.floatValue(((Number)value).doubleValue());
+			else if (value instanceof BigDecimal bd)
+				w.w(bd.toPlainString());
+			else if (value instanceof BigInteger bi)
+				w.w(bi.toString());
 			else
 				w.integerValue(((Number)value).longValue());
 		} else if (aType.isBoolean()) {
@@ -385,9 +392,15 @@ public class TomlSerializerSession extends WriterSerializerSession implements Re
 		writeValue(w, value, aType, null);
 	}
 
-	private void writeInlineTable(TomlWriter w, BeanMap<?> bm) throws SerializeException {
+	private void writeInlineTable(TomlWriter w, BeanMap<?> bm, String typeName) throws SerializeException {
 		w.inlineTableStart();
 		boolean[] first = {true};
+		if (nn(typeName)) {
+			first[0] = false;
+			writeKey(w, getBeanTypePropertyName());
+			w.w(" = ");
+			w.stringValue(typeName);
+		}
 		Predicate<Object> checkNull = x -> isKeepNullProperties() || nn(x);
 		bm.forEachValue(checkNull, (pm, k, v, th) -> {
 			if (getOptionalValue(v) == null && !isKeepNullProperties())
