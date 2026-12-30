@@ -17,11 +17,20 @@
 package org.apache.juneau.marshall.avro;
 
 import static java.nio.charset.StandardCharsets.*;
+import static org.apache.juneau.commons.utils.Shorts.*;
 
 import java.io.*;
 
+import org.apache.juneau.marshall.annotated.*;
+
 /**
  * Writes an Avro Object Container File: header, then data blocks.
+ *
+ * <h2 class='section'>Tracing:</h2>
+ * <p>
+ * When a {@link BinaryTracer} is supplied, the header, the object count and byte size of each block and the sync markers are
+ * reported directly.  The datums of a block are written to a buffer first, so each block gets its own forked tracer
+ * whose segments are merged where the block lands.  A compressed block is reported as one opaque segment.
  *
  * <h2 class='section'>Notes:</h2><ul>
  * 	<li class='note'>This class is not intended for external use.
@@ -48,8 +57,11 @@ final class AvroContainerWriter {
 	private final AvroCodec codec;
 	private final byte[] sync;
 	private final int blockSize;
+	private final BinaryTracer tracer;        // null when tracing is off.
+	private final AvroBinaryEncoder head;     // Writes the header and the block prefixes; null when tracing is off.
 	private final ByteArrayOutputStream buf = new ByteArrayOutputStream();
-	private final AvroBinaryEncoder encoder = new AvroBinaryEncoder(buf);
+	private BinaryTracer blockTracer;         // Collects the datums of the current block; null when off or when the block is compressed.
+	private AvroBinaryEncoder encoder;
 	private long count;
 
 	/**
@@ -61,10 +73,35 @@ final class AvroContainerWriter {
 	 * @param blockSize The uncompressed size at which a block is flushed.
 	 */
 	AvroContainerWriter(OutputStream out, AvroCodec codec, byte[] sync, int blockSize) {
-		this.out = out;
+		this(out, codec, sync, blockSize, null);
+	}
+
+	/**
+	 * Constructor.
+	 *
+	 * @param out The output.
+	 * @param codec The codec.
+	 * @param sync The 16-byte sync marker.
+	 * @param blockSize The uncompressed size at which a block is flushed.
+	 * @param tracer The tracer that reports what each byte range means.  <jk>null</jk> to turn tracing off.
+	 */
+	@SuppressWarnings({
+		"resource" // The counting stream wraps the caller's stream; it is never closed here.
+	})
+	AvroContainerWriter(OutputStream out, AvroCodec codec, byte[] sync, int blockSize, BinaryTracer tracer) {
 		this.codec = codec;
 		this.sync = sync;
 		this.blockSize = blockSize;
+		this.tracer = tracer;
+		this.out = tracer == null ? out : tracer.wrap(out);
+		this.head = tracer == null ? null : new AvroBinaryEncoder(this.out, tracer);
+		newBlock();
+	}
+
+	private void newBlock() {
+		// The contents of a compressed block are opaque, so there is nothing to trace inside it.
+		blockTracer = nn(tracer) && codec == AvroCodec.NULL ? tracer.fork(1) : null;
+		encoder = blockTracer == null ? new AvroBinaryEncoder(buf) : new AvroBinaryEncoder(blockTracer.wrap(buf), blockTracer);
 	}
 
 	/**
@@ -75,22 +112,27 @@ final class AvroContainerWriter {
 	 * @throws IOException Thrown by the output.
 	 */
 	void writeHeader(String schemaJson, String root) throws IOException {
-		var h = new ByteArrayOutputStream();
-		var e = new AvroBinaryEncoder(h);
-		h.write(MAGIC);
+		var h = tracer == null ? new ByteArrayOutputStream() : null;
+		var e = h == null ? head : new AvroBinaryEncoder(h);
+		e.writeRaw(MAGIC, BinaryKind.HEADER, "magic");
 		var entries = codec == AvroCodec.NULL ? 2 : 3;
-		e.writeLong(entries);
-		e.writeString(SCHEMA_KEY);
-		e.writeBytes(schemaJson.getBytes(UTF_8));
-		if (codec != AvroCodec.NULL) {
-			e.writeString(CODEC_KEY);
-			e.writeBytes(codec.getAvroName().getBytes(UTF_8));
-		}
-		e.writeString(ROOT_KEY);
-		e.writeBytes(root.getBytes(UTF_8));
-		e.writeLong(0);
-		h.write(sync);
-		h.writeTo(out);
+		e.at(BinaryRole.VALUE, "metadata");
+		e.startBlock(entries, BinaryKind.MAP);
+		writeMeta(e, SCHEMA_KEY, schemaJson);
+		if (codec != AvroCodec.NULL)
+			writeMeta(e, CODEC_KEY, codec.getAvroName());
+		writeMeta(e, ROOT_KEY, root);
+		e.endBlocks();
+		e.writeRaw(sync, BinaryKind.HEADER, "sync marker");
+		if (h != null)
+			h.writeTo(out);
+	}
+
+	private static void writeMeta(AvroBinaryEncoder e, String key, String value) {
+		e.at(BinaryRole.MAP_KEY, key);
+		e.writeString(key);
+		e.at(BinaryRole.VALUE, key);
+		e.writeBytes(value.getBytes(UTF_8), e.isTracing() ? BinaryTracer.text(value) : null);
 	}
 
 	/**
@@ -122,14 +164,28 @@ final class AvroContainerWriter {
 		if (count == 0)
 			return;
 		var data = codec.compress(buf.toByteArray());
-		var h = new ByteArrayOutputStream();
-		var e = new AvroBinaryEncoder(h);
-		e.writeLong(count);
-		e.writeLong(data.length);
-		h.writeTo(out);
-		out.write(data);
-		out.write(sync);
+		if (tracer == null) {
+			var h = new ByteArrayOutputStream();
+			var e = new AvroBinaryEncoder(h);
+			e.writeLong(count);
+			e.writeLong(data.length);
+			h.writeTo(out);
+			out.write(data);
+			out.write(sync);
+		} else {
+			head.writeCount(count, BinaryKind.INTEGER, "block object count");
+			head.writeCount(data.length, BinaryKind.LENGTH, "block size");
+			if (blockTracer == null) {
+				head.writeRaw(data, BinaryKind.BINARY, "compressed block (" + codec.getAvroName() + ")");
+			} else {
+				var at = tracer.position();
+				out.write(data);
+				tracer.merge(blockTracer, at);
+			}
+			head.writeRaw(sync, BinaryKind.FOOTER, "sync marker");
+		}
 		buf.reset();
 		count = 0;
+		newBlock();
 	}
 }

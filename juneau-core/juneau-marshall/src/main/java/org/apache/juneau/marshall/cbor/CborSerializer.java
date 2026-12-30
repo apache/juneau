@@ -28,6 +28,7 @@ import java.util.concurrent.*;
 import org.apache.juneau.commons.bean.*;
 import org.apache.juneau.commons.collections.*;
 import org.apache.juneau.marshall.*;
+import org.apache.juneau.marshall.annotated.*;
 import org.apache.juneau.marshall.serializer.*;
 import org.apache.juneau.marshall.stream.*;
 
@@ -81,7 +82,11 @@ import org.apache.juneau.marshall.stream.*;
  * 	<li>The high-level databind path emits definite-length containers; the streaming
  * 		{@link CborTokenWriter} emits indefinite-length containers (both are valid RFC 8949).
  * 	<li>Half-precision float (0xF9) not produced; always uses float32 (0xFA) or float64 (0xFB).
- * 	<li>Semantic tags (major type 6) not emitted unless {@link Builder#useTags(boolean) useTags(true)}.
+ * 	<li>Semantic tags (major type 6) are not emitted unless {@link Builder#useTags(boolean) useTags(true)}.
+ * 		With it on, these tags are written: 2/3 ({@link java.math.BigInteger} beyond {@code ±2^64}), 4 ({@link java.math.BigDecimal}
+ * 		as {@code [exponent, mantissa]}), 37 ({@link java.util.UUID}), 32 ({@link java.net.URI}/{@link java.net.URL}), and 0 (RFC 3339 text for
+ * 		{@link java.util.Date}, {@link java.util.Calendar}, {@link java.time.Instant}, {@link java.time.OffsetDateTime} and
+ * 		{@link java.time.ZonedDateTime}, but only when the configured format produces an RFC 3339 date-time).
  * </ul>
  *
  * <h2 class='section'>Notes:</h2><ul>
@@ -99,7 +104,7 @@ import org.apache.juneau.marshall.stream.*;
 	"java:S9149", // Per-format static factories intentionally shadow the parent's.
 	"resource" // Closeable resources are owned by the caller's serializer session; Eclipse JDT @Owning warning is by design.
 })
-public class CborSerializer extends OutputStreamSerializer implements CborMetaProvider, TokenWritable, ArrayRecordWritable {
+public class CborSerializer extends OutputStreamSerializer implements CborMetaProvider, TokenWritable, ArrayRecordWritable, BinaryAnnotatable {
 
 	/** Default serializer, BASE64 string output. */
 	public static class Base64 extends CborSerializer {
@@ -176,7 +181,10 @@ public class CborSerializer extends OutputStreamSerializer implements CborMetaPr
 		}
 
 		/**
-		 * Use CBOR semantic tags for dates and other typed values.
+		 * Write CBOR semantic tags for big integers, big decimals, UUIDs, URIs and RFC 3339 date-times.
+		 *
+		 * <p>
+		 * See the class description for the exact list of tags.  Default output (<jk>false</jk>) is unchanged.
 		 *
 		 * @return This object.
 		 */
@@ -301,6 +309,21 @@ public class CborSerializer extends OutputStreamSerializer implements CborMetaPr
 	@Override /* TokenWritable */
 	public TokenWriter writeTokens(Object output) throws IOException {
 		return getSession().writeTokens(output);
+	}
+
+	/**
+	 * Serializes the specified object using default session arguments and reports what each byte range of the output means.
+	 *
+	 * <p>
+	 * The bytes are identical to those produced by {@link #write(Object)}.
+	 *
+	 * @param o The object to serialize.
+	 * @return The bytes together with their segments.  Never <jk>null</jk>.
+	 * @throws SerializeException If a problem occurred trying to convert the output.
+	 */
+	@Override /* BinaryAnnotatable */
+	public AnnotatedBinary annotate(Object o) throws SerializeException {
+		return getSession().annotate(o);
 	}
 
 	@Override

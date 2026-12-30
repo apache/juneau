@@ -28,6 +28,7 @@ import java.util.function.*;
 
 import org.apache.juneau.commons.bean.*;
 import org.apache.juneau.marshall.*;
+import org.apache.juneau.marshall.annotated.*;
 import org.apache.juneau.marshall.serializer.*;
 import org.apache.juneau.marshall.stream.*;
 
@@ -50,7 +51,7 @@ import org.apache.juneau.marshall.stream.*;
 	"resource", // Output streams managed by calling code
 	"unchecked" // Type erasure requires unchecked operations
 })
-public class MsgPackSerializerSession extends OutputStreamSerializerSession implements TokenWritable, ArrayRecordWritable {
+public class MsgPackSerializerSession extends OutputStreamSerializerSession implements TokenWritable, ArrayRecordWritable, BinaryAnnotatable {
 
 	/**
 	 * Builder class.
@@ -106,6 +107,30 @@ public class MsgPackSerializerSession extends OutputStreamSerializerSession impl
 	 */
 	protected MsgPackSerializerSession(Builder builder) {
 		super(builder);
+	}
+
+	/**
+	 * Serializes the specified object and reports what each byte range of the output means.
+	 *
+	 * <p>
+	 * The bytes are identical to those written by {@link #write(Object, Object)}.
+	 *
+	 * @param o The object to serialize.
+	 * @return The bytes together with their segments.  Never <jk>null</jk>.
+	 * @throws SerializeException If a problem occurred trying to convert the output.
+	 */
+	@Override /* BinaryAnnotatable */
+	public AnnotatedBinary annotate(Object o) throws SerializeException {
+		var segments = new ArrayList<BinarySegment>();
+		var baos = new ByteArrayOutputStream();
+		var out = new MsgPackOutputStream(baos, new BinaryTracer(segments::add), 0);
+		try {
+			write(o, out);
+		} catch (IOException e) {
+			throw new SerializeException(this, e);
+		}
+		out.finishTrace();
+		return new AnnotatedBinary("msgpack", baos.toByteArray(), segments);
 	}
 
 	/**
@@ -306,9 +331,13 @@ public class MsgPackSerializerSession extends OutputStreamSerializerSession impl
 			// MsgPack protocol requires array size in header (startArray(size)), so materialization is unavoidable.
 			writeCollection(out, toListFromStreamable(o, sType), eType);
 		} else if (sType.isReader()) {
-			pipe((Reader)o, out, SerializerSession::handleThrown);
+			out.appendString(read((Reader)o, SerializerSession::handleThrown));
 		} else if (sType.isInputStream()) {
-			pipe((InputStream)o, out, SerializerSession::handleThrown);
+			try {
+				out.appendBinary(readBytes((InputStream)o));
+			} catch (IOException e) {
+				handleThrown(e);
+			}
 		} else
 			out.appendString(toString(o));
 
@@ -349,7 +378,11 @@ public class MsgPackSerializerSession extends OutputStreamSerializerSession impl
 				ClassMeta<?> cMeta = (ClassMeta<?>) x.getBeanInfo();
 				String key = x.getName();
 				Object value = x.getValue();
+				if (out.isTracing())
+					out.label(BinaryRole.FIELD_NAME, key);
 				writeAnything(out, key, null, null, null);
+				if (out.isTracing())
+					out.label(BinaryRole.VALUE, key);
 				writeAnything(out, value, cMeta, key, pMeta);
 			}
 		});
@@ -361,7 +394,11 @@ public class MsgPackSerializerSession extends OutputStreamSerializerSession impl
 		c = sort(c);
 		l.addAll(c);
 		out.startArray(l.size());
-		l.forEach(x -> writeAnything(out, x, elementType, "<iterator>", null));
+		for (var i = 0; i < l.size(); i++) {
+			if (out.isTracing())
+				out.label(BinaryRole.ELEMENT, "[" + i + "]");
+			writeAnything(out, l.get(i), elementType, "<iterator>", null);
+		}
 	}
 
 	private void writeMap(MsgPackOutputStream out, Map m, ClassMeta<?> type) throws SerializeException {
@@ -381,7 +418,11 @@ public class MsgPackSerializerSession extends OutputStreamSerializerSession impl
 		entries.forEach(x -> {
 			Object value = x.value();
 			Object key = generalize(x.key(), keyType);
+			if (out.isTracing())
+				out.label(BinaryRole.MAP_KEY, String.valueOf(key));
 			writeAnything(out, key, keyType, null, null);
+			if (out.isTracing())
+				out.label(BinaryRole.VALUE, String.valueOf(key));
 			writeAnything(out, value, valueType, null, null);
 		});
 	}
@@ -394,7 +435,10 @@ public class MsgPackSerializerSession extends OutputStreamSerializerSession impl
 
 	@Override /* Overridden from SerializerSession */
 	protected void doWrite(SerializerPipe out, Object o) throws IOException, SerializeException {
-		writeAnything(getMsgPackOutputStream(out), o, getExpectedRootType(o), "root", null);
+		var os = getMsgPackOutputStream(out);
+		if (os.isTracing())
+			os.label(BinaryRole.ROOT, null);
+		writeAnything(os, o, getExpectedRootType(o), "root", null);
 	}
 
 	@Override

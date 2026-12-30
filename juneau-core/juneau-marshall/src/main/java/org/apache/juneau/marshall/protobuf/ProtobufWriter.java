@@ -19,7 +19,9 @@ package org.apache.juneau.marshall.protobuf;
 import static org.apache.juneau.commons.utils.IoUtils.*;
 
 import java.io.*;
+import java.util.*;
 
+import org.apache.juneau.marshall.annotated.*;
 import org.apache.juneau.marshall.serializer.*;
 
 /**
@@ -33,6 +35,14 @@ import org.apache.juneau.marshall.serializer.*;
  * Length-delimited sub-messages and packed repeated fields require the length to precede the payload, so
  * callers encode the payload into a scratch buffer (e.g. a {@link ByteArrayOutputStream} wrapped in its own
  * {@code ProtobufWriter}) and then emit it via {@link #writeLenDelimited(byte[])}.
+ *
+ * <h2 class='section'>Tracing:</h2>
+ * <p>
+ * When a {@link BinaryTracer} is supplied, the tag, length, value and element bytes are reported as segments.  A
+ * length-delimited block is built in a scratch buffer, so {@link #scratch(ByteArrayOutputStream)} gives the buffer
+ * its own forked tracer; {@link #writeBlock(byte[], String, ProtobufWriter)} reports the length where the block
+ * lands and then replays the buffer's segments rebased to that position.  Without a tracer none of this runs and the
+ * bytes are written exactly as before.
  *
  * <h2 class='section'>Notes:</h2><ul>
  * 	<li class='note'>This class is not intended for external use.
@@ -50,6 +60,10 @@ import org.apache.juneau.marshall.serializer.*;
 public class ProtobufWriter extends OutputStream {
 
 	private final OutputStream os;
+	private final BinaryTracer tracer;  // null when tracing is off.
+	private final int depth;            // Depth of the tokens written by this writer.
+	private BinaryRole valueRole = BinaryRole.STRUCTURE;
+	private String valueLabel;
 
 	/**
 	 * Constructor.
@@ -57,7 +71,103 @@ public class ProtobufWriter extends OutputStream {
 	 * @param os The output stream being wrapped.  Must not be <jk>null</jk>.
 	 */
 	public ProtobufWriter(OutputStream os) {
+		this(os, null);
+	}
+
+	/**
+	 * Constructor.
+	 *
+	 * @param os The output stream being wrapped.  Must not be <jk>null</jk>.
+	 * @param tracer The tracer that reports what each byte range means.  <jk>null</jk> to turn tracing off.
+	 */
+	public ProtobufWriter(OutputStream os, BinaryTracer tracer) {
+		this(tracer == null ? os : tracer.wrap(os), tracer, 0);
+	}
+
+	private ProtobufWriter(OutputStream os, BinaryTracer tracer, int depth) {
 		this.os = os;
+		this.tracer = tracer;
+		this.depth = depth;
+	}
+
+	/**
+	 * Returns <jk>true</jk> if this writer reports a trace.
+	 *
+	 * @return <jk>true</jk> if this writer reports a trace.
+	 */
+	boolean isTracing() {
+		return tracer != null;
+	}
+
+	/**
+	 * Arms the role and label for the next segment.  Does nothing when tracing is off.
+	 *
+	 * @param role The role of the next token.
+	 * @param label The Java-side name of the slot.  May be <jk>null</jk>.
+	 */
+	void label(BinaryRole role, String label) {
+		if (tracer != null) {
+			valueRole = role;
+			valueLabel = label;
+			tracer.label(role, label);
+		}
+	}
+
+	/**
+	 * Marks the start of a token.  Returns <c>0</c> when tracing is off.
+	 *
+	 * @return The offset of the first byte of the token.
+	 */
+	long begin() {
+		return tracer == null ? 0 : tracer.begin();
+	}
+
+	/**
+	 * Reports a token that ended at the current position.  Does nothing when tracing is off.
+	 *
+	 * @param start The value returned by {@link #begin()}.
+	 * @param kind The kind of token.
+	 * @param detail The format-specific description.
+	 * @param value The display form of the value.  May be <jk>null</jk>.
+	 */
+	void end(long start, BinaryKind kind, String detail, String value) {
+		if (tracer != null)
+			tracer.end(start, kind, detail, value);
+	}
+
+	/**
+	 * Creates a writer for a scratch buffer that will be written as a length-delimited block of this writer.
+	 *
+	 * @param block The scratch buffer.
+	 * @return A new writer.  Pass it to {@link #writeBlock(byte[], String, ProtobufWriter)} once the buffer is filled.
+	 */
+	ProtobufWriter scratch(ByteArrayOutputStream block) {
+		if (tracer == null)
+			return new ProtobufWriter(block);
+		var fork = tracer.fork(depth + 1);
+		return new ProtobufWriter(fork.wrap(block), fork, depth + 1);
+	}
+
+	/**
+	 * Writes a length-delimited block built in a scratch buffer.
+	 *
+	 * @param body The bytes of the buffer.
+	 * @param what A short description used in the length segment, such as <js>"message"</js> or <js>"packed"</js>.
+	 * @param child The writer that filled the buffer, returned by {@link #scratch(ByteArrayOutputStream)}.
+	 * @return This object.
+	 */
+	ProtobufWriter writeBlock(byte[] body, String what, ProtobufWriter child) {
+		var t = begin();
+		writeVarint(body.length);
+		end(t, BinaryKind.LENGTH, what + " length", String.valueOf(body.length));
+		if (tracer != null) {
+			var at = tracer.position();
+			write(body, 0, body.length);
+			tracer.merge(child.tracer, at);
+		} else {
+			write(body, 0, body.length);
+		}
+		return this;
 	}
 
 	@Override /* Overridden from OutputStream */
@@ -166,7 +276,11 @@ public class ProtobufWriter extends OutputStream {
 	 * @return This object.
 	 */
 	public ProtobufWriter writeTag(int fieldNumber, WireType wireType) {
-		return writeVarint(((long)fieldNumber << 3) | wireType.code());
+		var t = begin();
+		writeVarint(((long)fieldNumber << 3) | wireType.code());
+		if (tracer != null)
+			end(t, BinaryKind.FIELD_HEADER, "field " + fieldNumber + ", " + wireType.name().toLowerCase(Locale.ROOT), null);
+		return this;
 	}
 
 	/**
@@ -176,9 +290,20 @@ public class ProtobufWriter extends OutputStream {
 	 * @return This object.
 	 */
 	public ProtobufWriter writeLenDelimited(byte[] value) {
-		writeVarint(value.length);
-		write(value, 0, value.length);
+		writeLenDelimited(value, BinaryKind.BINARY, "bytes", tracer == null ? null : BinaryTracer.bytes(value));
 		return this;
+	}
+
+	private void writeLenDelimited(byte[] value, BinaryKind kind, String what, String display) {
+		var t = begin();
+		writeVarint(value.length);
+		end(t, BinaryKind.LENGTH, what + " length", String.valueOf(value.length));
+		if (tracer != null && value.length > 0)
+			tracer.label(valueRole, valueLabel);  // The length consumed the label; the content carries it too.
+		var t2 = begin();
+		write(value, 0, value.length);
+		if (value.length > 0)
+			end(t2, kind, what + "(" + value.length + ")", display);
 	}
 
 	/**
@@ -188,6 +313,7 @@ public class ProtobufWriter extends OutputStream {
 	 * @return This object.
 	 */
 	public ProtobufWriter writeString(String value) {
-		return writeLenDelimited(value.getBytes(UTF8));
+		writeLenDelimited(value.getBytes(UTF8), BinaryKind.STRING, "string", tracer == null ? null : BinaryTracer.text(value));
+		return this;
 	}
 }

@@ -16,6 +16,7 @@
  */
 package org.apache.juneau.marshall.marshaller;
 
+import org.apache.juneau.marshall.annotated.*;
 import org.apache.juneau.marshall.parquet.*;
 import java.io.*;
 import java.lang.reflect.*;
@@ -236,6 +237,38 @@ public class Parquet extends StreamMarshaller {
 	 */
 	public static RecordWriter ofArrayRecords(Object output) throws IOException {
 		return DEFAULT.writeArrayRecords(output);
+	}
+
+	/**
+	 * Serializes a POJO using the {@link #DEFAULT} marshaller and reports what each byte range of the output means.
+	 *
+	 * <p>
+	 * The bytes are identical to those produced by {@link #of(Object)}.  The same method is reachable as
+	 * <c>Parquet.<jsf>DEFAULT</jsf>.annotate(<jv>object</jv>)</c>; use {@link #writeAnnotated(Object)} to annotate with
+	 * the serializer settings of a configured marshaller.
+	 *
+	 * <h4 class='section'>Example:</h4>
+	 * <p class='bjava'>
+	 * 	System.<jsf>out</jsf>.println(Parquet.<jsm>annotate</jsm>(<jv>myBeans</jv>).toText());
+	 * </p>
+	 *
+	 * @param object The object to serialize.
+	 * @return The bytes together with their segments.  Never <jk>null</jk>.
+	 * @throws SerializeException If a problem occurred trying to convert the output.
+	 */
+	public static AnnotatedBinary annotate(Object object) throws SerializeException {
+		return DEFAULT.writeAnnotated(object);
+	}
+
+	/**
+	 * Serializes a POJO using this marshaller's serializer and reports what each byte range of the output means.
+	 *
+	 * @param object The object to serialize.
+	 * @return The bytes together with their segments.  Never <jk>null</jk>.
+	 * @throws SerializeException If a problem occurred trying to convert the output.
+	 */
+	public AnnotatedBinary writeAnnotated(Object object) throws SerializeException {
+		return ((BinaryAnnotatable)getSerializer()).annotate(object);
 	}
 
 	/**

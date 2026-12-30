@@ -33,6 +33,9 @@ import org.apache.juneau.marshall.swap.spi.*;
  * Reader/InputStream objects produce content that varies by media type, and RDF output from Jena
  * can be non-deterministic. RDF serialization is covered by other combo tests and dedicated tests.
  */
+@SuppressWarnings({
+	"java:S2187" // Test methods are inherited from ComboSerializeTest_Base (@ParameterizedTest + @MethodSource("testers")); this subclass only supplies the tester data.
+})
 public class ReaderObjectSwap_ComboSerializeTest extends ComboSerializeTest_Base {
 
 	private static <T> ComboSerialize_Tester.Builder<T> tester(int index, String label, Supplier<T> bean) {
@@ -60,8 +63,8 @@ public class ReaderObjectSwap_ComboSerializeTest extends ComboSerializeTest_Base
 			.urlEnc("foo")
 			.urlEncT("foo")
 			.urlEncR("foo")
-			.msgPack("666F6F")
-			.msgPackT("666F6F")
+			.msgPack("A3666F6F")
+			.msgPackT("A3666F6F")
 			.build(),
 		tester(2, "PojoToDynamicReader", ()->new PojoToDynamicReader("foo"))
 			.json("foo-json")
@@ -83,8 +86,8 @@ public class ReaderObjectSwap_ComboSerializeTest extends ComboSerializeTest_Base
 			.urlEnc("foo-x-www-form-urlencoded")
 			.urlEncT("foo-x-www-form-urlencoded")
 			.urlEncR("foo-x-www-form-urlencoded")
-			.msgPack("666F6F2D6D73677061636B")
-			.msgPackT("666F6F2D6D73677061636B")
+			.msgPack("AB666F6F2D6D73677061636B")
+			.msgPackT("AB666F6F2D6D73677061636B")
 			.build(),
 		tester(3, "SometimesSwappedBean1", ()->new SometimesSwappedBean1("foo"))
 			.json("{\"f\":\"foo\"}")
@@ -129,8 +132,8 @@ public class ReaderObjectSwap_ComboSerializeTest extends ComboSerializeTest_Base
 			.urlEnc("foo-application/x-www-form-urlencoded")
 			.urlEncT("foo-application/x-www-form-urlencoded")
 			.urlEncR("foo-application/x-www-form-urlencoded")
-			.msgPack("666F6F2D6170706C69636174696F6E2F6D73677061636B")
-			.msgPackT("666F6F2D6170706C69636174696F6E2F6D73677061636B")
+			.msgPack("B7666F6F2D6170706C69636174696F6E2F6D73677061636B")
+			.msgPackT("B7666F6F2D6170706C69636174696F6E2F6D73677061636B")
 			.build(),
 		tester(5, "BeanWithSwappedField", ()->new BeanWithSwappedField("x"))
 			.json("{\"f\":x-json}")
@@ -152,8 +155,8 @@ public class ReaderObjectSwap_ComboSerializeTest extends ComboSerializeTest_Base
 			.urlEnc("f=x-x-www-form-urlencoded")
 			.urlEncT("f=x-x-www-form-urlencoded")
 			.urlEncR("f=x-x-www-form-urlencoded")
-			.msgPack("81A166782D6D73677061636B")
-			.msgPackT("81A166782D6D73677061636B")
+			.msgPack("81A166A9782D6D73677061636B")
+			.msgPackT("81A166A9782D6D73677061636B")
 			.build(),
 		tester(6, "BeanWithSwapped1dField", ()->new BeanWithSwapped1dField("x"))
 			.json("{\"f\":[x1-json,x2-json,null]}")
@@ -175,8 +178,8 @@ public class ReaderObjectSwap_ComboSerializeTest extends ComboSerializeTest_Base
 			.urlEnc("f=@(x1-x-www-form-urlencoded,x2-x-www-form-urlencoded,null)")
 			.urlEncT("f=@(x1-x-www-form-urlencoded,x2-x-www-form-urlencoded,null)")
 			.urlEncR("f=@(\n\tx1-x-www-form-urlencoded,\n\tx2-x-www-form-urlencoded,\n\tnull\n)")
-			.msgPack("81A1669378312D6D73677061636B78322D6D73677061636BC0")
-			.msgPackT("81A1669378312D6D73677061636B78322D6D73677061636BC0")
+			.msgPack("81A16693AA78312D6D73677061636BAA78322D6D73677061636BC0")
+			.msgPackT("81A16693AA78312D6D73677061636BAA78322D6D73677061636BC0")
 			.build(),
 		tester(7, "BeanWithSwappedNullField", BeanWithSwappedNullField::new)
 			.json("{}")
@@ -221,8 +224,8 @@ public class ReaderObjectSwap_ComboSerializeTest extends ComboSerializeTest_Base
 			.urlEnc("f=@(x1-x-www-form-urlencoded,x2-x-www-form-urlencoded,null)")
 			.urlEncT("f=@(x1-x-www-form-urlencoded,x2-x-www-form-urlencoded,null)")
 			.urlEncR("f=@(\n\tx1-x-www-form-urlencoded,\n\tx2-x-www-form-urlencoded,\n\tnull\n)")
-			.msgPack("81A1669378312D6D73677061636B78322D6D73677061636BC0")
-			.msgPackT("81A1669378312D6D73677061636B78322D6D73677061636BC0")
+			.msgPack("81A16693AA78312D6D73677061636BAA78322D6D73677061636BC0")
+			.msgPackT("81A16693AA78312D6D73677061636BAA78322D6D73677061636BC0")
 			.build(),
 		tester(9, "BeanWithSwappedMapField", ()->new BeanWithSwappedMapField("x"))
 			.json("{\"f\":{\"foo\":x1-json,\"bar\":null,null:x2-json}}")
@@ -244,8 +247,8 @@ public class ReaderObjectSwap_ComboSerializeTest extends ComboSerializeTest_Base
 			.urlEnc("f=(foo=x1-x-www-form-urlencoded,bar=null,null=x2-x-www-form-urlencoded)")
 			.urlEncT("f=(foo=x1-x-www-form-urlencoded,bar=null,null=x2-x-www-form-urlencoded)")
 			.urlEncR("f=(\n\tfoo=x1-x-www-form-urlencoded,\n\tbar=null,\n\tnull=x2-x-www-form-urlencoded\n)")
-			.msgPack("81A16683A3666F6F78312D6D73677061636BA3626172C0C078322D6D73677061636B")
-			.msgPackT("81A16683A3666F6F78312D6D73677061636BA3626172C0C078322D6D73677061636B")
+			.msgPack("81A16683A3666F6FAA78312D6D73677061636BA3626172C0C0AA78322D6D73677061636B")
+			.msgPackT("81A16683A3666F6FAA78312D6D73677061636BA3626172C0C0AA78322D6D73677061636B")
 			.build(),
 		tester(10, "BeanWithListBeanSwappedField", ()->new BeanWithListBeanSwappedField("x"))
 			.json("{\"f\":[{\"f1\":x1a-json,\"f2\":[x2a-json,x2b-json,null],\"f4\":[x4a-json,x4b-json,null],\"f5\":{\"foo\":x5a-json,\"bar\":null,null:x5c-json}},null]}")
@@ -267,8 +270,8 @@ public class ReaderObjectSwap_ComboSerializeTest extends ComboSerializeTest_Base
 			.urlEnc("f=@((f1=x1a-x-www-form-urlencoded,f2=@(x2a-x-www-form-urlencoded,x2b-x-www-form-urlencoded,null),f4=@(x4a-x-www-form-urlencoded,x4b-x-www-form-urlencoded,null),f5=(foo=x5a-x-www-form-urlencoded,bar=null,null=x5c-x-www-form-urlencoded)),null)")
 			.urlEncT("f=@((f1=x1a-x-www-form-urlencoded,f2=@(x2a-x-www-form-urlencoded,x2b-x-www-form-urlencoded,null),f4=@(x4a-x-www-form-urlencoded,x4b-x-www-form-urlencoded,null),f5=(foo=x5a-x-www-form-urlencoded,bar=null,null=x5c-x-www-form-urlencoded)),null)")
 			.urlEncR("f=@(\n\t(\n\t\tf1=x1a-x-www-form-urlencoded,\n\t\tf2=@(\n\t\t\tx2a-x-www-form-urlencoded,\n\t\t\tx2b-x-www-form-urlencoded,\n\t\t\tnull\n\t\t),\n\t\tf4=@(\n\t\t\tx4a-x-www-form-urlencoded,\n\t\t\tx4b-x-www-form-urlencoded,\n\t\t\tnull\n\t\t),\n\t\tf5=(\n\t\t\tfoo=x5a-x-www-form-urlencoded,\n\t\t\tbar=null,\n\t\t\tnull=x5c-x-www-form-urlencoded\n\t\t)\n\t),\n\tnull\n)")
-			.msgPack("81A1669284A266317831612D6D73677061636BA26632937832612D6D73677061636B7832622D6D73677061636BC0A26634937834612D6D73677061636B7834622D6D73677061636BC0A2663583A3666F6F7835612D6D73677061636BA3626172C0C07835632D6D73677061636BC0")
-			.msgPackT("81A1669284A266317831612D6D73677061636BA26632937832612D6D73677061636B7832622D6D73677061636BC0A26634937834612D6D73677061636B7834622D6D73677061636BC0A2663583A3666F6F7835612D6D73677061636BA3626172C0C07835632D6D73677061636BC0")
+			.msgPack("81A1669284A26631AB7831612D6D73677061636BA2663293AB7832612D6D73677061636BAB7832622D6D73677061636BC0A2663493AB7834612D6D73677061636BAB7834622D6D73677061636BC0A2663583A3666F6FAB7835612D6D73677061636BA3626172C0C0AB7835632D6D73677061636BC0")
+			.msgPackT("81A1669284A26631AB7831612D6D73677061636BA2663293AB7832612D6D73677061636BAB7832622D6D73677061636BC0A2663493AB7834612D6D73677061636BAB7834622D6D73677061636BC0A2663583A3666F6FAB7835612D6D73677061636BA3626172C0C0AB7835632D6D73677061636BC0")
 			.build(),
 		tester(11, "BeanWithMapBeanSwappedField", ()->new BeanWithMapBeanSwappedField("x"))
 			.json("{\"f\":{\"foo\":{\"f1\":x1a-json,\"f2\":[x2a-json,x2b-json,null],\"f4\":[x4a-json,x4b-json,null],\"f5\":{\"foo\":x5a-json,\"bar\":null,null:x5c-json}},\"bar\":null,null:{\"f1\":x1a-json,\"f2\":[x2a-json,x2b-json,null],\"f4\":[x4a-json,x4b-json,null],\"f5\":{\"foo\":x5a-json,\"bar\":null,null:x5c-json}}}}")
@@ -290,8 +293,8 @@ public class ReaderObjectSwap_ComboSerializeTest extends ComboSerializeTest_Base
 			.urlEnc("f=(foo=(f1=x1a-x-www-form-urlencoded,f2=@(x2a-x-www-form-urlencoded,x2b-x-www-form-urlencoded,null),f4=@(x4a-x-www-form-urlencoded,x4b-x-www-form-urlencoded,null),f5=(foo=x5a-x-www-form-urlencoded,bar=null,null=x5c-x-www-form-urlencoded)),bar=null,null=(f1=x1a-x-www-form-urlencoded,f2=@(x2a-x-www-form-urlencoded,x2b-x-www-form-urlencoded,null),f4=@(x4a-x-www-form-urlencoded,x4b-x-www-form-urlencoded,null),f5=(foo=x5a-x-www-form-urlencoded,bar=null,null=x5c-x-www-form-urlencoded)))")
 			.urlEncT("f=(foo=(f1=x1a-x-www-form-urlencoded,f2=@(x2a-x-www-form-urlencoded,x2b-x-www-form-urlencoded,null),f4=@(x4a-x-www-form-urlencoded,x4b-x-www-form-urlencoded,null),f5=(foo=x5a-x-www-form-urlencoded,bar=null,null=x5c-x-www-form-urlencoded)),bar=null,null=(f1=x1a-x-www-form-urlencoded,f2=@(x2a-x-www-form-urlencoded,x2b-x-www-form-urlencoded,null),f4=@(x4a-x-www-form-urlencoded,x4b-x-www-form-urlencoded,null),f5=(foo=x5a-x-www-form-urlencoded,bar=null,null=x5c-x-www-form-urlencoded)))")
 			.urlEncR("f=(\n\tfoo=(\n\t\tf1=x1a-x-www-form-urlencoded,\n\t\tf2=@(\n\t\t\tx2a-x-www-form-urlencoded,\n\t\t\tx2b-x-www-form-urlencoded,\n\t\t\tnull\n\t\t),\n\t\tf4=@(\n\t\t\tx4a-x-www-form-urlencoded,\n\t\t\tx4b-x-www-form-urlencoded,\n\t\t\tnull\n\t\t),\n\t\tf5=(\n\t\t\tfoo=x5a-x-www-form-urlencoded,\n\t\t\tbar=null,\n\t\t\tnull=x5c-x-www-form-urlencoded\n\t\t)\n\t),\n\tbar=null,\n\tnull=(\n\t\tf1=x1a-x-www-form-urlencoded,\n\t\tf2=@(\n\t\t\tx2a-x-www-form-urlencoded,\n\t\t\tx2b-x-www-form-urlencoded,\n\t\t\tnull\n\t\t),\n\t\tf4=@(\n\t\t\tx4a-x-www-form-urlencoded,\n\t\t\tx4b-x-www-form-urlencoded,\n\t\t\tnull\n\t\t),\n\t\tf5=(\n\t\t\tfoo=x5a-x-www-form-urlencoded,\n\t\t\tbar=null,\n\t\t\tnull=x5c-x-www-form-urlencoded\n\t\t)\n\t)\n)")
-			.msgPack("81A16683A3666F6F84A266317831612D6D73677061636BA26632937832612D6D73677061636B7832622D6D73677061636BC0A26634937834612D6D73677061636B7834622D6D73677061636BC0A2663583A3666F6F7835612D6D73677061636BA3626172C0C07835632D6D73677061636BA3626172C0C084A266317831612D6D73677061636BA26632937832612D6D73677061636B7832622D6D73677061636BC0A26634937834612D6D73677061636B7834622D6D73677061636BC0A2663583A3666F6F7835612D6D73677061636BA3626172C0C07835632D6D73677061636B")
-			.msgPackT("81A16683A3666F6F84A266317831612D6D73677061636BA26632937832612D6D73677061636B7832622D6D73677061636BC0A26634937834612D6D73677061636B7834622D6D73677061636BC0A2663583A3666F6F7835612D6D73677061636BA3626172C0C07835632D6D73677061636BA3626172C0C084A266317831612D6D73677061636BA26632937832612D6D73677061636B7832622D6D73677061636BC0A26634937834612D6D73677061636B7834622D6D73677061636BC0A2663583A3666F6F7835612D6D73677061636BA3626172C0C07835632D6D73677061636B")
+			.msgPack("81A16683A3666F6F84A26631AB7831612D6D73677061636BA2663293AB7832612D6D73677061636BAB7832622D6D73677061636BC0A2663493AB7834612D6D73677061636BAB7834622D6D73677061636BC0A2663583A3666F6FAB7835612D6D73677061636BA3626172C0C0AB7835632D6D73677061636BA3626172C0C084A26631AB7831612D6D73677061636BA2663293AB7832612D6D73677061636BAB7832622D6D73677061636BC0A2663493AB7834612D6D73677061636BAB7834622D6D73677061636BC0A2663583A3666F6FAB7835612D6D73677061636BA3626172C0C0AB7835632D6D73677061636B")
+			.msgPackT("81A16683A3666F6F84A26631AB7831612D6D73677061636BA2663293AB7832612D6D73677061636BAB7832622D6D73677061636BC0A2663493AB7834612D6D73677061636BAB7834622D6D73677061636BC0A2663583A3666F6FAB7835612D6D73677061636BA3626172C0C0AB7835632D6D73677061636BA3626172C0C084A26631AB7831612D6D73677061636BA2663293AB7832612D6D73677061636BAB7832622D6D73677061636BC0A2663493AB7834612D6D73677061636BAB7834622D6D73677061636BC0A2663583A3666F6FAB7835612D6D73677061636BA3626172C0C0AB7835632D6D73677061636B")
 			.build()
 	};
 
