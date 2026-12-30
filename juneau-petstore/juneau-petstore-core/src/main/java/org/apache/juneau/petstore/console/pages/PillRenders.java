@@ -182,7 +182,7 @@ public final class PillRenders {
 	 * @return A new renderer.
 	 */
 	static Render changeState(LabelSource labels) {
-		return labelled(changeState(), labels, "petstore.pill.changeState.", "PENDING", "APPLIED", "FAILED");
+		return labelled(changeState(), labels, "petstore.pill.changeState.", APPROVAL_PENDING, "APPLIED", "FAILED");
 	}
 
 	/**

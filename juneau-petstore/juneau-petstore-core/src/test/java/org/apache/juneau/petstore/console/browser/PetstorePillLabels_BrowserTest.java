@@ -74,6 +74,12 @@ class PetstorePillLabels_BrowserTest extends TestBase {
 		assertTrue(texts.contains("Argent"), () -> "silver tier chip in French: " + texts);
 		assertFalse(texts.contains("Gold") || texts.contains("Silver"), () -> "English tier text in the French page: " + texts);
 		assertFalse(texts.contains("GOLD") || texts.contains("SILVER"), () -> "raw tier values leaked into the chips: " + texts);
+		for (var c : list) {
+			var cls = String.valueOf(((Map<?,?>) c).get("cls")).toLowerCase();
+			var text = String.valueOf(((Map<?,?>) c).get("text"));
+			if (text.equals("Or"))
+				assertTrue(cls.contains("gold"), () -> "class keeps the stored value: " + cls);
+		}
 	}
 
 	@Test void a02_englishChipsShowEnglishText() {
