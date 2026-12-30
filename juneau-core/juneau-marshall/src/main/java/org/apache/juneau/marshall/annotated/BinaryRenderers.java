@@ -74,6 +74,8 @@ final class BinaryRenderers {
 
 	private static String rowHex(byte[] bytes, BinarySegment s) {
 		var start = (int)s.offset();
+		if (s.length() <= 0 || start < 0 || start >= bytes.length)
+			return "";
 		var sb = new StringBuilder();
 		appendByte(sb, bytes[start]);
 		var tail = Math.min(s.length() - 1, MAX_ROW_TAIL);

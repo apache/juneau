@@ -68,6 +68,9 @@ final class IonBinaryWriter {
 	static final byte[] IVM = { (byte)0xE0, 0x01, 0x00, (byte)0xEA };
 
 	/** A token recorded for tracing, in wire order. */
+	@SuppressWarnings({
+		"java:S6218" // Never compared or printed; the array is carried by reference on purpose
+	})
 	private record Tok(byte[] bytes, BinaryKind kind, String detail, String value, int children, BinaryRole role, String label) {}
 
 	/** A growable byte buffer. */

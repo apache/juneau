@@ -215,7 +215,9 @@ class ParquetAnnotate_Test extends TestBase {
 	@Test
 	void a11_tracing_off_is_the_default() throws Exception {
 		var s = ser(CompressionCodec.GZIP);
-		assertArrayEquals((byte[])s.write(people(5)), (byte[])s.write(people(5)));
+		var first = (byte[])s.write(people(5));
+		var second = (byte[])s.write(people(5));
+		assertArrayEquals(first, second);
 		assertArrayEquals((byte[])s.write(people(5)), s.annotate(people(5)).bytes());
 		assertArrayEquals(Parquet.of(people(5)), Parquet.annotate(people(5)).bytes());
 	}

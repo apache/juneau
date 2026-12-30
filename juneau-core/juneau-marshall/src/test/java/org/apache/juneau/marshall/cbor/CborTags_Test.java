@@ -229,6 +229,20 @@ class CborTags_Test extends TestBase {
 	}
 
 	@Test
+	void c04b_bignumDecimalUuidTags_overNull_throw() {
+		assertThrows(ParseException.class, () -> parse("C2 F6", BigInteger.class));
+		assertThrows(ParseException.class, () -> parse("C3 F6", BigInteger.class));
+		assertThrows(ParseException.class, () -> parse("C4 F6", BigDecimal.class));
+		assertThrows(ParseException.class, () -> parse("D8 25 F6", UUID.class));
+	}
+
+	@Test
+	void c04c_unrelatedTag_overNull_isNull() throws Exception {
+		assertNull(parse("D9 D9 F7 F6", String.class));
+		assertNull(parse("D8 63 F6", String.class));
+	}
+
+	@Test
 	void c05_tagChain_bounded() throws Exception {
 		var sb = new StringBuilder();
 		for (var i = 0; i < 64; i++)

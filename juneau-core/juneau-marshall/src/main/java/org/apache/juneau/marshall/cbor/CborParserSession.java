@@ -214,6 +214,9 @@ public class CborParserSession extends InputStreamParserSession implements Token
 		if ((tag == TAG_DATE_TIME || tag == TAG_URI) && dt != STRING)
 			throw new ParseException(this, "CBOR tag %s requires a text string but found %s.", tag, dt);
 
+		if (dt == NULL && (tag == 2 || tag == 3 || tag == 4 || tag == TAG_UUID))
+			throw new ParseException(this, "CBOR tag %s requires %s but found %s.", tag, tag == 4 ? "a two-element array" : "a byte string", dt);
+
 		var tagged = dt == NULL ? null : readTagged(tag, dt, len, indefinite, is, outer, pMeta);
 
 		if (nn(tagged)) {
@@ -383,6 +386,7 @@ public class CborParserSession extends InputStreamParserSession implements Token
 	private static final int MAX_TAG_CHAIN = 64;
 	private static final int TAG_DATE_TIME = 0;
 	private static final int TAG_URI = 32;
+	private static final int TAG_UUID = 37;
 
 	/*
 	 * Decodes the value following tag 2, 3, 4 or 37.  Returns null when the tag is not one of those (the item is then parsed normally).
