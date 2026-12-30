@@ -67,6 +67,28 @@ final class TomlDecimalLiteral extends Number {
 	}
 
 	/**
+	 * Returns the number an untyped (<c>Object</c> or <c>Number</c>) target receives for this literal.
+	 *
+	 * <p>
+	 * Same as {@link #exact()}, except that a literal whose double overflows to infinity yields the exact
+	 * {@link BigDecimal} of the text, falling back to the infinite double only when the exponent is outside the
+	 * {@link BigDecimal} range.
+	 *
+	 * @return The number.
+	 */
+	Number untyped() {
+		if (Double.isInfinite(value)) {
+			try {
+				return new BigDecimal(text);
+			} catch (@SuppressWarnings("unused") NumberFormatException e) {
+				// Exponent outside the BigDecimal range.
+				return value;
+			}
+		}
+		return exact();
+	}
+
+	/**
 	 * Returns the {@link BigDecimal} built from the literal text, preserving its scale.
 	 *
 	 * @return The decimal, or the exact-number fallback converted to a decimal when the exponent is out of range.
@@ -89,7 +111,7 @@ final class TomlDecimalLiteral extends Number {
 	@SuppressWarnings({"unchecked","rawtypes"})
 	static Object unwrap(Object o) {
 		if (o instanceof TomlDecimalLiteral o2)
-			return o2.exact();
+			return o2.untyped();
 		if (o instanceof Map o2) {
 			for (var e : ((Map<Object,Object>)o2).entrySet())
 				e.setValue(unwrap(e.getValue()));

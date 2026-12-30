@@ -507,6 +507,26 @@ public class TomlParserSession extends ReaderParserSession implements RecordRead
 		}
 	}
 
+	private Object convertLiteral(TomlDecimalLiteral literal, ClassMeta<?> targetType) throws ParseException {
+		var c = targetType.inner();
+		if (c == BigDecimal.class)
+			return toBigDecimal(literal);
+		return c == Number.class || targetType.isObject() ? literal.untyped() : literal.exact();
+	}
+
+	// True for a map or collection/array target whose values are untyped, so nested literals must be unwrapped.
+	private static boolean isObjectValued(ClassMeta<?> targetType) {
+		if (targetType.isMap()) {
+			var vt = targetType.getValueType();
+			return vt != null && vt.isObject();
+		}
+		if (targetType.isCollectionOrArray()) {
+			var et = targetType.getElementType();
+			return et != null && et.isObject();
+		}
+		return false;
+	}
+
 	private Object convertValue(Object val, ClassMeta<?> targetType) throws ParseException, ExecutableException {
 		enterParseDepth();
 		try {
@@ -523,8 +543,8 @@ public class TomlParserSession extends ReaderParserSession implements RecordRead
 		if (val == null)
 			return null;
 		if (val instanceof TomlDecimalLiteral val2)
-			val = targetType.inner() == BigDecimal.class ? toBigDecimal(val2) : val2.exact();
-		else if (targetType.isObject())
+			val = convertLiteral(val2, targetType);
+		else if (targetType.isObject() || isObjectValued(targetType))
 			val = TomlDecimalLiteral.unwrap(val);
 		String nv = ctx != null ? ctx.getNullValue() : null;
 		if (val instanceof String val2 && nv != null && eq(val2, nv))

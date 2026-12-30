@@ -106,5 +106,30 @@ class TomlNumberLiterals_Test {
 		assertThrows(org.apache.juneau.marshall.parser.ParseException.class, () -> parse(LITERAL.formatted("1e9999999999"), Decimals.class));
 	}
 
+	public static class ObjectMap {
+		public Map<String,Object> m;
+		public List<Object> l;
+	}
+
+	@Test
+	void a08_untypedOverflowingFloatKeepsExactDecimal() {
+		var jm = parse(LITERAL.formatted("1e999"), JsonMap.class);
+		assertEquals(new BigDecimal("1e999"), jm.get("x"));
+		assertEquals(Double.POSITIVE_INFINITY, parse(LITERAL.formatted("1e999"), DoubleHolder.class).x);
+	}
+
+	public static class DoubleHolder {
+		public double x;
+	}
+
+	@Test
+	void a09_objectValuedMapAndListNeverLeakLiteral() {
+		var out = parse("[m]\nk = 1.5\n\n[l]\n", ObjectMap.class);
+		assertInstanceOf(Double.class, out.m.get("k"));
+		var out2 = parse("l = [1.5, 2.25]\n[m]\nk = 1e999\n", ObjectMap.class);
+		assertEquals(List.of(1.5, 2.25), out2.l);
+		assertEquals(new BigDecimal("1e999"), out2.m.get("k"));
+	}
+
 	private static final String LITERAL = "x = %s";
 }
