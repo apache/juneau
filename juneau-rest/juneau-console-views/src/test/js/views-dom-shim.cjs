@@ -454,11 +454,12 @@ function loadViews(rendersJsPath, viewsJsPath, env, searchJsPath) {
 	const sandbox = {
 		window: env.window, document: env.document, console: console,
 		// A test that needs real timing (a bounded wait) installs env.realTimers = true; the default fires at once.
-		setTimeout: env.realTimers ? setTimeout : function (fn) {
+		// A test that must drive the clock itself (a debounce) installs env.timers = { setTimeout, clearTimeout }.
+		setTimeout: env.timers ? env.timers.setTimeout : env.realTimers ? setTimeout : function (fn) {
 			if (typeof fn === 'function') { fn(); }
 			return 0;
 		},
-		clearTimeout: env.realTimers ? clearTimeout : function () { /* no-op */ },
+		clearTimeout: env.timers ? env.timers.clearTimeout : env.realTimers ? clearTimeout : function () { /* no-op */ },
 		setInterval: function () { return 0; },
 		clearInterval: function () { /* no-op */ },
 		Promise: Promise,

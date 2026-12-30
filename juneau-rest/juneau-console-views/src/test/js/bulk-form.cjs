@@ -49,7 +49,7 @@ const PROBE = async function () {
 	};
 
 	const FORM_URL = '/x/move-form';
-	const FORM = { contractVersion: '3', form: { contractVersion: '3', fields: [
+	const FORM = { contractVersion: '4', form: { contractVersion: '4', fields: [
 		{ name: 'owner', label: 'Owner', type: 'select', value: 'rep01',
 			options: [{ value: 'rep01', label: 'Rep 01' }, { value: 'rep02', label: 'Rep 02' }] }
 	] } };
@@ -242,7 +242,7 @@ const PROBE = async function () {
 	{
 		clearOverlays();
 		const f = fixture(2);
-		const requiredForm = { contractVersion: '3', form: { contractVersion: '3', fields: [
+		const requiredForm = { contractVersion: '4', form: { contractVersion: '4', fields: [
 			{ name: 'note', label: 'Note', type: 'text', required: true, value: '' }
 		] } };
 		const calls = await withFetch(function (url) { return url === FORM_URL ? { status: 200, body: requiredForm } : serve(url); }, async function () {

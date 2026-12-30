@@ -28,12 +28,15 @@ import org.apache.juneau.commons.bean.*;
  * <h2 class='section'>Example:</h2>
  * <p class='bjava'>
  * 	<ja>@RestPost</ja>(path=<js>"/changes/abort"</js>)
- * 	<jk>public</jk> BulkResult abortChanges(<ja>@Content</ja> BulkRequest <jv>request</jv>) {
- * 		<jk>if</jk> (<jv>idempotencyStore</jv>.seen(<jv>request</jv>.idempotencyKey))
- * 			<jk>return</jk> <jv>idempotencyStore</jv>.resultFor(<jv>request</jv>.idempotencyKey);
- * 		<jc>// ... apply, then record the result under request.idempotencyKey ...</jc>
+ * 	<jk>public</jk> BulkResult abortChanges(RestRequest <jv>req</jv>, <ja>@Content</ja> BulkRequest <jv>request</jv>) {
+ * 		<jk>return</jk> <jv>replays</jv>.run(actor(<jv>req</jv>), <js>"abort"</js>, <jv>request</jv>, () -&gt; abort(<jv>request</jv>)).result();
  * 	}
  * </p>
+ *
+ * <h2 class='section'>See Also:</h2>
+ * <ul>
+ * 	<li class='jc'>{@link BulkReplayLedger}
+ * </ul>
  */
 @BeanType(properties="ids,idempotencyKey,fields")
 public final class BulkRequest {

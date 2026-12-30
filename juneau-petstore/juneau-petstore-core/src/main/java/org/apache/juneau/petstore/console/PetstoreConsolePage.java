@@ -17,12 +17,14 @@
 package org.apache.juneau.petstore.console;
 
 import java.util.*;
+import java.util.function.*;
 
 import org.apache.juneau.commons.inject.*;
 import org.apache.juneau.console.*;
 import org.apache.juneau.console.datatables.*;
 import org.apache.juneau.console.freemarker.*;
 import org.apache.juneau.console.views.*;
+import org.apache.juneau.http.response.*;
 import org.apache.juneau.marshall.cp.*;
 import org.apache.juneau.petstore.console.dev.*;
 import org.apache.juneau.petstore.console.deals.*;
@@ -68,6 +70,43 @@ public abstract class PetstoreConsolePage extends BasicRestServlet {
 
 	/** Response header naming the render path of a builder-twin page, so a twin test can tell the two paths apart. */
 	public static final String PAGE_HEADER = "X-Petstore-Page";
+
+	/** Header set to {@code true} on a bulk answer that was replayed from an earlier request with the same key. */
+	public static final String REPLAY_HEADER = "Idempotent-Replay";
+
+	/** The replays of every aggregate bulk endpoint, shared so one key is one entry across the console. */
+	private static final BulkReplayLedger BULK_REPLAYS = BulkReplayLedger.create();
+
+	/**
+	 * Runs an aggregate bulk write once per idempotency key.
+	 *
+	 * <p>
+	 * Authorize and validate the request before calling this, so a refusal is never recorded.  A replayed answer carries
+	 * {@link #REPLAY_HEADER}.
+	 *
+	 * @param req The request.
+	 * @param endpoint The endpoint name, so a key is scoped to one endpoint.
+	 * @param body The request body.
+	 * @param apply The write.
+	 * @return The result of the write, or the recorded result of the earlier request with this key.
+	 * @throws BadRequest If the key is missing or malformed.
+	 * @throws Conflict If a request with this key is still running.
+	 * @throws UnprocessableEntity If the key was already used for a different request.
+	 */
+	public static BulkResult bulkOnce(RestRequest req, String endpoint, BulkRequest body, Supplier<BulkResult> apply) {
+		try {
+			var o = BULK_REPLAYS.run(ConsoleWrites.currentUser(req), endpoint, body, apply);
+			if (o.replayed())
+				req.getResponse().setHeader(REPLAY_HEADER, "true");
+			return o.result();
+		} catch (BulkReplayLedger.Rejected e) {
+			throw switch (e.status()) {
+				case BulkReplayLedger.Rejected.CONFLICT -> new Conflict(e.getMessage());
+				case BulkReplayLedger.Rejected.UNPROCESSABLE -> new UnprocessableEntity(e.getMessage());
+				default -> new BadRequest(e.getMessage());
+			};
+		}
+	}
 
 	/**
 	 * Whether this request asks for the builder twin of a page ({@code ?builder}, with or without a value).

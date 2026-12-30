@@ -62,6 +62,7 @@ class PetstoreCoverage_Test extends TestBase {
 		PetstoreTimeline_BrowserTest.class,
 		PetstoreDealsDay_BrowserTest.class,
 		PetstoreDealForm_BrowserTest.class,
+		PetstoreContactLookup_BrowserTest.class,
 		PetstoreDealLines_BrowserTest.class,
 		PetstoreDealsRoles_BrowserTest.class, PetstoreDealsBoard_BrowserTest.class,
 		PetstoreViewerSelect_BrowserTest.class,

@@ -246,6 +246,11 @@ public class IniSerializerSession extends WriterSerializerSession implements Rec
 	}
 
 	private void writeKeyValue(IniWriter w, String key, Object value, BeanPropertyMeta pMeta) throws SerializeException {
+		// An Optional is written as its content; an empty one is written as null.
+		if (value instanceof Optional<?> opt) {
+			writeKeyValue(w, key, opt.orElse(null), null);
+			return;
+		}
 		ClassMeta<?> cMeta;
 		if (pMeta != null)
 			cMeta = (ClassMeta<?>) pMeta.getBeanInfo();

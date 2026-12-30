@@ -45,7 +45,7 @@ import org.apache.juneau.commons.bean.*;
  * {@code <button>} elements via {@code createElement}.  Labels and option text use {@code textContent}; prefills use
  * {@code .value} / {@code .checked}.  The runtime never assigns {@code innerHTML} from this payload.  Only the
  * types on the allowlist ({@code text}, {@code textarea}, {@code password}, {@code checkbox}, {@code toggle}, {@code select},
- * {@code date}, {@code action}) are legal &mdash; that is the XSS bound: hostile prefill cannot become an element.
+ * {@code date}, {@code lookup}, {@code action}) are legal &mdash; that is the XSS bound: hostile prefill cannot become an element.
  * </p>
  * <p>
  * {@link #template} may name a server-side template for authors.  It is <b>not</b> a client HTML sink; the
@@ -89,20 +89,20 @@ public class FormDef implements Widget {
 	 * The frozen form contract version.  Bumped only on a breaking wire change to this form contract.
 	 *
 	 * <p>
-	 * Bumped to 3 when the date input type joined the allowlist.
+	 * Bumped to 3 when the date input type joined the allowlist, and to 4 when the lookup input type joined it.
 	 */
-	public static final String CONTRACT_VERSION = "3";
+	public static final String CONTRACT_VERSION = "4";
 
 	/** The cap on the length of an author-supplied {@link Input#pattern} (ReDoS defense-in-depth). */
 	static final int PATTERN_MAX_LENGTH = 256;
 
 	/** The complete set of legal {@link Input#type} tokens. */
-	static final Set<String> INPUT_TYPES = Set.of("text", "textarea", "password", "checkbox", "toggle", "select", "date", "action");
+	static final Set<String> INPUT_TYPES = Set.of("text", "textarea", "password", "checkbox", "toggle", "select", "date", "lookup", "action");
 
 	/**
 	 * A single typed form input painted client-side with {@code createElement} (never {@code innerHTML}).
 	 */
-	@BeanType(properties="name,label,type,required,value,options,pattern,maxLength,help,actionId")
+	@BeanType(properties="name,label,type,required,value,valueLabel,options,lookupUrl,pattern,maxLength,help,actionId")
 	public static class Input {
 
 		/**
@@ -143,7 +143,7 @@ public class FormDef implements Widget {
 		/** The label shown next to the control. */
 		public String label;
 
-		/** One of {@code text}, {@code textarea}, {@code password}, {@code checkbox}, {@code toggle}, {@code select}, {@code date}, {@code action}. */
+		/** One of {@code text}, {@code textarea}, {@code password}, {@code checkbox}, {@code toggle}, {@code select}, {@code date}, {@code lookup}, {@code action}. */
 		public String type;
 
 		/** When {@link Boolean#TRUE}, the control is required.  Omitted from the wire otherwise. */
@@ -152,8 +152,23 @@ public class FormDef implements Widget {
 		/** Optional prefill, applied via {@code .value} / {@code .checked} (never {@code innerHTML}). */
 		public String value;
 
+		/**
+		 * The display text for the prefilled {@link #value} of a {@code lookup} field (so an edit dialog shows a name, not
+		 * an id); omitted from the wire otherwise.
+		 */
+		public String valueLabel;
+
 		/** The options for a {@code select} field, in display order; omitted from the wire otherwise. */
 		public List<Option> options;
+
+		/**
+		 * The search endpoint of a {@code lookup} field; omitted from the wire otherwise.
+		 *
+		 * <p>
+		 * The client issues {@code GET <lookupUrl>?q=<text>&limit=<n>}; the endpoint answers a JSON array of
+		 * {@link LookupHit}.
+		 */
+		public String lookupUrl;
 
 		/** An optional client validation regexp for {@code text}/{@code textarea}; omitted from the wire otherwise. */
 		public String pattern;
@@ -177,7 +192,7 @@ public class FormDef implements Widget {
 		 * 	<jk>null</jk> or blank.
 		 * @param label The visible label.  Must not be <jk>null</jk> or blank.
 		 * @param type One of {@code text}, {@code textarea}, {@code password}, {@code checkbox}, {@code toggle}, {@code select},
-		 * 	{@code date}, {@code action}.  <jk>null</jk> or blank defaults to {@code text}.
+		 * 	{@code date}, {@code lookup}, {@code action}.  <jk>null</jk> or blank defaults to {@code text}.
 		 * @return A new {@link Input}.
 		 * @throws IllegalArgumentException If {@code name} or {@code label} is blank, or {@code type} is not an
 		 * 	allowed token.
@@ -189,7 +204,7 @@ public class FormDef implements Widget {
 				throw iaex("FormDef.Input label must not be null or blank.");
 			var t = (ib(type)) ? "text" : type;
 			if (! INPUT_TYPES.contains(t))
-				throw iaex("FormDef.Input type must be one of text, textarea, password, checkbox, toggle, select, date, action, not '%s'.", t);
+				throw iaex("FormDef.Input type must be one of text, textarea, password, checkbox, toggle, select, date, lookup, action, not '%s'.", t);
 			var i = new Input();
 			i.name = name;
 			i.label = label;
@@ -261,6 +276,28 @@ public class FormDef implements Widget {
 			if (options == null)
 				options = new ArrayList<>();
 			options.add(Option.of(value, label));
+			return this;
+		}
+
+		/**
+		 * Sets the display text for the prefilled value of a {@code lookup} field.
+		 *
+		 * @param value The display text.  Can be <jk>null</jk> to unset.
+		 * @return This object.
+		 */
+		public Input valueLabel(String value) {
+			valueLabel = value;
+			return this;
+		}
+
+		/**
+		 * Sets the search endpoint of a {@code lookup} field.
+		 *
+		 * @param value The endpoint URL.  Can be <jk>null</jk> to unset.
+		 * @return This object.
+		 */
+		public Input lookupUrl(String value) {
+			lookupUrl = value;
 			return this;
 		}
 
@@ -339,6 +376,7 @@ public class FormDef implements Widget {
 			validatePattern();
 			validatePasswordValue();
 			validateDateValue(eq(t, "date"));
+			validateLookupFields(eq(t, "lookup"));
 			validateActionField(isAction);
 		}
 
@@ -346,7 +384,7 @@ public class FormDef implements Widget {
 		private String resolveType() {
 			var t = (ib(type)) ? "text" : type;
 			if (! INPUT_TYPES.contains(t))
-				throw iaex("FormDef.Input '%s' type must be one of text, textarea, password, checkbox, toggle, select, date, action, not '%s'.", name, t);
+				throw iaex("FormDef.Input '%s' type must be one of text, textarea, password, checkbox, toggle, select, date, lookup, action, not '%s'.", name, t);
 			return t;
 		}
 
@@ -398,6 +436,19 @@ public class FormDef implements Widget {
 			} catch (DateTimeParseException e) {
 				throw iaex("FormDef.Input '%s' value '%s' must be an ISO date (yyyy-MM-dd).", name, value);
 			}
+		}
+
+		/** Validates the {@code lookup}-only {@link #lookupUrl}/{@link #valueLabel} pairing. */
+		private void validateLookupFields(boolean isLookup) {
+			if (! isLookup) {
+				if (lookupUrl != null)
+					throw iaex("FormDef.Input '%s' lookupUrl is only allowed on a lookup field.", name);
+				if (valueLabel != null)
+					throw iaex("FormDef.Input '%s' valueLabel is only allowed on a lookup field.", name);
+				return;
+			}
+			if (ib(lookupUrl))
+				throw iaex("FormDef.Input '%s' lookup must declare a lookupUrl.", name);
 		}
 
 		/** Validates {@link #pattern} compiles and {@link #maxLength} is positive. */

@@ -275,24 +275,29 @@ public class ContactsRest extends PetstoreConsolePage implements RowDetailMixin,
 		var user = ConsoleWrites.currentUser(req);
 		var c = id == null ? new Contact().setStatus(ContactStatus.ACTIVE).setOwner(user) : require(id);
 		ConsoleWrites.requireEdit(req, id == null ? user : c.getOwner());
-		var status = formInput("status", "Status", "select");
+		var l = labels(req);
+		var status = formInput("status", l.text("petstore.contacts.field.status"), "select");
 		for (var v : ContactStatus.values())
 			status.option(v.name(), v.name().charAt(0) + v.name().substring(1).toLowerCase());
 		status.value(c.getStatus().name());
-		var primary = formInput("primary", "Primary contact", "checkbox");
+		var primary = formInput("primary", l.text("petstore.contacts.field.primary"), "checkbox");
 		if (c.isPrimary())
 			primary.value("true");
+		var account = formInput("accountId", l.text("petstore.contacts.field.account"), "lookup")
+			.lookupUrl("/console/accounts/lookup").help(l.text("petstore.contacts.field.account.placeholder")).required();
+		if (id != null)
+			account.value(String.valueOf(c.getAccountId())).valueLabel(accountName(c.getAccountId()));
 		var form = formDef()
-			.field(formInput("accountId", "Account id", "text").required().value(id == null ? "" : String.valueOf(c.getAccountId())))
-			.field(formInput("firstName", "First name", "text").required().value(c.getFirstName()))
-			.field(formInput("lastName", "Last name", "text").required().value(c.getLastName()))
-			.field(formInput("title", "Title", "text").value(c.getTitle()))
-			.field(formInput("email", "Email", "text").value(c.getEmail()))
-			.field(formInput("phone", "Phone", "text").value(c.getPhone()))
-			.field(formInput("owner", "Owner", "text").value(c.getOwner()))
+			.field(account)
+			.field(formInput("firstName", l.text("petstore.contacts.field.firstName"), "text").required().value(c.getFirstName()))
+			.field(formInput("lastName", l.text("petstore.contacts.field.lastName"), "text").required().value(c.getLastName()))
+			.field(formInput("title", l.text("petstore.contacts.field.title"), "text").value(c.getTitle()))
+			.field(formInput("email", l.text("petstore.contacts.field.email"), "text").value(c.getEmail()))
+			.field(formInput("phone", l.text("petstore.contacts.field.phone"), "text").value(c.getPhone()))
+			.field(formInput("owner", l.text("petstore.contacts.field.owner"), "text").value(c.getOwner()))
 			.field(status)
 			.field(primary);
-		return modalDef(id == null ? labels(req).text("petstore.contacts.dialog.add") : f(labels(req).text("petstore.contacts.dialog.edit"), c.getFirstName(), c.getLastName())).form(form);
+		return modalDef(id == null ? l.text("petstore.contacts.dialog.add") : f(l.text("petstore.contacts.dialog.edit"), c.getFirstName(), c.getLastName())).form(form);
 	}
 
 	/**
