@@ -114,6 +114,7 @@ public final class CachedRows {
 	private Function<Principal,String> aclTag = p -> "";
 	private byte[] secret = PROCESS_SECRET;
 	private ChangeSource changes;
+	private Function<RestRequest,Principal> caller = RestRequest::getUserPrincipal;
 	private ExportLimiter limiter = DEFAULT_LIMITER;
 	private int snapshotsPerHour = DEFAULT_SNAPSHOTS_PER_HOUR;
 	private BiConsumer<String,Map<String,Object>> audit = (event, details) -> {};
@@ -204,6 +205,26 @@ public final class CachedRows {
 	}
 
 	/**
+	 * Sets how the caller is read from the request.
+	 *
+	 * <p>
+	 * The default is the container principal ({@code getUserPrincipal()}).  Set it when the application authenticates
+	 * callers some other way (a bearer token, say), so the scope, the audit trail and the {@link ChangeSource} audience
+	 * all see the same caller the application's own row endpoint serves.
+	 *
+	 * @param value Returns the caller of a request, or <jk>null</jk> for an anonymous one.
+	 * @return This object.
+	 */
+	public CachedRows principal(Function<RestRequest,Principal> value) {
+		this.caller = reqnn("principal", value);
+		return this;
+	}
+
+	private Principal principalOf(RestRequest req) {
+		return caller.apply(req);
+	}
+
+	/**
 	 * Sets the source of row changes that backs {@link #since}.
 	 *
 	 * @param value The source, or <jk>null</jk> for none (the browser then reloads instead of catching up).
@@ -278,13 +299,13 @@ public final class CachedRows {
 	 */
 	public Map<String,Object> head(RestRequest req, RestResponse res) {
 		try {
-			var principal = nm(req.getUserPrincipal(), Principal::getName);
+			var principal = nm(principalOf(req), Principal::getName);
 			noStore(res);
 			var builder = builder();
 			var rows = session.count(builder.build()).matched();
 			var out = new LinkedHashMap<String,Object>();
 			out.put("schemaVersion", 1);
-			out.put("scope", scope(req.getUserPrincipal()));
+			out.put("scope", scope(principalOf(req)));
 			out.put("epoch", epoch());
 			out.put("rows", rows);
 			out.put("estimatedBytes", estimatedBytes(builder, rows));
@@ -312,7 +333,7 @@ public final class CachedRows {
 	 * @throws TooManyRequests If this principal already has a snapshot running, or took too many this hour.
 	 */
 	public Object snapshot(RestRequest req, RestResponse res) throws IOException {
-		var principal = nm(req.getUserPrincipal(), Principal::getName);
+		var principal = nm(principalOf(req), Principal::getName);
 		var offset = longParam(req, "offset", 0);
 		var chunkLimit = longParam(req, "limit", Long.MAX_VALUE);
 		ExportLimiter.Lease lease;
@@ -340,7 +361,7 @@ public final class CachedRows {
 			var w = new OutputStreamWriter(out, StandardCharsets.UTF_8);
 			var meta = new LinkedHashMap<String,Object>();
 			meta.put("juneauCache", 1);
-			meta.put("scope", scope(req.getUserPrincipal()));
+			meta.put("scope", scope(principalOf(req)));
 			meta.put("epoch", epoch());
 			meta.put("watermark", watermark);
 			meta.put("rows", total);
@@ -381,7 +402,7 @@ public final class CachedRows {
 	 */
 	public Object since(RestRequest req, RestResponse res) throws IOException {
 		try {
-			var principal = nm(req.getUserPrincipal(), Principal::getName);
+			var principal = nm(principalOf(req), Principal::getName);
 			var mark = req.getQueryParam("watermark").asString().orElse(null);
 			var found = changes == null || mark == null ? Optional.<List<ChangeSource.Change>>empty() : changes.since(mark, principal);
 			var out = res.getOutputStream();
@@ -391,7 +412,7 @@ public final class CachedRows {
 			var w = new OutputStreamWriter(out, StandardCharsets.UTF_8);
 			var meta = new LinkedHashMap<String,Object>();
 			meta.put("juneauCache", 1);
-			meta.put("scope", scope(req.getUserPrincipal()));
+			meta.put("scope", scope(principalOf(req)));
 			meta.put("epoch", epoch());
 			meta.put("tooOld", found.isEmpty());
 			meta.put("watermark", found.isEmpty() ? null : changes.watermark());

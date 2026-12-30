@@ -85,7 +85,7 @@ public final class ContactsPageBuilders {
 		var owner = column("owner").searchType(SearchType.TEXT);
 		if (writer)
 			owner.render(ownerRender());
-		var t = tableSpec("contacts").labels(labels, "petstore.contacts").rowType("Contact").dataMode(DataMode.CACHED).cache(cacheDef().syncTopic(ROWS_TOPIC))
+		var t = tableSpec("contacts").labels(labels, "petstore.contacts").rowType("Contact").dataMode(DataMode.CACHED).cache(cacheDef().syncTopic(ROWS_TOPIC)).pollIntervalMs(5_000)
 			.rowIdField("id").dataUrl("/console/contacts/query")
 			.columnConfig(true)
 			.operators(SearchOperatorSet.standard())
