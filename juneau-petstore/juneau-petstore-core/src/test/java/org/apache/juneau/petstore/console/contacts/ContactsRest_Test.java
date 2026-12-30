@@ -457,4 +457,49 @@ class ContactsRest_Test extends TestBase {
 		assertTrue(writer.contains("edit-owner"), writer);
 		assertFalse(assertPage(PetstoreConsoleFixture.page(as("petstore-viewer"), "/console/contacts")).contract().toString().contains("edit-status"));
 	}
+
+	//-----------------------------------------------------------------------------------------------------------------
+	// w - the add/edit form's account lookup
+	//-----------------------------------------------------------------------------------------------------------------
+
+	private static List<JsonMap> maps(JsonList l) {
+		var out = new ArrayList<JsonMap>();
+		l.elements(JsonMap.class).forEach(out::add);
+		return out;
+	}
+
+	private static JsonMap field(JsonMap modal, String name) {
+		return maps(modal.getMap("form").getList("fields")).stream().filter(f -> eq(name, f.getString("name"))).findFirst().orElseThrow();
+	}
+
+	private static JsonMap form(MockRestClient c, String query) throws Exception {
+		return new JsonMap(c.get("/console/contacts/form" + query).run().assertStatus(200).getContent().asString());
+	}
+
+	@Test void w01_theAddFormOffersTheAccountAsARequiredLookupWithNoPrefill() throws Exception {
+		var f = field(form(as("petstore-manager"), ""), "accountId");
+		assertEquals("lookup", f.getString("type"));
+		assertEquals("/console/accounts/lookup", f.getString("lookupUrl"));
+		assertEquals(true, f.getBoolean("required"));
+		assertNull(f.getString("value"));
+		assertNull(f.getString("valueLabel"));
+		assertEquals("Account", f.getString("label"));
+	}
+
+	@Test void w02_theEditFormPrefillsTheAccountIdAndName() throws Exception {
+		var c = ownedBy("rep01");
+		var f = field(form(as("petstore-rep"), "?id=" + c.getId()), "accountId");
+		assertEquals("lookup", f.getString("type"));
+		assertEquals(String.valueOf(c.getAccountId()), f.getString("value"));
+		assertEquals(store().getAccount(c.getAccountId()).getName(), f.getString("valueLabel"));
+	}
+
+	@Test void w03_theFormLabelsFollowTheRequestLanguage() throws Exception {
+		var c = MockRestClient.create(PetstoreConsoleFixture.Host.class).noTrace().ignoreErrors().header("Accept", "application/json")
+			.header("Authorization", "Bearer petstore-manager").header("Accept-Language", "fr").build();
+		var m = form(c, "");
+		assertEquals("Compte", field(m, "accountId").getString("label"));
+		assertEquals("Pr\u00e9nom", field(m, "firstName").getString("label"));
+		assertEquals("Statut", field(m, "status").getString("label"));
+	}
 }

@@ -338,4 +338,13 @@ class ViewsJs_Selection_Test extends TestBase {
 		assertTrue(fn.contains("E-JS-27"), fn);
 		assertTrue(fn.contains("response is not a BulkResult (contractVersion '"), fn);
 	}
+
+	@Test void j08_aggregateRetryReusesKey_untilFinalAnswer() throws Exception {
+		var js = viewsJs();
+		var fn = functionBody(js, "async function submitAggregateBulk(");
+		assertTrue(fn.contains("pendingBulkKeys.get(keyScope)"), fn);
+		assertTrue(fn.contains("pendingBulkKeys.delete(keyScope)"), fn);
+		var fin = functionBody(js, "function bulkStatusIsFinal(");
+		assertTrue(fin.contains("status !== 409"), fin);
+	}
 }

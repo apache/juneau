@@ -170,7 +170,7 @@ public class ModalDef implements Widget {
 	 * <p>
 	 * Bumped to 3 when the date input type joined the allowlist.
 	 */
-	public static final String CONTRACT_VERSION = "3";
+	public static final String CONTRACT_VERSION = "4";
 
 	/** The {@link Field#kind} token for an ordinary text value &mdash; the default when the field declares none. */
 	public static final String FIELD_KIND_TEXT = "text";

@@ -196,6 +196,42 @@ public class AccountsRest extends PetstoreConsolePage implements RowDetailMixin 
 	}
 
 	/**
+	 * The account search behind the Contacts form's account lookup.
+	 *
+	 * <p>
+	 * Matches the name by case-insensitive substring, and the id as well when {@code q} is all digits.  Hits are sorted by
+	 * name.  Any caller who can read accounts may search, the same as {@code /query}.
+	 *
+	 * @param q The search text; blank returns nothing.
+	 * @param limit The most hits to return, clamped to 1..50; 20 when absent.
+	 * @return The hits, each carrying the account id as its value, the name as its label, and the industry and city as its detail.
+	 */
+	@RestGet(path="/lookup")
+	public List<LookupHit> lookup(@Query("q") @Schema(aev=true) String q, @Query("limit") Integer limit) {
+		if (ib(q))
+			return List.of();
+		var text = q.trim();
+		var needle = text.toLowerCase(Locale.ROOT);
+		var digits = text.chars().allMatch(Character::isDigit);
+		var max = Math.max(1, Math.min(50, limit == null ? 20 : limit));
+		return store().getAccounts().stream()
+			.filter(a -> (a.getName() != null && a.getName().toLowerCase(Locale.ROOT).contains(needle)) || (digits && String.valueOf(a.getId()).equals(text)))
+			.sorted(Comparator.comparing((Account a) -> a.getName() == null ? "" : a.getName(), String.CASE_INSENSITIVE_ORDER).thenComparingLong(Account::getId))
+			.limit(max)
+			.map(a -> LookupHit.of(String.valueOf(a.getId()), a.getName()).detail(detail(a)))
+			.toList();
+	}
+
+	private static String detail(Account a) {
+		var parts = new ArrayList<String>();
+		if (a.getIndustry() != null)
+			parts.add(a.getIndustry().name().charAt(0) + a.getIndustry().name().substring(1).toLowerCase().replace('_', ' '));
+		if (! ib(a.getCity()))
+			parts.add(a.getCity());
+		return parts.isEmpty() ? null : String.join(", ", parts);
+	}
+
+	/**
 	 * The add/edit dialog form.
 	 *
 	 * @param req The request (the default owner of a new account).

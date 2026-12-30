@@ -52,7 +52,7 @@ import org.apache.juneau.rest.server.view.*;
  *
  * <p>
  * A stage move goes through the store, which refuses a deal that cannot be won (lines still awaiting discount approval,
- * or not enough stock) and a loss with no reason.  A bulk move or reassignment is all-or-nothing: if the store refuses
+ * or not enough stock) and a loss with no reason.  A bulk move or reassignment runs once per idempotency key (a retry gets the first answer) and is all-or-nothing: if the store refuses
  * any deal, no deal changes and the answer is a 409 that names the refused ids.
  *
  * <h2 class='section'>Example:</h2>
@@ -580,6 +580,8 @@ public class DealsRest extends PetstoreConsolePage implements RowDetailMixin, Bu
 	 * @throws Forbidden If the caller is not a manager.
 	 * @throws BadRequest If the ids are missing or not numbers, or the owner is missing or unknown.
 	 * @throws Conflict If a deal does not exist or the store refuses the change; no deal changes and the message names the ids.
+	 * 	Also if a request with the same key is still running.
+	 * @throws UnprocessableEntity If the key was used for a different request.
 	 */
 	@RestPost(path="/bulk/owner")
 	public BulkResult bulkOwner(RestRequest req, @Content BulkRequest body) {
@@ -587,13 +589,15 @@ public class DealsRest extends PetstoreConsolePage implements RowDetailMixin, Bu
 		ConsoleWrites.requireRole(req, PetstoreRoles.MANAGER);
 		var ids = ids(body);
 		var owner = ownerOf(bulkField(body, "owner"));
-		try {
-			var stored = store().reassignDeals(ids, owner, actor);
-			stored.forEach(this::publish);
-			return BulkResult.create().succeeded(ids.stream().distinct().map(String::valueOf).toArray(String[]::new)).build();
-		} catch (PetstoreNotFoundException | PetstoreConflictException e) {
-			throw new Conflict(e.getMessage());
-		}
+		return bulkOnce(req, "deals/bulk-owner", body, () -> {
+			try {
+				var stored = store().reassignDeals(ids, owner, actor);
+				stored.forEach(this::publish);
+				return BulkResult.create().succeeded(ids.stream().distinct().map(String::valueOf).toArray(String[]::new)).build();
+			} catch (PetstoreNotFoundException | PetstoreConflictException e) {
+				throw new Conflict(e.getMessage());
+			}
+		});
 	}
 
 	/**
@@ -605,6 +609,8 @@ public class DealsRest extends PetstoreConsolePage implements RowDetailMixin, Bu
 	 * @throws Forbidden If the caller is not a manager.
 	 * @throws BadRequest If the ids are missing or not numbers, or the stage is missing, unknown or won.
 	 * @throws Conflict If a deal does not exist or the store refuses the move for any deal; no deal changes and the message names the ids.
+	 * 	Also if a request with the same key is still running.
+	 * @throws UnprocessableEntity If the key was used for a different request.
 	 */
 	@RestPost(path="/bulk/stage")
 	public BulkResult bulkStage(RestRequest req, @Content BulkRequest body) {
@@ -614,13 +620,15 @@ public class DealsRest extends PetstoreConsolePage implements RowDetailMixin, Bu
 		var target = stageOf(bulkField(body, "stage"));
 		if (target == DealStage.WON)
 			throw new BadRequest("A deal is won one at a time, not in bulk");
-		try {
-			var stored = store().setStages(ids, target, bulkField(body, "lostReason"), actor);
-			stored.forEach(this::publish);
-			return BulkResult.create().succeeded(ids.stream().distinct().map(String::valueOf).toArray(String[]::new)).build();
-		} catch (PetstoreNotFoundException | PetstoreConflictException e) {
-			throw new Conflict(e.getMessage());
-		}
+		return bulkOnce(req, "deals/bulk-stage", body, () -> {
+			try {
+				var stored = store().setStages(ids, target, bulkField(body, "lostReason"), actor);
+				stored.forEach(this::publish);
+				return BulkResult.create().succeeded(ids.stream().distinct().map(String::valueOf).toArray(String[]::new)).build();
+			} catch (PetstoreNotFoundException | PetstoreConflictException e) {
+				throw new Conflict(e.getMessage());
+			}
+		});
 	}
 
 	// ------------------------------------------------------------------------------------------------------------

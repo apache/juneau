@@ -24,6 +24,7 @@ import java.util.*;
 import org.apache.juneau.*;
 import org.apache.juneau.console.widgets.FormDef.*;
 import org.apache.juneau.console.widgets.FormDef.Input.*;
+import org.apache.juneau.marshall.marshaller.*;
 import org.junit.jupiter.api.*;
 
 /**
@@ -273,10 +274,54 @@ class FormDef_Test extends TestBase {
 	}
 
 	@Test void date_a06_unknownTypeMessageListsDate() {
-		assertRejected(() -> Input.of("d", "D", "x"), "must be one of text, textarea, password, checkbox, toggle, select, date, action, not 'x'.");
+		assertRejected(() -> Input.of("d", "D", "x"), "must be one of text, textarea, password, checkbox, toggle, select, date, lookup, action, not 'x'.");
 	}
 
-	@Test void contract_a01_version3() {
-		assertEquals("3", FormDef.CONTRACT_VERSION);
+	@Test void contract_a01_version4() {
+		assertEquals("4", FormDef.CONTRACT_VERSION);
+	}
+
+	//------------------------------------------------------------------------------------------------------------------
+	// lookup
+	//------------------------------------------------------------------------------------------------------------------
+
+	@Test void lookup_a01_valid() {
+		var i = Input.of("accountId", "Account", "lookup").lookupUrl("/console/accounts/lookup").value("42").valueLabel("Acme").required();
+		i.validate();
+		assertBean(i, "name,type,lookupUrl,value,valueLabel,required", "accountId,lookup,/console/accounts/lookup,42,Acme,true");
+	}
+
+	@Test void lookup_a02_requiresLookupUrl() {
+		assertRejected(Input.of("a", "A", "lookup")::validate, "lookup must declare a lookupUrl.");
+		assertRejected(Input.of("a", "A", "lookup").lookupUrl("  ")::validate, "lookup must declare a lookupUrl.");
+	}
+
+	@Test void lookup_a03_rejectsSelectOnlyAndOtherFields() {
+		assertRejected(Input.of("a", "A", "lookup").lookupUrl("/x").option("a", "A")::validate, "options are only allowed on a select field.");
+		assertRejected(Input.of("a", "A", "lookup").lookupUrl("/x").pattern("x")::validate, "pattern is only allowed on a text/textarea field.");
+		assertRejected(Input.of("a", "A", "lookup").lookupUrl("/x").actionId("a")::validate, "actionId is only allowed on an action field.");
+	}
+
+	@Test void lookup_a04_lookupFieldsOnlyOnLookup() {
+		assertRejected(Input.of("a", "A", "text").lookupUrl("/x")::validate, "lookupUrl is only allowed on a lookup field.");
+		assertRejected(Input.of("a", "A", "select").option("a", "A").valueLabel("x")::validate, "valueLabel is only allowed on a lookup field.");
+	}
+
+	@Test void lookup_a05_wireShape() {
+		var form = FormDef.create().field(Input.of("accountId", "Account", "lookup").lookupUrl("/l").value("7").valueLabel("Acme"));
+		var json = Json.of(form);
+		assertTrue(json.contains("\"contractVersion\":\"4\""), json);
+		assertTrue(json.contains("\"type\":\"lookup\""), json);
+		assertTrue(json.contains("\"lookupUrl\":\"/l\""), json);
+		assertTrue(json.contains("\"valueLabel\":\"Acme\""), json);
+		assertFalse(json.contains("\"options\""), json);
+	}
+
+	@Test void lookupHit_a01_builderAndValidation() {
+		var h = LookupHit.of("42", "Acme").detail("Retail, Austin");
+		assertBean(h, "value,label,detail", "42,Acme,Retail, Austin");
+		assertRejected(() -> LookupHit.of(null, "x"), "value must not be null");
+		assertRejected(() -> LookupHit.of("1", " "), "label must not be null or blank");
+		assertNull(LookupHit.of("1", "x").detail);
 	}
 }

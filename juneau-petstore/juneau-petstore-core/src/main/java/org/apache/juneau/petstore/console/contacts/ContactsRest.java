@@ -274,24 +274,29 @@ public class ContactsRest extends PetstoreConsolePage implements RowDetailMixin,
 		var user = ConsoleWrites.currentUser(req);
 		var c = id == null ? new Contact().setStatus(ContactStatus.ACTIVE).setOwner(user) : require(id);
 		ConsoleWrites.requireEdit(req, id == null ? user : c.getOwner());
-		var status = FormDef.Input.of("status", "Status", "select");
+		var l = labels(req);
+		var status = FormDef.Input.of("status", l.text("petstore.contacts.field.status"), "select");
 		for (var v : ContactStatus.values())
 			status.option(v.name(), v.name().charAt(0) + v.name().substring(1).toLowerCase());
 		status.value(c.getStatus().name());
-		var primary = FormDef.Input.of("primary", "Primary contact", "checkbox");
+		var primary = FormDef.Input.of("primary", l.text("petstore.contacts.field.primary"), "checkbox");
 		if (c.isPrimary())
 			primary.value("true");
+		var account = FormDef.Input.of("accountId", l.text("petstore.contacts.field.account"), "lookup")
+			.lookupUrl("/console/accounts/lookup").help(l.text("petstore.contacts.field.account.placeholder")).required();
+		if (id != null)
+			account.value(String.valueOf(c.getAccountId())).valueLabel(accountName(c.getAccountId()));
 		var form = FormDef.create()
-			.field(FormDef.Input.of("accountId", "Account id", "text").required().value(id == null ? "" : String.valueOf(c.getAccountId())))
-			.field(FormDef.Input.of("firstName", "First name", "text").required().value(c.getFirstName()))
-			.field(FormDef.Input.of("lastName", "Last name", "text").required().value(c.getLastName()))
-			.field(FormDef.Input.of("title", "Title", "text").value(c.getTitle()))
-			.field(FormDef.Input.of("email", "Email", "text").value(c.getEmail()))
-			.field(FormDef.Input.of("phone", "Phone", "text").value(c.getPhone()))
-			.field(FormDef.Input.of("owner", "Owner", "text").value(c.getOwner()))
+			.field(account)
+			.field(FormDef.Input.of("firstName", l.text("petstore.contacts.field.firstName"), "text").required().value(c.getFirstName()))
+			.field(FormDef.Input.of("lastName", l.text("petstore.contacts.field.lastName"), "text").required().value(c.getLastName()))
+			.field(FormDef.Input.of("title", l.text("petstore.contacts.field.title"), "text").value(c.getTitle()))
+			.field(FormDef.Input.of("email", l.text("petstore.contacts.field.email"), "text").value(c.getEmail()))
+			.field(FormDef.Input.of("phone", l.text("petstore.contacts.field.phone"), "text").value(c.getPhone()))
+			.field(FormDef.Input.of("owner", l.text("petstore.contacts.field.owner"), "text").value(c.getOwner()))
 			.field(status)
 			.field(primary);
-		return ModalDef.create(id == null ? labels(req).text("petstore.contacts.dialog.add") : f(labels(req).text("petstore.contacts.dialog.edit"), c.getFirstName(), c.getLastName())).form(form);
+		return ModalDef.create(id == null ? l.text("petstore.contacts.dialog.add") : f(l.text("petstore.contacts.dialog.edit"), c.getFirstName(), c.getLastName())).form(form);
 	}
 
 	/**
