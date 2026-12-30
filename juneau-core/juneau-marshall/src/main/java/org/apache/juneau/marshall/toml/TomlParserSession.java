@@ -329,9 +329,11 @@ public class TomlParserSession extends ReaderParserSession implements RecordRead
 	// Returns a Double unless the literal has more precision than a double can hold, in which case a BigDecimal.
 	private static Number readDecimal(String s) {
 		double d = Double.parseDouble(s);
-		if (Double.isInfinite(d) || Double.isNaN(d))
+		if (Double.isNaN(d))
 			return d;
 		try {
+			if (Double.isInfinite(d))
+				return new BigDecimal(s);
 			if (new BigDecimal(s).compareTo(new BigDecimal(Double.toString(d))) != 0)
 				return new BigDecimal(s);
 		} catch (@SuppressWarnings("unused") NumberFormatException e) {

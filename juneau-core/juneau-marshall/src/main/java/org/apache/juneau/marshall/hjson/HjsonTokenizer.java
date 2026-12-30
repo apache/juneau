@@ -341,9 +341,15 @@ public class HjsonTokenizer {
 	})
 	private static Token parseDecimalToken(String numStr) {
 		var d = Double.parseDouble(numStr);
-		if (Double.isInfinite(d) || Double.isNaN(d))
+		BigDecimal exact;
+		try {
+			exact = new BigDecimal(numStr);
+		} catch (@SuppressWarnings("unused") NumberFormatException e) {
+			// Exponent beyond BigDecimal range; the double (possibly infinite) is the best available value.
 			return Token.number(d);
-		var exact = new BigDecimal(numStr);
+		}
+		if (Double.isInfinite(d))
+			return Token.number(exact);
 		if (exact.compareTo(new BigDecimal(d)) == 0 || exact.compareTo(new BigDecimal(Double.toString(d))) == 0)
 			return Token.number(d);
 		return Token.number(exact);

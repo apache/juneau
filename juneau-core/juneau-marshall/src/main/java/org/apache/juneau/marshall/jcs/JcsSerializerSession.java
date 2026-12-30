@@ -178,12 +178,15 @@ public class JcsSerializerSession extends JsonSerializerSession {
 		return s;
 	}
 
+	@SuppressWarnings({
+		"java:S2111" // new BigDecimal(double) is intended: it is the exact binary expansion of the double, which a BigDecimal holding that exact value must be accepted as
+	})
 	private static String formatBigDecimal(BigDecimal bd) {
 		try {
 			var d = bd.doubleValue();
 			if (Double.isNaN(d) || Double.isInfinite(d))
 				throw new SerializeException("BigDecimal value exceeds IEEE 754 double range");
-			if (BigDecimal.valueOf(d).compareTo(bd) != 0)
+			if (new BigDecimal(d).compareTo(bd) != 0 && BigDecimal.valueOf(d).compareTo(bd) != 0)
 				throw new SerializeException("BigDecimal value exceeds IEEE 754 double precision");
 			return formatDouble(d);
 		} catch (@SuppressWarnings("unused") NumberFormatException e) {

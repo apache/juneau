@@ -461,7 +461,13 @@ public class HoconTokenizer {
 	 */
 	private static Number parseDecimal(String numStr) {
 		var d = Double.parseDouble(numStr);
-		var bd = new BigDecimal(numStr);
+		BigDecimal bd;
+		try {
+			bd = new BigDecimal(numStr);
+		} catch (@SuppressWarnings("unused") NumberFormatException e) {
+			// Exponent beyond BigDecimal range; the double (possibly infinite) is the best available value.
+			return d;
+		}
 		if (! Double.isInfinite(d) && bd.compareTo(new BigDecimal(Double.toString(d))) == 0)
 			return d;
 		return bd;

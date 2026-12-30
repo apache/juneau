@@ -18,6 +18,8 @@ package org.apache.juneau.marshall.jcs;
 
 import static org.junit.jupiter.api.Assertions.*;
 
+import java.math.*;
+
 import org.apache.juneau.*;
 import org.apache.juneau.marshall.serializer.*;
 import org.junit.jupiter.api.*;
@@ -130,5 +132,10 @@ class JcsNumbers_Test extends TestBase {
 		// Float promoted to double; 42f serializes as integer
 		assertEquals("42", JcsSerializer.DEFAULT.write(42f));
 		assertEquals("0", JcsSerializer.DEFAULT.write(0f));
+	}
+
+	@Test
+	void exactBinaryExpansionOfDoubleIsAccepted() throws Exception {
+		assertEquals("0.1", JcsSerializer.DEFAULT.write(new BigDecimal(0.1)));
 	}
 }

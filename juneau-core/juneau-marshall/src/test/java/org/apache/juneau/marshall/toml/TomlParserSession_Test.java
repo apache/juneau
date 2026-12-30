@@ -21,6 +21,7 @@ import static org.junit.jupiter.api.Assertions.*;
 import static org.apache.juneau.bct.BctAssertions.assertSize;
 
 import java.time.*;
+import java.math.*;
 import java.util.*;
 
 import org.apache.juneau.*;
@@ -525,5 +526,11 @@ class TomlParserSession_Test extends TestBase {
 
 	public static class D14_RawMapBean {
 		public Map<String,Object> props;
+	}
+
+	@Test
+	void overflowingDecimal_keepsFiniteValueAsBigDecimal() throws Exception {
+		var r = (Map<String,Object>) TomlParser.DEFAULT.read("a = 1e400", Map.class, String.class, Object.class);
+		assertEquals(new BigDecimal("1e400"), r.get("a"));
 	}
 }
