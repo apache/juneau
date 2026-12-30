@@ -73,7 +73,7 @@ class AvroAnnotate_Test extends TestBase {
 		return AvroTraceSupport.serializer(AvroCodec.NULL, 65536);
 	}
 
-	private static byte[] plain(AvroSerializer s, Object o) throws Exception {
+	private static byte[] plain(AvroSerializer s, Object o) {
 		return (byte[])s.write(o);
 	}
 

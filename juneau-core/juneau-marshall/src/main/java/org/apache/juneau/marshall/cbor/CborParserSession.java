@@ -392,6 +392,9 @@ public class CborParserSession extends InputStreamParserSession implements Token
 	 * Decodes the value following tag 2, 3, 4 or 37.  Returns null when the tag is not one of those (the item is then parsed normally).
 	 * A known tag over the wrong shape throws a ParseException.
 	 */
+	@SuppressWarnings({
+		"java:S3776" // One branch per supported tag is inherent to the tag dispatch.
+	})
 	private Object readTagged(long tag, DataType dt, long len, boolean indefinite, CborInputStream is, Object outer, BeanPropertyMeta pMeta) throws IOException, ParseException {
 		if (tag == 2 || tag == 3) {
 			if (dt != BINARY)

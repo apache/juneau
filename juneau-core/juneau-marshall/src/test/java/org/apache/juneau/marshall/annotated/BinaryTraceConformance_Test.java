@@ -107,10 +107,6 @@ class BinaryTraceConformance_Test extends TestBase {
 		return l;
 	}
 
-	private static boolean hasNullProperty(Object o) {
-		return o instanceof Map<?,?> m && m.containsValue(null);
-	}
-
 	@Test
 	void a01_cbor_invariants() throws Exception {
 		var count = 0;

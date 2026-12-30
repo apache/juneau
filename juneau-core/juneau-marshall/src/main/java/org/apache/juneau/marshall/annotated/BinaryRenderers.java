@@ -23,6 +23,9 @@ import java.io.*;
 /**
  * The four renderers behind {@link AnnotatedBinary}.
  */
+@SuppressWarnings({
+	"java:S1192" // Repeated HTML fragments are clearer inline than as constants.
+})
 final class BinaryRenderers {
 
 	private static final char[] HEX = "0123456789ABCDEF".toCharArray();
@@ -107,6 +110,9 @@ final class BinaryRenderers {
 	// Hex dump
 	//-----------------------------------------------------------------------------------------------------------------
 
+	@SuppressWarnings({
+		"java:S3776" // Row layout branching is inherent to the hex dump.
+	})
 	static void hexDump(AnnotatedBinary ab, Appendable out, BinaryRenderOptions o) throws IOException {
 		var bytes = ab.rawBytes();
 		var perRow = o.bytesPerRow();
@@ -138,7 +144,7 @@ final class BinaryRenderers {
 	// JSON
 	//-----------------------------------------------------------------------------------------------------------------
 
-	static void json(AnnotatedBinary ab, Appendable out, BinaryRenderOptions o) throws IOException {
+	static void json(AnnotatedBinary ab, Appendable out) throws IOException {
 		var bytes = ab.rawBytes();
 		var sb = new StringBuilder();
 		sb.append("{\"format\":").append(jsonString(ab.format()));
@@ -192,7 +198,7 @@ final class BinaryRenderers {
 	// HTML
 	//-----------------------------------------------------------------------------------------------------------------
 
-	static void html(AnnotatedBinary ab, Appendable out, BinaryRenderOptions o) throws IOException {
+	static void html(AnnotatedBinary ab, Appendable out) throws IOException {
 		var bytes = ab.rawBytes();
 		var sb = new StringBuilder();
 		sb.append("<table class=\"annotated-binary\" data-format=\"").append(escape(ab.format())).append("\">\n");

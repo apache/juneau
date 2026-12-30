@@ -45,6 +45,10 @@ import java.util.*;
  * 	<li class='jc'>{@link BinarySegment}
  * </ul>
  */
+@SuppressWarnings({
+	"java:S1192", // Parameter-name literal repeated across the render overloads.
+	"java:S6206" // Not a record: defensive byte[] copies, an identity-based equals and a toString that omits the bytes.
+})
 public final class AnnotatedBinary {
 
 	private final String format;
@@ -201,7 +205,7 @@ public final class AnnotatedBinary {
 	 */
 	public String toJson(BinaryRenderOptions options) {
 		var sb = new StringBuilder();
-		appendTo(sb, options, BinaryRenderers::json);
+		appendTo(sb, options, (ab, out, o) -> BinaryRenderers.json(ab, out));
 		return sb.toString();
 	}
 
@@ -213,7 +217,8 @@ public final class AnnotatedBinary {
 	 * @throws IOException If the appendable throws.
 	 */
 	public void toJson(Appendable out, BinaryRenderOptions options) throws IOException {
-		BinaryRenderers.json(this, reqnn("out", out), reqnn("options", options));
+		reqnn("options", options);
+		BinaryRenderers.json(this, reqnn("out", out));
 	}
 
 	/**
@@ -238,7 +243,7 @@ public final class AnnotatedBinary {
 	 */
 	public String toHtml(BinaryRenderOptions options) {
 		var sb = new StringBuilder();
-		appendTo(sb, options, BinaryRenderers::html);
+		appendTo(sb, options, (ab, out, o) -> BinaryRenderers.html(ab, out));
 		return sb.toString();
 	}
 
@@ -250,7 +255,8 @@ public final class AnnotatedBinary {
 	 * @throws IOException If the appendable throws.
 	 */
 	public void toHtml(Appendable out, BinaryRenderOptions options) throws IOException {
-		BinaryRenderers.html(this, reqnn("out", out), reqnn("options", options));
+		reqnn("options", options);
+		BinaryRenderers.html(this, reqnn("out", out));
 	}
 
 	@Override /* Overridden from Object */

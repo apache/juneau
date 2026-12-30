@@ -378,7 +378,7 @@ public class ParquetSerializer extends OutputStreamSerializer implements Parquet
 	 */
 	@Override /* RecordWritable */
 	public RecordWriter writeRecords(Object output) throws IOException {
-		return ((RecordWritable) getSession()).writeRecords(output);
+		return getSession().writeRecords(output);
 	}
 
 	/**
@@ -392,7 +392,7 @@ public class ParquetSerializer extends OutputStreamSerializer implements Parquet
 	 */
 	@Override /* ArrayRecordWritable */
 	public RecordWriter writeArrayRecords(Object output) throws IOException {
-		return ((ArrayRecordWritable) getSession()).writeArrayRecords(output);
+		return getSession().writeArrayRecords(output);
 	}
 
 	/**

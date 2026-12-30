@@ -348,10 +348,7 @@ final class BinaryWalkers {
 	}
 
 	private static int ionVarUIntLength(byte[] b, int at) {
-		var n = 1;
-		while ((b[at + n - 1] & 0x80) == 0)
-			n++;
-		return n;
+		return smileVInt(b, at);
 	}
 
 	private static int ionVarUIntValue(byte[] b, int at) {
@@ -754,7 +751,7 @@ final class BinaryWalkers {
 				return m;
 			var type = h & 0x0F;
 			var delta = h >> 4;
-			var id = delta != 0 ? last + delta : (int)tcZigzag(b, pos);
+			var id = delta == 0 ? (int)tcZigzag(b, pos) : last + delta;
 			last = id;
 			m.put(id, tcValue(b, pos, type));
 		}
@@ -765,9 +762,7 @@ final class BinaryWalkers {
 			case 1: return true;
 			case 2: return false;
 			case 3: return (long)b[pos[0]++];
-			case 4:
-			case 5:
-			case 6: return tcZigzag(b, pos);
+			case 4, 5, 6: return tcZigzag(b, pos);
 			case 7:
 				pos[0] += 8;
 				return 0L;

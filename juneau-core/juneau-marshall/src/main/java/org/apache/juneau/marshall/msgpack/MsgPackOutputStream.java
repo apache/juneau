@@ -278,7 +278,7 @@ public class MsgPackOutputStream extends OutputStream {
 		appendBinaryBytes(b);
 		if (tracer == null)
 			return this;
-		var d = b.length < (1 << 8) ? "bin8" : b.length < (1 << 16) ? "bin16" : "bin32";
+		var d = binName(b.length);
 		return end(t, BinaryKind.BINARY, d + "(" + b.length + ")", BinaryTracer.bytes(b));
 	}
 
@@ -363,10 +363,34 @@ public class MsgPackOutputStream extends OutputStream {
 		appendIntBytes(i);
 		if (tracer == null)
 			return this;
-		var d = i >= 0
-			? (i < (1 << 7) ? "fixint" : i < (1 << 15) ? "int16" : "int32")
-			: (i >= -32 ? "fixint" : i > -(1 << 7) ? "int8" : i > -(1 << 15) ? "int16" : "int32");
-		return end(t, BinaryKind.INTEGER, d, String.valueOf(i));
+		return end(t, BinaryKind.INTEGER, intName(i), String.valueOf(i));
+	}
+
+	private static String binName(int length) {
+		if (length < (1 << 8))
+			return "bin8";
+		return length < (1 << 16) ? "bin16" : "bin32";
+	}
+
+	private static String intName(int i) {
+		if (i >= 0) {
+			if (i < (1 << 7))
+				return "fixint";
+			return i < (1 << 15) ? "int16" : "int32";
+		}
+		if (i >= -32)
+			return "fixint";
+		if (i > -(1 << 7))
+			return "int8";
+		return i > -(1 << 15) ? "int16" : "int32";
+	}
+
+	private static String strName(int length) {
+		if (length < 32)
+			return "fixstr";
+		if (length < (1 << 8))
+			return "str8";
+		return length < (1 << 16) ? "str16" : "str32";
 	}
 
 	private MsgPackOutputStream appendIntBytes(int i) {
@@ -512,7 +536,7 @@ public class MsgPackOutputStream extends OutputStream {
 
 		if (tracer == null)
 			return this;
-		var d = length < 32 ? "fixstr" : length < (1 << 8) ? "str8" : length < (1 << 16) ? "str16" : "str32";
+		var d = strName(length);
 		return end(t, BinaryKind.STRING, d + "(" + length + ")", BinaryTracer.text(cs));
 	}
 
@@ -564,6 +588,9 @@ public class MsgPackOutputStream extends OutputStream {
 		return head(size, true, 0);
 	}
 
+	@SuppressWarnings({
+		"java:S3776" // Three size classes times map/array make the branching inherent to the header encoding.
+	})
 	private MsgPackOutputStream head(int size, boolean map, int children) {
 		var t = begin();
 		String d;

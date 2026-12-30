@@ -343,6 +343,9 @@ public class CborOutputStream extends OutputStream {
 	 * @param value The value.
 	 * @return This stream.
 	 */
+	@SuppressWarnings({
+		"java:S3776" // Branching over sign, width and tagging is inherent to bignum encoding.
+	})
 	CborOutputStream appendBigInteger(BigInteger value) {
 		return appendBigInteger(value, false);
 	}
