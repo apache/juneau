@@ -22,6 +22,7 @@ import java.util.*;
 
 import org.apache.juneau.*;
 import org.apache.juneau.marshall.json5.*;
+import org.apache.juneau.marshall.serializer.*;
 import org.junit.jupiter.api.*;
 
 /**
@@ -52,10 +53,10 @@ class JsonOutputEscaping_Test extends TestBase {
 	}
 
 	@Test void b01_nonFinite_json() throws Exception {
-		assertEquals("null", JsonSerializer.DEFAULT.write(Double.NaN));
-		assertEquals("null", JsonSerializer.DEFAULT.write(Double.POSITIVE_INFINITY));
-		assertEquals("null", JsonSerializer.DEFAULT.write(Float.NEGATIVE_INFINITY));
-		assertEquals("[1.5,null]", JsonSerializer.DEFAULT.write(new double[]{1.5, Double.NaN}));
+		assertThrows(SerializeException.class, ()->JsonSerializer.DEFAULT.write(Double.NaN));
+		assertThrows(SerializeException.class, ()->JsonSerializer.DEFAULT.write(Double.POSITIVE_INFINITY));
+		assertThrows(SerializeException.class, ()->JsonSerializer.DEFAULT.write(Float.NEGATIVE_INFINITY));
+		assertThrows(SerializeException.class, ()->JsonSerializer.DEFAULT.write(new double[]{1.5, Double.NaN}));
 		assertEquals("1.5", JsonSerializer.DEFAULT.write(1.5));
 	}
 }

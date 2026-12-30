@@ -31,6 +31,7 @@ import org.apache.juneau.a.rttests.ShapeMatrix_Expectations.*;
 import org.apache.juneau.a.rttests.ShapeMatrix_Formats.*;
 import org.apache.juneau.a.rttests.ShapeMatrix_Shapes.*;
 import org.apache.juneau.marshall.json.*;
+import org.apache.juneau.marshall.json5.*;
 import org.apache.juneau.marshall.serializer.*;
 import org.junit.jupiter.api.*;
 import org.junit.jupiter.params.*;
@@ -57,7 +58,8 @@ class ShapeMatrix_Test extends TestBase {
 	// Identity hashes, default array toString forms and Optional.toString output.
 	private static final Pattern LEAK_PATTERN = Pattern.compile("@[0-9a-f]{5,}|\\[[BIJDLC]@|\\[L[^;]+;@|Optional\\[");
 
-	private static final JsonSerializer NORMALIZER = JsonSerializer.create().keepNullProperties().sortMaps().swaps(ShapeMatrix_Formats.SWAPS).build();
+	// JSON5 keeps NaN/Infinity literals, so non-finite values compare instead of failing the normalizer.
+	private static final JsonSerializer NORMALIZER = Json5Serializer.create().keepNullProperties().sortMaps().swaps(ShapeMatrix_Formats.SWAPS).build();
 
 	private static final List<Format> FORMATS = ShapeMatrix_Formats.all();
 	private static final List<Shape> SHAPES = ShapeMatrix_Shapes.all();

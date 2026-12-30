@@ -139,7 +139,7 @@ class DealsLiveRows_Test extends TestBase {
 		var a = String.valueOf(newDeal("rep01", "Live Bulk A").getId());
 		var b = String.valueOf(newDeal("rep01", "Live Bulk B").getId());
 		var sink = connect();
-		client().post("/console/deals/bulk/owner", "{\"ids\":[\"" + a + "\",\"" + b + "\"],\"fields\":{\"owner\":\"rep02\"}}").contentType("application/json").run().assertStatus(200);
+		client().post("/console/deals/bulk/owner", "{\"ids\":[\"" + a + "\",\"" + b + "\"],\"idempotencyKey\":\"" + UUID.randomUUID() + "\",\"fields\":{\"owner\":\"rep02\"}}").contentType("application/json").run().assertStatus(200);
 		for (var id : List.of(a, b)) {
 			var ups = of(sink, "upsert", id);
 			assertEquals(1, ups.size(), id);
@@ -230,7 +230,7 @@ class DealsLiveRows_Test extends TestBase {
 		var id = String.valueOf(newDeal("rep01", "Live Reassign Bulk").getId());
 		var rep01 = connect("rep01");
 		var rep02 = connect("rep02");
-		as("petstore-manager").post("/console/deals/bulk/owner", "{\"ids\":[\"" + id + "\"],\"fields\":{\"owner\":\"rep02\"}}").contentType("application/json").run().assertStatus(200);
+		as("petstore-manager").post("/console/deals/bulk/owner", "{\"ids\":[\"" + id + "\"],\"idempotencyKey\":\"" + UUID.randomUUID() + "\",\"fields\":{\"owner\":\"rep02\"}}").contentType("application/json").run().assertStatus(200);
 		assertFlagsAfterReassign(id, rep01, rep02);
 	}
 }

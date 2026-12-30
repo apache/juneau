@@ -86,7 +86,7 @@ public class JcsSerializerSession extends JsonSerializerSession {
 	}
 
 	@Override /* Overridden from JsonSerializerSession */
-	protected boolean isNonFiniteWrittenAsNull() {
+	protected boolean isNonFiniteRejected() {
 		return false; // The number writer rejects non-finite values.
 	}
 
@@ -178,11 +178,16 @@ public class JcsSerializerSession extends JsonSerializerSession {
 		return s;
 	}
 
+	@SuppressWarnings({
+		"java:S2111" // new BigDecimal(double) is intended: it is the exact binary expansion of the double, which a BigDecimal holding that exact value must be accepted as
+	})
 	private static String formatBigDecimal(BigDecimal bd) {
 		try {
 			var d = bd.doubleValue();
 			if (Double.isNaN(d) || Double.isInfinite(d))
 				throw new SerializeException("BigDecimal value exceeds IEEE 754 double range");
+			if (new BigDecimal(d).compareTo(bd) != 0 && BigDecimal.valueOf(d).compareTo(bd) != 0)
+				throw new SerializeException("BigDecimal value exceeds IEEE 754 double precision");
 			return formatDouble(d);
 		} catch (@SuppressWarnings("unused") NumberFormatException e) {
 			throw new SerializeException("BigDecimal value exceeds IEEE 754 double range");

@@ -117,7 +117,7 @@
 	 * ONE literal is compared against BOTH versions, so all three constants move together or nothing opens.  "2" adds
 	 * the optional FormDef.sections shape (a ribbon strip over one visible pane) alongside the flat fields list.
 	 */
-	const JUNEAU_DIALOG_FORM_CONTRACT_VERSION = "3";
+	const JUNEAU_DIALOG_FORM_CONTRACT_VERSION = "4";
 
 	/**
 	 * Row-selection/bulk-mutation feature's DOM attribute names - MUST equal ViewTable's constants of the same names
@@ -6644,11 +6644,24 @@
 			.then(function (outcome) { setRowInFlight(tr, false); return outcome; });
 	}
 
-	/** One aggregate POST of `{ids, idempotencyKey[, fields]}` (`fields` only when the action has a form); resolves to the parsed BulkResult, or null after reporting E-JS-26/27. */
+	/** Idempotency keys of aggregate submits that have not had a final answer yet, by action + table + selection + fields. */
+	const pendingBulkKeys = new Map();
+
+	/** Whether the status settles the submit, so the next one is a new request: success, or a 4xx that is not a timeout, a still-running 409 or a 429. */
+	function bulkStatusIsFinal(status) {
+		return status >= 200 && status < 300 || status >= 400 && status < 500 && status !== 408 && status !== 409 && status !== 429;
+	}
+
+	/** One aggregate POST of `{ids, idempotencyKey[, fields]}` (`fields` only when the action has a form); resolves to the parsed BulkResult, or null after reporting E-JS-26/27.  A submit that gets no final answer (network error, 5xx, 408, 409, 429) keeps its key, so the user's retry of the same selection is the same request to the server. */
 	async function submitAggregateBulk(action, table, ids, fields) {
 		const where = { id: String(action.id), table: String(table.id || table.dataset.juneauView || "") };
-		const idempotencyKey = typeof crypto !== "undefined" && crypto.randomUUID
-			? crypto.randomUUID() : Date.now() + "-" + Math.random(); // NOSONAR javascript:S2245 - not security-sensitive (idempotency-key fallback when crypto.randomUUID is unavailable)
+		const keyScope = JSON.stringify([where.id, where.table, ids.map(String).sort(), fields || null]);
+		let idempotencyKey = pendingBulkKeys.get(keyScope);
+		if (idempotencyKey == null) {
+			idempotencyKey = typeof crypto !== "undefined" && crypto.randomUUID
+				? crypto.randomUUID() : Date.now() + "-" + Math.random(); // NOSONAR javascript:S2245 - not security-sensitive (idempotency-key fallback when crypto.randomUUID is unavailable)
+			pendingBulkKeys.set(keyScope, idempotencyKey);
+		}
 		const req = buildActionRequest(action, resolveCsrfToken(table), resolveCsrfHeaderName(table), null, null);
 		if (req.refuse) {
 			reportBulkFailure("E-JS-26", t("juneau.views.bulk.tableActionFailed", "bulk action '{id}' on table '{table}' failed: '{reason}'", {...where, reason: actionRefusalMessage(req.reason)}), table);
@@ -6664,6 +6677,7 @@
 			reportBulkFailure("E-JS-26", t("juneau.views.bulk.tableActionFailed", "bulk action '{id}' on table '{table}' failed: '{reason}'", {...where, reason: String(e?.message || t("juneau.views.bulk.requestFailed", "request failed"))}), table);
 			return null;
 		}
+		if (bulkStatusIsFinal(resp.status)) pendingBulkKeys.delete(keyScope);
 		if (!resp.ok) {
 			reportBulkFailure("E-JS-26", t("juneau.views.bulk.tableActionFailed", "bulk action '{id}' on table '{table}' failed: '{reason}'", {...where, reason: t("juneau.views.httpStatus", "HTTP {status}", {status: String(resp.status)})}), table);
 			return null;
@@ -8973,12 +8987,12 @@
 	}
 
 	/**
-	 * Whether `type` is a legal FormDef.Input token the client paints (the 8-type allowlist: text, textarea, password,
-	 * checkbox, toggle, select, date, action).  Anything else is skipped so a hostile type token cannot become an element.
+	 * Whether `type` is a legal FormDef.Input token the client paints (the 9-type allowlist: text, textarea, password,
+	 * checkbox, toggle, select, date, lookup, action).  Anything else is skipped so a hostile type token cannot become an element.
 	 */
 	function isTypedFormInputType(type) {
 		return type === "text" || type === "textarea" || type === "password" || type === "checkbox"
-			|| type === "toggle" || type === "select" || type === "date" || type === "action";
+			|| type === "toggle" || type === "select" || type === "date" || type === "lookup" || type === "action";
 	}
 
 	/** Whether a checkbox/toggle prefill token means "checked": "true" (case-insensitive) or "on" (decision 9). */
@@ -8990,8 +9004,8 @@
 
 	/**
 	 * Paints ONE typed FormDef.Input control into `row` via createElement (never innerHTML).  Dispatches on the frozen
-	 * 8-type allowlist - text/textarea (native inputs), password (masked, never pre-filled), checkbox, toggle (checkbox + role=switch), select (native
-	 * &lt;select&gt; with &lt;option&gt; text via textContent), date (native date input, yyyy-mm-dd), action (a &lt;button type=button&gt; that opens a nested
+	 * 9-type allowlist - text/textarea (native inputs), password (masked, never pre-filled), checkbox, toggle (checkbox + role=switch), select (native
+	 * &lt;select&gt; with &lt;option&gt; text via textContent), date (native date input, yyyy-mm-dd), lookup (an ARIA combobox over a search endpoint, see buildLookupFormControl), action (a &lt;button type=button&gt; that opens a nested
 	 * dialog for the named RowAction).  Prefills use `.value` / `.checked`.  Unknown types are skipped (returns null).
 	 * A `type=action` whose id is absent from the enclosing view's `rowActions` catalog is painted DISABLED (a visible,
 	 * fail-closed refusal at paint time; never a throw).
@@ -9074,6 +9088,225 @@
 		return control;
 	}
 
+	/** The debounce, in ms, between the last keystroke in a lookup field and its search request. */
+	const LOOKUP_DEBOUNCE_MS = 200;
+	/** The number of matches a lookup field asks for (and paints at most). */
+	const LOOKUP_LIMIT = 20;
+
+	/** Builds a lookup search URL (`q`, `limit`) from a FormDef `lookupUrl`, or null when that URL is not a safe same-origin path. */
+	function buildLookupSearchUrl(lookupUrl, q) {
+		if (! isSafeDetailUrl(lookupUrl)) return null;
+		const base = String(lookupUrl);
+		return base + (base.includes("?") ? "&" : "?") + "q=" + encodeURIComponent(q) + "&limit=" + LOOKUP_LIMIT;
+	}
+
+	/** Creates an element with a class name and optional attributes (a lookup-local shorthand). */
+	function lookupEl(tag, className, attrs) {
+		const e = document.createElement(tag);
+		if (className) e.className = className;
+		for (const k of Object.keys(attrs || {})) e.setAttribute(k, attrs[k]);
+		return e;
+	}
+
+	/** Sets one DOM property on a lookup-control element. */
+	function lookupSet(el, prop, value) {
+		el[prop] = value;
+	}
+
+	/**
+	 * Paints ONE `type=lookup` FormDef.Input: an ARIA combobox (a text input driving a listbox of matches fetched from
+	 * `f.lookupUrl`) plus a hidden input carrying the submitted value.  Everything is createElement/textContent; a hit's
+	 * label and detail are never markup.  Returns the HIDDEN input - the control the submit collection, the required
+	 * check and the error sibling all key off - and links the visible text input to it as `_juneauProxy` so validation
+	 * state and focus land on the element the user can actually see.
+	 *
+	 * <p>Editing the visible text after a pick clears the hidden value, so a half-typed name can never submit a stale id.
+	 * A newer search supersedes an older one (an AbortController when available, and always a sequence check, so a late
+	 * stale response is ignored).
+	 */
+	function buildLookupFormControl(f, row, id) { // NOSONAR javascript:S3776 - one cohesive combobox state machine; splitting it would scatter the shared state
+		const wrap = lookupEl("div", "juneau-view-lookup");
+		const lkInput = lookupEl("input", "juneau-view-lookup-input", {
+			"type": "text", "role": "combobox", "autocomplete": "off", "aria-autocomplete": "list",
+			"aria-expanded": "false", "aria-controls": id + "-listbox", "aria-haspopup": "listbox"
+		});
+		lkInput.id = id;
+		lookupSet(lkInput, "placeholder", t("juneau.views.lookup.placeholder", "Type to search…"));
+		const lkHidden = lookupEl("input", "juneau-view-lookup-value", { "type": "hidden" });
+		lkHidden.id = id + "-value";
+		const lkList = lookupEl("ul", "juneau-view-lookup-list", { "role": "listbox" });
+		lkList.id = id + "-listbox";
+		lkList.hidden = true;
+		const lkStatus = lookupEl("div", "juneau-view-lookup-status", { "role": "status", "aria-live": "polite" });
+		lkStatus.hidden = true;
+		const lkClear = lookupEl("button", "juneau-view-lookup-clear", { "type": "button" });
+		lookupSet(lkClear, "textContent", "\u00d7");
+		lkClear.setAttribute("aria-label", t("juneau.views.lookup.clear", "Clear selection"));
+		lkClear.hidden = true;
+
+		if (f.value != null && String(f.value) !== "") {
+			lkHidden.value = String(f.value);
+			lkInput.value = f.valueLabel != null ? String(f.valueLabel) : String(f.value);
+			lkClear.hidden = false;
+		}
+
+		let hits = [];
+		let active = -1;
+		let seq = 0;
+		let timer = null;
+		let controller = null;
+
+		function setHidden(v) {
+			if (lkHidden.value === v) return;
+			lkHidden.value = v;
+			lkClear.hidden = v === "";
+			lkHidden.dispatchEvent(typeof Event === "function" ? new Event("change") : { type: "change" });   // the plain object is the DOM-less test shim
+		}
+		function showStatus(msg) { lookupSet(lkStatus, "textContent", msg); lkStatus.hidden = msg === ""; }
+		function setActive(i) {
+			active = i;
+			const lkOpts = lkList.childNodes;
+			for (let n = 0; n < lkOpts.length; n++) lkOpts[n].setAttribute("aria-selected", n === i ? "true" : "false");
+			if (i >= 0 && lkOpts[i]) lkInput.setAttribute("aria-activedescendant", lkOpts[i].id);
+			else lkInput.removeAttribute("aria-activedescendant");
+		}
+		function close() {
+			lkList.hidden = true;
+			lkInput.setAttribute("aria-expanded", "false");
+			setActive(-1);
+		}
+		function open() {
+			if (! hits.length) return;
+			lkList.hidden = false;
+			lkInput.setAttribute("aria-expanded", "true");
+		}
+		function cancelPending() {
+			if (timer != null) { clearTimeout(timer); timer = null; }
+			seq++;
+			if (controller) { try { controller.abort(); } catch (e) { /* already settled */ } controller = null; } // NOSONAR javascript:S2486 -- abort of a settled request is a no-op
+		}
+		function pick(i) {
+			const h = hits[i];
+			if (! h) return;
+			cancelPending();
+			setHidden(String(h.value));
+			lkInput.value = String(h.label);
+			hits = [];
+			lkList.replaceChildren();
+			showStatus("");
+			close();
+		}
+		function paintHits() {
+			lkList.replaceChildren();
+			hits.forEach(function (h, i) {
+				const li = lookupEl("li", "juneau-view-lookup-option", { "role": "option", "aria-selected": "false" });
+				li.id = id + "-opt-" + i;
+				const lkLabel = lookupEl("span", "juneau-view-lookup-label");
+				lookupSet(lkLabel, "textContent", String(h.label));
+				li.appendChild(lkLabel);
+				if (h.detail != null && String(h.detail) !== "") {
+					const lkDetail = lookupEl("span", "juneau-view-lookup-detail");
+					lookupSet(lkDetail, "textContent", String(h.detail));
+					li.appendChild(lkDetail);
+				}
+				// mousedown (not click) is where focus would leave the input; keep it so blur does not close the list first.
+				li.addEventListener("mousedown", function (e) { if (e?.preventDefault) e.preventDefault(); });
+				li.addEventListener("click", function () { pick(i); });
+				lkList.appendChild(li);
+			});
+		}
+		function search(q) {
+			const url = buildLookupSearchUrl(f.lookupUrl, q);
+			const mine = ++seq;
+			if (url == null) { hits = []; paintHits(); close(); showStatus(t("juneau.views.lookup.error", "Search failed. Try again.")); return; }
+			if (controller) { try { controller.abort(); } catch (e) { /* already settled */ } } // NOSONAR javascript:S2486 -- abort of a settled request is a no-op
+			controller = typeof AbortController === "function" ? new AbortController() : null;
+			showStatus(t("juneau.views.lookup.searching", "Searching…"));
+			const init = { method: "GET", credentials: "same-origin", headers: { "Accept": "application/json" } };
+			if (controller) init.signal = controller.signal;
+			fetch(url, init)
+				.then(function (resp) {
+					if (! resp?.ok) throw new Error();
+					return resp.text();
+				})
+				.then(function (raw) {
+					return JSON.parse(raw);
+				})
+				.then(function (body) {
+					if (mine !== seq) return;   // superseded by a newer search or a pick
+					if (! Array.isArray(body)) throw new Error();
+					hits = body.filter(function (h) { return h?.value != null && h?.label != null; }).slice(0, LOOKUP_LIMIT);
+					paintHits();
+					if (hits.length) { showStatus(""); open(); }
+					else { close(); showStatus(t("juneau.views.lookup.noMatches", "No matches")); }
+				})
+				.catch(function () {
+					if (mine !== seq) return;
+					hits = [];
+					paintHits();
+					close();
+					showStatus(t("juneau.views.lookup.error", "Search failed. Try again."));
+				});
+		}
+
+		lkInput.addEventListener("input", function () {
+			setHidden("");   // editing after a pick invalidates it: a half-typed name must not submit a stale id
+			cancelPending();
+			const q = lkInput.value.trim();
+			if (q === "") { hits = []; lkList.replaceChildren(); close(); showStatus(""); return; }
+			timer = setTimeout(function () { timer = null; search(q); }, LOOKUP_DEBOUNCE_MS);
+		});
+		lkInput.addEventListener("keydown", function (e) {
+			const key = e?.key;
+			const open_ = ! lkList.hidden;
+			if (key === "ArrowDown" || key === "ArrowUp") {
+				if (! hits.length) return;
+				if (e.preventDefault) e.preventDefault();
+				if (! open_) open();
+				const n = hits.length;
+				setActive(key === "ArrowDown" ? Math.min(active + 1, n - 1) : Math.max(active - 1, 0));
+			} else if (key === "Enter") {
+				if (open_ && active >= 0) { if (e.preventDefault) e.preventDefault(); pick(active); }
+			} else if (key === "Escape") {
+				if (open_ || ! lkStatus.hidden) {
+					if (e.preventDefault) e.preventDefault();
+					if (e.stopPropagation) e.stopPropagation();   // close the list, not the dialog
+					close();
+					showStatus("");
+				}
+			} else if (key === "Tab") {
+				close();   // leave with no change: nothing picked, nothing cleared
+			}
+		});
+		lkInput.addEventListener("blur", function () { close(); });
+		lkClear.addEventListener("click", function () {
+			cancelPending();
+			setHidden("");
+			lkInput.value = "";
+			hits = [];
+			lkList.replaceChildren();
+			close();
+			showStatus("");
+			lkInput.focus();
+		});
+
+		wrap.appendChild(lkInput);
+		wrap.appendChild(lkHidden);
+		wrap.appendChild(lkClear);
+		wrap.appendChild(lkList);
+		wrap.appendChild(lkStatus);
+		row.appendChild(wrap);
+
+		lkHidden.dataset.juneauFormField = String(f.name);
+		lkHidden.name = String(f.name);
+		if (f.required) {
+			lkHidden.setAttribute("aria-required", "true");
+			lkInput.setAttribute("aria-required", "true");
+		}
+		lkHidden._juneauProxy = lkInput;
+		return lkHidden;
+	}
+
 	function applyTextFormControlPrefill(control, f) {
 		if (f.value != null) control.value = String(f.value);
 		if (f.maxLength != null) {
@@ -9090,6 +9323,8 @@
 		if (type === "action") {
 			return buildActionFormControl(f, table, tr, ctx, row, childCatalog);
 		}
+		// `lookup` paints its own combobox and returns the hidden value input; it owns its ids and name wiring.
+		if (type === "lookup") return buildLookupFormControl(f, row, id);
 		let control;
 		if (type === "textarea") control = document.createElement("textarea");
 		else if (type === "select") control = buildSelectFormControl(f);
@@ -9409,6 +9644,7 @@
 		control.addEventListener("blur", revalidate);
 		control.addEventListener("input", revalidate);
 		control.addEventListener("change", revalidate);
+		if (control._juneauProxy) control._juneauProxy.addEventListener("blur", revalidate);   // a lookup's visible input; the hidden value never blurs
 	}
 
 	/**
@@ -9421,8 +9657,9 @@
 	 */
 	function focusFirstInvalidControl(el) {
 		revealDialogSectionFor(el);
-		if (typeof el.focus === "function") {
-			try { el.focus(); } catch (e) { /* ignore */ } // NOSONAR javascript:S2486 -- focus is best-effort
+		const target = el._juneauProxy || el;   // a lookup's hidden value cannot take focus; its visible input can
+		if (typeof target.focus === "function") {
+			try { target.focus(); } catch (e) { /* ignore */ } // NOSONAR javascript:S2486 -- focus is best-effort
 		}
 	}
 
@@ -9476,6 +9713,7 @@
 
 	function markControlInvalid(el, err, helpId, msg, fromConfirm) {
 		el.setAttribute("aria-invalid", "true");
+		if (el._juneauProxy) el._juneauProxy.setAttribute("aria-invalid", "true");
 		if (err) {
 			err.textContent = msg;
 			if (fromConfirm) err.setAttribute("role", "alert");
@@ -9484,7 +9722,10 @@
 		const ids = [];
 		if (helpId) ids.push(helpId);
 		if (err?.id) ids.push(err.id);
-		if (ids.length) el.setAttribute("aria-describedby", ids.join(" "));
+		if (ids.length) {
+			el.setAttribute("aria-describedby", ids.join(" "));
+			if (el._juneauProxy) el._juneauProxy.setAttribute("aria-describedby", ids.join(" "));
+		}
 	}
 
 	function markControlValid(el, err, helpId) {
@@ -9492,6 +9733,12 @@
 		if (err) { err.textContent = ""; err.removeAttribute("role"); }
 		if (helpId) el.setAttribute("aria-describedby", helpId);
 		else if (el.removeAttribute) el.removeAttribute("aria-describedby");
+		const proxy = el._juneauProxy;
+		if (proxy) {
+			proxy.removeAttribute("aria-invalid");
+			if (helpId) proxy.setAttribute("aria-describedby", helpId);
+			else proxy.removeAttribute("aria-describedby");
+		}
 	}
 
 	/** Applies (or clears) a control's validity: aria-invalid, the error sibling text/role, and aria-describedby. */

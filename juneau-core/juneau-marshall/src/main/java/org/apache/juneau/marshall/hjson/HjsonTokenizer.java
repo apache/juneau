@@ -20,6 +20,7 @@ import static org.apache.juneau.commons.utils.Shorts.*;
 import static org.apache.juneau.commons.utils.StringUtils.*;
 
 import java.io.*;
+import java.math.BigDecimal;
 import java.util.Locale;
 
 /**
@@ -321,7 +322,7 @@ public class HjsonTokenizer {
 			var numStr = raw;
 			try {
 				if (numStr.contains(".") || numStr.toLowerCase(Locale.ROOT).contains("e"))
-					return Token.number(Double.parseDouble(numStr));
+					return parseDecimalToken(numStr);
 				return parseIntegerOrLongToken(numStr);
 			} catch (@SuppressWarnings("unused") NumberFormatException e) {
 				// Number too large for Long or other parse failure; fall through to quoteless
@@ -329,6 +330,29 @@ public class HjsonTokenizer {
 		}
 
 		return Token.quoteless(raw);
+	}
+
+	/*
+	 * Returns a Double token when the double reproduces the text exactly, otherwise a BigDecimal token so
+	 * that high-precision values can be read back without loss.
+	 */
+	@SuppressWarnings({
+		"java:S2111" // new BigDecimal(double) is intended: it is the exact binary expansion, so a literal spelling that expansion in full is accepted as the double
+	})
+	private static Token parseDecimalToken(String numStr) {
+		var d = Double.parseDouble(numStr);
+		BigDecimal exact;
+		try {
+			exact = new BigDecimal(numStr);
+		} catch (@SuppressWarnings("unused") NumberFormatException e) {
+			// Exponent beyond BigDecimal range; the double (possibly infinite) is the best available value.
+			return Token.number(d);
+		}
+		if (Double.isInfinite(d))
+			return Token.number(exact);
+		if (exact.compareTo(new BigDecimal(d)) == 0 || exact.compareTo(new BigDecimal(Double.toString(d))) == 0)
+			return Token.number(d);
+		return Token.number(exact);
 	}
 
 	private static Token parseIntegerOrLongToken(String numStr) {

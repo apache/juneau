@@ -445,6 +445,9 @@ public class CsvSerializerSession extends WriterSerializerSession implements Rec
 	private Object formatForCsvCell(Object value) {
 		if (value == null)
 			return null;
+		// An Optional is written as its content; an empty one is written as null.
+		if (value instanceof Optional<?> opt)
+			return formatForCsvCell(opt.orElse(null));
 		// Nested values always use the inline cell notation; Object.toString() text is never written.
 		// allowNestedStructures only controls whether the parser reads that notation back.
 		var type = getClassMetaForObject(value);

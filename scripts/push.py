@@ -1106,7 +1106,7 @@ def open_pull_request(repo_dir, branch, title, body, step_num):
 
 def finish_continued_pr(args):
     """After the branch is pushed onto its existing pull request: report it.  Opens nothing and stays on the branch."""
-    with marked_step("pr", "Existing PR", label="Existing PR"):  # NOSONAR python:S1192 -- the step label reads clearer inline than as a constant
+    with marked_step("pr", EXISTING_PR_LABEL, label=EXISTING_PR_LABEL):
         say(f"✅ Branch {args.pr_branch} pushed; its pull request is updated: {args.pr_continue}")
     return 0
 
@@ -1345,6 +1345,7 @@ PLAN_LABELS = {
 
 #: The Push row's label when the push is of a PR branch.
 PUSH_BRANCH_LABEL = "Push branch"
+EXISTING_PR_LABEL = "Existing PR"
 
 #: test.py's rows that take a step number, in order.  Perf is a row without a number, so it is not here.
 TEST_PY_NUMBERED_STEPS = ("build", "tests", "py-tests", "js-tests")
@@ -1378,7 +1379,7 @@ def push_plan(args, script_dir, console):  # NOSONAR python:S3776 -- one flat li
             ids.append("coverage")
     labels = {**PLAN_LABELS, "push": PUSH_BRANCH_LABEL} if pr_mode else PLAN_LABELS
     if pr_mode and getattr(args, "pr_continue", None):
-        labels = {**labels, "branch": "Use existing branch", "pr": "Existing PR"}
+        labels = {**labels, "branch": "Use existing branch", "pr": EXISTING_PR_LABEL}
     return [(step_id, labels[step_id]) for step_id in ids]
 
 

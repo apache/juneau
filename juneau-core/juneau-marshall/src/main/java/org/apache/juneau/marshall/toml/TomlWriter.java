@@ -141,7 +141,7 @@ public class TomlWriter extends SerializerWriter<TomlWriter> {
 			w("-inf");
 		else {
 			String s = Double.toString(value);
-			if (s.endsWith(".0"))
+			if (s.endsWith(".0") && !s.startsWith("-0"))
 				s = s.substring(0, s.length() - 2);
 			w(s);
 		}

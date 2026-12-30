@@ -19,6 +19,8 @@ package org.apache.juneau.petstore.console.accounts;
 import static org.apache.juneau.bct.BctAssertions.*;
 import static org.junit.jupiter.api.Assertions.*;
 
+import java.util.*;
+
 import org.apache.juneau.*;
 import org.apache.juneau.marshall.collections.*;
 import org.apache.juneau.petstore.console.*;
@@ -213,6 +215,74 @@ class AccountsRest_Test extends TestBase {
 		as("petstore-manager").get("/console/accounts/form").run().assertStatus(200);
 		for (var token : new String[] {"petstore-rep", "petstore-viewer"})
 			as(token).get("/console/accounts/form").run().assertStatus(403);
+	}
+
+	//-----------------------------------------------------------------------------------------------------------------
+	// e - the lookup behind the contact form's account field
+	//-----------------------------------------------------------------------------------------------------------------
+
+	private static final String LOOKUP = "/console/accounts/lookup";
+
+	private static List<JsonMap> maps(JsonList l) {
+		var out = new ArrayList<JsonMap>();
+		l.elements(JsonMap.class).forEach(out::add);
+		return out;
+	}
+
+	private static JsonList hits(MockRestClient c, String query) throws Exception {
+		return list(c, LOOKUP + query);
+	}
+
+	@Test void e01_nameMatchIsCaseInsensitiveContainsAndSortedByName() throws Exception {
+		var c = as("petstore-manager");
+		createdId(c, dialog("Zzlookup Beta Foods", "1000", "rep03"));
+		createdId(c, dialog("Zzlookup Alpha Foods", "1000", "rep03"));
+		var r = maps(hits(c, "?q=ZZLOOKUP%20"));
+		assertEquals(List.of("Zzlookup Alpha Foods", "Zzlookup Beta Foods"), r.stream().map(h -> h.getString("label")).toList());
+		var inner = maps(hits(c, "?q=alpha%20foo"));
+		assertSize(1, inner);
+		assertEquals("Zzlookup Alpha Foods", inner.get(0).getString("label"));
+	}
+
+	@Test void e02_hitCarriesIdValueAndIndustryCityDetail() throws Exception {
+		var c = as("petstore-manager");
+		var id = createdId(c, dialog("Zzdetail Corp", "1000", "rep03"));
+		var h = maps(hits(c, "?q=zzdetail")).get(0);
+		assertEquals(String.valueOf(id), h.getString("value"));
+		assertEquals("Zzdetail Corp", h.getString("label"));
+		assertFalse(h.getString("detail").isBlank());
+	}
+
+	@Test void e03_allDigitQueryAlsoMatchesTheId() throws Exception {
+		var c = as("petstore-manager");
+		var id = createdId(c, dialog("Zzdigits Inc", "1000", "rep03"));
+		var r = maps(hits(c, "?q=" + id));
+		assertTrue(r.stream().anyMatch(h -> String.valueOf(id).equals(h.getString("value"))));
+		// A query with a letter in it never matches by id.
+		assertSize(0, hits(c, "?q=" + id + "x"));
+	}
+
+	@Test void e04_blankOrMissingQueryReturnsNothing() throws Exception {
+		var c = client();
+		assertSize(0, hits(c, ""));
+		assertSize(0, hits(c, "?q="));
+		assertSize(0, hits(c, "?q=%20%20"));
+	}
+
+	@Test void e05_limitDefaultsToTwentyAndClampsToOneThroughFifty() throws Exception {
+		var c = as("petstore-manager");
+		for (var i = 0; i < 55; i++)
+			createdId(c, dialog("Zzmany %02d".formatted(i), "1000", "rep03"));
+		assertSize(20, hits(c, "?q=zzmany"));
+		assertSize(5, hits(c, "?q=zzmany&limit=5"));
+		assertSize(1, hits(c, "?q=zzmany&limit=0"));
+		assertSize(1, hits(c, "?q=zzmany&limit=-9"));
+		assertSize(50, hits(c, "?q=zzmany&limit=500"));
+	}
+
+	@Test void e06_anyRoleThatCanReadAccountsMaySearch() throws Exception {
+		for (var token : new String[] {"petstore-manager", "petstore-rep", "petstore-viewer"})
+			as(token).get(LOOKUP + "?q=a").run().assertStatus(200);
 	}
 
 	//-----------------------------------------------------------------------------------------------------------------

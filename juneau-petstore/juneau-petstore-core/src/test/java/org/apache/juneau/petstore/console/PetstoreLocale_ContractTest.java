@@ -153,6 +153,19 @@ public class PetstoreLocale_ContractTest extends TestBase {
 		}
 	}
 
+	@Test void a03c_contactFormLabelsAndLookupHelpFollowTheLanguage() throws Exception {
+		var fr = client.get("/console/contacts/form").header("Authorization", "Bearer petstore-manager").header("Accept-Language", "fr")
+			.accept("application/json").run().assertStatus(200).getContent().asString();
+		for (var label : List.of("Compte", "Rechercher un compte par nom ou id", "Pr\u00e9nom", "Courriel", "Contact principal"))
+			assertTrue(fr.contains(label), "French contact form should carry '" + label + "'");
+		assertTrue(fr.contains("\"type\":\"lookup\""), "the account field stays a lookup");
+		var en = client.get("/console/contacts/form").header("Authorization", "Bearer petstore-manager")
+			.accept("application/json").run().assertStatus(200).getContent().asString();
+		for (var label : List.of("\"Account\"", "Search accounts by name or id", "First name", "Primary contact"))
+			assertTrue(en.contains(label), "English contact form should carry " + label);
+		assertFalse(en.contains("Compte"));
+	}
+
 	@Test void a04_noHeaderIsEnglish() throws Exception {
 		var r = get(DASHBOARD, null);
 		assertPage(r.body()).isValid().hasLocale("en").hasString("juneau.dashboard.copyLink", null).hasString("petstore.greeting", null);

@@ -3032,6 +3032,75 @@ input[type="checkbox"].jc-editable-field-input {
 }
 
 /*
+ * The `lookup` form input: an ARIA combobox (text input + listbox of matches).  The wrapper anchors the absolutely
+ * positioned list and the clear button; colours come from system colours so a host theme can override them.
+ */
+.juneau-view-lookup {
+	position: relative;
+}
+
+.juneau-view-lookup-input {
+	padding-right: 2em !important;
+}
+
+.juneau-view-lookup-clear {
+	position: absolute;
+	top: 0;
+	right: 0;
+	height: 36px;
+	width: 2em;
+	border: 0;
+	background: transparent;
+	color: inherit;
+	cursor: pointer;
+}
+
+.juneau-view-lookup-clear[hidden],
+.juneau-view-lookup-list[hidden],
+.juneau-view-lookup-status[hidden] {
+	display: none;
+}
+
+.juneau-view-lookup-list {
+	position: absolute;
+	z-index: 10;
+	left: 0;
+	right: 0;
+	top: 100%;
+	margin: 2px 0 0;
+	padding: 0;
+	list-style: none;
+	max-height: 14em;
+	overflow-y: auto;
+	border: 1px solid;
+	border-radius: 4px;
+	background: Canvas;
+	color: CanvasText;
+}
+
+.juneau-view-lookup-option {
+	display: flex;
+	flex-direction: column;
+	padding: 6px 10px;
+	cursor: pointer;
+}
+
+.juneau-view-lookup-option[aria-selected="true"] {
+	background: Highlight;
+	color: HighlightText;
+}
+
+.juneau-view-lookup-detail {
+	font-size: var(--jc-chrome-font-size-1);
+	opacity: 0.75;
+}
+
+.juneau-view-lookup-status {
+	padding: 4px 2px;
+	font-size: var(--jc-chrome-font-size-1);
+}
+
+/*
  * A plain checkbox is inline (auto width), not a full-width form control.  The toggle skin is skipped: it sizes
  * itself (below), and an app restyling .juneau-view-toggle must keep its own width rather than lose it to this
  * higher-specificity rule.
