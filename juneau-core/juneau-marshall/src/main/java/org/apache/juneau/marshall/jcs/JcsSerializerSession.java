@@ -86,7 +86,7 @@ public class JcsSerializerSession extends JsonSerializerSession {
 	}
 
 	@Override /* Overridden from JsonSerializerSession */
-	protected boolean isNonFiniteWrittenAsNull() {
+	protected boolean isNonFiniteRejected() {
 		return false; // The number writer rejects non-finite values.
 	}
 
@@ -183,6 +183,8 @@ public class JcsSerializerSession extends JsonSerializerSession {
 			var d = bd.doubleValue();
 			if (Double.isNaN(d) || Double.isInfinite(d))
 				throw new SerializeException("BigDecimal value exceeds IEEE 754 double range");
+			if (BigDecimal.valueOf(d).compareTo(bd) != 0)
+				throw new SerializeException("BigDecimal value exceeds IEEE 754 double precision");
 			return formatDouble(d);
 		} catch (@SuppressWarnings("unused") NumberFormatException e) {
 			throw new SerializeException("BigDecimal value exceeds IEEE 754 double range");

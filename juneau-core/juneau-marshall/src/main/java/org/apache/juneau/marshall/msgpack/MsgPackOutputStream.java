@@ -374,8 +374,26 @@ public class MsgPackOutputStream extends OutputStream {
 		if (c == BigInteger.class)
 			return appendBigInteger((BigInteger)n);
 		if (c == BigDecimal.class)
-			return appendDouble(n.doubleValue());
+			return appendBigDecimal((BigDecimal)n);
 		return appendInt(0);
+	}
+
+	/**
+	 * Appends a {@link BigDecimal} to the stream as a 64-bit float.
+	 *
+	 * <p>
+	 * Values that cannot be represented exactly as a double throw a {@link SerializeException}
+	 * rather than silently losing precision.
+	 *
+	 * @param value The value to append.  Must not be <jk>null</jk>.
+	 * @return This stream.
+	 */
+	MsgPackOutputStream appendBigDecimal(BigDecimal value) {
+		reqnn("value", value);
+		var d = value.doubleValue();
+		if (Double.isInfinite(d) || BigDecimal.valueOf(d).compareTo(value) != 0)
+			throw new SerializeException("BigDecimal value '%s' is outside the precision supported by MessagePack float types (64-bit).", value);
+		return appendDouble(d);
 	}
 
 	/**

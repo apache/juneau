@@ -22,6 +22,7 @@ import static org.apache.juneau.commons.utils.StringUtils.isEmpty;
 
 import java.io.*;
 import java.time.temporal.*;
+import java.math.*;
 import java.util.*;
 import java.util.Map.*;
 
@@ -302,10 +303,13 @@ public class TomlParserSession extends ReaderParserSession implements RecordRead
 			if (isDateLikeString(noUnderscore))
 				return s;
 			if (s.contains(".") || s.toLowerCase(Locale.ROOT).contains("e"))
-				return Double.parseDouble(noUnderscore);
+				return readDecimal(noUnderscore);
 			try {
 				return Long.parseLong(noUnderscore);
 			} catch (@SuppressWarnings("unused") NumberFormatException e) {
+				// Integers beyond the range of a long keep their full precision.
+				if (noUnderscore.matches("[+-]?\\d+"))
+					return new BigInteger(noUnderscore.startsWith("+") ? noUnderscore.substring(1) : noUnderscore);
 				// May be date/time string that slipped through (e.g. LocalDate, LocalTime)
 				if (s.contains("-") || s.contains(":"))
 					return s;
@@ -320,6 +324,20 @@ public class TomlParserSession extends ReaderParserSession implements RecordRead
 			throw t.parseException("Expected inf or nan");
 		}
 		throw t.parseException("Unexpected character: " + (char)c);
+	}
+
+	// Returns a Double unless the literal has more precision than a double can hold, in which case a BigDecimal.
+	private static Number readDecimal(String s) {
+		double d = Double.parseDouble(s);
+		if (Double.isInfinite(d) || Double.isNaN(d))
+			return d;
+		try {
+			if (new BigDecimal(s).compareTo(new BigDecimal(Double.toString(d))) != 0)
+				return new BigDecimal(s);
+		} catch (@SuppressWarnings("unused") NumberFormatException e) {
+			// Not representable as a BigDecimal; keep the double.
+		}
+		return d;
 	}
 
 	private static boolean isTripleQuote(TomlTokenizer t, char q) throws IOException {
@@ -503,6 +521,22 @@ public class TomlParserSession extends ReaderParserSession implements RecordRead
 		if (val instanceof String val2 && nv != null && eq(val2, nv))
 			return null;
 		if (val instanceof Map val2) {
+			var swap = targetType.getSwap(this);
+			if (nn(swap)) {
+				var swapped = convertValue(val2, swap.getSwapClassMeta(this));
+				return unswap(swap, swapped, targetType);
+			}
+		}
+		if (val instanceof Map val2) {
+			var typeKey = getBeanTypePropertyName(targetType);
+			if (val2.get(typeKey) instanceof String typeName) {
+				var resolved = getClassMeta(typeName, null, targetType);
+				if (nn(resolved) && !eq(resolved, targetType)) {
+					var typed = new LinkedHashMap<String,Object>(val2);
+					typed.remove(typeKey);
+					return convertValue(typed, resolved);
+				}
+			}
 			if (JsonMap.class.isAssignableFrom(targetType.inner()))
 				return toJsonMap(val2);
 			if (targetType.isBean()) {

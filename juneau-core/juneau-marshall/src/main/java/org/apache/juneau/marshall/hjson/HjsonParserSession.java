@@ -258,7 +258,7 @@ public class HjsonParserSession extends ReaderParserSession implements RecordRea
 			var pMeta = beanMeta.getPropertyMeta(key);
 			if (pMeta != null) {
 				var cm = (ClassMeta<?>) pMeta.getBeanInfo();
-				if (cm != null && (cm.isMap() || cm.isCollectionOrArray()))
+				if (cm != null && (cm.isMap() || cm.isCollectionOrArray() || cm.getSwap(this) != null))
 					return cm;
 			}
 		}

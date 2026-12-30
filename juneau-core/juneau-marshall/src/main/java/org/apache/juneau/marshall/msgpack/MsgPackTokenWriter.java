@@ -225,7 +225,7 @@ public class MsgPackTokenWriter implements TokenWriter {
 		if (value == null)
 			return nil();
 		preValueCheck();
-		new MsgPackOutputStream(activeOut()).appendDouble(value.doubleValue());
+		new MsgPackOutputStream(activeOut()).appendBigDecimal(value);
 		afterValue();
 		return this;
 	}
