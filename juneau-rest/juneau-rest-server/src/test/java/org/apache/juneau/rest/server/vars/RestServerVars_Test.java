@@ -233,8 +233,7 @@ class RestServerVars_Test extends TestBase {
 	@Test void c04_requestPathVar_resolve_remainderKeyPresent() {
 		var req = mock(RestRequest.class);
 		var pathParams = mock(RequestPathParamList.class);
-		var rem = mock(RequestPathParam.class);
-		when(rem.orElse(null)).thenReturn("/a/b/c");
+		var rem = new RequestPathParam(req, "/*", "/a/b/c");
 		when(pathParams.getRemainder()).thenReturn(rem);
 		when(req.getPathParams()).thenReturn(pathParams);
 		assertEquals("/a/b/c", new RequestPathVar().resolve(sessionWith(req), "REMAINDER"));
@@ -243,8 +242,7 @@ class RestServerVars_Test extends TestBase {
 	@Test void c05_requestPathVar_resolve_remainderKeyAbsent() {
 		var req = mock(RestRequest.class);
 		var pathParams = mock(RequestPathParamList.class);
-		var rem = mock(RequestPathParam.class);
-		when(rem.orElse(null)).thenReturn(null);
+		var rem = new RequestPathParam(req, "/*", null);
 		when(pathParams.getRemainder()).thenReturn(rem);
 		when(req.getPathParams()).thenReturn(pathParams);
 		assertNull(new RequestPathVar().resolve(sessionWith(req), "REMAINDER"));
@@ -252,17 +250,15 @@ class RestServerVars_Test extends TestBase {
 
 	@Test void c06_requestPathVar_resolve_regularKeyFound() {
 		var req = mock(RestRequest.class);
-		var pp = mock(RequestPathParam.class);
+		var pp = new RequestPathParam(req, "id", "42");
 		when(req.getPathParam("id")).thenReturn(pp);
-		when(pp.orElse(null)).thenReturn("42");
 		assertEquals("42", new RequestPathVar().resolve(sessionWith(req), "id"));
 	}
 
 	@Test void c07_requestPathVar_resolve_regularKeyNotFound() {
 		var req = mock(RestRequest.class);
-		var pp = mock(RequestPathParam.class);
+		var pp = new RequestPathParam(req, "id", null);
 		when(req.getPathParam("id")).thenReturn(pp);
-		when(pp.orElse(null)).thenReturn(null);
 		assertNull(new RequestPathVar().resolve(sessionWith(req), "id"));
 	}
 
