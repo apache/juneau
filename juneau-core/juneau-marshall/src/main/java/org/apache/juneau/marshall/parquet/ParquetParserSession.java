@@ -1660,8 +1660,10 @@ public class ParquetParserSession extends InputStreamParserSession implements Re
 				setByPath(row, mapProp, mergedMap);
 			}
 			replaceNullKeySentinel(row);
-			if (elementType.isBean())
+			if (elementType.isBean()) {
 				collapseOptionalWrappers(row, elementType);
+				readSwappedBeanProperties(row, elementType);
+			}
 			Object rowOrBean = elementType.isBean() ? convertToType(prepareMapForBean(row, elementType), elementType) : row;
 			result.add(rowOrBean);
 		}
@@ -1853,6 +1855,27 @@ public class ParquetParserSession extends InputStreamParserSession implements Re
 	}
 
 	/**
+	 * Reads a property whose class swaps to a bean (a group of columns) as the swapped bean, so the conversion that follows can reverse the swap.
+	 *
+	 * <p>
+	 * Nested bean properties are walked too.  Properties swapped to a scalar are left alone; they are plain column values.
+	 */
+	private void readSwappedBeanProperties(Map<?,?> row, ClassMeta<?> beanType) throws ParseException {
+		for (var pMeta : beanType.getBeanMeta().getProperties().values()) {
+			var name = pMeta.getName();
+			var val = row.get(name);
+			if (! (val instanceof Map<?,?> val2))
+				continue;
+			var propType = (ClassMeta<?>) pMeta.getBeanInfo();
+			var swap = propType.getSwap(this);
+			if (nn(swap) && swap.getSwapClassMeta(this).isBean())
+				((Map<String,Object>)row).put(name, convertToType(prepareMapForBean(val2, swap.getSwapClassMeta(this)), swap.getSwapClassMeta(this)));
+			else if (propType.isBean())
+				readSwappedBeanProperties(val2, propType);
+		}
+	}
+
+	/**
 	 * Returns true if the map represents an absent Optional value that should be treated as null,
 	 * allowing MarshallingSession's null→Optional<Optional<X>> conversion to produce Optional.of(Optional.empty()).
 	 *
@@ -1937,6 +1960,14 @@ public class ParquetParserSession extends InputStreamParserSession implements Re
 			if (targetType.isObject())
 				return v;
 			return convertToType(prepareMapForBean(v, targetType), targetType);
+		}
+		// A Map, collection or array element is always written inside a single-column {value: X} wrapper row.
+		if (row2.size() == 1 && row2.containsKey("value") && (targetType.isMap() || targetType.isCollection() || targetType.isArray())) {
+			var v = row2.get("value");
+			if (v == null)
+				return null;
+			if (targetType.isMap() ? v instanceof Map<?,?> : v instanceof Collection<?>)
+				return convertToType(prepareMapForBean(v, targetType), targetType);
 		}
 		return convertToType(prepareMapForBean(row, targetType), targetType);
 	}

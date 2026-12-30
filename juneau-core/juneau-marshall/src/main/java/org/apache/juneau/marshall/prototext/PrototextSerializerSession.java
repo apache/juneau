@@ -264,7 +264,26 @@ public class PrototextSerializerSession extends WriterSerializerSession implemen
 			var cMeta = (ClassMeta<?>) pMeta.getBeanInfo();
 			if (canIgnoreValue(pMeta, key, value))
 				return;
+			// An Optional property is written as its contents; an empty Optional is omitted like a null.
+			if (isOptional(cMeta) || value instanceof Optional) {
+				value = getOptionalValue(value);
+				if (value == null)
+					return;
+				cMeta = getOptionalType(cMeta);
+			}
 			var aType = getClassMetaForObject(value, cMeta);
+			// A value whose swap produces a bean or map is written as that message.
+			var swap = aType.getSwap(this);
+			if (nn(swap)) {
+				var swapType = swap.getSwapClassMeta(this);
+				if (swapType.isBean() || swapType.isMap()) {
+					value = swap(swap, value);
+					if (value == null)
+						return;
+					aType = swapType;
+					cMeta = swapType;
+				}
+			}
 			var isMessage = aType.isBean() || aType.isMap();
 			if (isMessage && !enterNested(key, value, cMeta)) {
 				pop();
@@ -310,7 +329,7 @@ public class PrototextSerializerSession extends WriterSerializerSession implemen
 							first = false;
 							out.w("{\n");
 							indent++;
-							writeBeanOrMapItem(out, item);
+							writeBeanOrMapItem(out, item, elType);
 							indent--;
 							out.i(indent).w('}');
 						}
@@ -319,7 +338,7 @@ public class PrototextSerializerSession extends WriterSerializerSession implemen
 						for (var item : c) {
 							out.messageStart(key, ctx.useColonForMessages);
 							indent++;
-							writeBeanOrMapItem(out, item);
+							writeBeanOrMapItem(out, item, elType);
 							indent--;
 							out.messageEnd(indent);
 						}
@@ -329,6 +348,7 @@ public class PrototextSerializerSession extends WriterSerializerSession implemen
 					out.listStart();
 					var first = true;
 					for (var el : c) {
+						checkElementNotNull(el);
 						if (!first)
 							out.w(", ");
 						first = false;
@@ -379,12 +399,12 @@ public class PrototextSerializerSession extends WriterSerializerSession implemen
 		});
 	}
 
-	private void writeCollectionItem(PrototextWriter out, Object item) throws SerializeException {
+	private void writeCollectionItem(PrototextWriter out, Object item, ClassMeta<?> elType) throws SerializeException {
 		var aType = getClassMetaForObject(item);
 		if (aType.isBean() || aType.isMap()) {
 			if (enterNested("<iterator>", item, aType)) {
 				if (aType.isBean())
-					writeBeanMap(out, toBeanMap(item), null);
+					writeBeanMap(out, toBeanMap(item), getBeanTypeName(this, elType, aType, null));
 				else
 					writeMap(out, (Map) item, aType);
 			}
@@ -407,13 +427,13 @@ public class PrototextSerializerSession extends WriterSerializerSession implemen
 		return type.isCollection() || (type.isArray() && type.inner() != byte[].class);
 	}
 
-	private void writeBeanOrMapItem(PrototextWriter out, Object item) throws SerializeException {
+	private void writeBeanOrMapItem(PrototextWriter out, Object item, ClassMeta<?> elType) throws SerializeException {
 		var aType = getClassMetaForObject(item);
 		if (enterNested("<iterator>", item, aType)) {
 			if (aType.isMap())
 				writeMap(out, (Map) item, aType);
 			else
-				writeBeanMap(out, toBeanMap(item), null);
+				writeBeanMap(out, toBeanMap(item), getBeanTypeName(this, elType, aType, null));
 		}
 		pop();
 	}
@@ -449,7 +469,7 @@ public class PrototextSerializerSession extends WriterSerializerSession implemen
 					first = false;
 					out.w("{\n");
 					indent++;
-					writeCollectionItem(out, item);
+					writeCollectionItem(out, item, elType);
 					indent--;
 					out.i(indent).w('}');
 				}
@@ -458,7 +478,7 @@ public class PrototextSerializerSession extends WriterSerializerSession implemen
 				for (var item : c) {
 					out.messageStart(fieldName, ctx.useColonForMessages);
 					indent++;
-					writeCollectionItem(out, item);
+					writeCollectionItem(out, item, elType);
 					indent--;
 					out.messageEnd(indent);
 				}
@@ -468,6 +488,7 @@ public class PrototextSerializerSession extends WriterSerializerSession implemen
 			out.listStart();
 			var first = true;
 			for (var el : c) {
+				checkElementNotNull(el);
 				if (!first)
 					out.w(", ");
 				first = false;
@@ -484,7 +505,7 @@ public class PrototextSerializerSession extends WriterSerializerSession implemen
 			forEachStreamableEntry(o, sType, item -> {
 				out.messageStart(fieldName, ctx.useColonForMessages);
 				indent++;
-				writeCollectionItem(out, item);
+				writeCollectionItem(out, item, elType);
 				indent--;
 				out.messageEnd(indent);
 			});
@@ -498,6 +519,28 @@ public class PrototextSerializerSession extends WriterSerializerSession implemen
 			});
 			out.listEnd().w('\n');
 		}
+	}
+
+	/** Integers outside the 64-bit range have no numeric literal in the text format, so they are written as strings. */
+	private static void writeBigInteger(PrototextWriter out, BigInteger value) {
+		if (value.bitLength() < 64)
+			out.integerValue(value.longValue());
+		else
+			out.stringValue(value.toString());
+	}
+
+	/** A decimal is written as a number only when a double holds it exactly; otherwise it is written as a string. */
+	private static void writeBigDecimal(PrototextWriter out, BigDecimal value) {
+		var d = value.doubleValue();
+		if (!Double.isInfinite(d) && new BigDecimal(Double.toString(d)).compareTo(value) == 0)
+			out.floatValue(d);
+		else
+			out.stringValue(value.toString());
+	}
+
+	private static void checkElementNotNull(Object el) throws SerializeException {
+		if (el == null)
+			throw new SerializeException("Prototext cannot represent a null element in a repeated field.");
 	}
 
 	private void writeScalarValue(PrototextWriter out, Object value, ClassMeta<?> type) throws SerializeException {
@@ -526,6 +569,10 @@ public class PrototextSerializerSession extends WriterSerializerSession implemen
 				out.w(value2.toString());
 			else if (value instanceof Float || value instanceof Double)
 				out.floatValue(((Number) value).doubleValue());
+			else if (value instanceof BigInteger bi)
+				writeBigInteger(out, bi);
+			else if (value instanceof BigDecimal bd)
+				writeBigDecimal(out, bd);
 			else
 				out.integerValue(((Number) value).longValue());
 		} else if (type.isBoolean()) {

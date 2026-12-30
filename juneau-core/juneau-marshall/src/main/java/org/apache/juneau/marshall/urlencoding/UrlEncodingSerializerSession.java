@@ -155,6 +155,10 @@ public class UrlEncodingSerializerSession extends UonSerializerSession {
 		ClassMeta<?> aType = null;			// The actual type
 		ClassMeta<?> sType = null;			// The serialized type
 
+		// A present Optional at the root serializes as its wrapped value, so a bean stays a set of key/value pairs.
+		if (o instanceof Optional<?> opt && opt.isPresent())
+			o = opt.get();
+
 		var eType = getExpectedRootType(o);
 		aType = push2("root", o, eType);
 		indent--;

@@ -243,8 +243,14 @@ public class MarkdownParserSession extends ReaderParserSession implements Record
 
 		// Skip blank lines and handle empty input
 		var nonBlank = lines.stream().filter(l -> !l.isBlank()).toList();
-		if (lines.isEmpty() || nonBlank.isEmpty())
+		if (lines.isEmpty() || nonBlank.isEmpty()) {
+			// An empty collection or array is written as no text at all, so read it back as empty (a null value is written as the null marker).
+			if (sType.isArray())
+				return (T) toArray(sType, l());
+			if (sType.isCollection())
+				return (T) (sType.canCreateNewInstance(outer) ? sType.newInstance() : l());
 			return sType.isString() ? (T) "" : null;
+		}
 
 		var firstNonBlank = nonBlank.get(0).trim();
 
@@ -376,7 +382,7 @@ public class MarkdownParserSession extends ReaderParserSession implements Record
 		}
 
 		if (eType.isMap()) {
-			Map map = eType.canCreateNewInstance(outer) ? (Map) eType.newInstance(outer) : newGenericMap();
+			Map map = eType.canCreateNewInstance(outer) ? (Map) eType.newInstance(outer) : newGenericMap(eType);
 			var keyType = eType.getKeyType() != null ? eType.getKeyType() : string();
 			var valueType = eType.getValueType() != null ? eType.getValueType() : object();
 			for (var line : dataLines) {
@@ -534,9 +540,10 @@ public class MarkdownParserSession extends ReaderParserSession implements Record
 			var m = newGenericMap();
 			for (var i = 0; i < headers.size(); i++) {
 				var header = headers.get(i);
-				if (eq(header, "_type"))
-					continue;
 				var val = i < cells.size() ? cells.get(i) : null;
+				// An empty cell is a column that this row does not have (heterogeneous rows share the union of columns).
+				if (eq(header, "_type") || val == null || val.isBlank())
+					continue;
 				m.put(header, readCellValue(val, object(), null));
 			}
 			if (typeColIndex >= 0 && m.size() > 0)
@@ -556,22 +563,24 @@ public class MarkdownParserSession extends ReaderParserSession implements Record
 					var val = readCellValue(rawVal, (ClassMeta<?>) pm.getBeanInfo(), m.getBean(false));
 					pm.set(m, header, val);
 					setCurrentProperty(null);
-				} else {
+				} else if (rawVal != null && ! rawVal.isBlank() && neq(rawVal, nullValue)) {
+					// An empty or null cell for a column this bean does not have belongs to a sibling row's subclass.
 					onUnknownProperty(header, m, rawVal);
 				}
 			}
 			return checkRequired(m).getBean();
 		}
 		if (actualType.isMap()) {
-			Map map = actualType.canCreateNewInstance(outer) ? (Map) actualType.newInstance(outer) : newGenericMap();
+			Map map = actualType.canCreateNewInstance(outer) ? (Map) actualType.newInstance(outer) : newGenericMap(actualType);
 			var keyType = actualType.getKeyType() != null ? actualType.getKeyType() : string();
 			var valueType = actualType.getValueType() != null ? actualType.getValueType() : object();
 			for (var i = 0; i < headers.size(); i++) {
 				var header = headers.get(i);
-				if (eq(header, "_type"))
+				var rawVal = i < cells.size() ? cells.get(i) : null;
+				// An empty cell is a key that this row's map does not have (rows share the union of keys).
+				if (eq(header, "_type") || rawVal == null || rawVal.isBlank())
 					continue;
 				var key = convertAttrToType(map, header, keyType);
-				var rawVal = i < cells.size() ? cells.get(i) : null;
 				// Pass the map being built as the outer when parsing values - mirrors the
 				// key-value-table branch so non-static inner classes whose enclosing class is the
 				// map type can be instantiated correctly.
@@ -582,6 +591,26 @@ public class MarkdownParserSession extends ReaderParserSession implements Record
 		}
 		// Simple type: use first cell
 		return readCellValue(cells.isEmpty() ? null : cells.get(0), actualType, null);
+	}
+
+	/**
+	 * Converts the text of a map key cell to the map's key type.
+	 *
+	 * <p>
+	 * A key that is an inline JSON5 value (a number-like or empty string key is written that way) is read as a value;
+	 * any other key is converted from its text.
+	 *
+	 * @param map The map being built.
+	 * @param rawKey The key cell text.
+	 * @param keyType The map key type.
+	 * @return The key.
+	 * @throws ParseException If the key cannot be parsed.
+	 */
+	protected Object readMapKey(Map<?,?> map, String rawKey, ClassMeta<?> keyType) throws ParseException {
+		var k = rawKey.trim();
+		if (k.length() > 1 && k.startsWith("`") && k.endsWith("`"))
+			return readCellValue(k, keyType, null);
+		return convertAttrToType(map, unescapeCell(k), keyType);
 	}
 
 	/**

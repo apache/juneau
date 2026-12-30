@@ -210,4 +210,35 @@ class MarkdownEdgeCases_Test {
 	private static <T> T fromMarkdown(String input, Class<T> type) {
 		return org.apache.juneau.marshall.marshaller.Markdown.to(input, type);
 	}
+
+	@Test void g01_nonStringMapKeysInTable() {
+		var m1 = new LinkedHashMap<Integer,String>();
+		m1.put(1, "a");
+		m1.put(2, "b");
+		var md = toMarkdown(List.of(m1, m1));
+		assertTrue(md.contains("| a "), md);
+		assertTrue(md.contains("| b"), md);
+	}
+
+	@Test void g02_nullMapKeyInTable() {
+		var m1 = new LinkedHashMap<String,String>();
+		m1.put(null, "nv");
+		m1.put("k", "kv");
+		var md = toMarkdown(List.of(m1, m1));
+		assertTrue(md.contains("nv"), md);
+		assertTrue(md.contains("kv"), md);
+	}
+
+	@SuppressWarnings("unchecked")
+	@Test void g03_heterogeneousRowsReadAsObjectHaveNoSpuriousKeys() {
+		var a = new LinkedHashMap<String,Object>();
+		a.put("x", "1x");
+		var b = new LinkedHashMap<String,Object>();
+		b.put("y", "2y");
+		var md = toMarkdown(List.of(a, b));
+		var out = (List<Map<String,Object>>) MarkdownParser.DEFAULT.read(md, List.class, Object.class);
+		assertEquals(2, out.size());
+		assertEquals(Set.of("x"), out.get(0).keySet());
+		assertEquals(Set.of("y"), out.get(1).keySet());
+	}
 }

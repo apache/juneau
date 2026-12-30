@@ -181,7 +181,11 @@ public final class ParquetSchemaBuilder {
 		var keyCm = marshallingContext.getClassMeta(keyClass);
 		var valueCm = marshallingContext.getClassMeta(valueClass);
 		elements.add(new ParquetSchemaElement("root", null, null, null, 2, null, null, null, null, null));
-		addSchemaElements(elements, keyCm, "key", "root", false, null, typesInProgress);
+		// The writer stores keys other than numbers, booleans and strings (dates, calendars, temporals, enums) as text.
+		if (keyCm.isNumber() || keyCm.isBoolean() || keyCm.isAssignableTo(CharSequence.class))
+			addSchemaElements(elements, keyCm, "key", "root", false, null, typesInProgress);
+		else
+			elements.add(new ParquetSchemaElement("key", TYPE_BYTE_ARRAY, null, OPTIONAL, null, CONVERTED_UTF8, LOGICAL_TYPE_STRING, null, null, "root.key"));
 		addSchemaElements(elements, valueCm, "value", "root", false, null, typesInProgress);
 		return elements;
 	}
@@ -203,6 +207,20 @@ public final class ParquetSchemaBuilder {
 		return isScalarForm(swapped) ? swapped : cm;
 	}
 
+	/**
+	 * Returns the swapped bean type when a non-structured class (e.g. a value object) has a class-level swap to a
+	 * bean, since the swapped bean's properties are what get written; otherwise returns the type itself.
+	 */
+	private ClassMeta<?> resolveSwapToBean(ClassMeta<?> cm) {
+		if (session == null || ! isScalarForm(cm))
+			return cm;
+		var swap = cm.getSwap(session);
+		if (swap == null)
+			return cm;
+		var swapped = swap.getSwapClassMeta(session);
+		return swapped.isBean() ? swapped : cm;
+	}
+
 	/** Returns <jk>true</jk> if the class meta is a scalar form (string, number, boolean, etc.) and not a structure or <c>Object</c>. */
 	static boolean isScalarForm(ClassMeta<?> cm) {
 		return !(cm.isObject() || cm.isBean() || cm.isMap() || cm.isCollection() || cm.isArray() || cm.isOptional());
@@ -210,6 +228,7 @@ public final class ParquetSchemaBuilder {
 
 	private void addSchemaElements(List<ParquetSchemaElement> elements, ClassMeta<?> cm, String name, String parentPath, boolean isRoot, Object sampleBean, Map<Class<?>,Integer> typesInProgress) {
 		cm = resolveSwappedBean(cm);
+		cm = resolveSwapToBean(cm);
 		if (cm.isOptional()) {
 			addOptionalSchema(elements, cm, name, parentPath, isRoot, sampleBean, typesInProgress);
 		} else if (cm.isBean()) {

@@ -415,7 +415,7 @@ public class MsgPackOutputStream extends OutputStream {
 		}
 		if (i >= -32)
 			return append((byte)i);
-		if (i > -(1 << 7))
+		if (i >= -(1 << 7))
 			return append1(INT8).append1(i);
 		if (i > -(1 << 15))
 			return append1(INT16).append2(i);

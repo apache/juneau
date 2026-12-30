@@ -179,6 +179,8 @@ public class ProtobufSerializerSession extends OutputStreamSerializerSession imp
 		m.forEachValue(Shorts::nn, (pMeta, key, value, thrown) -> {
 			if (nn(thrown))
 				onBeanGetterException(pMeta, thrown);
+			else if (value instanceof Optional<?> opt)
+				opt.ifPresent(x -> values.put(key, x));
 			else
 				values.put(key, value);
 		});

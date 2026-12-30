@@ -291,7 +291,7 @@ public class MarkdownDocParserSession extends MarkdownParserSession {
 	})
 	protected Object readMapFromDoc(List<String> lines, ClassMeta<?> sType, Object outer, int level) throws IOException, ParseException {
 		// For maps, use the key/value table approach at the root level, then add sub-section maps
-		Map result = sType.canCreateNewInstance(outer) ? (Map) sType.newInstance(outer) : newGenericMap();
+		Map result = sType.canCreateNewInstance(outer) ? (Map) sType.newInstance(outer) : newGenericMap(sType);
 		var keyType = sType.getKeyType() != null ? sType.getKeyType() : string();
 		var valueType = sType.getValueType() != null ? sType.getValueType() : object();
 
@@ -311,7 +311,7 @@ public class MarkdownDocParserSession extends MarkdownParserSession {
 						var cells = splitTableRow(line);
 						if (cells.size() < 2)
 							continue;
-						var key = convertAttrToType(result, cells.get(0), keyType);
+						var key = readMapKey(result, cells.get(0), keyType);
 						var val = readCellValue(cells.get(1), valueType, null);
 						result.put(key, val);
 					}

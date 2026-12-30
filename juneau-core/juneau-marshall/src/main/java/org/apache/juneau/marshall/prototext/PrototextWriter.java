@@ -160,7 +160,8 @@ public class PrototextWriter extends SerializerWriter<PrototextWriter> {
 			w("-inf");
 		else {
 			String s = Double.toString(value);
-			if (s.endsWith(".0"))
+			// Negative zero keeps its ".0" so it reads back as a float rather than the integer 0.
+			if (s.endsWith(".0") && Double.doubleToRawLongBits(value) != Long.MIN_VALUE)
 				s = s.substring(0, s.length() - 2);
 			w(s);
 		}

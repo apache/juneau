@@ -335,14 +335,16 @@ public class MarkdownSerializerSession extends WriterSerializerSession implement
 				if (swappedCm.isBean()) {
 					var bm = toBeanMap(swapped);
 					for (var i = 0; i < headers.length; i++) {
-						var val = bm.get(headers[i]);
-						row[i + colOffset] = writeInlineValue(val);
+						// A column this row's bean does not have (rows of different subclasses share the union of columns) is left empty.
+						row[i + colOffset] = bm.getPropertyMeta(headers[i]) == null ? "" : writeInlineValue(bm.get(headers[i]));
 					}
 				} else if (swappedCm.isMap()) {
-					var map = (Map<?,?>) swapped;
+					// Columns are named by the key's text (see addColumns), so look cells up by that text too.
+					var byColumn = new HashMap<String,Object>();
+					((Map<?,?>) swapped).forEach((k, v) -> byColumn.put(columnName(k), v));
 					for (var i = 0; i < headers.length; i++) {
-						var val = map.get(headers[i]);
-						row[i + colOffset] = writeInlineValue(val);
+						// A column this row's map does not have (rows share the union of keys) is left empty.
+						row[i + colOffset] = byColumn.containsKey(headers[i]) ? writeInlineValue(byColumn.get(headers[i])) : "";
 					}
 				}
 				w.tableRow(row);
@@ -522,32 +524,51 @@ public class MarkdownSerializerSession extends WriterSerializerSession implement
 		if (first == null)
 			return null;
 
-		ClassMeta cm = getClassMetaForObject(first);
+		if (! isTableRow(first))
+			return null;
+
+		// The columns are the union of the columns of every bean or map row, in first-seen order, so rows of
+		// different subclasses or maps with different keys all keep their values.
+		var columns = new LinkedHashSet<String>();
+		for (var item : c) {
+			if (item != null && isTableRow(item))
+				addColumns(columns, item);
+		}
+		return columns.toArray(new String[0]);
+	}
+
+	private boolean isTableRow(Object o) throws SerializeException {
+		ClassMeta cm = getClassMetaForObject(o);
 		ObjectSwap swap = cm.getSwap(this);
 		if (swap != null) {
 			try {
-				first = swap(swap, first);
 				cm = swap.getSwapClassMeta(this);
-			} catch (@SuppressWarnings("unused") SerializeException e) {
-				return null;
+			} catch (@SuppressWarnings("unused") Exception e) {
+				return false;
 			}
 		}
+		return cm.isMapOrBean();
+	}
 
-		if (!cm.isMapOrBean())
-			return null;
-
+	private void addColumns(Set<String> columns, Object item) throws SerializeException {
+		ClassMeta cm = getClassMetaForObject(item);
+		ObjectSwap swap = cm.getSwap(this);
+		if (swap != null) {
+			item = swap(swap, item);
+			cm = swap.getSwapClassMeta(this);
+		}
 		if (cm.isBean()) {
-			var bm = toBeanMap(first);
+			var bm = toBeanMap(item);
 			// Skip write-only properties: they are never serialized, so they get no column.
-			return bm.keySet().stream().filter(k -> bm.getProperty(k).getMeta().canRead()).toArray(String[]::new);
+			bm.keySet().stream().filter(k -> bm.getProperty(k).getMeta().canRead()).forEach(columns::add);
+		} else if (item instanceof Map<?,?> map2) {
+			map2.keySet().forEach(k -> columns.add(columnName(k)));
 		}
+	}
 
-		// Non-bean map: collect keys from first entry
-		if (first instanceof Map<?,?> map2) {
-			return map2.keySet().stream().map(Object::toString).toArray(String[]::new);
-		}
-
-		return null;
+	/** Returns the column name for a map key; a null key is named like {@link #writeMap} writes it. */
+	private String columnName(Object key) {
+		return key == null ? nullValue : toString(key);
 	}
 
 	/**

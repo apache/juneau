@@ -97,7 +97,7 @@ class MsgPackSerializerTest extends TestBase {
 		test(-64, "D0 C0");
 
 		test(-0x7F, "D0 81");
-		test(-0x80, "D1 FF 80");
+		test(-0x80, "D0 80");
 		test(-0x0100, "D1 FF 00");
 		test(-0x7FFF, "D1 80 01");
 		test(-0x8000, "D2 FF FF 80 00");
@@ -261,6 +261,17 @@ class MsgPackSerializerTest extends TestBase {
 		// byte[] values still use MsgPack's native bin family rather than a string encoding.
 		var data = new byte[] { 1, 2, 3 };
 		test(data, "C4 03 01 02 03");
+	}
+
+	@Test void a99_int8Boundaries() throws Exception {
+		test(-128, "D0 80");
+		test(-129, "D1 FF 7F");
+		test(127, "7F");
+		test(128, "D1 00 80");
+		for (var v : new int[]{-128, -129, 127, 128}) {
+			var parsed = MsgPackParser.DEFAULT.read(msgPack(v), Integer.class);
+			assertEquals(v, parsed.intValue());
+		}
 	}
 
 	private static void test(Object input, String expected) throws Exception {

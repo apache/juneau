@@ -182,4 +182,22 @@ public class ParquetLeftovers_Test extends TestBase {
 		var out = (Map<String,Integer>) ParquetParser.DEFAULT.read(ParquetSerializer.DEFAULT.write(in), Map.class, String.class, Integer.class);
 		assertEquals(5, out.get("b"));
 	}
+
+	public static class Person {
+		public String name;
+		public int age;
+		public Person() { /* bean */ }
+		public Person(String name, int age) { this.name = name; this.age = age; }
+	}
+
+	@Test
+	void d01_leadingNullRowKeepsBeanColumns() throws Exception {
+		var in = new ArrayList<Person>();
+		in.add(null);
+		in.add(new Person("Ann", 30));
+		var out = (List<Person>) ParquetParser.DEFAULT.read(ParquetSerializer.DEFAULT.write(in), List.class, Person.class);
+		var last = out.get(out.size() - 1);
+		assertEquals("Ann", last.name);
+		assertEquals(30, last.age);
+	}
 }

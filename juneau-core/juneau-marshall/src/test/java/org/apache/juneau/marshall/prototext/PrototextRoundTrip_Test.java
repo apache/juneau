@@ -23,7 +23,9 @@ import static org.apache.juneau.bct.BctAssertions.assertSize;
 import java.math.*;
 import java.util.*;
 
+import org.apache.juneau.*;
 import org.apache.juneau.marshall.*;
+import org.apache.juneau.marshall.swap.spi.*;
 import org.apache.juneau.marshall.collections.*;
 import org.junit.jupiter.api.*;
 
@@ -263,6 +265,38 @@ class PrototextRoundTrip_Test {
 
 	private static String toPrototext(Object o) {
 		return org.apache.juneau.marshall.marshaller.Prototext.of(o);
+	}
+
+	public static class ToStringSwap extends StringSwap<Surrogate> {
+		@Override
+		public String swap(MarshallingSession session, Surrogate o) { return "S:" + o.name; }
+		@Override
+		public Surrogate unswap(MarshallingSession session, String f, ClassMeta<?> hint, String attrName) { return new Surrogate(f.substring(2)); }
+	}
+
+	@Swap(ToStringSwap.class)
+	public static class Surrogate {
+		public String name;
+		public Surrogate() { /* bean */ }
+		public Surrogate(String name) { this.name = name; }
+	}
+
+	public static class Holder {
+		public Surrogate one;
+		public List<Surrogate> many;
+		public Holder() { /* bean */ }
+	}
+
+	@Test
+	void a30_beanToStringSwapPropertyAndElementRoundTrip() {
+		var a = new Holder();
+		a.one = new Surrogate("x");
+		a.many = List.of(new Surrogate("y"), new Surrogate("z"));
+		var b = fromPrototext(toPrototext(a), Holder.class);
+		assertEquals("x", b.one.name);
+		assertEquals(2, b.many.size());
+		assertEquals("y", b.many.get(0).name);
+		assertEquals("z", b.many.get(1).name);
 	}
 
 	private static <T> T fromPrototext(String input, Class<T> type) {

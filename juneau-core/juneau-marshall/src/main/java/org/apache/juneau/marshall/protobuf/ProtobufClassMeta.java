@@ -114,7 +114,10 @@ public class ProtobufClassMeta extends ExtendedClassMeta {
 	}
 
 	private static ProtobufFieldEntry buildEntry(int fieldNumber, String name, BeanPropertyMeta bpm, ProtobufBeanPropertyMeta pMeta) {
+		// An Optional property is encoded as its contents (an empty Optional is simply absent).
 		var propType = (ClassMeta<?>) bpm.getBeanInfo();
+		while (propType.isOptional())
+			propType = propType.getElementType();
 		var override = pMeta.getType();
 		var kind = kindOf(propType, elementScalarType(propType, override));
 		ProtobufScalarType st;
