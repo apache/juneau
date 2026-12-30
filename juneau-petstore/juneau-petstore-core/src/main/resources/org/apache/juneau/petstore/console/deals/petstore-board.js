@@ -176,7 +176,9 @@
 				if (self.isAbort(err)) return;
 				if (first || !st.data) self.paintError(self.root, err);
 				else self.announce(self.text('failed', { message: err && err.message ? err.message : String(err) }));
-				if (!first && preset404(err, st)) { st.preset = 'all'; }
+				// A rejected preset falls back to 'all' and reloads, so the menu and the cards agree.  The guard in
+				// preset404 is false once the preset is 'all', so this cannot loop.
+				if (!first && preset404(err, st)) { st.preset = 'all'; return self.load(false); }
 			});
 		}
 

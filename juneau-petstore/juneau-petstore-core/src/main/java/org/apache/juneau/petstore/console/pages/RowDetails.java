@@ -106,7 +106,7 @@ public final class RowDetails {
 		return RowDetail.fromBean(Pet.class, lookup).basePath("/console/pets").title("{name}").columns(3)
 			.section("Details", "id", "name", "species", "status", "price", "tags")
 			.label("price", "Price (USD)")
-			.tab(related("Deals", "deals", dealsView("pets-deals", "/console/pets/deals/rows", Labels.root(), null), "petId",
+			.tab(related("Deals", "deals", dealsView("pets-deals", "/console/pets/deals/rows", Labels.root(), Labels.root()), "petId",
 				counter(store, (st, id) -> (int)st.linesByPet(id).stream().map(DealLine::getDealId).distinct().count())).limit(10))
 			.tab(DetailTab.timeline("History", AuditTimeline.def(Labels.root(), "/console/pets/{id}/history/timeline")).id("history").countFromRows());
 	}

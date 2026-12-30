@@ -52,6 +52,9 @@ public final class BoardData {
 	/** The id of the swimlane that holds the owners past the limit. */
 	public static final String OTHER = "Other";
 
+	private static final String COUNT = "count";
+	private static final String TOTAL = "total";
+
 	/** The id of the swimlane that holds deals with no owner. */
 	public static final String UNASSIGNED = "Unassigned";
 
@@ -155,7 +158,7 @@ public final class BoardData {
 		var known = new LinkedHashSet<String>();
 		swimlanes.forEach(s -> (s.folded ? folded : known).add(s.id));
 
-		var order = Comparator.comparing(DealView::expectedClose, Comparator.nullsLast((LocalDate a, LocalDate b) -> a.compareTo(b))).thenComparingLong(DealView::id);
+		var order = Comparator.comparing(DealView::expectedClose, Comparator.nullsLast(LocalDate::compareTo)).thenComparingLong(DealView::id);
 		var grouped = new LinkedHashMap<String,List<DealView>>();
 		for (var d : views.stream().sorted(order).toList())
 			grouped.computeIfAbsent(d.stage().name() + "\u0000" + swimlaneOf(d, o, folded), k -> new ArrayList<>()).add(d);
@@ -175,15 +178,15 @@ public final class BoardData {
 			}
 		}
 		for (var stage : DealStage.values())
-			lanes.add(new JsonMap().append("id", stage.name()).append("count", (int)laneStats.getOrDefault(stage.name(), new double[2])[0])
-				.append("total", laneStats.getOrDefault(stage.name(), new double[2])[1]).append("locked", stage == DealStage.WON));
+			lanes.add(new JsonMap().append("id", stage.name()).append(COUNT, (int)laneStats.getOrDefault(stage.name(), new double[2])[0])
+				.append(TOTAL, laneStats.getOrDefault(stage.name(), new double[2])[1]).append("locked", stage == DealStage.WON));
 
 		var out = new ArrayList<JsonMap>();
 		for (var s : swimlanes) {
 			if (s.folded)
 				continue;
 			var st = swimlaneStats.getOrDefault(s.id, new double[2]);
-			out.add(new JsonMap().append("id", s.id).append("label", s.label(labels)).append("count", (int)st[0]).append("total", st[1])
+			out.add(new JsonMap().append("id", s.id).append("label", s.label(labels)).append(COUNT, (int)st[0]).append(TOTAL, st[1])
 				.append("collapsed", false).append("droppable", droppable(s, o)).append("assignable", s.assignable())
 				.append("other", s.other).append("unassigned", s.unassigned));
 		}
@@ -268,7 +271,7 @@ public final class BoardData {
 			cards.add(d.frame());
 		}
 		var total = members.stream().mapToDouble(DealView::amount).sum();
-		return new JsonMap().append("lane", stage.name()).append("swimlane", swimlane).append("count", members.size()).append("total", total)
+		return new JsonMap().append("lane", stage.name()).append("swimlane", swimlane).append(COUNT, members.size()).append(TOTAL, total)
 			.append("truncated", members.size() > cards.size()).append("cards", cards);
 	}
 

@@ -212,4 +212,15 @@ class Render_Pill_Test extends TestBase {
 		assertEquals("{\"id\":\"pill\",\"meta\":{\"labels\":{\"WON\":\"Gagn\u00e9e\",\"LOST\":\"Perdue\"}}}", Json.of(r));
 		assertNull(Render.pill().labels(src, "p.", "OPEN").meta, "no key found, no meta emitted");
 	}
+
+	@Test void d03_labels_rejectsNullArguments() {
+		var sut1 = Render.pill();
+		assertThrows(IllegalArgumentException.class, () -> sut1.labels(null, "p.", "A"));
+		var sut2 = Render.pill();
+		assertThrows(IllegalArgumentException.class, () -> sut2.labels(k -> "x", null, "A"));
+		var sut3 = Render.pill();
+		assertThrows(IllegalArgumentException.class, () -> sut3.labels(k -> "x", "p.", (String[])null));
+		var sut4 = Render.pill();
+		assertThrows(IllegalArgumentException.class, () -> sut4.labels(k -> "x", "p.", "A", null));
+	}
 }

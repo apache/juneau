@@ -115,11 +115,9 @@ public final class DealsPageBuilders {
 			text.put(k, labels.text("petstore.deals.board." + k));
 		var presets = new ArrayList<Map<String,Object>>();
 		for (var id : List.of("all", "open", "mine", "closing-this-month", "needs-approval")) {
-			if (eq(id, "mine") && (user == null || user.isBlank()))
-				continue;
-			if (eq(id, "needs-approval") && ! isManager(roles))
-				continue;
-			presets.add(Map.of("id", id, "label", labels.text("petstore.deals.board.preset." + id)));
+			var hidden = (eq(id, "mine") && (user == null || user.isBlank())) || (eq(id, "needs-approval") && ! isManager(roles));
+			if (! hidden)
+				presets.add(Map.of("id", id, "label", labels.text("petstore.deals.board.preset." + id)));
 		}
 		var swimlanes = List.of(Map.of("id", "owner", "label", labels.text("petstore.deals.board.swimlane.owner")),
 			Map.of("id", "none", "label", labels.text("petstore.deals.board.swimlane.none")));

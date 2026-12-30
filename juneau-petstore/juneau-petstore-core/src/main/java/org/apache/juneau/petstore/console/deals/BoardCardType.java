@@ -105,7 +105,7 @@ public class BoardCardType implements CardTypeHandler {
 		for (var key : new String[] {"bodyWrap", "moreUrl", "presets", "swimlaneOptions", "labels"})
 			if (body.get(key) != null)
 				board.append(key, body.get(key));
-		return new JsonMap().append("board", board);
+		return new JsonMap().append(TYPE, board);
 	}
 
 	private static String text(CardSource source, JsonMap body, String key) {

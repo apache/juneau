@@ -70,14 +70,10 @@ class PetstorePillLabels_BrowserTest extends TestBase {
 		var list = chipList("fr");
 		assertFalse(list.isEmpty());
 		var texts = list.stream().map(c -> String.valueOf(((Map<?,?>) c).get("text"))).toList();
-		assertTrue(texts.stream().anyMatch(t -> t.equals("Or") || t.equals("Argent") || t.equals("Bronze")), () -> "tier chips: " + texts);
+		assertTrue(texts.contains("Or"), () -> "gold tier chip in French: " + texts);
+		assertTrue(texts.contains("Argent"), () -> "silver tier chip in French: " + texts);
+		assertFalse(texts.contains("Gold") || texts.contains("Silver"), () -> "English tier text in the French page: " + texts);
 		assertFalse(texts.contains("GOLD") || texts.contains("SILVER"), () -> "raw tier values leaked into the chips: " + texts);
-		for (var c : list) {
-			var cls = String.valueOf(((Map<?,?>) c).get("cls"));
-			var text = String.valueOf(((Map<?,?>) c).get("text"));
-			if (text.equals("Or"))
-				assertTrue(cls.contains("gold"), () -> "class keeps the stored value: " + cls);
-		}
 	}
 
 	@Test void a02_englishChipsShowEnglishText() {

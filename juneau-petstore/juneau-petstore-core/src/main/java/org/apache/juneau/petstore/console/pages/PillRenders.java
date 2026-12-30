@@ -28,6 +28,8 @@ public final class PillRenders {
 	/** The {@link #lineApproval()} cell value of a line whose discount awaits a manager. */
 	public static final String APPROVAL_PENDING = "PENDING";
 
+	private static final String ACTIVE = "ACTIVE";
+
 	/** The {@link #lineApproval()} cell value of a discounted line a manager has approved. */
 	public static final String APPROVAL_APPROVED = "APPROVED";
 
@@ -105,7 +107,7 @@ public final class PillRenders {
 	/** Contact status: ACTIVE / INACTIVE. */
 	static Render contactStatus() {
 		return Render.pill()
-			.tone("ACTIVE", StatusTone.SUCCESS)
+			.tone(ACTIVE, StatusTone.SUCCESS)
 			.tone("INACTIVE", StatusTone.NEUTRAL);
 	}
 
@@ -132,7 +134,7 @@ public final class PillRenders {
 	static Render accountStatus() {
 		return Render.pill()
 			.tone("PROSPECT", StatusTone.INFO)
-			.tone("ACTIVE", StatusTone.SUCCESS)
+			.tone(ACTIVE, StatusTone.SUCCESS)
 			.tone("DORMANT", StatusTone.NEUTRAL);
 	}
 
@@ -170,7 +172,7 @@ public final class PillRenders {
 	 * @return A new renderer.
 	 */
 	static Render petStatus(LabelSource labels) {
-		return labelled(petStatus(), labels, "petstore.pill.petStatus.", "AVAILABLE", "PENDING", "SOLD");
+		return labelled(petStatus(), labels, "petstore.pill.petStatus.", "AVAILABLE", APPROVAL_PENDING, "SOLD");
 	}
 
 	/**
@@ -220,7 +222,7 @@ public final class PillRenders {
 	 * @return A new renderer.
 	 */
 	static Render contactStatus(LabelSource labels) {
-		return labelled(contactStatus(), labels, "petstore.pill.contactStatus.", "ACTIVE", "INACTIVE");
+		return labelled(contactStatus(), labels, "petstore.pill.contactStatus.", ACTIVE, "INACTIVE");
 	}
 
 	/**
@@ -250,7 +252,7 @@ public final class PillRenders {
 	 * @return A new renderer.
 	 */
 	static Render accountStatus(LabelSource labels) {
-		return labelled(accountStatus(), labels, "petstore.pill.accountStatus.", "PROSPECT", "ACTIVE", "DORMANT");
+		return labelled(accountStatus(), labels, "petstore.pill.accountStatus.", "PROSPECT", ACTIVE, "DORMANT");
 	}
 
 	/**

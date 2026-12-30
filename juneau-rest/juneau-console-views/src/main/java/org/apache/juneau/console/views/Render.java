@@ -232,13 +232,18 @@ public class Render {
 	 *
 	 * @param source The label source, usually for the request's language.  Must not be <jk>null</jk>.
 	 * @param keyPrefix The key prefix, such as <js>"app.pill.status."</js>.
-	 * @param values The stored values to label.
+	 * @param values The stored values to label.  Must not be <jk>null</jk>, and no value may be <jk>null</jk>.
 	 * @return This object.
 	 * @throws IllegalStateException If this is not a {@code pill} renderer.
+	 * @throws IllegalArgumentException If {@code source}, {@code keyPrefix} or {@code values} is <jk>null</jk>, or a value is <jk>null</jk>.
 	 */
 	public Render labels(LabelSource source, String keyPrefix, String...values) {
 		requirePill("labels");
+		if (source == null || keyPrefix == null || values == null)
+			throw new IllegalArgumentException("labels(source, keyPrefix, values) requires a non-null source, key prefix and values");
 		for (var v : values) {
+			if (v == null)
+				throw new IllegalArgumentException("labels(source, keyPrefix, values) does not accept a null value");
 			var text = source.find(keyPrefix + v.toLowerCase(Locale.ROOT));
 			if (inb(text))
 				label(v, text);
