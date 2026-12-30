@@ -320,6 +320,46 @@ async function scenario(id, fn) {
 		return during.fallback === true && log.fallbacks === 1 && c.isReady() && after.data.length === 3 && log.data >= 1;
 	});
 
+	// A forced sync after a gap (what a reconnect does) catches up from the watermark with no poll interval set.
+	await scenario('t21_forcedSyncAfterGapAppliesOpsAndKeepsLocalCopy', async () => {
+		const s = fakeServer(); const { c } = make(s);
+		await ask(c, req());
+		const before = s.calls.since;
+		s.sinceOps = [{ op: 'upsert', key: 'd', row: row('d', 'delta', 4) }, { op: 'remove', key: 'a' }]; s.sinceWatermark = 'w7';
+		await c.sync(true);
+		const r = await ask(c, req());
+		return s.calls.since === before + 1 && s.calls.snapshot === 1 && s.calls.head === 1
+			&& JSON.stringify(r.data.map(x => x.id)) === '["b","c","d"]' && c.isReady();
+	});
+
+	await scenario('t22_tooOldAfterGapDownloadsExactlyOneSnapshot', async () => {
+		const s = fakeServer(); const { c } = make(s);
+		await ask(c, req());
+		const before = s.calls.since;
+		s.sinceTooOld = true; s.watermark = 'w9'; s.rows = [row('z', 'zulu', 9)];
+		await c.sync(true);
+		const r = await ask(c, req());
+		return s.calls.since === before + 1 && s.calls.snapshot === 2 && JSON.stringify(r.data.map(x => x.id)) === '["z"]';
+	});
+
+	await scenario('t23_incompleteSinceFallsBackToASnapshot', async () => {
+		const s = fakeServer(); const inner = s.fetch;
+		const cutSince = async (url, opts) => {
+			const r = await inner(url, opts);
+			if (!url.includes('/since?'))
+				return r;
+			const text = (await r.text()).split('\n')[0] + '\n'; // meta line only: no end marker
+			return { ok: true, status: 200, text: async () => text, json: async () => JSON.parse(text) };
+		};
+		const { c } = make(s, null, { fetch: cutSince });
+		await ask(c, req());
+		const snapshots = s.calls.snapshot;
+		s.rows = [row('y', 'yankee', 8)]; s.watermark = 'w5';
+		await c.sync(true);
+		const r = await ask(c, req());
+		return s.calls.snapshot === snapshots + 1 && JSON.stringify(r.data.map(x => x.id)) === '["y"]' && c.isReady();
+	});
+
 	report.caseCount = Object.keys(report).length;
 	report.allPass = failures.length === 0;
 	report.failures = failures;

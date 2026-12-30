@@ -16832,15 +16832,27 @@
 		pendingBanner(table, ctx);
 	}
 
-	/** A reconnect gap lost frames: reload the table in place and forget every held change. */
+	/**
+	 * A reconnect gap lost frames: forget every held change, catch a cached table up from its change log, then reload the
+	 * table in place.  The catch-up is forced, so a gap shorter than the table's poll interval is caught too; a table with
+	 * no change log answers at once and reloads from its local copy.
+	 */
 	function reloadAfterGap(table, ctx) {
 		const st = rowFrameState(ctx);
 		st.queue.clear();
 		st.deferred.clear();
 		st.pending.clear();
 		pendingBanner(table, ctx);
-		if (ctx.dataTable) {
-			reloadTableData(ctx.dataTable, true);
+		const reload = function () {
+			if (ctx.dataTable) {
+				reloadTableData(ctx.dataTable, true);
+			}
+		};
+		const caught = typeof ctx.rowCache?.sync === "function" ? ctx.rowCache.sync(true) : null;
+		if (typeof caught?.then === "function") {
+			caught.then(reload, reload);
+		} else {
+			reload();
 		}
 	}
 

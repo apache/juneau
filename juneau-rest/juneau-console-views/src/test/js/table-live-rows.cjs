@@ -342,6 +342,31 @@ function bannerOf(x) { const b = x.table.__juneauPendingBanner; return b ? { tex
 	TB.reloadAfterGap(t.table, t.ctx);
 	out.gapReload = { reloads: J(t.dt.log.reloads), pending: t.ctx._rowFeed.pending.size, banner: t.table.__juneauPendingBanner == null };
 
+	// ---- gap reload on a cached table: the catch-up is forced and finishes before the reload ----
+	t = makeTable('client');
+	const gapLog = [];
+	const settle = [];
+	t.ctx.rowCache = { sync: function (force) {
+		gapLog.push('sync:' + force);
+		return { then: function (ok) { settle.push(ok); return this; } };
+	} };
+	TB.reloadAfterGap(t.table, t.ctx);
+	const reloadsBefore = t.dt.log.reloads.length;
+	settle.forEach(function (ok) { ok(); });
+	out.gapReloadCached = { sync: J(gapLog), reloadsBeforeSync: reloadsBefore, reloadsAfterSync: t.dt.log.reloads.length, pending: t.ctx._rowFeed.pending.size };
+	// a failed catch-up still reloads
+	t = makeTable('client');
+	const failed = [];
+	t.ctx.rowCache = { sync: function () { return { then: function (ok, bad) { failed.push(bad); return this; } }; } };
+	TB.reloadAfterGap(t.table, t.ctx);
+	failed.forEach(function (bad) { bad(new Error('x')); });
+	out.gapReloadCachedFailed = t.dt.log.reloads.length;
+	// a synchronous (non-thenable) answer reloads at once
+	t = makeTable('client');
+	t.ctx.rowCache = { sync: function () { return undefined; } };
+	TB.reloadAfterGap(t.table, t.ctx);
+	out.gapReloadCachedSync = t.dt.log.reloads.length;
+
 	// ---- deferral ----
 	t = makeTable('client');
 	const cell = t.store[0].tr.cells[0];

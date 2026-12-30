@@ -208,6 +208,16 @@ class ViewsJs_TableLiveRows_Test extends TestBase {
 		assertEquals(true, g.get("banner"));
 	}
 
+	@Test void b08_gapReloadOnACachedTableCatchesUpBeforeReloading() {
+		var g = m("gapReloadCached");
+		assertEquals("[\"sync:true\"]", g.get("sync"));
+		assertEquals(0, g.get("reloadsBeforeSync"));
+		assertEquals(1, g.get("reloadsAfterSync"));
+		assertEquals(0, g.get("pending"));
+		assertEquals(1, report.get("gapReloadCachedFailed"));
+		assertEquals(1, report.get("gapReloadCachedSync"));
+	}
+
 	@Test void c01_editingRowIsDeferredThenApplied() {
 		var d = m("deferEditing");
 		assertEquals(N1, d.get("row1"));

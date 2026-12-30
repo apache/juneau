@@ -19,6 +19,7 @@ package org.apache.juneau.petstore.console.contacts;
 import static org.apache.juneau.commons.utils.Shorts.*;
 
 import java.io.*;
+import java.time.*;
 import java.util.*;
 
 import org.apache.juneau.commons.beanquery.*;
@@ -81,6 +82,9 @@ public class ContactsRest extends PetstoreConsolePage implements RowDetailMixin,
 
 	private static final RowFrames ROWS = RowFrames.create(BUS, ROWS_TOPIC);
 
+	/** What a browser that missed some live frames catches up from; each upsert is logged once per audience kind. */
+	private static final ChangeLog CHANGES = ChangeLog.create().maxAge(Duration.ofMinutes(30)).build();
+
 	@Override
 	@SuppressWarnings({
 		"java:S2384" // The shared application bus is returned by design; the mixin serves sessions on it.
@@ -121,7 +125,7 @@ public class ContactsRest extends PetstoreConsolePage implements RowDetailMixin,
 	/** Publishes the contact's current row, each subscriber getting the row it would get from {@code /rows}. */
 	private void publish(Contact c) {
 		var account = accountName(c.getAccountId());
-		RowAudiences.upsert(ROWS, String.valueOf(c.getId()), c.getOwner(), (roles, user) -> ContactView.of(c, account, roles, user).frame());
+		RowAudiences.upsert(ROWS, CHANGES, String.valueOf(c.getId()), c.getOwner(), (roles, user) -> ContactView.of(c, account, roles, user).frame());
 	}
 
 	private String accountName(long accountId) {
@@ -172,7 +176,8 @@ public class ContactsRest extends PetstoreConsolePage implements RowDetailMixin,
 	private CachedRows cached(RestRequest req) {
 		var roles = ConsoleWrites.roles(req);
 		var tag = String.valueOf(ConsoleWrites.currentUser(req)) + '|' + roles;
-		return CachedRows.of(VIEW_QUERY.getSession(views(req)), ContactsPageBuilders.contactsTable(roles, labels(req))).ownSession().scope(p -> tag);
+		return CachedRows.of(VIEW_QUERY.getSession(views(req)), ContactsPageBuilders.contactsTable(roles, labels(req))).ownSession().scope(p -> tag)
+			.principal(ConsoleWrites::principalOf).changes(CHANGES);
 	}
 
 	/**
@@ -201,7 +206,8 @@ public class ContactsRest extends PetstoreConsolePage implements RowDetailMixin,
 	}
 
 	/**
-	 * The changes after a watermark.  The table keeps no change log, so a browser reloads rather than catching up.
+	 * The changes after a watermark, each row as the caller would get it from {@code /rows}.  A watermark from before a
+	 * restart, or older than the change log keeps, answers too old and the browser reloads the table.
 	 *
 	 * @param req The request.
 	 * @param res The response.
@@ -374,6 +380,7 @@ public class ContactsRest extends PetstoreConsolePage implements RowDetailMixin,
 			throw new Conflict(e.getMessage());
 		}
 		ROWS.remove(String.valueOf(id));
+		CHANGES.remove(String.valueOf(id));
 		return ActionResult.success(null).message(f("Deleted '%s %s'", c.getFirstName(), c.getLastName()));
 	}
 

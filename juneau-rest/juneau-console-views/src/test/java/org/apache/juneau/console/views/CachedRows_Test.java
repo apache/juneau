@@ -212,4 +212,35 @@ class CachedRows_Test extends TestBase {
 		var server = TableSpec.create("x").dataUrl("/q").dataMode(TableSpec.DataMode.SERVER).rowIdField("id").columns(Column.create("id"));
 		assertThrows(IllegalArgumentException.class, () -> CachedRows.of(s, server));
 	}
+	@Test void a15_headAnswersSinceTrueAndWatermarkWithSource() throws Exception {
+		var log = ChangeLog.create().build();
+		var head = Json.to(get(cr(3, "a15").changes(log), "/head", null).body(), Map.class);
+		assertEquals(true, head.get("since"));
+		assertEquals(log.watermark(), head.get("watermark"));
+		var plain = Json.to(get(cr(3, "a15"), "/head", null).body(), Map.class);
+		assertEquals(false, plain.get("since"));
+		assertNull(plain.get("watermark"));
+	}
+
+	@Test void a16_sinceWithNullPrincipalSeesOnlyPublicChanges() throws Exception {
+		var log = ChangeLog.create().build();
+		var c = cr(3, "a16").changes(log);
+		var w = log.watermark();
+		log.upsertTo("alice"::equals, "r0001", new Row("r0001", "secret", 1, true, "t")).upsert("r0002", new Row("r0002", "open", 1, true, "t"));
+		var anon = get(c, "/since?watermark=" + w, null).lines();
+		assertEquals(3, anon.size());
+		assertEquals("r0002", Json.to(anon.get(1), Map.class).get("key"));
+		assertEquals(4, get(c, "/since?watermark=" + w, "alice").lines().size());
+	}
+
+	@Test void a17_principalResolverDecidesTheAudience() throws Exception {
+		var log = ChangeLog.create().build();
+		var c = cr(3, "a17").changes(log).principal(req -> () -> "alice");
+		var w = log.watermark();
+		log.upsertTo("alice"::equals, "r0001", new Row("r0001", "secret", 1, true, "t"));
+		// The request carries no container principal, but the resolver names alice.
+		assertEquals(3, get(c, "/since?watermark=" + w, null).lines().size());
+		var other = cr(3, "a17").changes(log).principal(req -> null);
+		assertEquals(2, get(other, "/since?watermark=" + w, "alice").lines().size());
+	}
 }

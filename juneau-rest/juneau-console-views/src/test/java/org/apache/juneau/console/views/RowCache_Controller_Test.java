@@ -39,7 +39,8 @@ class RowCache_Controller_Test extends TestBase {
 		"t10_unanswerableRequestsFallBackPerRequest", "t11_networkFailureOnSyncKeepsServingOffline",
 		"t12_liveOpsChangeLocalAnswers", "t13_refreshDropsCopyAndReloads", "t14_truncatedSnapshotIsNotUsed",
 		"t15_persistFalseWritesNothing", "t16_pollIntervalTriggersSince", "t17_serverDownAtStartFallsBackWithoutClearing",
-		"t18_storeIgnoresIncompleteRecord", "t19_requestsDuringColdLoadGoToServer", "t20_liveUpsertKeepsOmittedFields");
+		"t18_storeIgnoresIncompleteRecord", "t19_requestsDuringColdLoadGoToServer", "t20_liveUpsertKeepsOmittedFields",
+		"t21_forcedSyncAfterGapAppliesOpsAndKeepsLocalCopy", "t22_tooOldAfterGapDownloadsExactlyOneSnapshot", "t23_incompleteSinceFallsBackToASnapshot");
 
 	private static Map<?,?> report;
 

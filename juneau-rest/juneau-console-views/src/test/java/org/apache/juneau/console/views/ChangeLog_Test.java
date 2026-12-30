@@ -19,6 +19,8 @@ package org.apache.juneau.console.views;
 import static org.junit.jupiter.api.Assertions.*;
 
 import java.time.*;
+import java.util.*;
+import java.util.concurrent.*;
 import java.util.concurrent.atomic.*;
 
 import org.apache.juneau.*;
@@ -105,5 +107,97 @@ class ChangeLog_Test extends TestBase {
 		var noAge = ChangeLog.create().maxAge(Duration.ZERO);
 		assertThrows(IllegalArgumentException.class, noEntries::build);
 		assertThrows(IllegalArgumentException.class, noAge::build);
+	}
+	@Test void a09_watermarkAtDroppedBoundaryAnswersEmptyList() {
+		var log = ChangeLog.create().maxEntries(2).build();
+		log.upsert("1", "a").upsert("2", "b");
+		var held = log.watermark();
+		log.upsert("3", "c");
+		// "1" was dropped; the client holds a watermark at seq 2, which equals droppedThrough only after "2" is dropped too.
+		log.upsert("4", "d");
+		var atBoundary = log.since(held, "u");
+		assertTrue(atBoundary.isPresent());
+		assertEquals(2, atBoundary.get().size());
+		log.upsert("5", "e");
+		assertTrue(log.since(held, "u").isEmpty());
+		var edge = ChangeLog.create().maxEntries(1).build();
+		edge.upsert("1", "a");
+		var w = edge.watermark();
+		edge.upsert("2", "b");
+		assertEquals(1, edge.since(w, "u").orElseThrow().size());
+		var dropped = edge.since(w.replaceAll("\\.\\d+$", ".0"), "u");
+		assertTrue(dropped.isEmpty());
+	}
+
+	@Test void a10_ageTrimOfEveryEntryKeepsCurrentWatermarkAnswerable() {
+		var clk = new Clk();
+		var log = ChangeLog.create().maxAge(Duration.ofMinutes(1)).clock(clk).build();
+		log.upsert("1", "a").upsert("2", "b");
+		var held = log.watermark();
+		clk.now.addAndGet(120_000);
+		var r = log.since(held, "u");
+		assertTrue(r.isPresent());
+		assertTrue(r.get().isEmpty());
+		log.upsert("3", "c");
+		assertEquals(1, log.since(held, "u").orElseThrow().size());
+	}
+
+	@Test void a11_removeReachesEveryPrincipal() {
+		var log = ChangeLog.create().build();
+		var w = log.watermark();
+		log.upsertTo("alice"::equals, "1", "secret").remove("1");
+		for (var who : new String[] {"alice", "bob", null}) {
+			var c = log.since(w, who).orElseThrow();
+			assertTrue(c.get(c.size() - 1).remove());
+		}
+		assertEquals(1, log.since(w, "bob").orElseThrow().size());
+	}
+
+	@Test void a12_upsertThenRemoveReplaysInOrder() {
+		var log = ChangeLog.create().build();
+		var w = log.watermark();
+		log.upsertTo(p -> true, "7", "row").remove("7").upsertTo(p -> true, "7", "again");
+		var c = log.since(w, "u").orElseThrow();
+		assertEquals(3, c.size());
+		assertFalse(c.get(0).remove());
+		assertTrue(c.get(1).remove());
+		assertFalse(c.get(2).remove());
+		assertEquals("again", c.get(2).row());
+	}
+
+	@Test void a13_concurrentWritersAndReaderLoseNothing() throws Exception {
+		var log = ChangeLog.create().maxEntries(100_000).build();
+		var w = log.watermark();
+		var writers = 4;
+		var perWriter = 500;
+		var pool = Executors.newFixedThreadPool(writers + 1);
+		try {
+			var go = new CountDownLatch(1);
+			var futures = new ArrayList<Future<?>>();
+			for (var t = 0; t < writers; t++) {
+				var id = t;
+				futures.add(pool.submit(() -> {
+					go.await();
+					for (var i = 0; i < perWriter; i++)
+						log.upsert(id + "-" + i, "r");
+					return null;
+				}));
+			}
+			var reads = pool.submit(() -> {
+				go.await();
+				for (var i = 0; i < 200; i++)
+					assertTrue(log.since(w, "u").isPresent());
+				return null;
+			});
+			go.countDown();
+			for (var f : futures)
+				f.get();
+			reads.get();
+		} finally {
+			pool.shutdownNow();
+		}
+		var all = log.since(w, "u").orElseThrow();
+		assertEquals(writers * perWriter, all.size());
+		assertEquals(writers * perWriter, all.stream().map(ChangeSource.Change::key).distinct().count());
 	}
 }

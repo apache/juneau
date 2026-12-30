@@ -22,6 +22,7 @@ import java.util.*;
 import java.util.function.*;
 
 import org.apache.juneau.console.bus.*;
+import org.apache.juneau.console.views.*;
 import org.apache.juneau.petstore.auth.*;
 
 /**
@@ -63,6 +64,28 @@ public final class RowAudiences {
 			rows.upsertTo(s -> kindOf(s, owner) == kind, key, rowFor.apply(rolesOf(kind), userOf(kind, owner)));
 	}
 
+	/**
+	 * Publishes an upsert to every audience and records it in a change log, so a browser that missed the frame can catch
+	 * up from the log.
+	 *
+	 * <p>
+	 * The log gets one entry per audience, each limited to the principals of that kind and carrying the same row the
+	 * frame carries, so a caught-up row never differs from a live one.
+	 *
+	 * @param rows The frame publisher.
+	 * @param log The change log that backs the table's catch-up.
+	 * @param key The row key.
+	 * @param owner The record's owner.
+	 * @param rowFor Builds the row for a subscriber of the given roles and user.
+	 */
+	public static void upsert(RowFrames rows, ChangeLog log, String key, String owner, BiFunction<List<String>,String,Map<String,Object>> rowFor) {
+		for (var kind : Kind.values()) {
+			var row = rowFor.apply(rolesOf(kind), userOf(kind, owner));
+			rows.upsertTo(s -> kindOf(s, owner) == kind, key, row);
+			log.upsertTo(p -> kindOf(p, owner) == kind, key, row);
+		}
+	}
+
 	private static List<String> rolesOf(Kind kind) {
 		return List.of(switch (kind) {
 			case MANAGER -> PetstoreRoles.MANAGER;
@@ -80,11 +103,15 @@ public final class RowAudiences {
 	}
 
 	private static Kind kindOf(BusSession s, String owner) {
-		var roles = ConsoleWrites.rolesOf(s.principalName());
+		return kindOf(s.principalName(), owner);
+	}
+
+	private static Kind kindOf(String principal, String owner) {
+		var roles = ConsoleWrites.rolesOf(principal);
 		if (PetstoreRoles.isManager(roles))
 			return Kind.MANAGER;
 		if (roles.contains(PetstoreRoles.REP))
-			return eq(owner, ConsoleWrites.userOf(s.principalName())) ? Kind.OWNER : Kind.OTHER_REP;
+			return eq(owner, ConsoleWrites.userOf(principal)) ? Kind.OWNER : Kind.OTHER_REP;
 		return Kind.VIEWER;
 	}
 }

@@ -299,6 +299,130 @@ class ContactsRest_Test extends TestBase {
 	}
 
 	//-----------------------------------------------------------------------------------------------------------------
+	// e - catching up after a gap
+	//-----------------------------------------------------------------------------------------------------------------
+
+	/** The callers whose catch-up rows must match their {@code /rows}: manager, owning rep, other rep, viewer and anonymous. */
+	private static final List<String> CALLERS = Arrays.asList("petstore-manager", "petstore-rep", "petstore-rep-02", "petstore-viewer", null);
+
+	private static MockRestClient asOrAnonymous(String token) {
+		return token == null ? client() : as(token);
+	}
+
+	private static String watermark() throws Exception {
+		return new JsonMap(client().get("/console/contacts/cache/head").run().assertStatus(200).getContent().asString()).getString("watermark");
+	}
+
+	/** The parsed NDJSON lines of a catch-up call. */
+	private static List<JsonMap> since(String token, String watermark) throws Exception {
+		var body = asOrAnonymous(token).get("/console/contacts/cache/since?watermark=" + watermark).run().assertStatus(200).getContent().asString();
+		var out = new ArrayList<JsonMap>();
+		for (var line : body.split("\n"))
+			if (! line.isBlank())
+				out.add(new JsonMap(line));
+		return out;
+	}
+
+	/** The ops of a catch-up call that name a key, in order. */
+	private static List<JsonMap> opsFor(String token, String watermark, String key) throws Exception {
+		return since(token, watermark).stream().filter(l -> eq("upsert", l.getString("op")) || eq("remove", l.getString("op"))).filter(l -> eq(key, l.getString("key"))).toList();
+	}
+
+	private static JsonMap rowsRow(String token, String key) throws Exception {
+		for (var r : new JsonList(asOrAnonymous(token).get("/console/contacts/rows").run().assertStatus(200).getContent().asString()).elements(JsonMap.class))
+			if (eq(key, String.valueOf(r.getLong("id"))))
+				return r;
+		return null;
+	}
+
+	private static String createFor(String owner, String last) throws Exception {
+		var body = "{\"fields\":{\"accountId\":\"1\",\"firstName\":\"Gap\",\"lastName\":\"" + last + "\",\"email\":\"gap@example.org\",\"phone\":\"555-0100\",\"owner\":\"" + owner + "\",\"status\":\"ACTIVE\"}}";
+		var r = new JsonMap(as("petstore-manager").post("/console/contacts", body).contentType("application/json").run().assertStatus(200).getContent().asString());
+		return String.valueOf(r.getMap("row").getLong("id"));
+	}
+
+	/** The row the caller's cached copy holds for a key after a snapshot, or <jk>null</jk>. */
+	private static JsonMap snapshotRow(String token, String key) throws Exception {
+		var body = asOrAnonymous(token).get("/console/contacts/cache/snapshot").run().assertStatus(200).getContent().asString();
+		for (var line : body.split("\n")) {
+			if (line.isBlank())
+				continue;
+			var m = new JsonMap(line);
+			if (eq(key, String.valueOf(m.get("id"))))
+				return m;
+		}
+		return null;
+	}
+
+	/** Every field the catch-up row carries equals the same field of {@code /rows} and of the snapshot for that caller. */
+	private static void assertSameRow(String token, JsonMap caughtUp, String key) throws Exception {
+		var live = rowsRow(token, key);
+		var snap = snapshotRow(token, key);
+		assertNotNull(live, "no /rows row for " + token);
+		assertNotNull(snap, "no snapshot row for " + token);
+		assertFalse(caughtUp.getMap("row").isEmpty());
+		for (var e : caughtUp.getMap("row").entrySet()) {
+			assertEquals(live.get(e.getKey()), e.getValue(), "caller " + token + " field " + e.getKey() + " vs /rows");
+			assertEquals(snap.get(e.getKey()), e.getValue(), "caller " + token + " field " + e.getKey() + " vs snapshot");
+		}
+	}
+
+	@Test void e01_headNowOffersACatchUp() throws Exception {
+		var head = new JsonMap(client().get("/console/contacts/cache/head").run().assertStatus(200).getContent().asString());
+		assertEquals(true, head.getBoolean("since"));
+		assertNotNull(head.getString("watermark"));
+	}
+
+	@Test void e02_aCreateIsCaughtUpAsEachCallersOwnRow() throws Exception {
+		var mark = watermark();
+		var key = createFor("rep01", "GapCreate");
+		for (var token : CALLERS) {
+			var ops = opsFor(token, mark, key);
+			assertEquals(1, ops.size(), "caller " + token);
+			assertEquals("upsert", ops.get(0).getString("op"));
+			assertSameRow(token, ops.get(0), key);
+		}
+		// Masking really differs by audience, so the match above is not vacuous.
+		assertNotEquals(opsFor("petstore-manager", mark, key).get(0).getMap("row").get("email"), opsFor("petstore-viewer", mark, key).get(0).getMap("row").get("email"));
+	}
+
+	@Test void e03_anOwnerReassignedInsideTheGapGivesEachAudienceItsOwnRow() throws Exception {
+		var key = createFor("rep01", "GapReassign");
+		var mark = watermark();
+		as("petstore-manager").put("/console/contacts/" + key, "{\"fields\":{\"owner\":\"rep02\"}}").contentType("application/json").run().assertStatus(200);
+		for (var token : CALLERS) {
+			var ops = opsFor(token, mark, key);
+			assertEquals(1, ops.size(), "caller " + token);
+			assertSameRow(token, ops.get(0), key);
+		}
+		for (var token : CALLERS)
+			assertEquals("rep02", opsFor(token, mark, key).get(0).getMap("row").get("owner"), "caller " + token);
+	}
+
+	@Test void e04_anUpsertThenARemoveReplayInOrderAndTheRowEndsAbsent() throws Exception {
+		var mark = watermark();
+		var key = createFor("rep01", "GapDelete");
+		as("petstore-manager").put("/console/contacts/" + key, "{\"fields\":{\"title\":\"Edited\"}}").contentType("application/json").run().assertStatus(200);
+		as("petstore-manager").delete("/console/contacts/" + key).run().assertStatus(200);
+		for (var token : CALLERS) {
+			var ops = opsFor(token, mark, key);
+			assertEquals(List.of("upsert", "upsert", "remove"), ops.stream().map(o -> o.getString("op")).toList(), "caller " + token);
+			assertNull(rowsRow(token, key));
+		}
+	}
+
+	@Test void e05_aWatermarkFromAnotherRunOrALostPositionIsTooOld() throws Exception {
+		var other = since("petstore-manager", "restarted.1");
+		assertEquals(true, other.get(0).getBoolean("tooOld"));
+		assertNull(other.get(0).get("watermark"));
+		var garbage = since(null, "nonsense");
+		assertEquals(true, garbage.get(0).getBoolean("tooOld"));
+		var fresh = since("petstore-manager", watermark());
+		assertEquals(false, fresh.get(0).getBoolean("tooOld"));
+		assertEquals(0, fresh.get(fresh.size() - 1).getInt("ops"));
+	}
+
+	//-----------------------------------------------------------------------------------------------------------------
 	// d - the page
 	//-----------------------------------------------------------------------------------------------------------------
 
