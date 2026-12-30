@@ -101,7 +101,7 @@ public final class ActivitiesPageBuilders {
 			.columns(
 				column("id").searchType(SearchType.NUMERIC),
 				column("at").labelKey("when").render("timestamp").searchType(SearchType.TIMESTAMP),
-				column("kind").render(PillRenders.activityKind()).searchType(SearchType.ENUM),
+				column("kind").render(PillRenders.activityKind(labels)).searchType(SearchType.ENUM),
 				column("subject").searchType(SearchType.TEXT),
 				column("accountName").labelKey("account").searchType(SearchType.TEXT),
 				column("dealName").labelKey("deal").searchType(SearchType.TEXT),

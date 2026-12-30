@@ -230,6 +230,8 @@ class DealsRest_Lines_Test extends TestBase {
 		return sink;
 	}
 
+	private static final Set<String> VIEWER_FIELDS = Set.of("canEdit", "canChangeStage", "canReassign", "stageOptions");
+
 	@Test void a07_lineWritePublishesDealRow() throws Exception {
 		var d = deal("rep01");
 		var key = String.valueOf(d.getId());
@@ -240,6 +242,15 @@ class DealsRest_Lines_Test extends TestBase {
 		assertEquals(1, ups.size());
 		assertEquals("upsert", ups.get(0).get("op"));
 		assertEquals(30.0, ((Number)((Map<?,?>)ups.get(0).get("row")).get("amount")).doubleValue());
+		// The pushed frame carries the same row the table's /rows data endpoint serves for the deal.
+		// Only the viewer-specific permission fields differ: the frame is the same for every viewer.
+		var frameRow = (Map<?,?>)ups.get(0).get("row");
+		var tableRow = row(c, d.getId());
+		for (var e : tableRow.entrySet())
+			if (! VIEWER_FIELDS.contains(e.getKey()))
+				assertEquals(e.getValue(), frameRow.get(e.getKey()), "field " + e.getKey());
+		assertTrue(tableRow.getBoolean("canEdit"));
+		assertFalse((Boolean)frameRow.get("canEdit"));
 		put(c, linesPath(d) + "/" + firstLine(d).getId(), "{\"quantity\":\"4\"}");
 		assertEquals(2, sink.payloads(key).size());
 		c.delete(linesPath(d) + "/" + firstLine(d).getId()).run().assertStatus(200);
@@ -249,7 +260,7 @@ class DealsRest_Lines_Test extends TestBase {
 	@Test void a08_actionsUseRefreshDetail() throws Exception {
 		var manager = tableJson(MANAGER);
 		var rep = tableJson(REP);
-		assertTrue(manager.contains("\"onSuccess\":\"refreshDetail\"") || manager.contains("onSuccess=refreshDetail"), manager);
+		assertTrue(manager.contains("\"onSuccess\":\"refreshDetail\""), manager);
 		// three inline edits, remove and add on a rep's detail, plus the copy of add-line the related tab's "+ New" button carries;
 		// a manager's also carries approve
 		assertEquals(6, count(rep, "refreshDetail"), rep);

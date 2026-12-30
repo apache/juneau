@@ -483,5 +483,44 @@ if (datesJsonPath) {
 })();
 
 console.warn = realWarn;
+// --- pill labels: the user types the shown text; the filter runs on the stored value ------------------------------
+(function pillLabels() {
+	const spec = { id: 'pill', meta: { labels: { WON: 'Gagn\u00e9e', NEGOTIATION: 'En n\u00e9gociation', LOST: 'Perdue' } } };
+	const deps = { parseRenderId: NS.parseRenderId, resolveRenderer: NS.resolveRenderer, warn: function () { /* not under test */ } };
+	const def = NS.init.buildColumnDef({ data: 'stage', render: spec }, deps, true);
+	out.pillLabelsPairs = (def.juneauPillLabels || []).map(function (p) { return p.label + '=' + p.raw; });
+	const plain = NS.init.buildColumnDef({ data: 'stage', render: { id: 'pill', meta: { tones: { WON: 'success' } } } }, deps, true);
+	out.pillLabelsAbsentWithoutLabels = plain.juneauPillLabels === undefined;
+	const tr = NS.init.translatePillLabels;
+	out.pillLabelsTranslate = [
+		tr('gagn\u00e9e', def.juneauPillLabels),
+		tr('$eq(Gagn\u00e9e)', def.juneauPillLabels),
+		tr('$in(Gagn\u00e9e, Perdue)', def.juneauPillLabels),
+		tr('En n\u00e9gociation', def.juneauPillLabels),
+		tr('Perdues', def.juneauPillLabels),
+		tr('$eq(WON)', def.juneauPillLabels)
+	];
+	// A client-filtered table: the typed label filters the stored rows.
+	const rows = [{ stage: 'WON' }, { stage: 'LOST' }, { stage: 'NEGOTIATION' }];
+	const ctx = {
+		viewDef: { id: 'pl', dataMode: 'client', columns: [{ data: 'stage', search: { type: 'enum', operators: ENUM_OPS } }] },
+		optsColumns: [{ data: 'stage', juneauPillLabels: def.juneauPillLabels }],
+		dataTable: null
+	};
+	const col = fakeCol(0, { title: 'stage' });
+	ctx.dataTable = fakeDt([col]);
+	const r = I.setColumnExpr(ctx, col, '$in(Gagn\u00e9e,Perdue)');
+	out.pillLabelsClientOk = r.ok;
+	out.pillLabelsClientRows = rows.map(function (row, i) { return col.fixedFns().every(function (fn) { return fn(row.stage, row, i) === true; }); });
+	out.pillLabelsClientStored = I.getColumnExpr(ctx, col);
+	// A server table: the request carries stored values (per-column search and an exact-label global term).
+	const d = { search: { value: 'Gagn\u00e9e' }, columns: [{ data: 'stage', search: { value: '$eq(Perdue)' } }, { data: 'other', search: { value: 'Perdue' } }] };
+	I.buildServerRequest({ columns: [{ data: 'stage', juneauPillLabels: def.juneauPillLabels }, { data: 'other' }] }, { id: 'x' }, {}, d);
+	out.pillLabelsServer = [d.search.value, d.columns[0].search.value, d.columns[1].search.value];
+	const d2 = { search: { value: 'something else' }, columns: [] };
+	I.buildServerRequest({ columns: [{ data: 'stage', juneauPillLabels: def.juneauPillLabels }] }, { id: 'x' }, {}, d2);
+	out.pillLabelsServerOtherTerm = d2.search.value;
+})();
+
 out.warnings = warnings;
 process.stdout.write(JSON.stringify(out));

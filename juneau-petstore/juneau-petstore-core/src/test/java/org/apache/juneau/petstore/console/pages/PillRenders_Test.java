@@ -22,7 +22,9 @@ import java.util.*;
 
 import org.apache.juneau.*;
 import org.apache.juneau.console.views.*;
+import org.apache.juneau.marshall.cp.*;
 import org.apache.juneau.marshall.marshaller.*;
+import org.apache.juneau.petstore.console.*;
 import org.apache.juneau.petstore.dto.*;
 import org.apache.juneau.petstore.service.*;
 import org.junit.jupiter.api.*;
@@ -118,5 +120,66 @@ class PillRenders_Test extends TestBase {
 		var aboveLimit = new DealLine().setDiscountPct(DealRules.DISCOUNT_LIMIT + 0.1).setDiscountApproved(false);
 		assertEquals("APPROVED", PillRenders.lineApprovalValue(atLimit), "exactly the limit is not pending");
 		assertEquals("PENDING", PillRenders.lineApprovalValue(aboveLimit), "just above the limit is pending");
+	}
+
+	private static final Labels EN = Labels.root();
+	private static final Labels FR = Labels.of(Messages.of(PetstoreConsoleResource.class).forLocale(Locale.FRENCH));
+
+	private static Map<?,?> labels(Render r) {
+		return (Map<?,?>)((Map<?,?>)Json.to(json(r), Map.class).get("meta")).get("labels");
+	}
+
+	@Test void c01_dealStage_labelsFollowTheLanguage() {
+		assertEquals("Gagn\u00e9e", labels(PillRenders.dealStage(FR)).get("WON"));
+		assertEquals("Won", labels(PillRenders.dealStage(EN)).get("WON"));
+		assertEquals("success", tones(PillRenders.dealStage(FR)).get("WON"), "tones stay keyed by the stored value");
+	}
+
+	@Test void c02_noLabelSource_showsStoredValues() {
+		assertNull(((Map<?,?>)Json.to(json(PillRenders.dealStage((LabelSource)null)), Map.class).get("meta")).get("labels"));
+		assertNull(((Map<?,?>)Json.to(json(PillRenders.dealStage()), Map.class).get("meta")).get("labels"));
+	}
+
+	@Test void c03_everyStatusPillValueHasALabelInBothLanguages() {
+		var all = new LinkedHashMap<String,Render[]>();
+		all.put("petStatus", new Render[]{PillRenders.petStatus(EN), PillRenders.petStatus(FR)});
+		all.put("changeState", new Render[]{PillRenders.changeState(EN), PillRenders.changeState(FR)});
+		all.put("jobState", new Render[]{PillRenders.jobState(EN), PillRenders.jobState(FR)});
+		all.put("auditAction", new Render[]{PillRenders.auditAction(EN), PillRenders.auditAction(FR)});
+		all.put("dealStage", new Render[]{PillRenders.dealStage(EN), PillRenders.dealStage(FR)});
+		all.put("contactStatus", new Render[]{PillRenders.contactStatus(EN), PillRenders.contactStatus(FR)});
+		all.put("activityKind", new Render[]{PillRenders.activityKind(EN), PillRenders.activityKind(FR)});
+		all.put("accountTier", new Render[]{PillRenders.accountTier(EN), PillRenders.accountTier(FR)});
+		all.put("accountStatus", new Render[]{PillRenders.accountStatus(EN), PillRenders.accountStatus(FR)});
+		all.put("lineApproval", new Render[]{PillRenders.lineApproval(EN), PillRenders.lineApproval(FR)});
+		for (var e : all.entrySet())
+			for (var r : e.getValue()) {
+				var toneKeys = tones(r).keySet();
+				assertEquals(toneKeys, labels(r).keySet(), () -> e.getKey() + ": every toned value needs a label");
+			}
+	}
+
+	@Test void c04_speciesAndEntityStayRaw() {
+		assertNull(((Map<?,?>)Json.to(json(PillRenders.species()), Map.class).get("meta")).get("labels"));
+		assertNull(((Map<?,?>)Json.to(json(PillRenders.entity()), Map.class).get("meta")).get("labels"));
+	}
+
+	private static Set<String> pillKeys(String resource) throws Exception {
+		var props = new Properties();
+		try (var in = PetstoreConsoleResource.class.getResourceAsStream(resource)) {
+			assertNotNull(in, resource);
+			props.load(in);
+		}
+		var keys = new TreeSet<String>();
+		for (var k : props.stringPropertyNames())
+			if (k.startsWith("petstore.pill.") || k.startsWith("petstore.deals.stage."))
+				keys.add(k);
+		return keys;
+	}
+
+	@Test void d01_pillLabelKeysMatchInBothBundles() throws Exception {
+		var en = pillKeys("PetstoreConsoleResource.properties");
+		assertFalse(en.isEmpty());
+		assertEquals(en, pillKeys("PetstoreConsoleResource_fr.properties"));
 	}
 }

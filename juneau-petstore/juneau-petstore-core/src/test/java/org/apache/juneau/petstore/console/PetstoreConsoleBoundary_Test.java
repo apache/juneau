@@ -333,7 +333,7 @@ class PetstoreConsoleBoundary_Test extends TestBase {
 
 	@Test void i02_keyEndpointsAreNotServedOnGet() throws Exception {
 		var r = send("GET", "/console/ops/jobs/species/DOG/key", null, null, null, null);
-		assertTrue(r.statusCode() == 404 || r.statusCode() == 405, () -> r.statusCode() + " " + r.body());
+		assertEquals(405, r.statusCode(), r::body);
 		assertNotContains("idempotencyKey", r.body());
 	}
 

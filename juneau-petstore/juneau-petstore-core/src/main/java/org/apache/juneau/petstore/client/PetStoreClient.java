@@ -80,19 +80,19 @@ public interface PetStoreClient {
 	 * Retrieves a deal, with its lines.
 	 *
 	 * @param id The deal ID.
-	 * @return The deal.
+	 * @return The deal, including its derived amount, line count, probability and pending approvals.
 	 */
 	@RemoteGet("/deals/{id}")
-	DealWithLines getDeal(@Path("id") long id);
+	DealView getDeal(@Path("id") long id);
 
 	/**
 	 * Creates a deal, with optional first lines.
 	 *
 	 * @param deal The deal.  Its amount and other derived values are ignored.
-	 * @return The created deal, with its lines.
+	 * @return The created deal, with its lines and derived values.
 	 */
 	@RemotePost("/deals")
-	DealWithLines createDeal(@Content DealWithLines deal);
+	DealView createDeal(@Content DealWithLines deal);
 
 	/**
 	 * Lists the lines of a deal.
@@ -101,7 +101,7 @@ public interface PetStoreClient {
 	 * @return The lines.
 	 */
 	@RemoteGet("/deals/{dealId}/lines")
-	List<DealLine> getLines(@Path("dealId") long dealId);
+	List<DealLineView> getLines(@Path("dealId") long dealId);
 
 	/**
 	 * Adds a line to an open deal.
@@ -111,7 +111,7 @@ public interface PetStoreClient {
 	 * @return The new line.
 	 */
 	@RemotePost("/deals/{dealId}/lines")
-	DealLine addLine(@Path("dealId") long dealId, @Content DealLine line);
+	DealLineView addLine(@Path("dealId") long dealId, @Content DealLine line);
 
 	/**
 	 * Changes a line of an open deal.
@@ -122,7 +122,7 @@ public interface PetStoreClient {
 	 * @return The line.
 	 */
 	@RemotePut("/deals/{dealId}/lines/{lineId}")
-	DealLine updateLine(@Path("dealId") long dealId, @Path("lineId") long lineId, @Content DealLine line);
+	DealLineView updateLine(@Path("dealId") long dealId, @Path("lineId") long lineId, @Content DealLine line);
 
 	/**
 	 * Removes a line from an open deal.
@@ -141,7 +141,7 @@ public interface PetStoreClient {
 	 * @return The line.
 	 */
 	@RemotePut("/deals/{dealId}/lines/{lineId}/approve")
-	DealLine approveDiscount(@Path("dealId") long dealId, @Path("lineId") long lineId);
+	DealLineView approveDiscount(@Path("dealId") long dealId, @Path("lineId") long lineId);
 
 	/**
 	 * Lists all contacts.
