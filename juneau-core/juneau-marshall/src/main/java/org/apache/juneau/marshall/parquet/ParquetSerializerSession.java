@@ -28,6 +28,7 @@ import java.util.*;
 
 import org.apache.juneau.commons.bean.*;
 import org.apache.juneau.marshall.*;
+import org.apache.juneau.marshall.annotated.*;
 import org.apache.juneau.marshall.serializer.*;
 import org.apache.juneau.marshall.stream.*;
 
@@ -43,7 +44,7 @@ import org.apache.juneau.marshall.stream.*;
 	"java:S9391", // Row/column loops stay imperative because their bodies call methods that throw checked SerializeException/IOException
 	"resource" // Output streams managed by calling code
 })
-public class ParquetSerializerSession extends OutputStreamSerializerSession implements RecordWritable, ArrayRecordWritable {
+public class ParquetSerializerSession extends OutputStreamSerializerSession implements RecordWritable, ArrayRecordWritable, BinaryAnnotatable {
 
 	private static final byte[] MAGIC = "PAR1".getBytes(StandardCharsets.UTF_8);
 
@@ -77,10 +78,45 @@ public class ParquetSerializerSession extends OutputStreamSerializerSession impl
 	}
 
 	private final ParquetSerializer ctx;
+	private BinaryTracer tracer;      // null when tracing is off.
+	private int traceRowGroup;        // Row group being written, for the trace labels.
+	private int tracePage;            // Page within the current column chunk, for the trace labels.
 
 	protected ParquetSerializerSession(Builder builder) {
 		super(builder);
 		ctx = builder.ctx;
+	}
+
+	/**
+	 * Serializes the specified object and reports what each byte range of the output means.
+	 *
+	 * <p>
+	 * Parquet is columnar and compressed, so the trace follows its structure rather than individual values: the
+	 * opening magic, then for each row group and column chunk a page header (Thrift compact) and its page data (opaque),
+	 * then the Thrift file metadata, the footer length and the closing magic.  The schema and row group summary are
+	 * carried in the detail text of the file metadata segment.
+	 *
+	 * <p>
+	 * The bytes are identical to those written by {@link #write(Object, Object)}.
+	 *
+	 * @param o The object to serialize.
+	 * @return The bytes together with their segments.  Never <jk>null</jk>.
+	 * @throws SerializeException If a problem occurred trying to convert the output.
+	 */
+	@Override /* BinaryAnnotatable */
+	public AnnotatedBinary annotate(Object o) throws SerializeException {
+		var segments = new ArrayList<BinarySegment>();
+		var baos = new ByteArrayOutputStream();
+		tracer = new BinaryTracer(segments::add);
+		try {
+			write(o, baos);
+		} catch (IOException e) {
+			throw new SerializeException(this, e);
+		} finally {
+			tracer.finish();
+			tracer = null;
+		}
+		return new AnnotatedBinary("parquet", baos.toByteArray(), segments);
 	}
 
 	/**
@@ -136,7 +172,7 @@ public class ParquetSerializerSession extends OutputStreamSerializerSession impl
 
 	@Override
 	protected void doWrite(SerializerPipe pipe, Object o) throws IOException, SerializeException {
-		var out = pipe.getOutputStream();
+		var out = nn(tracer) ? tracer.wrap(pipe.getOutputStream()) : pipe.getOutputStream();
 		var rows = collectBeans(o);
 		if (rows.isEmpty()) {
 			writeEmptyFile(out);
@@ -162,7 +198,8 @@ public class ParquetSerializerSession extends OutputStreamSerializerSession impl
 			}
 		}
 		var leafColumns = ParquetSchemaBuilder.getLeafColumns(schema);
-		writeMagic(out);
+		mapListProps = mapListProperties(leafColumns);
+		writeMagic(out, BinaryKind.HEADER, "opening magic");
 		long dataStart = 4;
 		var rowGroups = new ArrayList<RowGroupMeta>();
 		long fileOffset = dataStart;
@@ -174,7 +211,9 @@ public class ParquetSerializerSession extends OutputStreamSerializerSession impl
 			var batch = rows.subList(start, Math.min(start + rowsPerRowGroup, rows.size()));
 			long groupStart = fileOffset;
 			var columnChunks = new ArrayList<ColumnChunkMeta>();
+			traceRowGroup = rowGroups.size();
 			for (var col : leafColumns) {
+				tracePage = 0;
 				var chunk = writeColumnChunk(out, batch, col, fileOffset);
 				columnChunks.add(chunk);
 				fileOffset += chunk.totalCompressedSize;
@@ -187,10 +226,7 @@ public class ParquetSerializerSession extends OutputStreamSerializerSession impl
 			}
 			rowGroups.add(new RowGroupMeta(columnChunks, totalByteSize, batch.size(), groupStart, totalCompressedSize));
 		}
-		var footerBytes = writeFileMetaData(schema, rows.size(), rowGroups);
-		out.write(footerBytes);
-		writeLe4(out, footerBytes.length);
-		out.write(MAGIC);
+		writeFooter(out, schema, rows.size(), rowGroups);
 	}
 
 	/** Returns the first non-null value of the named entry across the key/value rows, so a leading null does not hide the column type. */
@@ -222,17 +258,97 @@ public class ParquetSerializerSession extends OutputStreamSerializerSession impl
 	private static final int BYTES_PER_ROW_ESTIMATE = 32;
 
 	private void writeEmptyFile(OutputStream out) throws IOException {
-		writeMagic(out);
+		writeMagic(out, BinaryKind.HEADER, "opening magic");
 		var schema = List.of(
 			new ParquetSchemaElement("root", null, null, null, 0, null, null, null, null, null));
-		var footerBytes = writeFileMetaData(schema, 0L, List.of());
-		out.write(footerBytes);
-		writeLe4(out, footerBytes.length);
-		out.write(MAGIC);
+		writeFooter(out, schema, 0L, List.of());
 	}
 
-	private static void writeMagic(OutputStream out) throws IOException {
+	private void writeMagic(OutputStream out, BinaryKind kind, String what) throws IOException {
+		if (tracer == null) {
+			out.write(MAGIC);
+			return;
+		}
+		var start = tracer.begin();
 		out.write(MAGIC);
+		tracer.end(start, kind, what, "\"PAR1\"");
+	}
+
+	/** Writes the Thrift file metadata, the footer length and the closing magic. */
+	private void writeFooter(OutputStream out, List<ParquetSchemaElement> schema, long numRows, List<RowGroupMeta> rowGroups) throws IOException {
+		var footerBytes = writeFileMetaData(schema, numRows, rowGroups);
+		if (tracer == null) {
+			out.write(footerBytes);
+			writeLe4(out, footerBytes.length);
+			out.write(MAGIC);
+			return;
+		}
+		tracer.label(BinaryRole.STRUCTURE, "FileMetaData");
+		var start = tracer.begin();
+		out.write(footerBytes);
+		tracer.end(start, BinaryKind.FOOTER, describeFooter(schema, numRows, rowGroups), null);
+		start = tracer.begin();
+		writeLe4(out, footerBytes.length);
+		tracer.end(start, BinaryKind.LENGTH, "footer length " + footerBytes.length, null);
+		writeMagic(out, BinaryKind.FOOTER, "closing magic");
+	}
+
+	/** Summarises the schema and the row groups for the detail text of the file metadata segment. */
+	private String describeFooter(List<ParquetSchemaElement> schema, long numRows, List<RowGroupMeta> rowGroups) {
+		var sb = new StringBuilder("thrift FileMetaData: ").append(numRows).append(" rows, ").append(schema.size()).append(" schema elements, ")
+			.append(rowGroups.size()).append(" row groups, codec ").append(ctx.compressionCodec.name()).append("; schema [");
+		var first = true;
+		for (var e : ParquetSchemaBuilder.getLeafColumns(schema)) {
+			sb.append(first ? "" : ", ").append(e.path).append(':').append(typeName(e.type));
+			first = false;
+		}
+		sb.append(']');
+		for (var i = 0; i < rowGroups.size(); i++) {
+			var rg = rowGroups.get(i);
+			sb.append("; row group ").append(i).append(": ").append(rg.numRows).append(" rows, ").append(rg.columns.size()).append(" column chunks, ")
+				.append(rg.totalByteSize).append(" bytes uncompressed, ").append(rg.totalCompressedSize).append(" stored, at ").append(rg.fileOffset);
+		}
+		return sb.toString();
+	}
+
+	private static String typeName(int type) {
+		return switch (type) {
+			case TYPE_BOOLEAN -> "BOOLEAN";
+			case TYPE_INT32 -> "INT32";
+			case TYPE_INT64 -> "INT64";
+			case TYPE_INT96 -> "INT96";
+			case TYPE_FLOAT -> "FLOAT";
+			case TYPE_DOUBLE -> "DOUBLE";
+			case TYPE_BYTE_ARRAY -> "BYTE_ARRAY";
+			case TYPE_FIXED_LEN_BYTE_ARRAY -> "FIXED_LEN_BYTE_ARRAY";
+			default -> "type " + type;
+		};
+	}
+
+	/**
+	 * Writes one data page: its Thrift page header and its (possibly compressed) data.
+	 *
+	 * <p>
+	 * The columns are assembled into a file here, so this is the one place that knows where each page lands;
+	 * the tracer counts the bytes written through the wrapped stream.
+	 */
+	private void writePage(OutputStream out, String column, byte[] pageHeader, byte[] data, int numValues, int uncompressedSize) throws IOException {
+		if (tracer == null) {
+			out.write(pageHeader);
+			out.write(data);
+			return;
+		}
+		var where = "row group " + traceRowGroup + " page " + tracePage++;
+		tracer.label(BinaryRole.VALUE, column);
+		var start = tracer.begin();
+		out.write(pageHeader);
+		tracer.end(start, BinaryKind.HEADER, "thrift page header: " + where + ", DATA_PAGE, " + numValues + " values, " + uncompressedSize + " bytes (" + data.length + " stored)", null);
+		if (data.length > 0) {
+			tracer.label(BinaryRole.VALUE, column);
+			start = tracer.begin();
+			out.write(data);
+			tracer.end(start, BinaryKind.BINARY, "page data: " + where + ", " + ctx.compressionCodec.name() + ", PLAIN values, RLE levels", BinaryTracer.bytes(data));
+		}
 	}
 
 	private static void writeLe4(OutputStream out, int v) throws IOException {
@@ -368,6 +484,10 @@ public class ParquetSerializerSession extends OutputStreamSerializerSession impl
 
 	private ColumnChunkMeta writeColumnChunk(OutputStream out, List<?> rows, ParquetSchemaElement col, long chunkStart) throws IOException, SerializeException {
 		var path = rowRelativePath(col.path);
+		if (isMapListValuePath(path))
+			return writeMapListColumnChunk(out, rows, col, path, true, chunkStart);
+		if (path.endsWith(".key_value.key") && mapListProps.contains(mapPropertyPath(path)))
+			return writeMapListColumnChunk(out, rows, col, path, false, chunkStart);
 		if (path.contains(".list.element"))
 			return writeListColumnChunk(out, rows, col, path, chunkStart);
 		if (isMapKeyValueColumnPath(path) || isMapValueSubColumn(path))
@@ -395,8 +515,7 @@ public class ParquetSerializerSession extends OutputStreamSerializerSession impl
 			byte[] compressedData = ctx.compressionCodec.compress(pageData);
 			int compressedSize = compressedData.length;
 			var pageHeader = ParquetColumnWriter.createPageHeader(pageRows.size(), uncompressedSize, compressedSize);
-			out.write(pageHeader);
-			out.write(compressedData);
+			writePage(out, col.path, pageHeader, compressedData, pageRows.size(), uncompressedSize);
 			totalUncompressed += uncompressedSize;
 			totalStored += compressedSize + (long) pageHeader.length;
 			if (firstPage) {
@@ -560,9 +679,8 @@ public class ParquetSerializerSession extends OutputStreamSerializerSession impl
 		byte[] compressedData = ctx.compressionCodec.compress(pageData);
 		int compressedSize = compressedData.length;
 		var pageHeader = ParquetColumnWriter.createPageHeader(flattened.size(), uncompressedSize, compressedSize);
-		out.write(pageHeader);
 		int headerSize = pageHeader.length;
-		out.write(compressedData);
+		writePage(out, col.path, pageHeader, compressedData, flattened.size(), uncompressedSize);
 		var pathParts = List.of(col.path.split("\\."));
 		return new ColumnChunkMeta(col.path, pathParts, col.type, flattened.size(), uncompressedSize, compressedSize + (long) headerSize, chunkStart, headerSize);
 	}
@@ -596,14 +714,125 @@ public class ParquetSerializerSession extends OutputStreamSerializerSession impl
 		byte[] compressedData = ctx.compressionCodec.compress(pageData);
 		int compressedSize = compressedData.length;
 		var pageHeader = ParquetColumnWriter.createPageHeader(flattened.size(), uncompressedSize, compressedSize);
-		out.write(pageHeader);
 		int headerSize = pageHeader.length;
-		out.write(compressedData);
+		writePage(out, col.path, pageHeader, compressedData, flattened.size(), uncompressedSize);
 		var pathParts = List.of(col.path.split("\\."));
 		return new ColumnChunkMeta(col.path, pathParts, col.type, flattened.size(), uncompressedSize, compressedSize + (long) headerSize, chunkStart, headerSize);
 	}
 
 	private record FlattenedEntry(Object value, int defLevel, int repLevel) {}
+
+	// A map property whose values are lists uses two repetition levels: 1 for the map entries and 2 for the
+	// list elements.  Definition levels: 0=map null, 1=map empty, 2=entry with null list, 3=entry with empty
+	// list, 4=null element, 5=element present.  The key column shares levels 0..2 and repetition level 1.
+	private static final int MAP_LIST_VALUE_MAX_DEF = 5;
+	private static final int MAP_LIST_VALUE_MAX_REP = 2;
+	private static final int MAP_LIST_KEY_MAX_DEF = 2;
+	private static final int MAP_LIST_KEY_MAX_REP = 1;
+
+	/** Names of the map properties (row-relative) whose values are lists; see {@link #writeMapListColumnChunk}. */
+	private Set<String> mapListProps = Set.of();
+
+	private static boolean isMapListValuePath(String path) {
+		return path.endsWith(".key_value.value.list.element");
+	}
+
+	private static Set<String> mapListProperties(List<ParquetSchemaElement> leafColumns) {
+		var result = new HashSet<String>();
+		for (var col : leafColumns) {
+			var path = rowRelativePath(col.path);
+			if (isMapListValuePath(path))
+				result.add(mapPropertyPath(path));
+		}
+		return result;
+	}
+
+	private ColumnChunkMeta writeMapListColumnChunk(OutputStream out, List<?> rows, ParquetSchemaElement col, String path, boolean valueColumn, long chunkStart) throws IOException, SerializeException {
+		var mapProp = mapPropertyPath(path);
+		var flattened = new ArrayList<FlattenedEntry>();
+		for (var row : rows) {
+			var map = (Map<?,?>) getValueByPath(row, mapProp);
+			if (map == null) {
+				flattened.add(new FlattenedEntry(null, 0, 0));
+			} else if (map.isEmpty()) {
+				flattened.add(new FlattenedEntry(null, 1, 0));
+			} else {
+				int entryIdx = 0;
+				for (var e : map.entrySet()) {
+					int entryRep = entryIdx == 0 ? 0 : 1;
+					entryIdx++;
+					if (valueColumn)
+						addMapListValueEntries(flattened, unwrapOptional(e.getValue()), entryRep);
+					else
+						flattened.add(new FlattenedEntry(mapKeyToStoredString(e.getKey()), 2, entryRep));
+				}
+			}
+		}
+		return writeLeveledColumnChunk(out, col, flattened, valueColumn ? MAP_LIST_VALUE_MAX_DEF : MAP_LIST_KEY_MAX_DEF, valueColumn ? MAP_LIST_VALUE_MAX_REP : MAP_LIST_KEY_MAX_REP, chunkStart);
+	}
+
+	/** Adds the flattened entries for one map entry whose value is a list (def level 2 = null list, 3 = empty list, 4/5 = null/non-null element). */
+	private static void addMapListValueEntries(List<FlattenedEntry> flattened, Object value, int entryRep) {
+		if (value == null) {
+			flattened.add(new FlattenedEntry(null, 2, entryRep));
+			return;
+		}
+		var list = toList(value);
+		if (list.isEmpty()) {
+			flattened.add(new FlattenedEntry(null, 3, entryRep));
+			return;
+		}
+		int elemIdx = 0;
+		for (var item : list) {
+			var val = unwrapOptional(item);
+			flattened.add(new FlattenedEntry(val, val == null ? 4 : 5, elemIdx == 0 ? entryRep : 2));
+			elemIdx++;
+		}
+	}
+
+	/** Returns the non-null collection or array as a list (boxing primitive arrays); any other value becomes a singleton list. */
+	private static List<?> toList(Object o) {
+		if (o instanceof Collection<?> o2)
+			return o2 instanceof List<?> o3 ? o3 : new ArrayList<>(o2);
+		if (o instanceof Object[] o2)
+			return Arrays.asList(o2);
+		if (o.getClass().isArray()) {
+			int len = Array.getLength(o);
+			var al = new ArrayList<>(len);
+			for (int i = 0; i < len; i++)
+				al.add(Array.get(o, i));
+			return al;
+		}
+		return Collections.singletonList(o);
+	}
+
+	/** Writes a single-page repeated column chunk from already-flattened (value, definition level, repetition level) entries. */
+	private ColumnChunkMeta writeLeveledColumnChunk(OutputStream out, ParquetSchemaElement col, List<FlattenedEntry> flattened, int maxDef, int maxRep, long chunkStart) throws IOException, SerializeException {
+		var defLevels = new RleBitPackingEncoder(defRepBitWidth(maxDef));
+		var repLevels = new RleBitPackingEncoder(defRepBitWidth(maxRep));
+		var writer = new ParquetColumnWriter(col);
+		for (var e : flattened) {
+			repLevels.writeInt(e.repLevel);
+			defLevels.writeInt(e.defLevel);
+			if (e.defLevel >= maxDef)
+				writeValue(writer, col, e.value);
+		}
+		byte[] valueBytes = writer.finalizePage();
+		byte[] defLevelBytes = defLevels.toByteArrayWithLength();
+		byte[] repLevelBytes = repLevels.toByteArrayWithLength();
+		byte[] pageData = new byte[repLevelBytes.length + defLevelBytes.length + valueBytes.length];
+		System.arraycopy(repLevelBytes, 0, pageData, 0, repLevelBytes.length);
+		System.arraycopy(defLevelBytes, 0, pageData, repLevelBytes.length, defLevelBytes.length);
+		System.arraycopy(valueBytes, 0, pageData, repLevelBytes.length + defLevelBytes.length, valueBytes.length);
+		int uncompressedSize = pageData.length;
+		byte[] compressedData = ctx.compressionCodec.compress(pageData);
+		int compressedSize = compressedData.length;
+		var pageHeader = ParquetColumnWriter.createPageHeader(flattened.size(), uncompressedSize, compressedSize);
+		out.write(pageHeader);
+		out.write(compressedData);
+		var pathParts = List.of(col.path.split("\\."));
+		return new ColumnChunkMeta(col.path, pathParts, col.type, flattened.size(), uncompressedSize, compressedSize + (long) pageHeader.length, chunkStart, pageHeader.length);
+	}
 
 	/** Converts a map key to the string stored in Parquet (UTF8). Handles null, Date, Enum like other formats. */
 	private Object mapKeyToStoredString(Object key) throws SerializeException {
@@ -652,8 +881,16 @@ public class ParquetSerializerSession extends OutputStreamSerializerSession impl
 				for (var e : map.entrySet()) {
 					int rep = idx == 0 ? 0 : MAP_MAX_REP;
 					Object val = isKeyColumn ? e.getKey() : e.getValue();
-					if (nn(subPath))
-						val = getValueByPath(val, subPath);
+					if (nn(subPath)) {
+						// Each Optional layer maps to one "value" segment in the schema path; peel both together.
+						var sub = subPath;
+						while (val instanceof Optional<?> val2) {
+							val = val2.orElse(null);
+							sub = stripValueSegment(sub);
+						}
+						if (nn(val) && ! sub.isEmpty())
+							val = getValueByPath(val, sub);
+					}
 					val = unwrapOptional(val);
 					if (isKeyColumn)
 						val = mapKeyToStoredString(val);
@@ -664,6 +901,12 @@ public class ParquetSerializerSession extends OutputStreamSerializerSession impl
 			}
 		}
 		return result;
+	}
+
+	private static String stripValueSegment(String sub) {
+		if (sub.equals("value"))
+			return "";
+		return sub.startsWith("value.") ? sub.substring(6) : sub;
 	}
 
 	private Map<?,?> getMapAtPath(Object row, String mapProp) throws SerializeException {

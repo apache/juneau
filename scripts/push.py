@@ -891,13 +891,15 @@ def check_branch_name(repo_dir, name):
         raise PrModeError(f"--branch {name!r} is not a valid branch name.")
 
 
-def gh_problem():
-    """Why `gh pr create` cannot run (not installed, or not logged in), or None when it can."""
+def gh_problem(continuing=False):
+    """Why `gh` cannot be used (not installed, or not logged in), or None when it can.  The remedy it names depends on
+    the run: --no-pr skips `gh` when opening a PR from master, but a run that continues a PR needs `gh` to find it."""
+    remedy = f"or switch to {BASE_BRANCH} and use --direct" if continuing else "or use --no-pr or --direct"
     if shutil.which("gh") is None:
-        return "the GitHub CLI (`gh`) is not on PATH. Install it (https://cli.github.com), or use --no-pr or --direct."
+        return f"the GitHub CLI (`gh`) is not on PATH. Install it (https://cli.github.com), {remedy}."
     result = subprocess.run(["gh", "auth", "status"], capture_output=True, text=True, check=False)
     if result.returncode != 0:
-        return "the GitHub CLI is not logged in (`gh auth status` failed). Run `gh auth login`, or use --no-pr or --direct."
+        return f"the GitHub CLI is not logged in (`gh auth status` failed). Run `gh auth login`, {remedy}."
     return None
 
 
@@ -973,7 +975,7 @@ def continue_pr_problem(repo_dir, args, current):
     if args.branch:
         return (f"--branch names a new branch, but this run continues the pull request of {current}. "
                 f"Switch to {BASE_BRANCH} to open a new one.")
-    problem = gh_problem()
+    problem = gh_problem(continuing=True)
     if problem:
         return f"cannot look up the pull request of {current}: {problem}"
     try:

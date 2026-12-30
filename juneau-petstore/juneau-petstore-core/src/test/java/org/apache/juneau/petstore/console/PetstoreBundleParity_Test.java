@@ -22,7 +22,6 @@ import java.io.*;
 import java.nio.charset.*;
 import java.nio.file.*;
 import java.util.*;
-import java.util.regex.*;
 
 import org.apache.juneau.*;
 import org.junit.jupiter.api.*;
@@ -60,13 +59,33 @@ class PetstoreBundleParity_Test extends TestBase {
 	private static String sources() throws Exception {
 		var sb = new StringBuilder();
 		try (var files = Files.walk(moduleDir().resolve("src/main"))) {
-			for (var f : files.filter(Files::isRegularFile).filter(f -> f.toString().matches(".*\\.(java|js|ftlh)$")).toList())
+			for (var f : files.filter(Files::isRegularFile).filter(f -> isSource(f.toString())).toList())
 				sb.append(Files.readString(f, StandardCharsets.UTF_8)).append('\n');
 		}
 		return sb.toString();
 	}
 
-	private static final Pattern CONVENTION_KEY = Pattern.compile("^(.+)\\.(col|preset|action)\\.(.++)$");
+	private static final String[] CONVENTION_MARKERS = {".col.", ".preset.", ".action."};
+
+	private static boolean isSource(String name) {
+		return name.endsWith(".java") || name.endsWith(".js") || name.endsWith(".ftlh");
+	}
+
+	/** Splits a convention key at its last marker into the table prefix and the segment, or returns {@code null}. */
+	private static String[] splitConventionKey(String key) {
+		var at = -1;
+		var len = 0;
+		for (var marker : CONVENTION_MARKERS) {
+			var i = key.lastIndexOf(marker);
+			if (i > at) {
+				at = i;
+				len = marker.length();
+			}
+		}
+		if (at < 1 || at + len >= key.length())
+			return null;
+		return new String[] { key.substring(0, at), key.substring(at + len) };
+	}
 
 	/**
 	 * Whether the page sources look a bundle key up.
@@ -81,8 +100,8 @@ class PetstoreBundleParity_Test extends TestBase {
 		var prefix = key.substring(0, key.lastIndexOf('.') + 1);
 		if (src.contains("\"" + key + "\"") || src.contains("\"" + prefix + "\""))
 			return true;
-		var m = CONVENTION_KEY.matcher(key);
-		return m.matches() && src.contains("\"" + m.group(1) + "\"") && src.contains("\"" + m.group(3) + "\"");
+		var parts = splitConventionKey(key);
+		return parts != null && src.contains("\"" + parts[0] + "\"") && src.contains("\"" + parts[1] + "\"");
 	}
 
 	@Test void a02b_conventionKeyAccepted() {

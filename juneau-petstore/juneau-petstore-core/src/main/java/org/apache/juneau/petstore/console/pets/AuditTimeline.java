@@ -16,6 +16,8 @@
  */
 package org.apache.juneau.petstore.console.pets;
 
+import static org.apache.juneau.console.views.ConsoleDsl.*;
+
 import java.time.*;
 import java.util.*;
 
@@ -59,7 +61,7 @@ public final class AuditTimeline {
 	 */
 	public static TimelinePage page(List<AuditEntry> audit, String petId, String before, Integer limit, Collection<String> kinds) {
 		var rows = audit.stream().filter(x -> "Pet".equals(x.getEntity()) && petId.equals(x.getEntityId())).toList();
-		return TimelineEntries.of(rows).entry(AuditTimeline::entry).page(before, limit == null ? TimelineEntries.DEFAULT_LIMIT : limit, kinds);
+		return timelineEntries(rows).entry(AuditTimeline::entry).page(before, limit == null ? TimelineEntries.DEFAULT_LIMIT : limit, kinds);
 	}
 
 	/**
@@ -84,7 +86,7 @@ public final class AuditTimeline {
 	private static TimelineEntry entry(AuditEntry a) {
 		var action = a.getAction() == null || a.getAction().isBlank() ? "UPDATE" : a.getAction();
 		var detail = a.getDetail() == null || a.getDetail().isBlank() ? "" : " " + a.getDetail();
-		var e = TimelineEntry.of(String.valueOf(a.getId()), (a.getAt() == null ? Instant.EPOCH : a.getAt()).toString(), action, action + detail);
+		var e = timelineEntry(String.valueOf(a.getId()), (a.getAt() == null ? Instant.EPOCH : a.getAt()).toString(), action, action + detail);
 		if (a.getActor() != null && ! a.getActor().isBlank())
 			e.actor(a.getActor().replaceFirst("^console:?", ""));
 		return e;
@@ -98,7 +100,7 @@ public final class AuditTimeline {
 	 * @return The definition: compact entries, no filter chips and no composer.
 	 */
 	public static TimelineDef def(Labels labels, String feed) {
-		var def = TimelineDef.of(feed)
+		var def = timelineDef(feed)
 			.kind("CREATE", "plus", StatusTone.SUCCESS)
 			.kind("UPDATE", "edit", StatusTone.INFO)
 			.kind("DELETE", "trash", StatusTone.ERROR)

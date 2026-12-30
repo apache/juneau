@@ -95,14 +95,28 @@ public class PetstoreLocale_ContractTest extends TestBase {
 		var r = get("/console/deals", "fr");
 		assertPage(r.body()).isValid().hasLocale("fr").hasString("petstore.deals.title", "Affaires");
 		assertTrue(r.body().contains("\"title\":\"Affaires\""), "the deals card title is the French label");
-		// The filter presets and a column label are French; the stage pills show the stored value, so they stay English.
+		// The filter presets, a column label and the stage chips are French.
 		for (var label : List.of("Gagn\u00e9es", "Perdues", "En n\u00e9gociation", "\u00c9tape", "+ Ajouter une affaire"))
 			assertTrue(r.body().contains(label), "French deals page should show '" + label + "'");
+		// The approval chip (the stage cell is an editor for this role) carries its French labels; the stored value is the key.
+		assertTrue(r.body().contains("\"APPROVED\":\"Approuv\u00e9e\""), "French deals page should carry the approval labels");
 		var english = get("/console/deals", null);
+		assertTrue(english.body().contains("\"APPROVED\":\"Approved\""), "English carries the English approval label");
+		assertFalse(english.body().contains("Approuv\u00e9e"));
 		assertTrue(english.body().contains("\"title\":\"Deals\""), "English keeps the English card title");
 		assertFalse(english.body().contains("Affaires"));
 		for (var label : List.of("Won", "Lost", "In negotiation", "Stage", "+ Add deal"))
 			assertTrue(english.body().contains(label), "English deals page should show '" + label + "'");
+	}
+
+	@Test void a22_accountPillsAreLabelledInTheRequestLanguage() throws Exception {
+		var fr = get("/console/accounts", "fr").body();
+		assertTrue(fr.contains("\"GOLD\":\"Or\""), "French tier label");
+		assertTrue(fr.contains("\"DORMANT\":\"Dormant\""), "French status label");
+		assertTrue(fr.contains("\"ACTIVE\":\"Actif\""), "French status label");
+		var en = get("/console/accounts", null).body();
+		assertTrue(en.contains("\"GOLD\":\"Gold\""), "English tier label");
+		assertFalse(en.contains("\"GOLD\":\"Or\""));
 	}
 
 	@Test void a21_crmPagesShowTheirFrenchTitleAndAddLabel() throws Exception {
@@ -137,6 +151,19 @@ public class PetstoreLocale_ContractTest extends TestBase {
 			var r = get(DASHBOARD, l);
 			assertFalse(r.body().contains("dir=\"rtl\""), String.valueOf(l));
 		}
+	}
+
+	@Test void a03c_contactFormLabelsAndLookupHelpFollowTheLanguage() throws Exception {
+		var fr = client.get("/console/contacts/form").header("Authorization", "Bearer petstore-manager").header("Accept-Language", "fr")
+			.accept("application/json").run().assertStatus(200).getContent().asString();
+		for (var label : List.of("Compte", "Rechercher un compte par nom ou id", "Pr\u00e9nom", "Courriel", "Contact principal"))
+			assertTrue(fr.contains(label), "French contact form should carry '" + label + "'");
+		assertTrue(fr.contains("\"type\":\"lookup\""), "the account field stays a lookup");
+		var en = client.get("/console/contacts/form").header("Authorization", "Bearer petstore-manager")
+			.accept("application/json").run().assertStatus(200).getContent().asString();
+		for (var label : List.of("\"Account\"", "Search accounts by name or id", "First name", "Primary contact"))
+			assertTrue(en.contains(label), "English contact form should carry " + label);
+		assertFalse(en.contains("Compte"));
 	}
 
 	@Test void a04_noHeaderIsEnglish() throws Exception {

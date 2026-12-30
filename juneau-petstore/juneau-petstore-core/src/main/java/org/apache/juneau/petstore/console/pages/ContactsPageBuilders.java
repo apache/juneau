@@ -105,7 +105,7 @@ public final class ContactsPageBuilders {
 				column("phone").searchType(SearchType.TEXT),
 				column("primary").searchType(SearchType.BOOLEAN),
 				owner,
-				column("status").render(statusRender(writer)).searchType(SearchType.ENUM),
+				column("status").render(statusRender(writer, labels)).searchType(SearchType.ENUM),
 				column("lastContactedAt").labelKey("lastContacted").render("timestamp").searchType(SearchType.TEXT))
 			.ribbon(ribbon.build());
 		if (writer)
@@ -126,8 +126,8 @@ public final class ContactsPageBuilders {
 	}
 
 	/** The status cell: a select for a writer, the status pill otherwise. */
-	private static Render statusRender(boolean writer) {
-		return writer ? Render.editSelect("edit-status", "status").options("ACTIVE", "INACTIVE") : PillRenders.contactStatus();
+	private static Render statusRender(boolean writer, Labels labels) {
+		return writer ? Render.editSelect("edit-status", "status").options("ACTIVE", "INACTIVE") : PillRenders.contactStatus(labels);
 	}
 
 	private static RowAction inlineEdit(String id) {

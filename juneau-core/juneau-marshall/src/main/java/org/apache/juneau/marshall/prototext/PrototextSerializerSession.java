@@ -20,6 +20,7 @@ import static org.apache.juneau.commons.utils.CollectionUtils.*;
 import static org.apache.juneau.commons.utils.Shorts.*;
 
 import java.io.*;
+import java.math.*;
 import java.time.*;
 import java.time.temporal.*;
 import java.util.*;
@@ -519,7 +520,11 @@ public class PrototextSerializerSession extends WriterSerializerSession implemen
 		if (value == null)
 			return;
 		if (type.isNumber()) {
-			if (value instanceof Float || value instanceof Double)
+			if (value instanceof BigDecimal value2)
+				out.w(value2.toString());
+			else if (value instanceof BigInteger value2)
+				out.w(value2.toString());
+			else if (value instanceof Float || value instanceof Double)
 				out.floatValue(((Number) value).doubleValue());
 			else
 				out.integerValue(((Number) value).longValue());

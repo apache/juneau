@@ -46,8 +46,12 @@ class DealsRoles_Test extends TestBase {
 	}
 
 	private static String bulk(String ids, String fields) {
+		return bulk(ids, fields, UUID.randomUUID().toString());
+	}
+
+	private static String bulk(String ids, String fields, String key) {
 		var quoted = Arrays.stream(ids.split(",")).map(i -> "\"" + i + "\"").collect(Collectors.joining(","));
-		return "{\"ids\":[" + quoted + "],\"fields\":" + fields + "}";
+		return "{\"ids\":[" + quoted + "],\"idempotencyKey\":\"" + key + "\",\"fields\":" + fields + "}";
 	}
 
 	@Nested class Manager extends TestBase {

@@ -17,6 +17,7 @@
 package org.apache.juneau.petstore.console.pets;
 
 import static org.apache.juneau.bct.BctAssertions.*;
+import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
@@ -136,9 +137,42 @@ class ChangesRest_Test extends TestBase {
 		assertString(first, second);
 	}
 
+	@Test void c06_replayCarriesTheReplayHeader() throws Exception {
+		var c = client();
+		var a = stage(c, 7, "name", "Header");
+		var body = "{\"ids\":[\"" + a + "\"],\"idempotencyKey\":\"k-c06\"}";
+		var first = c.post("/console/pets/changes/discard", body).contentType("application/json").run().assertStatus(200);
+		var second = c.post("/console/pets/changes/discard", body).contentType("application/json").run().assertStatus(200);
+		assertFalse(first.getHeader("Idempotent-Replay").isPresent());
+		assertEquals("true", second.getHeader("Idempotent-Replay").orElse(null));
+	}
+
+	@Test void c07_aKeyIsNotSharedAcrossCallers() throws Exception {
+		var c = client();
+		var a = stage(c, 7, "name", "Mine");
+		var body = "{\"ids\":[\"" + a + "\"],\"idempotencyKey\":\"k-c07\"}";
+		c.post("/console/pets/changes/discard", body).contentType("application/json").header("Authorization", "Bearer petstore-admin").run().assertStatus(200);
+		var other = c.post("/console/pets/changes/discard", body).contentType("application/json").header("Authorization", "Bearer petstore-manager").run().assertStatus(200);
+		assertFalse(other.getHeader("Idempotent-Replay").isPresent(), "another caller's first use of the text is not a replay");
+	}
+
+	@Test void c08_sameKeyOtherIdsIs422() throws Exception {
+		var c = client();
+		var a = stage(c, 7, "name", "First");
+		var b = stage(c, 8, "name", "Second");
+		c.post("/console/pets/changes/discard", "{\"ids\":[\"" + a + "\"],\"idempotencyKey\":\"k-c08\"}").contentType("application/json").run().assertStatus(200);
+		c.post("/console/pets/changes/discard", "{\"ids\":[\"" + b + "\"],\"idempotencyKey\":\"k-c08\"}").contentType("application/json").run()
+			.assertStatus(422).assertContent().isContains("already used for a different request");
+	}
+
 	@Test void c03_failDiscardToggle503() throws Exception {
 		client().post("/console/pets/changes/discard?fail=discard", "{\"ids\":[\"1\"],\"idempotencyKey\":\"k-c03\"}").contentType("application/json").run()
 			.assertStatus(503).assertContent().isContains("Discard is unavailable");
+		// The toggle runs before the ledger, so the same key still works afterwards.
+		var c = client();
+		var a = stage(c, 7, "name", "AfterToggle");
+		c.post("/console/pets/changes/discard", "{\"ids\":[\"" + a + "\"],\"idempotencyKey\":\"k-c03\"}").contentType("application/json").run()
+			.assertStatus(200).assertContent().isContains("\"succeeded\":[\"" + a + "\"]");
 	}
 
 	@Test void c04_discardWithoutKey400() throws Exception {

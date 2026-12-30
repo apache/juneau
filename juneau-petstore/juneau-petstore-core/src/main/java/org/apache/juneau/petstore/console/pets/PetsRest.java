@@ -17,6 +17,7 @@
 package org.apache.juneau.petstore.console.pets;
 
 import static org.apache.juneau.commons.utils.Shorts.*;
+import static org.apache.juneau.console.views.ConsoleDsl.*;
 
 import java.util.*;
 
@@ -160,16 +161,16 @@ public class PetsRest extends PetstoreConsolePage implements RowDetailMixin {
 	@RestGet(path="/form")
 	public ModalDef form(@Query("id") Long id) {
 		var p = id == null ? new Pet().setStatus(PetStatus.AVAILABLE) : require(id);
-		var form = FormDef.create()
-			.field(FormDef.Input.of("name", "Name", "text").required().value(p.getName()));
-		var species = FormDef.Input.of("species", "Species", "select").required();
+		var form = formDef()
+			.field(formInput("name", "Name", "text").required().value(p.getName()));
+		var species = formInput("species", "Species", "select").required();
 		for (var s : Species.values())
 			species.option(s.name(), s.name().charAt(0) + s.name().substring(1).toLowerCase());
 		if (p.getSpecies() != null)
 			species.value(p.getSpecies().name());
 		form.field(species);
-		form.field(FormDef.Input.of("price", "Price (USD)", "text").required().value(id == null ? "" : String.valueOf(p.getPrice())));
-		return ModalDef.create(id == null ? "Add pet" : f("Edit '%s'", p.getName())).form(form);
+		form.field(formInput("price", "Price (USD)", "text").required().value(id == null ? "" : String.valueOf(p.getPrice())));
+		return modalDef(id == null ? "Add pet" : f("Edit '%s'", p.getName())).form(form);
 	}
 
 	/**

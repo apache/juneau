@@ -65,6 +65,8 @@ public final class CsvCellSerializer {
 	private String writeValue(Object value, CsvSerializerSession session) {
 		if (value == null)
 			return nullMarker;
+		if (value instanceof Optional<?> opt)
+			return writeValue(opt.orElse(null), session);
 		if (value instanceof Map || value instanceof Collection || value instanceof Object[])
 			return writeContainer(value, session);
 		if (value instanceof byte[] value2)

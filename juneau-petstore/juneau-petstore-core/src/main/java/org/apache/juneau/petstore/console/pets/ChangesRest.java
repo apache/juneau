@@ -19,7 +19,6 @@ package org.apache.juneau.petstore.console.pets;
 import static org.apache.juneau.commons.utils.Shorts.*;
 
 import java.util.*;
-import java.util.concurrent.*;
 import java.util.function.*;
 
 import org.apache.juneau.commons.beanquery.*;
@@ -66,9 +65,6 @@ import org.apache.juneau.console.views.*;
 public class ChangesRest extends PetstoreConsolePage {
 
 	private static final long serialVersionUID = 1L;
-
-	/** Replayed discard results by idempotency key (demo-sized; cleared when it grows past the bound). */
-	private final transient Map<String,BulkResult> replays = new ConcurrentHashMap<>();
 
 	/**
 	 * The Pending changes page.
@@ -151,13 +147,15 @@ public class ChangesRest extends PetstoreConsolePage {
 	}
 
 	/**
-	 * Discards changes in one aggregate call.  The same key gets the same answer.
+	 * Discards changes in one aggregate call.  The same key gets the same answer, marked {@code Idempotent-Replay: true}.
 	 *
 	 * @param req The request.
 	 * @param body {@code {ids, idempotencyKey}}.
 	 * @param fail {@code discard} to simulate a transport failure (demo toggle).
 	 * @return The per-id outcome.
 	 * @throws BadRequest If the key or the ids are missing.
+	 * @throws Conflict If a request with this key is still running.
+	 * @throws UnprocessableEntity If the key was used for a different set of ids.
 	 * @throws ServiceUnavailable On {@code ?fail=discard}.
 	 */
 	@RestPost(path="/discard")
@@ -167,12 +165,7 @@ public class ChangesRest extends PetstoreConsolePage {
 			throw new ServiceUnavailable("Discard is unavailable (demo toggle '%s')", fail);
 		if (body.ids == null)
 			throw new BadRequest("Missing 'ids'");
-		var key = body.idempotencyKey;
-		if (ib(key))
-			throw new BadRequest("Missing 'idempotencyKey'");
-		if (replays.size() > 1_000)
-			replays.clear();
-		return replays.computeIfAbsent(key, k -> {
+		return bulkOnce(req, "changes/discard", body, () -> {
 			var o = store().pendingChanges().discard(body.ids, actor);
 			var b = BulkResult.create().succeeded(o.succeeded().toArray(String[]::new)).notFound(o.notFound().toArray(String[]::new));
 			o.failed().forEach(x -> b.failed(new BulkResult.Failure(x.id(), x.message())));

@@ -17,6 +17,7 @@
 package org.apache.juneau.petstore.console.accounts;
 
 import static org.apache.juneau.commons.utils.Shorts.*;
+import static org.apache.juneau.console.views.ConsoleDsl.*;
 
 import java.time.*;
 import java.util.*;
@@ -196,6 +197,42 @@ public class AccountsRest extends PetstoreConsolePage implements RowDetailMixin 
 	}
 
 	/**
+	 * The account search behind the Contacts form's account lookup.
+	 *
+	 * <p>
+	 * Matches the name by case-insensitive substring, and the id as well when {@code q} is all digits.  Hits are sorted by
+	 * name.  Any caller who can read accounts may search, the same as {@code /query}.
+	 *
+	 * @param q The search text; blank returns nothing.
+	 * @param limit The most hits to return, clamped to 1..50; 20 when absent.
+	 * @return The hits, each carrying the account id as its value, the name as its label (the id when the account has no name), and the industry and city as its detail.
+	 */
+	@RestGet(path="/lookup")
+	public List<LookupHit> lookup(@Query("q") @Schema(aev=true) String q, @Query("limit") Integer limit) {
+		if (ib(q))
+			return List.of();
+		var text = q.trim();
+		var needle = text.toLowerCase(Locale.ROOT);
+		var digits = text.chars().allMatch(Character::isDigit);
+		var max = Math.max(1, Math.min(50, limit == null ? 20 : limit));
+		return store().getAccounts().stream()
+			.filter(a -> (a.getName() != null && a.getName().toLowerCase(Locale.ROOT).contains(needle)) || (digits && String.valueOf(a.getId()).equals(text)))
+			.sorted(Comparator.comparing((Account a) -> a.getName() == null ? "" : a.getName(), String.CASE_INSENSITIVE_ORDER).thenComparingLong(Account::getId))
+			.limit(max)
+			.map(a -> LookupHit.of(String.valueOf(a.getId()), ib(a.getName()) ? String.valueOf(a.getId()) : a.getName()).withDetail(detail(a)))
+			.toList();
+	}
+
+	private static String detail(Account a) {
+		var parts = new ArrayList<String>();
+		if (a.getIndustry() != null)
+			parts.add(a.getIndustry().name().charAt(0) + a.getIndustry().name().substring(1).toLowerCase().replace('_', ' '));
+		if (! ib(a.getCity()))
+			parts.add(a.getCity());
+		return parts.isEmpty() ? null : String.join(", ", parts);
+	}
+
+	/**
 	 * The add/edit dialog form.
 	 *
 	 * @param req The request (the default owner of a new account).
@@ -208,20 +245,20 @@ public class AccountsRest extends PetstoreConsolePage implements RowDetailMixin 
 	public ModalDef form(RestRequest req, @Query("id") Long id) {
 		ConsoleWrites.requireRole(req, PetstoreRoles.MANAGER);
 		var a = id == null ? new Account().setTier(AccountTier.BRONZE).setStatus(AccountStatus.PROSPECT).setOwner(ConsoleWrites.currentUser(req)) : require(id);
-		var form = FormDef.create()
-			.field(FormDef.Input.of("name", "Name", "text").required().value(a.getName()))
+		var form = formDef()
+			.field(formInput("name", "Name", "text").required().value(a.getName()))
 			.field(select("industry", "Industry", AccountIndustry.values(), a.getIndustry(), true))
 			.field(select("tier", "Tier", AccountTier.values(), a.getTier(), false))
-			.field(FormDef.Input.of("city", "City", "text").value(a.getCity()))
-			.field(FormDef.Input.of("region", "Region", "text").value(a.getRegion()))
-			.field(FormDef.Input.of("owner", "Owner", "text").value(a.getOwner()))
+			.field(formInput("city", "City", "text").value(a.getCity()))
+			.field(formInput("region", "Region", "text").value(a.getRegion()))
+			.field(formInput("owner", "Owner", "text").value(a.getOwner()))
 			.field(select("status", "Status", AccountStatus.values(), a.getStatus(), false))
-			.field(FormDef.Input.of("annualRevenue", "Annual revenue (USD)", "text").value(id == null ? "" : String.valueOf(a.getAnnualRevenue())));
-		return ModalDef.create(id == null ? labels(req).text("petstore.accounts.dialog.add") : f(labels(req).text("petstore.accounts.dialog.edit"), a.getName())).form(form);
+			.field(formInput("annualRevenue", "Annual revenue (USD)", "text").value(id == null ? "" : String.valueOf(a.getAnnualRevenue())));
+		return modalDef(id == null ? labels(req).text("petstore.accounts.dialog.add") : f(labels(req).text("petstore.accounts.dialog.edit"), a.getName())).form(form);
 	}
 
 	private static FormDef.Input select(String name, String label, Enum<?>[] values, Enum<?> current, boolean required) {
-		var in = FormDef.Input.of(name, label, "select");
+		var in = formInput(name, label, "select");
 		if (required)
 			in.required();
 		for (var v : values)

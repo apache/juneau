@@ -26,6 +26,8 @@ import org.apache.juneau.*;
 import org.apache.juneau.bean.html5.*;
 import org.apache.juneau.commons.utils.*;
 import org.apache.juneau.console.*;
+import org.apache.juneau.console.bus.*;
+import org.apache.juneau.console.widgets.*;
 import org.junit.jupiter.api.*;
 
 /** The {@link ConsoleDsl} facade: delegation, naming and collisions. */
@@ -47,7 +49,17 @@ class ConsoleDsl_Test extends TestBase {
 		"regionField",                 // Returns RegionDef.Field.
 		"jobLogSubmit",                // Returns JobLogRegion.Submit.
 		"jobLogField",                 // Returns JobLogRegion.Field.
-		"jobLogDetail");               // Returns JobLogRegion.Detail.
+		"jobLogDetail",                // Returns JobLogRegion.Detail.
+		"formInput",                   // Returns FormDef.Input.
+		"formSection",                 // Returns FormDef.Section.
+		"formOption",                  // Returns FormDef.Input.Option.
+		"formDefTemplate",             // Template form of FormDef.
+		"modalStep",                   // Returns ModalDef.Step.
+		"modalField",                  // Returns ModalDef.Field.
+		"modalChildAction",            // Returns ModalDef.ChildAction.
+		"timelineEntryAction",         // Returns TimelineEntry.EntryAction.
+		"timelineSource",              // Returns TimelineEntry.Source.
+		"busPolicy");                  // Returns BusPolicy.Builder.
 
 	private static List<Method> aliases() {
 		return Arrays.stream(ConsoleDsl.class.getDeclaredMethods())
@@ -80,6 +92,37 @@ class ConsoleDsl_Test extends TestBase {
 		assertInstanceOf(JobKeyLedger.class, ConsoleDsl.jobKeyLedger());
 		assertInstanceOf(TerminalViewLog.class, ConsoleDsl.terminalViewLog());
 		assertInstanceOf(ChangeLog.Builder.class, ConsoleDsl.changeLog());
+	}
+
+	@Test void a01b_widgetFactories() {
+		assertEquals("n", ConsoleDsl.formInput("n", "N", "text").name);
+		assertInstanceOf(FormDef.class, ConsoleDsl.formDef());
+		assertEquals("s", ConsoleDsl.formSection("s", "S").id);
+		assertEquals("v", ConsoleDsl.formOption("v", "V").value);
+		assertEquals("t", ConsoleDsl.formDefTemplate("t").template);
+		assertEquals("T", ConsoleDsl.modalDef("T").title);
+		assertEquals("st", ConsoleDsl.modalStep("st").id);
+		assertEquals("l", ConsoleDsl.modalField("l", "v").label);
+		assertEquals("c", ConsoleDsl.modalChildAction("c", "C").id);
+		assertInstanceOf(CalendarDef.class, ConsoleDsl.calendarDef());
+		assertInstanceOf(CalendarEvent.class, ConsoleDsl.calendarEvent());
+	}
+
+	@Test void a01c_timelineFactories() {
+		assertInstanceOf(TimelineDef.class, ConsoleDsl.timelineDef("/e"));
+		var entry = ConsoleDsl.timelineEntry("i", "2026-01-01", "k", "t");
+		assertEquals("i", entry.id);
+		assertInstanceOf(TimelineEntries.class, ConsoleDsl.timelineEntries(List.of("a")));
+		assertEquals(1, ConsoleDsl.timelinePage(List.of(entry), false, 1).total);
+		assertEquals("a", ConsoleDsl.timelineEntryAction("a", "A", "/x", "POST").id);
+		assertEquals("L", ConsoleDsl.timelineSource("L", "/h").label);
+	}
+
+	@Test void a01d_busFactories() throws Exception {
+		var policy = ConsoleDsl.busPolicy().downstream("app.rows", false).build();
+		try (var bus = ConsoleDsl.serverBus(policy)) {
+			assertInstanceOf(RowFrames.class, ConsoleDsl.rowFrames(bus, "app.rows"));
+		}
 	}
 
 	@Test void a02_aliasNamesMatchReturnTypes() {

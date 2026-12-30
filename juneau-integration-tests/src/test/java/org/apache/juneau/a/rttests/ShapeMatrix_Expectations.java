@@ -125,9 +125,7 @@ public final class ShapeMatrix_Expectations {
 		unsupported("Jcs", "NaN is not permitted", "propSpecialDoubles");
 		broken("Yaml", Outcome.PARSE_ERROR, "rows of mixed subclasses or wrapped values cannot be parsed back", "propOptionals");
 		unsupported("Ini", "INI format requires a bean or Map", "rootListOfBeans", "rootListMixedSubclasses", "rootListMixedSubclassesNoTypes", "rootListOfMaps", "rootListOfLists", "rootByteArray", "rootIntArray", "rootStringArray", "rootObjectArray", "rootIntArray2d", "rootEmptyIntArray", "swapStringListElement", "rootOptionalBean", "rootOptionalString", "rootOptionalEmpty", "rootListWithNullElement");
-		broken("Ini", Outcome.LEAK, "Optional property is written with its toString form", "propOptionals");
 		unsupported("Csv", "CSV rows must all be of the same bean type", "rootListMixedSubclasses", "rootListMixedSubclassesNoTypes");
-		broken("Csv", Outcome.LEAK, "Optional property is written with its toString form", "rootOptionalBean", "rootOptionalString", "propOptionals");
 		broken("Markdown", Outcome.PARSE_ERROR, "parsing crashes with a ClassCastException", "rootMapIntBean");
 		broken("Markdown", Outcome.PARSE_ERROR, "rows of mixed subclasses or wrapped values cannot be parsed back", "rootListMixedSubclasses");
 		broken("Markdown", Outcome.MISMATCH, "value reads back differently (null or extra null entries)", "rootListOfMaps");
@@ -162,7 +160,6 @@ public final class ShapeMatrix_Expectations {
 		broken("Prototext", Outcome.MISMATCH, "swapped bean value reads back as null", "swapSurrogateProp");
 		broken("Prototext", Outcome.LEAK, "Optional property is written with its toString form", "propOptionals");
 		broken("Prototext", Outcome.PARSE_ERROR, "output cannot be parsed back", "rootListWithNullElement");
-		broken("Prototext", Outcome.MISMATCH, "big number loses precision or wraps on read back", "propBigDecimal", "propBigIntegerBeyondLong");
 		broken("Prototext", Outcome.MISMATCH, "negative zero reads back as positive zero", "propSpecialDoubles");
 		unsupportedAll("Sse", "SseSerializer");
 	}

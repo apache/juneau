@@ -52,6 +52,13 @@
 			<artifactId>juneau-console-freemarker</artifactId>
 			<version>${project.version}</version>
 		</dependency>
+		<!-- Optional in juneau-console-views, so it is not passed on; ConsoleDsl's bus factories name its types. -->
+		<dependency>
+			<groupId>org.apache.juneau</groupId>
+			<artifactId>juneau-console-bus</artifactId>
+			<version>${project.version}</version>
+			<scope>test</scope>
+		</dependency>
 		<!-- `provided` in console-ui-freemarker, so it is not passed on; the tests render templates. -->
 		<dependency>
 			<groupId>org.freemarker</groupId>

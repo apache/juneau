@@ -29,6 +29,7 @@ import java.util.concurrent.atomic.*;
 
 import org.apache.juneau.commons.bean.*;
 import org.apache.juneau.marshall.*;
+import org.apache.juneau.marshall.annotated.*;
 import org.apache.juneau.marshall.serializer.*;
 
 /**
@@ -49,7 +50,7 @@ import org.apache.juneau.marshall.serializer.*;
 	"resource", // Output streams managed by calling code
 	"unchecked" // Type erasure requires unchecked operations
 })
-public class SmileSerializerSession extends OutputStreamSerializerSession {
+public class SmileSerializerSession extends OutputStreamSerializerSession implements BinaryAnnotatable {
 
 	/**
 	 * Builder class.
@@ -102,6 +103,7 @@ public class SmileSerializerSession extends OutputStreamSerializerSession {
 	private final boolean rawBinary;
 	private final boolean endMarker;
 	private final String nullKeyString;
+	private BinaryTracer tracer;
 
 	/**
 	 * Constructor.
@@ -115,6 +117,32 @@ public class SmileSerializerSession extends OutputStreamSerializerSession {
 		this.rawBinary = builder.rawBinary;
 		this.endMarker = builder.endMarker;
 		this.nullKeyString = builder.nullKeyString;
+	}
+
+	/**
+	 * Serializes the specified object and reports what each byte range of the output means.
+	 *
+	 * <p>
+	 * The bytes are identical to those written by {@link #write(Object, Object)}.
+	 *
+	 * @param o The object to serialize.
+	 * @return The bytes together with their segments.  Never <jk>null</jk>.
+	 * @throws SerializeException If a problem occurred trying to convert the output.
+	 */
+	@Override /* BinaryAnnotatable */
+	public AnnotatedBinary annotate(Object o) throws SerializeException {
+		var segments = new ArrayList<BinarySegment>();
+		var baos = new ByteArrayOutputStream();
+		tracer = new BinaryTracer(segments::add);
+		try {
+			write(o, baos);
+		} catch (IOException e) {
+			throw new SerializeException(this, e);
+		} finally {
+			tracer.finish();
+			tracer = null;
+		}
+		return new AnnotatedBinary("smile", baos.toByteArray(), segments);
 	}
 
 	/*
@@ -258,7 +286,9 @@ public class SmileSerializerSession extends OutputStreamSerializerSession {
 			var pMeta = x.getMeta();
 			var cMeta = (ClassMeta<?>) x.getBeanInfo();
 			var key = x.getName();
+			out.label(BinaryRole.FIELD_NAME, key);
 			out.writeName(key);
+			out.label(BinaryRole.VALUE, key);
 			writeAnything(out, x.getValue(), cMeta, key, pMeta);
 		}
 		out.writeEndObject();
@@ -270,8 +300,10 @@ public class SmileSerializerSession extends OutputStreamSerializerSession {
 		c = sort(c);
 		l.addAll(c);
 		out.writeStartArray();
-		for (var x : l)
-			writeAnything(out, x, elementType, "<iterator>", null);
+		for (var i = 0; i < l.size(); i++) {
+			out.label(BinaryRole.ELEMENT, "[" + i + "]");
+			writeAnything(out, l.get(i), elementType, "<iterator>", null);
+		}
 		out.writeEndArray();
 	}
 
@@ -288,7 +320,9 @@ public class SmileSerializerSession extends OutputStreamSerializerSession {
 		out.writeStartObject();
 		for (var x : entries) {
 			Object key = generalize(x.key(), keyType);
+			out.label(BinaryRole.MAP_KEY, String.valueOf(key));
 			out.writeName(key == null ? nullKeyString : toString(key));
+			out.label(BinaryRole.VALUE, String.valueOf(key));
 			writeAnything(out, x.value(), valueType, null, null);
 		}
 		out.writeEndObject();
@@ -302,8 +336,9 @@ public class SmileSerializerSession extends OutputStreamSerializerSession {
 
 	@Override /* Overridden from SerializerSession */
 	protected void doWrite(SerializerPipe out, Object o) throws IOException, SerializeException {
-		var os = new SmileOutputStream(out.getOutputStream(), sharedNames, sharedStrings, rawBinary);
+		var os = new SmileOutputStream(out.getOutputStream(), sharedNames, sharedStrings, rawBinary, tracer);
 		os.writeHeader();
+		os.label(BinaryRole.ROOT, null);
 		writeAnything(os, o, getExpectedRootType(o), "root", null);
 		if (endMarker)
 			os.writeEndMarker();

@@ -310,7 +310,11 @@ public class TomlSerializerSession extends WriterSerializerSession implements Re
 		} else if (aType.isMap()) {
 			writeInlineTable(w, (Map<?,?>)value);
 		} else if (aType.isNumber()) {
-			if (value instanceof Float || value instanceof Double)
+			if (value instanceof BigDecimal value2)
+				w.w(value2.toString());
+			else if (value instanceof BigInteger value2)
+				w.w(value2.toString());
+			else if (value instanceof Float || value instanceof Double)
 				w.floatValue(((Number)value).doubleValue());
 			else if (value instanceof BigDecimal bd)
 				w.w(bd.toPlainString());

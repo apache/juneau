@@ -257,7 +257,7 @@ class ChartCard_BrowserTest extends TestBase {
 		  window.fetch = function (url, init) {
 		    var u = String(url), m = (init && init.method) || 'GET', h = (init && init.headers) || {};
 		    var tok = h['X-Csrf-Token'] || null;
-		    if (m === 'GET' && u.indexOf('/t/form') === 0) { p.gets.push(u); return json({ contractVersion: '3', title: 'Edit', form: { contractVersion: '3', fields: [{ name: 'note', type: 'text', label: 'Note' }] } }); }
+		    if (m === 'GET' && u.indexOf('/t/form') === 0) { p.gets.push(u); return json({ contractVersion: '4', title: 'Edit', form: { contractVersion: '4', fields: [{ name: 'note', type: 'text', label: 'Note' }] } }); }
 		    if (m !== 'GET') {
 		      p.posts.push({ url: u, method: m, csrf: tok });
 		      if (u === '/t/requeue/a') return tok ? json({ outcome: 'success', message: 'requeued' }) : json({}, 403);
