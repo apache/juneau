@@ -380,9 +380,9 @@ public class MsgPackOutputStream extends OutputStream {
 		}
 		if (i >= -32)
 			return "fixint";
-		if (i > -(1 << 7))
+		if (i >= -(1 << 7))
 			return "int8";
-		return i > -(1 << 15) ? "int16" : "int32";
+		return i >= -(1 << 15) ? "int16" : "int32";
 	}
 
 	private static String strName(int length) {
@@ -417,7 +417,7 @@ public class MsgPackOutputStream extends OutputStream {
 			return append((byte)i);
 		if (i >= -(1 << 7))
 			return append1(INT8).append1(i);
-		if (i > -(1 << 15))
+		if (i >= -(1 << 15))
 			return append1(INT16).append2(i);
 		return append1(INT32).append4(i);
 	}
@@ -426,7 +426,7 @@ public class MsgPackOutputStream extends OutputStream {
 	 * Appends a long to the stream.
 	 */
 	MsgPackOutputStream appendLong(long l) {
-		if (l < L2X31 && l > -(L2X31))
+		if (l < L2X31 && l >= -L2X31)
 			return appendInt((int)l);
 		var t = begin();
 		append1(INT64).append8(l);
@@ -472,10 +472,13 @@ public class MsgPackOutputStream extends OutputStream {
 	 * @param value The value to append.  Must not be <jk>null</jk>.
 	 * @return This stream.
 	 */
+	@SuppressWarnings({
+		"java:S2111" // new BigDecimal(double) is intended: it is the exact binary expansion of the double, which a BigDecimal holding that exact value must be accepted as
+	})
 	MsgPackOutputStream appendBigDecimal(BigDecimal value) {
 		reqnn("value", value);
 		var d = value.doubleValue();
-		if (Double.isInfinite(d) || BigDecimal.valueOf(d).compareTo(value) != 0)
+		if (Double.isInfinite(d) || (new BigDecimal(d).compareTo(value) != 0 && BigDecimal.valueOf(d).compareTo(value) != 0))
 			throw new SerializeException("BigDecimal value '%s' is outside the precision supported by MessagePack float types (64-bit).", value);
 		return appendDouble(d);
 	}

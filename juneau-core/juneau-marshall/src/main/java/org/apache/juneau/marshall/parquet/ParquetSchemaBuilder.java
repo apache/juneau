@@ -294,6 +294,13 @@ public final class ParquetSchemaBuilder {
 					if (declared != null)
 						propCm = marshallingContext.getClassMeta(declared);
 				}
+				// A boxed Float/Double property can carry a float-format swap whose swap type is Object; the
+				// binary writer receives the native value, so recover the declared type to keep a FLOAT/DOUBLE column.
+				if (propCm != null && propCm.isObject()) {
+					var declaredFloat = declaredBoxedFloatType(p);
+					if (declaredFloat != null)
+						propCm = marshallingContext.getClassMeta(declaredFloat);
+				}
 				// When property type is Object, infer from sample so Map/Collection get proper schema (2.2)
 				if ((propCm == null || propCm.isObject()) && childSample != null) // HTT: propCm is non-null (getBeanInfo always non-null for bean properties)
 					propCm = marshallingContext.getClassMeta(childSample.getClass());
@@ -346,6 +353,14 @@ public final class ParquetSchemaBuilder {
 			|| java.time.temporal.Temporal.class.isAssignableFrom(c))
 			return c;
 		return null;
+	}
+
+	/** Returns the property's declared class when it is a boxed {@link Float} or {@link Double}; otherwise <jk>null</jk>. */
+	private static Class<?> declaredBoxedFloatType(BeanPropertyMeta p) {
+		var f = p.getField();
+		var g = p.getGetter();
+		Class<?> c = f != null ? f.getFieldType().inner() : g != null ? g.getReturnType().inner() : null;
+		return c == Float.class || c == Double.class ? c : null;
 	}
 
 	private static boolean isParentProperty(AnnotationProvider ap, BeanPropertyMeta p) {

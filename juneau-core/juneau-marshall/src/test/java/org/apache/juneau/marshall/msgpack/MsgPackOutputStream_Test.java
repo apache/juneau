@@ -20,6 +20,7 @@ import static org.apache.juneau.commons.utils.StringUtils.*;
 import static org.junit.jupiter.api.Assertions.*;
 
 import java.io.*;
+import java.math.*;
 
 import org.apache.juneau.*;
 import org.junit.jupiter.api.*;
@@ -91,5 +92,92 @@ class MsgPackOutputStream_Test extends TestBase {
 	void a09_largeNegativeExtType() throws Exception {
 		// -128 must serialize as 0x80.
 		assertEquals("D4 80 00", enc(-128, new byte[]{0x00}));
+	}
+
+	private static String encInt(int v) throws IOException {
+		var bos = new ByteArrayOutputStream();
+		try (var os = new MsgPackOutputStream(bos)) {
+			os.appendInt(v);
+		}
+		return toSpacedHex(bos.toByteArray());
+	}
+
+	private static String encLong(long v) throws IOException {
+		var bos = new ByteArrayOutputStream();
+		try (var os = new MsgPackOutputStream(bos)) {
+			os.appendLong(v);
+		}
+		return toSpacedHex(bos.toByteArray());
+	}
+
+	@Test
+	void b01_negativeFixint() throws Exception {
+		assertEquals("FF", encInt(-1));
+		assertEquals("E0", encInt(-32));
+	}
+
+	@Test
+	void b02_int8() throws Exception {
+		assertEquals("D0 DF", encInt(-33));
+		assertEquals("D0 80", encInt(-128));
+	}
+
+	@Test
+	void b03_int16() throws Exception {
+		assertEquals("D1 FF 7F", encInt(-129));
+		assertEquals("D1 80 00", encInt(-32768));
+	}
+
+	@Test
+	void b04_int32() throws Exception {
+		assertEquals("D2 FF FF 7F FF", encInt(-32769));
+		assertEquals("D2 80 00 00 00", encInt(Integer.MIN_VALUE));
+		assertEquals("D2 80 00 00 00", encLong(Integer.MIN_VALUE));
+	}
+
+	@Test
+	void b05_int64() throws Exception {
+		assertEquals("D3 FF FF FF FF 7F FF FF FF", encLong(Integer.MIN_VALUE - 1L));
+	}
+
+	@Test
+	void b06_positiveBoundaries() throws Exception {
+		// Positive values are written as fixint, then int16, then int32 (all valid MessagePack).
+		assertEquals("7F", encInt(127));
+		assertEquals("D1 00 80", encInt(128));
+		assertEquals("D1 00 FF", encInt(255));
+		assertEquals("D1 01 00", encInt(256));
+		assertEquals("D2 00 00 FF FF", encInt(65535));
+		assertEquals("D2 00 01 00 00", encInt(65536));
+	}
+
+	@Test
+	void b07_roundTrip() throws Exception {
+		int[] values = {-1, -32, -33, -128, -129, -32768, -32769, Integer.MIN_VALUE, 0, 127, 128, 255, 256, 32767, 32768, 65535, 65536, Integer.MAX_VALUE};
+		for (var v : values) {
+			var bytes = MsgPackSerializer.DEFAULT.write(Integer.valueOf(v));
+			assertEquals(v, MsgPackParser.DEFAULT.read(bytes, Integer.class), "value " + v);
+		}
+		var l = Integer.MIN_VALUE - 1L;
+		assertEquals(l, MsgPackParser.DEFAULT.read(MsgPackSerializer.DEFAULT.write(Long.valueOf(l)), Long.class));
+	}
+
+	@Test
+	void c01_bigDecimal_exactBinaryValueOfDouble_accepted() throws Exception {
+		var v = new BigDecimal(0.1d);
+		var bytes = MsgPackSerializer.DEFAULT.write(v);
+		assertEquals(0.1d, MsgPackParser.DEFAULT.read(bytes, Double.class));
+	}
+
+	@Test
+	void c02_bigDecimal_shortestDecimalFormOfDouble_accepted() throws Exception {
+		var bytes = MsgPackSerializer.DEFAULT.write(BigDecimal.valueOf(0.1d));
+		assertEquals(0.1d, MsgPackParser.DEFAULT.read(bytes, Double.class));
+	}
+
+	@Test
+	void c03_bigDecimal_beyondDoublePrecision_rejected() {
+		var v = new BigDecimal("0.1000000000000000000000001");
+		assertThrows(Exception.class, () -> MsgPackSerializer.DEFAULT.write(v));
 	}
 }

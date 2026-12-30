@@ -100,11 +100,11 @@ class MsgPackSerializerTest extends TestBase {
 		test(-0x80, "D0 80");
 		test(-0x0100, "D1 FF 00");
 		test(-0x7FFF, "D1 80 01");
-		test(-0x8000, "D2 FF FF 80 00");
+		test(-0x8000, "D1 80 00");
 		test(-0xFFFF, "D2 FF FF 00 01");
 		test(-0x00010000, "D2 FF FF 00 00");
 		test(-Long.decode("0x000000007FFFFFFF").longValue(), "D2 80 00 00 01");
-		test(-Long.decode("0x0000000080000000").longValue(), "D3 FF FF FF FF 80 00 00 00");
+		test(-Long.decode("0x0000000080000000").longValue(), "D2 80 00 00 00");
 		test(-Long.decode("0x0000000100000000").longValue(), "D3 FF FF FF FF 00 00 00 00");
 		test(-Long.decode("0x7FFFFFFFFFFFFFFF").longValue(), "D3 80 00 00 00 00 00 00 01");
 

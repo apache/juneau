@@ -158,9 +158,9 @@ public class IonBinary extends StreamMarshaller {
 	 * Serializes a POJO using the {@link #DEFAULT} marshaller and reports what each byte range of the output means.
 	 *
 	 * <p>
-	 * The bytes are identical to those produced by {@link #of(Object)}.  The same method is reachable as
-	 * <c>IonBinary.<jsf>DEFAULT</jsf>.annotate(<jv>object</jv>)</c>; use {@link #writeAnnotated(Object)} to annotate with
-	 * the serializer settings of a configured marshaller.
+	 * The bytes are identical to those produced by {@link #of(Object)}.  This is the static counterpart of
+	 * {@link #writeAnnotated(Object)}, the instance method to call on a configured marshaller so that its serializer
+	 * settings apply.
 	 *
 	 * <h4 class='section'>Example:</h4>
 	 * <p class='bjava'>

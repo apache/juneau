@@ -898,7 +898,10 @@ public class ParquetSerializerSession extends OutputStreamSerializerSession impl
 		var subPath = isMapValueSubColumn(path) ? path.substring(path.indexOf(".key_value.value.") + ".key_value.value.".length()) : null;
 		for (var row : rows) {
 			var map = getMapAtPath(row, mapProp);
-			if (!map.isEmpty()) {
+			// A null or empty map still takes one level entry (definition level 0) so the row keeps its slot in the column.
+			if (map.isEmpty())
+				result.add(new FlattenedEntry(null, 0, 0));
+			else {
 				int idx = 0;
 				for (var e : map.entrySet()) {
 					int rep = idx == 0 ? 0 : MAP_MAX_REP;
