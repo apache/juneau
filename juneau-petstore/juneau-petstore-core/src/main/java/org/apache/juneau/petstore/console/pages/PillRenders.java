@@ -162,5 +162,111 @@ public final class PillRenders {
 		return line.getDiscountPct() > 0 ? APPROVAL_APPROVED : "";
 	}
 
+
+	/**
+	 * The petStatus pill with its chip text from a label source.
+	 *
+	 * @param labels The labels for the request's language, or <jk>null</jk> to show the stored values.
+	 * @return A new renderer.
+	 */
+	static Render petStatus(LabelSource labels) {
+		return labelled(petStatus(), labels, "petstore.pill.petStatus.", "AVAILABLE", "PENDING", "SOLD");
+	}
+
+	/**
+	 * The changeState pill with its chip text from a label source.
+	 *
+	 * @param labels The labels for the request's language, or <jk>null</jk> to show the stored values.
+	 * @return A new renderer.
+	 */
+	static Render changeState(LabelSource labels) {
+		return labelled(changeState(), labels, "petstore.pill.changeState.", "PENDING", "APPLIED", "FAILED");
+	}
+
+	/**
+	 * The jobState pill with its chip text from a label source.
+	 *
+	 * @param labels The labels for the request's language, or <jk>null</jk> to show the stored values.
+	 * @return A new renderer.
+	 */
+	static Render jobState(LabelSource labels) {
+		return labelled(jobState(), labels, "petstore.pill.jobState.", "RUNNING", "DONE", "EXPIRED");
+	}
+
+	/**
+	 * The auditAction pill with its chip text from a label source.
+	 *
+	 * @param labels The labels for the request's language, or <jk>null</jk> to show the stored values.
+	 * @return A new renderer.
+	 */
+	static Render auditAction(LabelSource labels) {
+		return labelled(auditAction(), labels, "petstore.pill.auditAction.", "CREATE", "UPDATE", "DELETE", "DISCARD", "RESTOCK");
+	}
+
+	/**
+	 * The dealStage pill with its chip text from a label source.
+	 *
+	 * @param labels The labels for the request's language, or <jk>null</jk> to show the stored values.
+	 * @return A new renderer.
+	 */
+	static Render dealStage(LabelSource labels) {
+		return labelled(dealStage(), labels, "petstore.deals.stage.", "LEAD", "QUALIFIED", "PROPOSAL", "NEGOTIATION", "WON", "LOST");
+	}
+
+	/**
+	 * The contactStatus pill with its chip text from a label source.
+	 *
+	 * @param labels The labels for the request's language, or <jk>null</jk> to show the stored values.
+	 * @return A new renderer.
+	 */
+	static Render contactStatus(LabelSource labels) {
+		return labelled(contactStatus(), labels, "petstore.pill.contactStatus.", "ACTIVE", "INACTIVE");
+	}
+
+	/**
+	 * The activityKind pill with its chip text from a label source.
+	 *
+	 * @param labels The labels for the request's language, or <jk>null</jk> to show the stored values.
+	 * @return A new renderer.
+	 */
+	static Render activityKind(LabelSource labels) {
+		return labelled(activityKind(), labels, "petstore.pill.activityKind.", "CALL", "EMAIL", "MEETING", "NOTE", "TASK", "CHANGE");
+	}
+
+	/**
+	 * The accountTier pill with its chip text from a label source.
+	 *
+	 * @param labels The labels for the request's language, or <jk>null</jk> to show the stored values.
+	 * @return A new renderer.
+	 */
+	static Render accountTier(LabelSource labels) {
+		return labelled(accountTier(), labels, "petstore.pill.accountTier.", "GOLD", "SILVER", "BRONZE");
+	}
+
+	/**
+	 * The accountStatus pill with its chip text from a label source.
+	 *
+	 * @param labels The labels for the request's language, or <jk>null</jk> to show the stored values.
+	 * @return A new renderer.
+	 */
+	static Render accountStatus(LabelSource labels) {
+		return labelled(accountStatus(), labels, "petstore.pill.accountStatus.", "PROSPECT", "ACTIVE", "DORMANT");
+	}
+
+	/**
+	 * The lineApproval pill with its chip text from a label source.
+	 *
+	 * @param labels The labels for the request's language, or <jk>null</jk> to show the stored values.
+	 * @return A new renderer.
+	 */
+	static Render lineApproval(LabelSource labels) {
+		return labelled(lineApproval(), labels, "petstore.pill.lineApproval.", APPROVAL_PENDING, APPROVAL_APPROVED);
+	}
+
+	/** Applies the labels found under {@code keyPrefix}; a null source leaves the chip raw. */
+	private static Render labelled(Render r, LabelSource labels, String keyPrefix, String...values) {
+		return labels == null ? r : r.labels(labels, keyPrefix, values);
+	}
+
 	private PillRenders() {}
 }

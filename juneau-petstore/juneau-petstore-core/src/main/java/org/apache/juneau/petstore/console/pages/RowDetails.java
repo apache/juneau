@@ -106,7 +106,7 @@ public final class RowDetails {
 		return RowDetail.fromBean(Pet.class, lookup).basePath("/console/pets").title("{name}").columns(3)
 			.section("Details", "id", "name", "species", "status", "price", "tags")
 			.label("price", "Price (USD)")
-			.tab(related("Deals", "deals", dealsView("pets-deals", "/console/pets/deals/rows", Labels.root()), "petId",
+			.tab(related("Deals", "deals", dealsView("pets-deals", "/console/pets/deals/rows", Labels.root(), null), "petId",
 				counter(store, (st, id) -> (int)st.linesByPet(id).stream().map(DealLine::getDealId).distinct().count())).limit(10))
 			.tab(DetailTab.timeline("History", AuditTimeline.def(Labels.root(), "/console/pets/{id}/history/timeline")).id("history").countFromRows());
 	}
@@ -192,7 +192,7 @@ public final class RowDetails {
 			.label("lastActivityAt", labels.text("petstore.accounts.col.lastActivity"))
 			.tab(related(labels.text("petstore.accounts.tab.contacts"), "contacts", contactsView(labels), "accountId",
 				counter(store, (st, id) -> st.contactsByAccount(id).size())).limit(10).viewAll("/console/contacts"))
-			.tab(related(labels.text("petstore.accounts.tab.openDeals"), "deals", dealsView("account-deals", "/console/accounts/deals/rows", labels), "accountId",
+			.tab(related(labels.text("petstore.accounts.tab.openDeals"), "deals", dealsView("account-deals", "/console/accounts/deals/rows", labels, labels), "accountId",
 				counter(store, (st, id) -> (int)st.dealsByAccount(id).stream().filter(RowDetails::isOpen).count())).filter("stage", OPEN_STAGES).limit(10).viewAll("/console/deals"))
 			.tab(DetailTab.timeline(labels.text("petstore.accounts.tab.activity"), ActivityTimeline.def(labels, ActivityTimeline.Scope.ACCOUNT, "{id}", "/console/accounts/{id}/activities/timeline", roles)).id("activity").countFromRows());
 	}
@@ -257,7 +257,7 @@ public final class RowDetails {
 		return RowDetail.fromBean(Contact.class, lookup).basePath("/console/contacts").title("{firstName} {lastName}").columns(2)
 			.section(labels.text("petstore.contacts.tab.details"), "id", "firstName", "lastName", "title", "primary", "owner", "status", "lastContactedAt")
 			.label("lastContactedAt", labels.text("petstore.contacts.col.lastContacted"))
-			.tab(related(labels.text("petstore.contacts.tab.deals"), "deals", dealsView("contact-deals", "/console/contacts/deals/rows", labels), "contactId",
+			.tab(related(labels.text("petstore.contacts.tab.deals"), "deals", dealsView("contact-deals", "/console/contacts/deals/rows", labels, labels), "contactId",
 				counter(store, (st, id) -> st.dealsByContact(id).size())).limit(10).viewAll("/console/deals"))
 			.tab(DetailTab.timeline(labels.text("petstore.contacts.tab.activity"), ActivityTimeline.def(labels, ActivityTimeline.Scope.CONTACT, "{id}", "/console/contacts/{id}/activities/timeline", roles)).id("activity").countFromRows());
 	}
@@ -341,11 +341,11 @@ public final class RowDetails {
 		return RowDetail.inline().title("{action}").section("Details", "id", "at", "actor", "action", "detail");
 	}
 
-	private static TableSpec dealsView(String id, String dataUrl, Labels labels) {
+	private static TableSpec dealsView(String id, String dataUrl, Labels labels, LabelSource pillLabels) {
 		return tableSpec(id).labels(labels, "petstore.deals").rowType("Deal").dataMode(DataMode.CLIENT).dataUrl(dataUrl)
 			.columns(
 				column("name").href("/console/deals/{id}/summary").searchType(SearchType.TEXT),
-				column("stage").render(PillRenders.dealStage()).searchType(SearchType.ENUM),
+				column("stage").render(PillRenders.dealStage(pillLabels)).searchType(SearchType.ENUM),
 				column("amount").render(render("decimal").meta("places", 2)).searchType(SearchType.NUMERIC),
 				column("owner").searchType(SearchType.TEXT),
 				column("expectedClose").render("date").searchType(SearchType.TEXT));
@@ -358,6 +358,6 @@ public final class RowDetails {
 				column("title").searchType(SearchType.TEXT),
 				column("primary").searchType(SearchType.BOOLEAN),
 				column("owner").searchType(SearchType.TEXT),
-				column("status").render(PillRenders.contactStatus()).searchType(SearchType.ENUM));
+				column("status").render(PillRenders.contactStatus(labels)).searchType(SearchType.ENUM));
 	}
 }

@@ -185,6 +185,67 @@ public class Render {
 		return this;
 	}
 
+	/**
+	 * Gives one cell value of a {@code pill} column its display text.
+	 *
+	 * <p>
+	 * Emits {@code meta.labels[value] = text}.  The chip shows the text instead of the stored value; the CSS class
+	 * tokens, the tone and category lookups, sorting, export and the row data keep using the stored value, so colours
+	 * and exports do not depend on the language.  A value without an entry shows itself.  Value matching is exact and
+	 * case-sensitive, and re-adding a value replaces its text and keeps its position.
+	 *
+	 * <p>
+	 * Resolve the text on the server, for the request's language, as the other labels are.
+	 *
+	 * <h4 class='section'>Filters and search:</h4>
+	 * <p>
+	 * On a column with labels, a column filter or search term typed in the shown language is mapped back to the stored
+	 * value: a label inside a column filter expression, a label that is the whole global search term, and (on a
+	 * client-filtered table) the shown text in a global search.  Exports still write the stored value.
+	 *
+	 * <h4 class='section'>Example:</h4>
+	 * <p class='bjava'>
+	 * 	<jc>// Renders as {id:"pill",meta:{labels:{WON:"Gagn&eacute;e"}}}.</jc>
+	 * 	Render <jv>r</jv> = Render.<jsm>pill</jsm>().label(<js>"WON"</js>, <js>"Gagn&eacute;e"</js>);
+	 * </p>
+	 *
+	 * @param value The cell value, case-sensitive.  Must not be <jk>null</jk> or blank.
+	 * @param text The display text.  Must not be <jk>null</jk> or blank.
+	 * @return This object.
+	 * @throws IllegalStateException If this is not a {@code pill} renderer.
+	 * @throws IllegalArgumentException If {@code value} or {@code text} is <jk>null</jk> or blank.
+	 */
+	public Render label(String value, String text) {
+		requirePill("label");
+		if (! inb(value) || ! inb(text))
+			throw new IllegalArgumentException("label(value, text) requires a non-blank value and a non-blank text");
+		nested("labels").put(value, text);
+		return this;
+	}
+
+	/**
+	 * Gives several values of a {@code pill} column their display text from a label source.
+	 *
+	 * <p>
+	 * For each value, looks up {@code keyPrefix + value.toLowerCase()} in the source and calls
+	 * {@link #label(String,String)} with the result.  A value whose key is missing is skipped and shows itself.
+	 *
+	 * @param source The label source, usually for the request's language.  Must not be <jk>null</jk>.
+	 * @param keyPrefix The key prefix, such as <js>"app.pill.status."</js>.
+	 * @param values The stored values to label.
+	 * @return This object.
+	 * @throws IllegalStateException If this is not a {@code pill} renderer.
+	 */
+	public Render labels(LabelSource source, String keyPrefix, String...values) {
+		requirePill("labels");
+		for (var v : values) {
+			var text = source.find(keyPrefix + v.toLowerCase(Locale.ROOT));
+			if (inb(text))
+				label(v, text);
+		}
+		return this;
+	}
+
 	private void requirePill(String method) {
 		if (! "pill".equals(id))
 			throw new IllegalStateException(method + "(...) is only valid on a pill renderer, not '" + id + "'");

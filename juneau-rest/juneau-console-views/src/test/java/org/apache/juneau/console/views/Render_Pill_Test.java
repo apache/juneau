@@ -174,4 +174,42 @@ class Render_Pill_Test extends TestBase {
 		var r = Render.pill(StatusTone.INFO).tone("X", StatusTone.ERROR);
 		assertEquals("{\"id\":\"pill\",\"meta\":{\"tone\":\"info\",\"tones\":{\"X\":\"error\"}}}", Json.of(r));
 	}
+
+	@Test void b08_label_wireShapeAndCallOrder() {
+		var r = Render.pill().tone("WON", StatusTone.SUCCESS).label("WON", "Gagn\u00e9e").label("LOST", "Perdue");
+		assertEquals("{\"id\":\"pill\",\"meta\":{\"tones\":{\"WON\":\"success\"},\"labels\":{\"WON\":\"Gagn\u00e9e\",\"LOST\":\"Perdue\"}}}", Json.of(r));
+		var first = Render.pill().label("A", "a").tone("A", StatusTone.INFO);
+		assertEquals("{\"id\":\"pill\",\"meta\":{\"labels\":{\"A\":\"a\"},\"tones\":{\"A\":\"info\"}}}", Json.of(first));
+	}
+
+	@Test void b09_label_reAddReplacesInPlace() {
+		var r = Render.pill().label("A", "one").label("B", "two").label("A", "uno");
+		assertEquals("{\"id\":\"pill\",\"meta\":{\"labels\":{\"A\":\"uno\",\"B\":\"two\"}}}", Json.of(r));
+	}
+
+	@Test void b10_label_rejectsNullAndBlankAndWrongRenderer() {
+		var sut1 = Render.pill();
+		assertThrows(IllegalArgumentException.class, () -> sut1.label(null, "x"));
+		var sut2 = Render.pill();
+		assertThrows(IllegalArgumentException.class, () -> sut2.label(" ", "x"));
+		var sut3 = Render.pill();
+		assertThrows(IllegalArgumentException.class, () -> sut3.label("A", null));
+		var sut4 = Render.pill();
+		assertThrows(IllegalArgumentException.class, () -> sut4.label("A", " "));
+		var sut5 = Render.of("tag");
+		assertThrows(IllegalStateException.class, () -> sut5.label("A", "a"));
+		var sut6 = Render.of("tag");
+		assertThrows(IllegalStateException.class, () -> sut6.labels(k -> "x", "p.", "A"));
+	}
+
+	@Test void b11_labels_fromSource_skipsMissingKeysAndLowercasesValue() {
+		LabelSource src = k -> switch (k) {
+			case "p.won" -> "Gagn\u00e9e";
+			case "p.lost" -> "Perdue";
+			default -> null;
+		};
+		var r = Render.pill().labels(src, "p.", "WON", "OPEN", "LOST");
+		assertEquals("{\"id\":\"pill\",\"meta\":{\"labels\":{\"WON\":\"Gagn\u00e9e\",\"LOST\":\"Perdue\"}}}", Json.of(r));
+		assertNull(Render.pill().labels(src, "p.", "OPEN").meta, "no key found, no meta emitted");
+	}
 }

@@ -85,11 +85,11 @@ public final class AccountsPageBuilders {
 			.columns(
 				column("name").searchType(SearchType.TEXT),
 				column("industry").render(Render.pill().categorical()).searchType(SearchType.ENUM),
-				column("tier").render(PillRenders.accountTier()).searchType(SearchType.ENUM),
+				column("tier").render(PillRenders.accountTier(labels)).searchType(SearchType.ENUM),
 				column("city").searchType(SearchType.TEXT),
 				column("region").searchType(SearchType.TEXT),
 				column("owner").searchType(SearchType.TEXT),
-				column("status").render(PillRenders.accountStatus()).searchType(SearchType.ENUM),
+				column("status").render(PillRenders.accountStatus(labels)).searchType(SearchType.ENUM),
 				column("annualRevenue").render(render("decimal").meta("places", 2)).searchType(SearchType.NUMERIC)
 					.aggregate(Aggregate.SUM).aggregateFormat("currency:USD"),
 				column("lastActivityAt").labelKey("lastActivity").render("timestamp").searchType(SearchType.TEXT))

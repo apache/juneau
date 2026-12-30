@@ -389,6 +389,26 @@ class ViewsJs_Renders_Test extends TestBase {
 		assertEquals("jc-pill tag status zzz is-neutral", r.get("pill_c_pinOnlyNoCategoricalUnmapped"));
 	}
 
+	@Test void d03f_pill_labelsReplaceTheVisibleTextOnly() {
+		var r = report();
+		assertEquals(
+			"<span class=\"jc-pill tag stage won is-success\" data-juneau-pill>"
+				+ "<span class=\"jc-pill-dot\" aria-hidden=\"true\"></span>Gagn\u00e9e</span>",
+			r.get("pill_lbl"));
+		assertTrue(String.valueOf(r.get("pill_lblEscaped")).endsWith("&lt;b&gt;x&lt;/b&gt;</span>"), () -> String.valueOf(r.get("pill_lblEscaped")));
+		assertTrue(String.valueOf(r.get("pill_lblUnlabelled")).endsWith("LOST</span>"));
+		assertTrue(String.valueOf(r.get("pill_lblProto")).endsWith("constructor</span>"));
+		var bad = String.valueOf(r.get("pill_lblBadEntries")).split("\\|");
+		assertTrue(bad[0].endsWith("A</span>") && bad[1].endsWith("B</span>"), () -> String.valueOf(r.get("pill_lblBadEntries")));
+		assertTrue(String.valueOf(r.get("sinkPill_lbl")).endsWith("Gagn\u00e9e</span>"));
+	}
+
+	@Test void d03g_pill_filterFacetCarriesRawAndLabel() {
+		var r = report();
+		assertEquals("WON Gagn\u00e9e", r.get("pill_lblFilter"));
+		assertEquals("WON", r.get("pill_lblFilterPlain"));
+	}
+
 	@Test void d03d_pill_prototypeKeysAreInert() {
 		var r = report();
 		// Each key is a plain value (neutral chip, because the column declares tones/categories), never a lookup hit.

@@ -49,14 +49,14 @@ class PetStoreClient_Test extends TestBase {
 	@Test void a01_linesRoundTrip() {
 		var c = client();
 		var deal = c.getDeal(101);
-		assertEquals(2, deal.getLines().size());
+		assertEquals(2, deal.lines.size());
 		var added = c.addLine(101, new DealLine().setPetId(4).setQuantity(1).setDiscountPct(5));
-		assertEquals(5.0, added.getDiscountPct());
+		assertEquals(5.0, added.discountPct);
 		assertEquals(3, c.getLines(101).size());
-		var changed = c.updateLine(101, added.getId(), new DealLine().setQuantity(2).setDiscountPct(7.5));
-		assertEquals(2, changed.getQuantity());
-		assertEquals(7.5, changed.getDiscountPct());
-		c.removeLine(101, added.getId());
+		var changed = c.updateLine(101, added.id, new DealLine().setQuantity(2).setDiscountPct(7.5));
+		assertEquals(2, changed.quantity);
+		assertEquals(7.5, changed.discountPct);
+		c.removeLine(101, added.id);
 		assertEquals(2, c.getLines(101).size());
 		assertEquals(3, c.getDeals().size());
 		assertEquals(5, c.getContacts().size());
@@ -68,10 +68,10 @@ class PetStoreClient_Test extends TestBase {
 		// Without a token the caller is treated as a manager; the rep token makes the discount pending.
 		var r = resource();
 		var line = client(r, "petstore-rep").addLine(101, new DealLine().setPetId(4).setQuantity(1).setDiscountPct(20));
-		assertTrue(line.isPendingApproval());
-		var approved = client(r, "petstore-manager").approveDiscount(101, line.getId());
-		assertFalse(approved.isPendingApproval());
-		assertTrue(approved.isDiscountApproved());
+		assertTrue(line.pendingApproval);
+		var approved = client(r, "petstore-manager").approveDiscount(101, line.id);
+		assertFalse(approved.pendingApproval);
+		assertTrue(approved.discountApproved);
 	}
 
 	@Test void a03_createDealWithLines() {
@@ -80,6 +80,16 @@ class PetStoreClient_Test extends TestBase {
 		body.setAccountId(1).setContactId(1).setName("Via client").setOwner("rep01");
 		body.setLines(List.of(new DealLine().setPetId(1).setQuantity(1)));
 		var created = c.createDeal(body);
-		assertEquals(1, c.getDeal(created.getId()).getLines().size());
+		assertEquals(1, c.getDeal(created.id).lines.size());
+	}
+
+	@Test void a04_derivedDealFieldsAreReadable() {
+		var deal = client().getDeal(101);
+		assertEquals(deal.lines.size(), deal.lineCount);
+		assertEquals(deal.lines.stream().mapToDouble(l -> l.lineTotal).sum(), deal.amount, 0.001);
+		assertTrue(deal.amount > 0);
+		assertTrue(deal.probability > 0);
+		assertEquals(deal.lines.stream().filter(l -> l.pendingApproval).count(), deal.pendingApprovals);
+		assertTrue(deal.lines.stream().allMatch(l -> l.lineTotal > 0));
 	}
 }

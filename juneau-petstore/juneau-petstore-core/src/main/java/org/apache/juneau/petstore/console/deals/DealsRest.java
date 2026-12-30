@@ -16,6 +16,7 @@
  */
 package org.apache.juneau.petstore.console.deals;
 
+import static java.nio.charset.StandardCharsets.*;
 import static org.apache.juneau.commons.utils.Shorts.*;
 
 import java.io.*;
@@ -136,6 +137,88 @@ public class DealsRest extends PetstoreConsolePage implements RowDetailMixin, Bu
 	@RestGet(path="/")
 	public View page(RestRequest req) {
 		return twin(req, DealsPageBuilders.deals(ConsoleWrites.roles(req), ConsoleWrites.currentUser(req), labels(req)));
+	}
+
+	// ------------------------------------------------------------------------------------------------------------
+	// Board
+	// ------------------------------------------------------------------------------------------------------------
+
+	/**
+	 * The Deals board: the same deals as the table, one card per deal in a column per stage and a row per owner.
+	 *
+	 * @param req The request.
+	 * @return The page.
+	 */
+	@RestGet(path="/board")
+	public View board(RestRequest req) {
+		return twin(req, DealsPageBuilders.board(ConsoleWrites.roles(req), ConsoleWrites.currentUser(req), labels(req)));
+	}
+
+	/**
+	 * The grid the board draws: columns, swimlanes and cells with counts and totals, every card as the caller may see it.
+	 *
+	 * @param req The request (viewer roles).
+	 * @param swimlane {@code owner} (the default) or {@code none}.
+	 * @param preset One of {@link BoardData#PRESETS}; the default is {@code all}.
+	 * @param laneLimit The most cards one cell returns; the default is {@link BoardCardType#DEFAULT_LANE_LIMIT}.
+	 * @param swimlaneLimit The most owners drawn before the rest fold into one row; the default is {@link BoardCardType#DEFAULT_SWIMLANE_LIMIT}.
+	 * @return {@code {lanes, swimlanes, cells}}.
+	 * @throws BadRequest If the swimlane, preset or a limit is not recognized, or {@code mine} is asked for with nobody signed in.
+	 * @throws Forbidden If {@code needs-approval} is asked for by someone who is not a manager.
+	 */
+	@RestGet(path="/board/data")
+	public JsonMap boardData(RestRequest req, @Query("swimlane") @Schema(aev=true) String swimlane, @Query("preset") @Schema(aev=true) String preset,
+			@Query("laneLimit") @Schema(aev=true) String laneLimit, @Query("swimlaneLimit") @Schema(aev=true) String swimlaneLimit) {
+		var roles = ConsoleWrites.roles(req);
+		var user = ConsoleWrites.currentUser(req);
+		var manager = PetstoreRoles.isManager(roles);
+		var keep = BoardData.preset(preset, manager, user);
+		var options = BoardData.Options.of(swimlane, limit(laneLimit, BoardCardType.DEFAULT_LANE_LIMIT), limit(swimlaneLimit, BoardCardType.DEFAULT_SWIMLANE_LIMIT),
+			manager, manager || roles.contains(PetstoreRoles.REP), user);
+		var rows = views(req, null, null, null).stream().filter(keep).toList();
+		return BoardData.build(rows, options, labels(req));
+	}
+
+	private static int limit(String value, int dflt) {
+		if (ib(value))
+			return dflt;
+		try {
+			return Integer.parseInt(value.trim());
+		} catch (@SuppressWarnings("unused") NumberFormatException e) {
+			throw new BadRequest("A limit must be a whole number, not '%s'", value);
+		}
+	}
+
+	/**
+	 * The board's script: the {@code board} card class.
+	 *
+	 * @param res The response.
+	 * @throws IOException If the bundled script can't be read.
+	 */
+	@RestGet(path="/board/petstore-board.js")
+	public void boardScript(RestResponse res) throws IOException {
+		asset(res, "petstore-board.js", "text/javascript;charset=utf-8");
+	}
+
+	/**
+	 * The board's style sheet.
+	 *
+	 * @param res The response.
+	 * @throws IOException If the bundled style sheet can't be read.
+	 */
+	@RestGet(path="/board/petstore-board.css")
+	public void boardStyle(RestResponse res) throws IOException {
+		asset(res, "petstore-board.css", "text/css;charset=utf-8");
+	}
+
+	@SuppressWarnings("resource") // The response writer is owned by the servlet container.
+	private static void asset(RestResponse res, String name, String contentType) throws IOException {
+		try (var in = DealsRest.class.getResourceAsStream(name)) {
+			if (in == null)
+				throw new IllegalStateException("Missing classpath resource '" + name + "' beside " + DealsRest.class.getName());
+			res.setContentType(contentType);
+			res.getWriter().write(new String(in.readAllBytes(), UTF_8));
+		}
 	}
 
 	// ------------------------------------------------------------------------------------------------------------
