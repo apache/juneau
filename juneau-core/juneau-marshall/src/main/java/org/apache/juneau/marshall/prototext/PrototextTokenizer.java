@@ -248,7 +248,7 @@ class PrototextTokenizer {
 		if (c == 'i' || c == 'I' || c == 'n' || c == 'N')
 			return readSpecialFloatOrIdent(neg);
 		var result = readDecimalOrFloat(neg);
-		if (result instanceof Double || result instanceof BigDecimal)
+		if (result instanceof Double || result instanceof PrototextDecimalLiteral)
 			return new PrototextToken(PrototextToken.TokenType.FLOAT, result);
 		return new PrototextToken(PrototextToken.TokenType.DEC_INT, result);
 	}
@@ -311,10 +311,7 @@ class PrototextTokenizer {
 				double val = Double.parseDouble(s);
 				if (sb.charAt(sb.length() - 1) == 'f' || sb.charAt(sb.length() - 1) == 'F')
 					return neg ? -val : val;
-				var n = exactFloat(s, val);
-				if (n instanceof BigDecimal n2)
-					return neg ? n2.negate() : n2;
-				return neg ? -val : val;
+				return new PrototextDecimalLiteral(neg ? "-" + s : s);
 			} catch (@SuppressWarnings("unused") NumberFormatException e) {
 				throw parseException("Invalid float: " + s);
 			}
@@ -401,18 +398,10 @@ class PrototextTokenizer {
 		var s = sb.toString();
 		try {
 			double d = Double.parseDouble(s);
-			return single ? (Number)d : exactFloat(s, d);
+			return single ? (Number)d : new PrototextDecimalLiteral(s);
 		} catch (@SuppressWarnings("unused") NumberFormatException e) {
 			throw parseException("Invalid float: " + s);
 		}
-	}
-
-	// Returns the double unless that would lose digits, in which case the exact BigDecimal is returned.
-	private static Number exactFloat(String s, double d) {
-		if (Double.isInfinite(d) || Double.isNaN(d))
-			return d;
-		var exact = new BigDecimal(s);
-		return exact.compareTo(new BigDecimal(Double.toString(d))) == 0 ? (Number)d : exact;
 	}
 
 	String readIdentifier() throws IOException, ParseException {

@@ -304,7 +304,7 @@ public class TomlParserSession extends ReaderParserSession implements RecordRead
 			if (isDateLikeString(noUnderscore))
 				return s;
 			if (s.contains(".") || s.toLowerCase(Locale.ROOT).contains("e"))
-				return parseFloatLiteral(noUnderscore);
+				return parseFloatLiteral(noUnderscore, t);
 			try {
 				return Long.parseLong(noUnderscore);
 			} catch (@SuppressWarnings("unused") NumberFormatException e) {
@@ -361,13 +361,12 @@ public class TomlParserSession extends ReaderParserSession implements RecordRead
 
 	private static final Pattern BIG_INTEGER = Pattern.compile("[+-]?\\d+");
 
-	// Returns a Double unless doing so would lose digits, in which case the exact BigDecimal is returned.
-	private static Number parseFloatLiteral(String s) {
-		double d = Double.parseDouble(s);
-		if (Double.isInfinite(d) || Double.isNaN(d))
-			return new BigDecimal(s);
-		var exact = new BigDecimal(s);
-		return exact.compareTo(new BigDecimal(Double.toString(d))) == 0 ? (Number)d : exact;
+	private static Number parseFloatLiteral(String s, TomlTokenizer t) throws ParseException {
+		try {
+			return new TomlDecimalLiteral(s);
+		} catch (@SuppressWarnings("unused") NumberFormatException e) {
+			throw t.parseException(MSG_INVALID_NUMBER + s);
+		}
 	}
 
 	private static Number readSpecialFloat(String s) {
@@ -500,6 +499,14 @@ public class TomlParserSession extends ReaderParserSession implements RecordRead
 		}
 	}
 
+	private BigDecimal toBigDecimal(TomlDecimalLiteral literal) throws ParseException {
+		try {
+			return literal.toBigDecimal();
+		} catch (NumberFormatException e) {
+			throw new ParseException(this, e.getMessage());
+		}
+	}
+
 	private Object convertValue(Object val, ClassMeta<?> targetType) throws ParseException, ExecutableException {
 		enterParseDepth();
 		try {
@@ -515,6 +522,10 @@ public class TomlParserSession extends ReaderParserSession implements RecordRead
 	private Object convertValueImpl(Object val, ClassMeta<?> targetType) throws ParseException, ExecutableException {
 		if (val == null)
 			return null;
+		if (val instanceof TomlDecimalLiteral val2)
+			val = targetType.inner() == BigDecimal.class ? toBigDecimal(val2) : val2.exact();
+		else if (targetType.isObject())
+			val = TomlDecimalLiteral.unwrap(val);
 		String nv = ctx != null ? ctx.getNullValue() : null;
 		if (val instanceof String val2 && nv != null && eq(val2, nv))
 			return null;
