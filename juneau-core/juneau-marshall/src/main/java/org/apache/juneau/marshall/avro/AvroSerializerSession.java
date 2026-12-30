@@ -30,6 +30,7 @@ import java.util.concurrent.atomic.*;
 
 import org.apache.juneau.commons.bean.*;
 import org.apache.juneau.marshall.*;
+import org.apache.juneau.marshall.annotated.*;
 import org.apache.juneau.marshall.avro.AvroSchema.*;
 import org.apache.juneau.marshall.serializer.*;
 
@@ -56,7 +57,7 @@ import org.apache.juneau.marshall.serializer.*;
 	"unchecked", // Type erasure requires unchecked casts
 	"resource" // Closeable resources are owned by the caller's serializer session; Eclipse JDT @Owning warning is by design.
 })
-public class AvroSerializerSession extends OutputStreamSerializerSession {
+public class AvroSerializerSession extends OutputStreamSerializerSession implements BinaryAnnotatable {
 
 	private static final SecureRandom SECURE_RANDOM = new SecureRandom();
 
@@ -109,6 +110,7 @@ public class AvroSerializerSession extends OutputStreamSerializerSession {
 	private final String nullKeyString;
 	private final byte[] syncMarker;
 	private final AvroSchemaBuilder schemas = new AvroSchemaBuilder(this, o -> toString(o));
+	private BinaryTracer tracer;
 
 	/**
 	 * Constructor.
@@ -121,6 +123,33 @@ public class AvroSerializerSession extends OutputStreamSerializerSession {
 		this.blockSize = builder.blockSize;
 		this.nullKeyString = builder.nullKeyString;
 		this.syncMarker = builder.syncMarker;
+	}
+
+	/**
+	 * Serializes the specified object and reports what each byte range of the output means.
+	 *
+	 * <p>
+	 * The bytes are identical to those written by {@link #write(Object, Object)}.  The contents of a compressed block
+	 * are reported as one opaque segment.
+	 *
+	 * @param o The object to serialize.
+	 * @return The bytes together with their segments.  Never <jk>null</jk>.
+	 * @throws SerializeException If a problem occurred trying to convert the output.
+	 */
+	@Override /* BinaryAnnotatable */
+	public AnnotatedBinary annotate(Object o) throws SerializeException {
+		var segments = new ArrayList<BinarySegment>();
+		var baos = new ByteArrayOutputStream();
+		tracer = new BinaryTracer(segments::add);
+		try {
+			write(o, baos);
+		} catch (IOException e) {
+			throw new SerializeException(this, e);
+		} finally {
+			tracer.finish();
+			tracer = null;
+		}
+		return new AnnotatedBinary("avro", baos.toByteArray(), segments);
 	}
 
 	// ------------------------------------------------------------------------------------------------------------
@@ -307,24 +336,38 @@ public class AvroSerializerSession extends OutputStreamSerializerSession {
 	private void write(Node s, AvroDatum d, AvroBinaryEncoder e) {
 		if (s instanceof Union u) {
 			var i = d instanceof AvroDatum.DNull ? u.branches().indexOf(AvroSchema.NULL) : AvroSchemaBuilder.branchIndex(u, d.schema());
-			e.writeLong(i);
-			write(u.branches().get(i), d, e);
+			var branch = u.branches().get(i);
+			e.writeBranch(i, e.isTracing() ? describe(branch) : null, eq(branch, AvroSchema.NULL));
+			write(branch, d, e);
 		} else if (s instanceof Prim p) {
 			writePrim(p.kind(), d, e);
 		} else if (s instanceof Arr a) {
 			var items = ((AvroDatum.DArr)d).items();
-			e.startBlock(items.size());
-			for (var x : items)
-				write(a.items(), x, e);
-			e.endBlocks();
+			if (items.isEmpty()) {
+				e.writeEmptyBlock(BinaryKind.ARRAY);
+			} else {
+				e.startBlock(items.size(), BinaryKind.ARRAY);
+				for (var i = 0; i < items.size(); i++) {
+					e.element(i);
+					write(a.items(), items.get(i), e);
+				}
+				e.endBlocks();
+			}
 		} else if (s instanceof Mp m) {
 			var md = (AvroDatum.DMap)d;
-			e.startBlock(md.keys().size());
-			for (var i = 0; i < md.keys().size(); i++) {
-				e.writeString(md.keys().get(i));
-				write(m.values(), md.values().get(i), e);
+			if (md.keys().isEmpty()) {
+				e.writeEmptyBlock(BinaryKind.MAP);
+			} else {
+				e.startBlock(md.keys().size(), BinaryKind.MAP);
+				for (var i = 0; i < md.keys().size(); i++) {
+					var key = md.keys().get(i);
+					e.at(BinaryRole.MAP_KEY, key);
+					e.writeString(key);
+					e.at(BinaryRole.VALUE, key);
+					write(m.values(), md.values().get(i), e);
+				}
+				e.endBlocks();
 			}
-			e.endBlocks();
 		} else {
 			writeNamed(schemas.names().get(((Ref)s).name()), d, e);
 		}
@@ -338,17 +381,34 @@ public class AvroSerializerSession extends OutputStreamSerializerSession {
 			for (var i = 0; sameShape && i < fields.size(); i++)
 				sameShape = eq(fields.get(i).name(), rec.names().get(i));
 			if (sameShape) {
-				for (var i = 0; i < fields.size(); i++)
+				for (var i = 0; i < fields.size(); i++) {
+					e.at(BinaryRole.VALUE, fields.get(i).name());
 					write(fields.get(i).schema(), rec.values().get(i), e);
+				}
 			} else {
 				for (var f : fields) {
 					var i = rec.names().indexOf(f.name());
+					e.at(BinaryRole.VALUE, f.name());
 					write(f.schema(), i < 0 ? new AvroDatum.DNull(AvroSchema.NULL) : rec.values().get(i), e);
 				}
 			}
 		} else {
-			e.writeInt(((EnumDef)def).symbols().indexOf(((AvroDatum.DEnum)d).symbol()));
+			var symbol = ((AvroDatum.DEnum)d).symbol();
+			e.writeEnum(((EnumDef)def).symbols().indexOf(symbol), symbol);
 		}
+	}
+
+	/** Returns the name of a union branch for the trace. */
+	private static String describe(Node n) {
+		if (n instanceof Prim p)
+			return p.kind().avroName;
+		if (n instanceof Arr)
+			return "array";
+		if (n instanceof Mp)
+			return "map";
+		if (n instanceof Ref r)
+			return r.name();
+		return "union";  // HTT: a union never directly contains another union.
 	}
 
 	private static void writePrim(AvroSchema.Kind k, AvroDatum d, AvroBinaryEncoder e) {
@@ -411,10 +471,14 @@ public class AvroSerializerSession extends OutputStreamSerializerSession {
 			SECURE_RANDOM.nextBytes(marker);
 		}
 
-		var w = new AvroContainerWriter(out.getOutputStream(), codec, marker, blockSize);
+		var w = new AvroContainerWriter(out.getOutputStream(), codec, marker, blockSize, tracer);
 		w.writeHeader(new AvroSchema(root, schemas.names()).toJson(), list ? "list" : "single");
-		for (var d : data) {
-			write(root, d, w.encoder());
+		for (var i = 0; i < data.size(); i++) {
+			if (list)
+				w.encoder().element(i);
+			else
+				w.encoder().at(BinaryRole.ROOT, null);
+			write(root, data.get(i), w.encoder());
 			w.endDatum();
 		}
 		w.flush();

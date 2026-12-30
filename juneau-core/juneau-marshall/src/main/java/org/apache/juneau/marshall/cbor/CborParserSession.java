@@ -21,6 +21,7 @@ import static org.apache.juneau.marshall.cbor.DataType.*;
 
 import java.io.*;
 import java.math.*;
+import java.nio.*;
 import java.util.*;
 
 import org.apache.juneau.commons.bean.*;
@@ -191,8 +192,13 @@ public class CborParserSession extends InputStreamParserSession implements Token
 		var indefinite = is.isIndefinite();
 		long len = indefinite ? -1 : is.readLength();
 
-		// Handle CBOR semantic tags: skip tag, parse following data item
+		// Handle CBOR semantic tags: remember the tag nearest the data item, then parse that item.  Unknown tags are ignored.
+		long tag = -1;
+		var tagCount = 0;
 		while (dt == TAG) {
+			if (++tagCount > MAX_TAG_CHAIN)
+				throw new ParseException(this, "CBOR semantic tag chain exceeds the maximum of %s tags.", MAX_TAG_CHAIN);
+			tag = len;
 			dt = is.readDataType();
 			indefinite = is.isIndefinite();
 			len = indefinite ? -1 : is.readLength();
@@ -205,7 +211,15 @@ public class CborParserSession extends InputStreamParserSession implements Token
 		if ((dt == ARRAY || dt == MAP) && !indefinite)
 			is.checkLength(len, dt == ARRAY ? "array" : "map");
 
-		if (dt != NULL) {
+		if ((tag == TAG_DATE_TIME || tag == TAG_URI) && dt != STRING)
+			throw new ParseException(this, "CBOR tag %s requires a text string but found %s.", tag, dt);
+
+		var tagged = dt == NULL ? null : readTagged(tag, dt, len, indefinite, is, outer, pMeta);
+
+		if (nn(tagged)) {
+			// A tag-decoded value (BigInteger, BigDecimal or UUID).
+			o = sType.isObject() || sType.inner().isInstance(tagged) ? tagged : convertToType(tagged, sType);
+		} else if (dt != NULL) {
 			if (dt == BOOLEAN)
 				o = is.readBoolean();
 			else if (dt == UINT || dt == NINT) {
@@ -364,6 +378,44 @@ public class CborParserSession extends InputStreamParserSession implements Token
 			setParent(eType, o, parentBean());
 
 		return (T)o;
+	}
+
+	private static final int MAX_TAG_CHAIN = 64;
+	private static final int TAG_DATE_TIME = 0;
+	private static final int TAG_URI = 32;
+
+	/*
+	 * Decodes the value following tag 2, 3, 4 or 37.  Returns null when the tag is not one of those (the item is then parsed normally).
+	 * A known tag over the wrong shape throws a ParseException.
+	 */
+	private Object readTagged(long tag, DataType dt, long len, boolean indefinite, CborInputStream is, Object outer, BeanPropertyMeta pMeta) throws IOException, ParseException {
+		if (tag == 2 || tag == 3) {
+			if (dt != BINARY)
+				throw new ParseException(this, "CBOR tag %s requires a byte string but found %s.", tag, dt);
+			var magnitude = new BigInteger(1, is.readBinary());
+			return tag == 2 ? magnitude : BigInteger.ONE.negate().subtract(magnitude);
+		}
+		if (tag == 4) {
+			if (dt != ARRAY || indefinite || len != 2)
+				throw new ParseException(this, "CBOR tag 4 requires a two-element array but found %s.", dt);
+			var exponent = readAnything(getClassMeta(Long.class), is, outer, pMeta);
+			var mantissa = readAnything(getClassMeta(BigInteger.class), is, outer, pMeta);
+			try {
+				return new BigDecimal((BigInteger)mantissa, Math.toIntExact(-(Long)exponent));
+			} catch (ArithmeticException | ClassCastException | NullPointerException e) {
+				throw new ParseException(this, e, "Invalid CBOR tag 4 decimal fraction.");
+			}
+		}
+		if (tag == 37) {
+			if (dt != BINARY)
+				throw new ParseException(this, "CBOR tag 37 requires a byte string but found %s.", dt);
+			var bytes = is.readBinary();
+			if (bytes.length != 16)
+				throw new ParseException(this, "CBOR tag 37 requires a 16-byte string but found %s bytes.", bytes.length);
+			var bb = ByteBuffer.wrap(bytes);
+			return new UUID(bb.getLong(), bb.getLong());
+		}
+		return null;
 	}
 
 	@Override /* Overridden from ParserSession */

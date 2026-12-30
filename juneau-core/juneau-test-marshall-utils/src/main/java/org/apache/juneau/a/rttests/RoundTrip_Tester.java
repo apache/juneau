@@ -24,6 +24,7 @@ import static org.apache.juneau.commons.utils.StringUtils.*;
 import java.lang.reflect.*;
 import java.util.*;
 import java.util.function.*;
+import java.util.regex.*;
 
 import org.apache.juneau.marshall.parser.*;
 import org.apache.juneau.marshall.serializer.*;
@@ -58,6 +59,10 @@ public class RoundTrip_Tester {
 
 		private boolean returnOriginalObject;
 		public Builder returnOriginalObject() { returnOriginalObject = true; return this; }
+
+		private boolean rejectIdentityLeaks;
+		/** Fails serialization when text output contains an object identity hash such as <c>Bean@1a2b3c</c>, an or array type tag. */
+		public Builder rejectIdentityLeaks() { rejectIdentityLeaks = true; return this; }
 
 		private boolean validateXml;
 		public Builder validateXml() { validateXml = true; return this; }
@@ -95,6 +100,8 @@ public class RoundTrip_Tester {
 	protected Parser p;
 	private final boolean validateXmlWhitespace;
 	protected boolean returnOriginalObject;
+	private final boolean rejectIdentityLeaks;
+	private static final Pattern IDENTITY_LEAK = Pattern.compile("@[0-9a-f]{5,}|\\[[BIJDLC]@|\\[L[^;]+;@");
 	private final boolean validateXml;
 	public boolean debug;
 	private final Predicate<Object> skipIf;
@@ -122,6 +129,7 @@ public class RoundTrip_Tester {
 		validateXmlWhitespace = b.validateXmlWhitespace;
 		validateXml = b.validateXml;
 		returnOriginalObject = b.returnOriginalObject;
+		rejectIdentityLeaks = b.rejectIdentityLeaks;
 		debug = b.debug;
 		skipIf = b.skipIf;
 		ignoreErrors = b.ignoreErrors;
@@ -192,6 +200,9 @@ public class RoundTrip_Tester {
 
 		if (debug)
 			System.err.println("Serialized contents from ["+label+"]...\n---START---\n" + (out instanceof byte[] byteArray ? toReadableBytes(byteArray) : out) + "\n---END---\n"); // NOT DEBUG
+
+		if (rejectIdentityLeaks && out instanceof String text && IDENTITY_LEAK.matcher(text).find())
+			throw new AssertionError("Serialized output from [" + label + "] contains an object identity leak: " + text);
 
 		if (validateXmlWhitespace)
 			checkXmlWhitespace(out.toString());

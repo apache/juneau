@@ -50,7 +50,7 @@ import org.apache.juneau.marshall.stream.*;
  * 	<li>CBOR boolean (major type 7, 0xF4/0xF5) → {@link Boolean}
  * 	<li>CBOR null (major type 7, 0xF6) → {@code null}
  * 	<li>CBOR byte string (major type 2) → {@code byte[]}
- * 	<li>CBOR semantic tag (major type 6) → tag ignored; tagged value parsed normally
+ * 	<li>CBOR semantic tag (major type 6) → tags 2/3 ({@link BigInteger}), 4 ({@link BigDecimal}), 37 ({@link java.util.UUID}), 32 and 0 are decoded; unknown tags are ignored and the tagged value parsed normally
  * </ul>
  *
  * <h2 class='section'>Round-trip notes:</h2>
@@ -62,8 +62,9 @@ import org.apache.juneau.marshall.stream.*;
  * 		from its decimal string).
  * 	<li>Indefinite-length CBOR (RFC 8949 §3.2) is supported: arrays, maps, and chunked text/byte
  * 		strings all decode.
- * 	<li>Semantic tags are read and discarded on the databind path; tag number does not affect parsed
- * 		type.  Enable {@link Builder#nativeMode() nativeMode} to surface tags/simple values on the
+ * 	<li>On the databind path, tags 2, 3, 4 and 37 decode to {@link BigInteger}, {@link BigDecimal} and
+ * 		{@link java.util.UUID}; tags 0 and 32 require a text string; any other tag is ignored.  A known tag over the
+ * 		wrong shape, or a chain of more than 64 tags, throws a ParseException.  Enable {@link Builder#nativeMode() nativeMode} to surface tags/simple values on the
  * 		{@link TokenReader} cursor.
  * </ul>
  *

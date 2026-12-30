@@ -20,8 +20,11 @@ import static org.apache.juneau.commons.utils.IoUtils.*;
 
 import java.io.*;
 import java.math.*;
+import java.nio.*;
+import java.util.*;
 import java.util.concurrent.atomic.*;
 
+import org.apache.juneau.marshall.annotated.*;
 import org.apache.juneau.marshall.serializer.*;
 
 /**
@@ -49,6 +52,7 @@ import org.apache.juneau.marshall.serializer.*;
 public class CborOutputStream extends OutputStream {
 
 	private final OutputStream os;
+	private final BinaryTracer tracer;
 
 	/**
 	 * Constructor.
@@ -56,7 +60,55 @@ public class CborOutputStream extends OutputStream {
 	 * @param os The output stream being wrapped.
 	 */
 	protected CborOutputStream(OutputStream os) {
-		this.os = os;
+		this(os, null);
+	}
+
+	/**
+	 * Constructor.
+	 *
+	 * @param os The output stream being wrapped.
+	 * @param tracer The tracer that reports what each byte range means.  <jk>null</jk> to turn tracing off.
+	 */
+	protected CborOutputStream(OutputStream os, BinaryTracer tracer) {
+		this.os = tracer == null ? os : tracer.wrap(os);
+		this.tracer = tracer;
+	}
+
+	/**
+	 * Returns <jk>true</jk> if this stream reports a trace.
+	 *
+	 * @return <jk>true</jk> if this stream reports a trace.
+	 */
+	boolean isTracing() {
+		return tracer != null;
+	}
+
+	/**
+	 * Arms the role and label for the next token.  Does nothing when tracing is off.
+	 *
+	 * @param role The role of the next token.
+	 * @param label The Java-side name of the slot.  May be <jk>null</jk>.
+	 */
+	void label(BinaryRole role, String label) {
+		if (tracer != null)
+			tracer.label(role, label);
+	}
+
+	/**
+	 * Reports any bytes written since the last token.  Does nothing when tracing is off.
+	 */
+	void finishTrace() {
+		if (tracer != null)
+			tracer.finish();
+	}
+
+	private long begin() {
+		return tracer == null ? 0 : tracer.begin();
+	}
+
+	private void end(long start, BinaryKind kind, String detail, String value) {
+		if (tracer != null)
+			tracer.end(start, kind, detail, value);
 	}
 
 	@Override /* Overridden from OutputStream */
@@ -169,7 +221,10 @@ public class CborOutputStream extends OutputStream {
 	 * @return This stream.
 	 */
 	CborOutputStream appendNull() {
+		var t = begin();
 		write1(0xF6);
+		if (tracer != null)
+			end(t, BinaryKind.NULL, "null", null);
 		return this;
 	}
 
@@ -180,7 +235,10 @@ public class CborOutputStream extends OutputStream {
 	 * @return This stream.
 	 */
 	CborOutputStream appendBoolean(boolean value) {
+		var t = begin();
 		write1(value ? 0xF5 : 0xF4);
+		if (tracer != null)
+			end(t, BinaryKind.BOOLEAN, String.valueOf(value), null);
 		return this;
 	}
 
@@ -192,10 +250,13 @@ public class CborOutputStream extends OutputStream {
 	 * @return This stream.
 	 */
 	CborOutputStream appendInt(int value) {
+		var t = begin();
 		if (value >= 0)
 			writeHead(0, value & 0xFFFFFFFFL);
 		else
 			writeHead(1, -1L - value);
+		if (tracer != null)
+			end(t, BinaryKind.INTEGER, value >= 0 ? "uint" : "nint", String.valueOf(value));
 		return this;
 	}
 
@@ -206,10 +267,13 @@ public class CborOutputStream extends OutputStream {
 	 * @return This stream.
 	 */
 	CborOutputStream appendLong(long value) {
+		var t = begin();
 		if (value >= 0)
 			writeHead(0, value);
 		else
 			writeHead(1, -1L - value);
+		if (tracer != null)
+			end(t, BinaryKind.INTEGER, value >= 0 ? "uint" : "nint", String.valueOf(value));
 		return this;
 	}
 
@@ -220,8 +284,11 @@ public class CborOutputStream extends OutputStream {
 	 * @return This stream.
 	 */
 	CborOutputStream appendFloat(float value) {
+		var t = begin();
 		write1(0xFA);
 		write4(Float.floatToRawIntBits(value));
+		if (tracer != null)
+			end(t, BinaryKind.FLOAT, "float32", String.valueOf(value));
 		return this;
 	}
 
@@ -232,8 +299,11 @@ public class CborOutputStream extends OutputStream {
 	 * @return This stream.
 	 */
 	CborOutputStream appendDouble(double value) {
+		var t = begin();
 		write1(0xFB);
 		write8(Double.doubleToRawLongBits(value));
+		if (tracer != null)
+			end(t, BinaryKind.FLOAT, "float64", String.valueOf(value));
 		return this;
 	}
 
@@ -274,24 +344,81 @@ public class CborOutputStream extends OutputStream {
 	 * @return This stream.
 	 */
 	CborOutputStream appendBigInteger(BigInteger value) {
+		return appendBigInteger(value, false);
+	}
+
+	/**
+	 * Appends a {@link BigInteger} losslessly, optionally using tagged bignums beyond the native integer range.
+	 *
+	 * <p>
+	 * Same as {@link #appendBigInteger(BigInteger)}, except that when <c>tagged</c> is <jk>true</jk> a value
+	 * beyond {@code ±2^64} is written as tag 2 (positive) or tag 3 (negative) over a big-endian byte string
+	 * (RFC 8949 section 3.4.3) instead of a decimal string.
+	 *
+	 * @param value The value.
+	 * @param tagged Whether to write out-of-range values as tagged bignums.
+	 * @return This stream.
+	 */
+	CborOutputStream appendBigInteger(BigInteger value, boolean tagged) {
 		if (value.bitLength() <= 63)
 			return appendLong(value.longValueExact());
 		if (value.signum() > 0) {
 			if (value.bitLength() <= 64) {
+				var t = begin();
 				write1(0x1B);  // major type 0 | additional info 27 (8-byte argument)
 				write8(value.longValue());  // low 64 bits == full unsigned magnitude here
+				if (tracer != null)
+					end(t, BinaryKind.INTEGER, "uint", value.toString());
 				return this;
 			}
 		} else {
 			var arg = value.negate().subtract(BigInteger.ONE);  // CBOR major type 1 argument == -1 - value
 			if (arg.bitLength() <= 64) {
+				var t = begin();
 				write1(0x3B);  // major type 1 | additional info 27 (8-byte argument)
 				write8(arg.longValue());
+				if (tracer != null)
+					end(t, BinaryKind.INTEGER, "nint", value.toString());
 				return this;
 			}
 		}
+		if (tagged) {
+			// Tag 2: the value is the magnitude.  Tag 3: the value is -1 - magnitude.
+			var positive = value.signum() > 0;
+			var magnitude = positive ? value : value.negate().subtract(BigInteger.ONE);
+			var bytes = magnitude.toByteArray();
+			if (bytes.length > 1 && bytes[0] == 0)
+				bytes = Arrays.copyOfRange(bytes, 1, bytes.length);
+			writeTag(positive ? 2 : 3);
+			return appendBinary(bytes);
+		}
 		// Beyond ±2^64: no native CBOR integer head exists; emit a lossless decimal string.
 		return appendString(value.toString());
+	}
+
+	/**
+	 * Appends a {@link BigDecimal} as a tag 4 decimal fraction: <c>[exponent, mantissa]</c> (RFC 8949 section 3.4.4).
+	 *
+	 * @param value The value.
+	 * @return This stream.
+	 */
+	CborOutputStream appendDecimalFraction(BigDecimal value) {
+		writeTag(4);
+		startArray(2);
+		appendLong(-(long)value.scale());
+		return appendBigInteger(value.unscaledValue(), true);
+	}
+
+	/**
+	 * Appends a {@link UUID} as tag 37 over a 16-byte string (RFC 9562 registration).
+	 *
+	 * @param value The value.
+	 * @return This stream.
+	 */
+	CborOutputStream appendUuid(UUID value) {
+		var bytes = ByteBuffer.allocate(16).putLong(value.getMostSignificantBits()).putLong(value.getLeastSignificantBits()).array();
+		writeTag(37);
+		return appendBinary(bytes);
 	}
 
 	private static int getUtf8ByteLength(CharSequence cs) {
@@ -353,11 +480,14 @@ public class CborOutputStream extends OutputStream {
 	 * @return This stream.
 	 */
 	CborOutputStream appendString(CharSequence s) {
+		var t = begin();
 		int length = getUtf8ByteLength(s);
 		writeHead(3, length);
 		int length2 = writeUtf8To(s);
 		if (length != length2)
 			throw new SerializeException("Unexpected length.  Expected=%s, Actual=%s", length, length2);
+		if (tracer != null)
+			end(t, BinaryKind.STRING, "text(" + length + ")", BinaryTracer.text(s));
 		return this;
 	}
 
@@ -368,12 +498,15 @@ public class CborOutputStream extends OutputStream {
 	 * @return This stream.
 	 */
 	CborOutputStream appendBinary(byte[] data) {
+		var t = begin();
 		writeHead(2, data.length);
 		try {
 			os.write(data);
 		} catch (IOException e) {
 			throw new SerializeException(e);
 		}
+		if (tracer != null)
+			end(t, BinaryKind.BINARY, "bytes(" + data.length + ")", BinaryTracer.bytes(data));
 		return this;
 	}
 
@@ -398,7 +531,49 @@ public class CborOutputStream extends OutputStream {
 	 * @return This stream.
 	 */
 	CborOutputStream startArray(int size) {
+		var t = begin();
 		writeHead(4, size);
+		if (tracer != null)
+			tracer.open(t, BinaryKind.ARRAY, "array(" + size + ")", size);
+		return this;
+	}
+
+	/**
+	 * Starts an indefinite-length array (0x9F).  Must be closed with {@link #writeBreak()}.
+	 *
+	 * @return This stream.
+	 */
+	CborOutputStream startIndefiniteArray() {
+		var t = begin();
+		write1(0x9F);
+		if (tracer != null)
+			tracer.open(t, BinaryKind.ARRAY, "array(*)", -1);
+		return this;
+	}
+
+	/**
+	 * Starts an indefinite-length map (0xBF).  Must be closed with {@link #writeBreak()}.
+	 *
+	 * @return This stream.
+	 */
+	CborOutputStream startIndefiniteMap() {
+		var t = begin();
+		write1(0xBF);
+		if (tracer != null)
+			tracer.open(t, BinaryKind.MAP, "map(*)", -1);
+		return this;
+	}
+
+	/**
+	 * Writes the break (0xFF) that ends an indefinite-length array or map.
+	 *
+	 * @return This stream.
+	 */
+	CborOutputStream writeBreak() {
+		var t = begin();
+		write1(0xFF);
+		if (tracer != null)
+			tracer.close(t, "break");
 		return this;
 	}
 
@@ -409,7 +584,10 @@ public class CborOutputStream extends OutputStream {
 	 * @return This stream.
 	 */
 	CborOutputStream startMap(int size) {
+		var t = begin();
 		writeHead(5, size);
+		if (tracer != null)
+			tracer.open(t, BinaryKind.MAP, "map(" + size + ")", size * 2);
 		return this;
 	}
 
@@ -420,7 +598,10 @@ public class CborOutputStream extends OutputStream {
 	 * @return This stream.
 	 */
 	CborOutputStream writeTag(long tagNumber) {
+		var t = begin();
 		writeHead(6, tagNumber);
+		if (tracer != null)
+			end(t, BinaryKind.TAG, "tag(" + tagNumber + ")", null);
 		return this;
 	}
 
@@ -436,7 +617,10 @@ public class CborOutputStream extends OutputStream {
 	 * @return This stream.
 	 */
 	CborOutputStream writeSimple(int value) {
+		var t = begin();
 		writeHead(7, value);
+		if (tracer != null)
+			end(t, BinaryKind.SIMPLE, "simple(" + value + ")", null);
 		return this;
 	}
 }
