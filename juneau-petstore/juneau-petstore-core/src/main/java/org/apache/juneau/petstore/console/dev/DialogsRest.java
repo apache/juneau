@@ -16,6 +16,8 @@
  */
 package org.apache.juneau.petstore.console.dev;
 
+import static org.apache.juneau.console.views.ConsoleDsl.*;
+
 import java.util.*;
 
 import org.apache.juneau.http.*;
@@ -78,10 +80,10 @@ public class DialogsRest extends PetstoreConsolePage {
 	 */
 	@RestGet(path="/wizard-form")
 	public ModalDef wizardForm() {
-		return ModalDef.create("Register a pet")
-			.step(ModalDef.Step.of("species").title("Pick a species").field("Species", "Dog").field("Breed", "Beagle"))
-			.step(ModalDef.Step.of("owner").title("Owner").field("Name", "Mary Watson").field("Phone", "555-0100"))
-			.step(ModalDef.Step.of("review").title("Review").confirmLabel("Register").field("Fee", "$25.00"));
+		return modalDef("Register a pet")
+			.step(modalStep("species").title("Pick a species").field("Species", "Dog").field("Breed", "Beagle"))
+			.step(modalStep("owner").title("Owner").field("Name", "Mary Watson").field("Phone", "555-0100"))
+			.step(modalStep("review").title("Review").confirmLabel("Register").field("Fee", "$25.00"));
 	}
 
 	/**
@@ -91,15 +93,15 @@ public class DialogsRest extends PetstoreConsolePage {
 	 */
 	@RestGet(path="/folder-form")
 	public ModalDef folderForm() {
-		var form = FormDef.create()
-			.section(FormDef.Section.of("basics", "Basics")
-				.field(FormDef.Input.of("name", "Name", "text").required())
-				.field(FormDef.Input.of("notes", "Notes", "textarea")))
-			.section(FormDef.Section.of("options", "Options")
-				.field(FormDef.Input.of("notify", "Notify me", "toggle")))
-			.section(FormDef.Section.of("danger", "Advanced")
-				.field(FormDef.Input.of("code", "Code", "text")));
-		return ModalDef.create("Pet settings").nav(ModalDef.NAV_FOLDER).form(form);
+		var form = formDef()
+			.section(formSection("basics", "Basics")
+				.field(formInput("name", "Name", "text").required())
+				.field(formInput("notes", "Notes", "textarea")))
+			.section(formSection("options", "Options")
+				.field(formInput("notify", "Notify me", "toggle")))
+			.section(formSection("danger", "Advanced")
+				.field(formInput("code", "Code", "text")));
+		return modalDef("Pet settings").nav(ModalDef.NAV_FOLDER).form(form);
 	}
 
 	/**

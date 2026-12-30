@@ -17,6 +17,7 @@
 package org.apache.juneau.petstore.console.deals;
 
 import static org.apache.juneau.commons.utils.Shorts.*;
+import static org.apache.juneau.console.views.ConsoleDsl.*;
 
 import java.io.*;
 import java.time.*;
@@ -93,9 +94,9 @@ public class DealsRest extends PetstoreConsolePage implements RowDetailMixin, Bu
 		"resource" // The bus lives as long as the application; nothing closes it before the JVM exits.
 	})
 	// The console's own boundary already guards every /console path, so any caller that reaches the bus may read deal rows.
-	private static final ServerBus BUS = ServerBus.create(BusPolicy.create().anyCaller().principal(ConsoleWrites::principalOf).downstream(ROWS_TOPIC, false).build());
+	private static final ServerBus BUS = ServerBus.create(busPolicy().anyCaller().principal(ConsoleWrites::principalOf).downstream(ROWS_TOPIC, false).build());
 
-	private static final RowFrames ROWS = RowFrames.create(BUS, ROWS_TOPIC);
+	private static final RowFrames ROWS = rowFrames(BUS, ROWS_TOPIC);
 
 	private final transient AtomicReference<AsyncJobRegistry> jobs = new AtomicReference<>();
 
@@ -285,25 +286,25 @@ public class DealsRest extends PetstoreConsolePage implements RowDetailMixin, Bu
 	@RestGet(path="/new-form")
 	public ModalDef newForm(RestRequest req, @Query("accountId") Long accountId) {
 		ConsoleWrites.requireEdit(req, ConsoleWrites.author(ConsoleWrites.actor(req)));
-		var account = FormDef.Input.of("accountId", "Account", "select").required();
+		var account = formInput("accountId", "Account", "select").required();
 		store().getAccounts().stream().sorted(Comparator.comparing(Account::getName)).forEach(a -> account.option(String.valueOf(a.getId()), a.getName()));
 		if (accountId != null)
 			account.value(String.valueOf(accountId));
-		var contact = FormDef.Input.of("contactId", "Contact", "select").required();
+		var contact = formInput("contactId", "Contact", "select").required();
 		store().getContacts().stream().filter(c -> accountId == null || c.getAccountId() == accountId)
 			.sorted(Comparator.comparingLong(Contact::getId))
 			.forEach(c -> contact.option(String.valueOf(c.getId()), f("%s %s (%s)", c.getFirstName(), c.getLastName(), accountName(c.getAccountId()))));
-		var pet = FormDef.Input.of("petId", "Pet", "select");
+		var pet = formInput("petId", "Pet", "select");
 		store().getPets().stream().sorted(Comparator.comparingLong(Pet::getId)).forEach(p -> pet.option(String.valueOf(p.getId()), p.getName()));
-		var form = FormDef.create()
-			.section(FormDef.Section.of("account", "Account").field(account))
-			.section(FormDef.Section.of("contact", "Contact").field(contact)
-				.field(FormDef.Input.of("name", "Deal name", "text").required())
-				.field(FormDef.Input.of("expectedClose", "Expected close", "date")))
-			.section(FormDef.Section.of("line", "First line").field(pet)
-				.field(FormDef.Input.of("quantity", "Quantity", "text").value("1"))
-				.field(FormDef.Input.of("unitPrice", "Unit price (blank for the pet's price)", "text")));
-		return ModalDef.create(labels(req).text("petstore.deals.dialog.new")).nav(ModalDef.NAV_FOLDER).form(form);
+		var form = formDef()
+			.section(formSection("account", "Account").field(account))
+			.section(formSection("contact", "Contact").field(contact)
+				.field(formInput("name", "Deal name", "text").required())
+				.field(formInput("expectedClose", "Expected close", "date")))
+			.section(formSection("line", "First line").field(pet)
+				.field(formInput("quantity", "Quantity", "text").value("1"))
+				.field(formInput("unitPrice", "Unit price (blank for the pet's price)", "text")));
+		return modalDef(labels(req).text("petstore.deals.dialog.new")).nav(ModalDef.NAV_FOLDER).form(form);
 	}
 
 	/**
@@ -319,18 +320,18 @@ public class DealsRest extends PetstoreConsolePage implements RowDetailMixin, Bu
 	public ModalDef editForm(RestRequest req, @Path("id") long id) {
 		var d = require(id);
 		ConsoleWrites.requireEdit(req, d.getOwner());
-		var contact = FormDef.Input.of("contactId", "Contact", "select").required().value(String.valueOf(d.getContactId()));
+		var contact = formInput("contactId", "Contact", "select").required().value(String.valueOf(d.getContactId()));
 		store().contactsByAccount(d.getAccountId()).stream().sorted(Comparator.comparingLong(Contact::getId))
 			.forEach(c -> contact.option(String.valueOf(c.getId()), c.getFirstName() + " " + c.getLastName()));
-		var priority = FormDef.Input.of("priority", "Priority", "checkbox");
+		var priority = formInput("priority", "Priority", "checkbox");
 		if (d.isPriority())
 			priority.value("true");
-		var form = FormDef.create()
-			.field(FormDef.Input.of("name", "Deal name", "text").required().value(d.getName()))
+		var form = formDef()
+			.field(formInput("name", "Deal name", "text").required().value(d.getName()))
 			.field(contact)
-			.field(FormDef.Input.of("expectedClose", "Expected close", "date").value(d.getExpectedClose() == null ? "" : d.getExpectedClose().toString()))
+			.field(formInput("expectedClose", "Expected close", "date").value(d.getExpectedClose() == null ? "" : d.getExpectedClose().toString()))
 			.field(priority);
-		return ModalDef.create(f(labels(req).text("petstore.deals.dialog.edit"), d.getName())).form(form);
+		return modalDef(f(labels(req).text("petstore.deals.dialog.edit"), d.getName())).form(form);
 	}
 
 	/**
@@ -350,17 +351,17 @@ public class DealsRest extends PetstoreConsolePage implements RowDetailMixin, Bu
 		ConsoleWrites.requireEdit(req, d.getOwner());
 		if (d.getStage() == DealStage.WON)
 			throw new Conflict("Deal '%s' is won; its stage no longer changes", d.getName());
-		var stage = FormDef.Input.of("stage", "Stage", "select").required();
+		var stage = formInput("stage", "Stage", "select").required();
 		for (var s : OPEN_STAGES)
 			if (s != d.getStage())
 				stage.option(s.name(), label(labels(req), s));
-		var form = FormDef.create().field(stage);
+		var form = formDef().field(stage);
 		if (d.getStage() != DealStage.LOST) {
 			stage.option(DealStage.WON.name(), labels(req).text("petstore.deals.stage.markWon"));
 			stage.option(DealStage.LOST.name(), labels(req).text("petstore.deals.stage.markLost"));
-			form.field(FormDef.Input.of("lostReason", "Reason (when lost)", "text"));
+			form.field(formInput("lostReason", "Reason (when lost)", "text"));
 		}
-		return ModalDef.create(f(labels(req).text("petstore.deals.dialog.stage"), d.getName())).form(form);
+		return modalDef(f(labels(req).text("petstore.deals.dialog.stage"), d.getName())).form(form);
 	}
 
 	/**
@@ -373,9 +374,9 @@ public class DealsRest extends PetstoreConsolePage implements RowDetailMixin, Bu
 	@RestGet(path="/bulk/owner-form")
 	public ModalDef bulkOwnerForm(RestRequest req) {
 		ConsoleWrites.requireRole(req, PetstoreRoles.MANAGER);
-		var owner = FormDef.Input.of("owner", "New owner", "select").required();
+		var owner = formInput("owner", "New owner", "select").required();
 		PetstoreSeed.OWNERS.forEach(o -> owner.option(o, o));
-		return ModalDef.create(labels(req).text("petstore.deals.dialog.reassign")).form(FormDef.create().field(owner));
+		return modalDef(labels(req).text("petstore.deals.dialog.reassign")).form(formDef().field(owner));
 	}
 
 	/**
@@ -388,10 +389,10 @@ public class DealsRest extends PetstoreConsolePage implements RowDetailMixin, Bu
 	@RestGet(path="/bulk/stage-form")
 	public ModalDef bulkStageForm(RestRequest req) {
 		ConsoleWrites.requireRole(req, PetstoreRoles.MANAGER);
-		var stage = FormDef.Input.of("stage", "Stage", "select").required();
+		var stage = formInput("stage", "Stage", "select").required();
 		for (var s : List.of(DealStage.QUALIFIED, DealStage.PROPOSAL, DealStage.NEGOTIATION, DealStage.LOST))
 			stage.option(s.name(), label(labels(req), s));
-		return ModalDef.create(labels(req).text("petstore.deals.dialog.moveStage")).form(FormDef.create().field(stage).field(FormDef.Input.of("lostReason", "Reason (when lost)", "text")));
+		return modalDef(labels(req).text("petstore.deals.dialog.moveStage")).form(formDef().field(stage).field(formInput("lostReason", "Reason (when lost)", "text")));
 	}
 
 	// ------------------------------------------------------------------------------------------------------------
@@ -711,15 +712,15 @@ public class DealsRest extends PetstoreConsolePage implements RowDetailMixin, Bu
 	public ModalDef addLineForm(RestRequest req, @Path("dealId") long dealId) {
 		var d = require(dealId);
 		ConsoleWrites.requireEdit(req, d.getOwner());
-		var pet = FormDef.Input.of("petId", "Pet", "select").required();
+		var pet = formInput("petId", "Pet", "select").required();
 		store().getPets().stream().filter(p -> p.getStock() > 0).sorted(Comparator.comparingLong(Pet::getId))
 			.forEach(p -> pet.option(String.valueOf(p.getId()), f("%s (USD %.2f, %s in stock)", p.getName(), DealRules.round2(p.getPrice()), p.getStock())));
-		var form = FormDef.create()
+		var form = formDef()
 			.field(pet)
-			.field(FormDef.Input.of("quantity", "Quantity", "text").value("1"))
-			.field(FormDef.Input.of("unitPrice", "Unit price (blank for the pet's price)", "text"))
-			.field(FormDef.Input.of("discountPct", "Discount (%)", "text"));
-		return ModalDef.create(f("Add a line to '%s'", d.getName())).form(form);
+			.field(formInput("quantity", "Quantity", "text").value("1"))
+			.field(formInput("unitPrice", "Unit price (blank for the pet's price)", "text"))
+			.field(formInput("discountPct", "Discount (%)", "text"));
+		return modalDef(f("Add a line to '%s'", d.getName())).form(form);
 	}
 
 	/**

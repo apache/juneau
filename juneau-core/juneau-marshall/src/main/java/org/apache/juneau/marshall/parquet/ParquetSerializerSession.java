@@ -198,6 +198,7 @@ public class ParquetSerializerSession extends OutputStreamSerializerSession impl
 			}
 		}
 		var leafColumns = ParquetSchemaBuilder.getLeafColumns(schema);
+		mapListProps = mapListProperties(leafColumns);
 		writeMagic(out, BinaryKind.HEADER, "opening magic");
 		long dataStart = 4;
 		var rowGroups = new ArrayList<RowGroupMeta>();
@@ -483,6 +484,10 @@ public class ParquetSerializerSession extends OutputStreamSerializerSession impl
 
 	private ColumnChunkMeta writeColumnChunk(OutputStream out, List<?> rows, ParquetSchemaElement col, long chunkStart) throws IOException, SerializeException {
 		var path = rowRelativePath(col.path);
+		if (isMapListValuePath(path))
+			return writeMapListColumnChunk(out, rows, col, path, true, chunkStart);
+		if (path.endsWith(".key_value.key") && mapListProps.contains(mapPropertyPath(path)))
+			return writeMapListColumnChunk(out, rows, col, path, false, chunkStart);
 		if (path.contains(".list.element"))
 			return writeListColumnChunk(out, rows, col, path, chunkStart);
 		if (isMapKeyValueColumnPath(path) || isMapValueSubColumn(path))
@@ -717,6 +722,118 @@ public class ParquetSerializerSession extends OutputStreamSerializerSession impl
 
 	private record FlattenedEntry(Object value, int defLevel, int repLevel) {}
 
+	// A map property whose values are lists uses two repetition levels: 1 for the map entries and 2 for the
+	// list elements.  Definition levels: 0=map null, 1=map empty, 2=entry with null list, 3=entry with empty
+	// list, 4=null element, 5=element present.  The key column shares levels 0..2 and repetition level 1.
+	private static final int MAP_LIST_VALUE_MAX_DEF = 5;
+	private static final int MAP_LIST_VALUE_MAX_REP = 2;
+	private static final int MAP_LIST_KEY_MAX_DEF = 2;
+	private static final int MAP_LIST_KEY_MAX_REP = 1;
+
+	/** Names of the map properties (row-relative) whose values are lists; see {@link #writeMapListColumnChunk}. */
+	private Set<String> mapListProps = Set.of();
+
+	private static boolean isMapListValuePath(String path) {
+		return path.endsWith(".key_value.value.list.element");
+	}
+
+	private static Set<String> mapListProperties(List<ParquetSchemaElement> leafColumns) {
+		var result = new HashSet<String>();
+		for (var col : leafColumns) {
+			var path = rowRelativePath(col.path);
+			if (isMapListValuePath(path))
+				result.add(mapPropertyPath(path));
+		}
+		return result;
+	}
+
+	private ColumnChunkMeta writeMapListColumnChunk(OutputStream out, List<?> rows, ParquetSchemaElement col, String path, boolean valueColumn, long chunkStart) throws IOException, SerializeException {
+		var mapProp = mapPropertyPath(path);
+		var flattened = new ArrayList<FlattenedEntry>();
+		for (var row : rows) {
+			var map = (Map<?,?>) getValueByPath(row, mapProp);
+			if (map == null) {
+				flattened.add(new FlattenedEntry(null, 0, 0));
+			} else if (map.isEmpty()) {
+				flattened.add(new FlattenedEntry(null, 1, 0));
+			} else {
+				int entryIdx = 0;
+				for (var e : map.entrySet()) {
+					int entryRep = entryIdx == 0 ? 0 : 1;
+					entryIdx++;
+					if (valueColumn)
+						addMapListValueEntries(flattened, unwrapOptional(e.getValue()), entryRep);
+					else
+						flattened.add(new FlattenedEntry(mapKeyToStoredString(e.getKey()), 2, entryRep));
+				}
+			}
+		}
+		return writeLeveledColumnChunk(out, col, flattened, valueColumn ? MAP_LIST_VALUE_MAX_DEF : MAP_LIST_KEY_MAX_DEF, valueColumn ? MAP_LIST_VALUE_MAX_REP : MAP_LIST_KEY_MAX_REP, chunkStart);
+	}
+
+	/** Adds the flattened entries for one map entry whose value is a list (def level 2 = null list, 3 = empty list, 4/5 = null/non-null element). */
+	private static void addMapListValueEntries(List<FlattenedEntry> flattened, Object value, int entryRep) {
+		if (value == null) {
+			flattened.add(new FlattenedEntry(null, 2, entryRep));
+			return;
+		}
+		var list = toList(value);
+		if (list.isEmpty()) {
+			flattened.add(new FlattenedEntry(null, 3, entryRep));
+			return;
+		}
+		int elemIdx = 0;
+		for (var item : list) {
+			var val = unwrapOptional(item);
+			flattened.add(new FlattenedEntry(val, val == null ? 4 : 5, elemIdx == 0 ? entryRep : 2));
+			elemIdx++;
+		}
+	}
+
+	/** Returns the non-null collection or array as a list (boxing primitive arrays); any other value becomes a singleton list. */
+	private static List<?> toList(Object o) {
+		if (o instanceof Collection<?> o2)
+			return o2 instanceof List<?> o3 ? o3 : new ArrayList<>(o2);
+		if (o instanceof Object[] o2)
+			return Arrays.asList(o2);
+		if (o.getClass().isArray()) {
+			int len = Array.getLength(o);
+			var al = new ArrayList<>(len);
+			for (int i = 0; i < len; i++)
+				al.add(Array.get(o, i));
+			return al;
+		}
+		return Collections.singletonList(o);
+	}
+
+	/** Writes a single-page repeated column chunk from already-flattened (value, definition level, repetition level) entries. */
+	private ColumnChunkMeta writeLeveledColumnChunk(OutputStream out, ParquetSchemaElement col, List<FlattenedEntry> flattened, int maxDef, int maxRep, long chunkStart) throws IOException, SerializeException {
+		var defLevels = new RleBitPackingEncoder(defRepBitWidth(maxDef));
+		var repLevels = new RleBitPackingEncoder(defRepBitWidth(maxRep));
+		var writer = new ParquetColumnWriter(col);
+		for (var e : flattened) {
+			repLevels.writeInt(e.repLevel);
+			defLevels.writeInt(e.defLevel);
+			if (e.defLevel >= maxDef)
+				writeValue(writer, col, e.value);
+		}
+		byte[] valueBytes = writer.finalizePage();
+		byte[] defLevelBytes = defLevels.toByteArrayWithLength();
+		byte[] repLevelBytes = repLevels.toByteArrayWithLength();
+		byte[] pageData = new byte[repLevelBytes.length + defLevelBytes.length + valueBytes.length];
+		System.arraycopy(repLevelBytes, 0, pageData, 0, repLevelBytes.length);
+		System.arraycopy(defLevelBytes, 0, pageData, repLevelBytes.length, defLevelBytes.length);
+		System.arraycopy(valueBytes, 0, pageData, repLevelBytes.length + defLevelBytes.length, valueBytes.length);
+		int uncompressedSize = pageData.length;
+		byte[] compressedData = ctx.compressionCodec.compress(pageData);
+		int compressedSize = compressedData.length;
+		var pageHeader = ParquetColumnWriter.createPageHeader(flattened.size(), uncompressedSize, compressedSize);
+		out.write(pageHeader);
+		out.write(compressedData);
+		var pathParts = List.of(col.path.split("\\."));
+		return new ColumnChunkMeta(col.path, pathParts, col.type, flattened.size(), uncompressedSize, compressedSize + (long) pageHeader.length, chunkStart, pageHeader.length);
+	}
+
 	/** Converts a map key to the string stored in Parquet (UTF8). Handles null, Date, Enum like other formats. */
 	private Object mapKeyToStoredString(Object key) throws SerializeException {
 		if (key == null)
@@ -764,8 +881,16 @@ public class ParquetSerializerSession extends OutputStreamSerializerSession impl
 				for (var e : map.entrySet()) {
 					int rep = idx == 0 ? 0 : MAP_MAX_REP;
 					Object val = isKeyColumn ? e.getKey() : e.getValue();
-					if (nn(subPath))
-						val = getValueByPath(val, subPath);
+					if (nn(subPath)) {
+						// Each Optional layer maps to one "value" segment in the schema path; peel both together.
+						var sub = subPath;
+						while (val instanceof Optional<?> val2) {
+							val = val2.orElse(null);
+							sub = stripValueSegment(sub);
+						}
+						if (nn(val) && ! sub.isEmpty())
+							val = getValueByPath(val, sub);
+					}
 					val = unwrapOptional(val);
 					if (isKeyColumn)
 						val = mapKeyToStoredString(val);
@@ -776,6 +901,12 @@ public class ParquetSerializerSession extends OutputStreamSerializerSession impl
 			}
 		}
 		return result;
+	}
+
+	private static String stripValueSegment(String sub) {
+		if (sub.equals("value"))
+			return "";
+		return sub.startsWith("value.") ? sub.substring(6) : sub;
 	}
 
 	private Map<?,?> getMapAtPath(Object row, String mapProp) throws SerializeException {

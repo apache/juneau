@@ -21,9 +21,11 @@ import static org.apache.juneau.commons.utils.Shorts.*;
 import static org.apache.juneau.commons.utils.StringUtils.isEmpty;
 
 import java.io.*;
+import java.math.*;
 import java.time.temporal.*;
 import java.util.*;
 import java.util.Map.*;
+import java.util.regex.*;
 
 import org.apache.juneau.commons.bean.*;
 import org.apache.juneau.commons.reflect.*;
@@ -302,10 +304,13 @@ public class TomlParserSession extends ReaderParserSession implements RecordRead
 			if (isDateLikeString(noUnderscore))
 				return s;
 			if (s.contains(".") || s.toLowerCase(Locale.ROOT).contains("e"))
-				return Double.parseDouble(noUnderscore);
+				return parseFloatLiteral(noUnderscore, t);
 			try {
 				return Long.parseLong(noUnderscore);
 			} catch (@SuppressWarnings("unused") NumberFormatException e) {
+				// Integer literal beyond the 64-bit range: keep every digit.
+				if (BIG_INTEGER.matcher(noUnderscore).matches())
+					return new BigInteger(noUnderscore);
 				// May be date/time string that slipped through (e.g. LocalDate, LocalTime)
 				if (s.contains("-") || s.contains(":"))
 					return s;
@@ -352,6 +357,16 @@ public class TomlParserSession extends ReaderParserSession implements RecordRead
 			sb.append((char) t.read());
 		}
 		return sb.isEmpty() ? null : sb.toString().trim();
+	}
+
+	private static final Pattern BIG_INTEGER = Pattern.compile("[+-]?\\d+");
+
+	private static Number parseFloatLiteral(String s, TomlTokenizer t) throws ParseException {
+		try {
+			return new TomlDecimalLiteral(s);
+		} catch (@SuppressWarnings("unused") NumberFormatException e) {
+			throw t.parseException(MSG_INVALID_NUMBER + s);
+		}
 	}
 
 	private static Number readSpecialFloat(String s) {
@@ -484,6 +499,34 @@ public class TomlParserSession extends ReaderParserSession implements RecordRead
 		}
 	}
 
+	private BigDecimal toBigDecimal(TomlDecimalLiteral literal) throws ParseException {
+		try {
+			return literal.toBigDecimal();
+		} catch (NumberFormatException e) {
+			throw new ParseException(this, e.getMessage());
+		}
+	}
+
+	private Object convertLiteral(TomlDecimalLiteral literal, ClassMeta<?> targetType) throws ParseException {
+		var c = targetType.inner();
+		if (c == BigDecimal.class)
+			return toBigDecimal(literal);
+		return c == Number.class || targetType.isObject() ? literal.untyped() : literal.exact();
+	}
+
+	// True for a map or collection/array target whose values are untyped, so nested literals must be unwrapped.
+	private static boolean isObjectValued(ClassMeta<?> targetType) {
+		if (targetType.isMap()) {
+			var vt = targetType.getValueType();
+			return vt != null && vt.isObject();
+		}
+		if (targetType.isCollectionOrArray()) {
+			var et = targetType.getElementType();
+			return et != null && et.isObject();
+		}
+		return false;
+	}
+
 	private Object convertValue(Object val, ClassMeta<?> targetType) throws ParseException, ExecutableException {
 		enterParseDepth();
 		try {
@@ -499,6 +542,10 @@ public class TomlParserSession extends ReaderParserSession implements RecordRead
 	private Object convertValueImpl(Object val, ClassMeta<?> targetType) throws ParseException, ExecutableException {
 		if (val == null)
 			return null;
+		if (val instanceof TomlDecimalLiteral val2)
+			val = convertLiteral(val2, targetType);
+		else if (targetType.isObject() || isObjectValued(targetType))
+			val = TomlDecimalLiteral.unwrap(val);
 		String nv = ctx != null ? ctx.getNullValue() : null;
 		if (val instanceof String val2 && nv != null && eq(val2, nv))
 			return null;

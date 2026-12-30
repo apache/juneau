@@ -65,4 +65,36 @@ class RleBitPacking_RunLength_Test {
 		for (var i = 0; i < 8; i++)
 			assertEquals(0, dec.readInt(), "second " + i);
 	}
+
+	@Test void a06_shortRunsThenLongRunKeepOrder() throws Exception {
+		// Short runs leave a partial bit-packed group pending when a long run arrives; values must stay in order.
+		var enc = new RleBitPackingEncoder(3);
+		enc.writeInt(1);
+		enc.writeInt(2);
+		enc.writeInt(3);
+		for (var i = 0; i < 20; i++)
+			enc.writeInt(4);
+		enc.writeInt(5);
+		var dec = new RleBitPackingDecoder(enc.toByteArray(), 3);
+		assertEquals(1, dec.readInt());
+		assertEquals(2, dec.readInt());
+		assertEquals(3, dec.readInt());
+		for (var i = 0; i < 20; i++)
+			assertEquals(4, dec.readInt(), "index " + i);
+		assertEquals(5, dec.readInt());
+	}
+
+	@Test void a07_pendingGroupPlusTrailingRunKeepsAllValues() throws Exception {
+		// Five pending values plus a trailing run of four overflow one bit-packed group of eight.
+		var enc = new RleBitPackingEncoder(3);
+		for (var i = 1; i <= 5; i++)
+			enc.writeInt(i);
+		for (var i = 0; i < 4; i++)
+			enc.writeInt(6);
+		var dec = new RleBitPackingDecoder(enc.toByteArray(), 3);
+		for (var i = 1; i <= 5; i++)
+			assertEquals(i, dec.readInt());
+		for (var i = 0; i < 4; i++)
+			assertEquals(6, dec.readInt());
+	}
 }
