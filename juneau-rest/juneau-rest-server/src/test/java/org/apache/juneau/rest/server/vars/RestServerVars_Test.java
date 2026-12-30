@@ -34,6 +34,7 @@ import org.apache.juneau.marshall.cp.*;
 import org.apache.juneau.marshall.json5.*;
 import org.apache.juneau.rest.server.*;
 import org.apache.juneau.rest.server.httppart.*;
+import org.apache.juneau.rest.server.util.*;
 import org.junit.jupiter.api.*;
 
 /**
@@ -230,20 +231,28 @@ class RestServerVars_Test extends TestBase {
 		assertTrue(new RequestPathVar().canResolve(sessionWith(mock(RestRequest.class))));
 	}
 
+	// RequestPathParamList extends ArrayList (Serializable), which Mockito cannot instantiate on newer JDKs, so build a real one.
+	private static RequestPathParamList pathParamsWithRemainder(RestRequest req, String remainder) {
+		var match = mock(UrlPathMatch.class);
+		when(match.getRemainder()).thenReturn(remainder);
+		when(match.getVars()).thenReturn(Map.of());
+		var session = mock(RestSession.class);
+		when(session.getUrlPathMatch()).thenReturn(match);
+		var pathVars = new RequestAttribute(req, "juneau.pathVars", null);
+		when(req.getAttribute("juneau.pathVars")).thenReturn(pathVars);
+		return new RequestPathParamList(session, req, true);
+	}
+
 	@Test void c04_requestPathVar_resolve_remainderKeyPresent() {
 		var req = mock(RestRequest.class);
-		var pathParams = mock(RequestPathParamList.class);
-		var rem = new RequestPathParam(req, "/*", "/a/b/c");
-		when(pathParams.getRemainder()).thenReturn(rem);
+		var pathParams = pathParamsWithRemainder(req, "/a/b/c");
 		when(req.getPathParams()).thenReturn(pathParams);
 		assertEquals("/a/b/c", new RequestPathVar().resolve(sessionWith(req), "REMAINDER"));
 	}
 
 	@Test void c05_requestPathVar_resolve_remainderKeyAbsent() {
 		var req = mock(RestRequest.class);
-		var pathParams = mock(RequestPathParamList.class);
-		var rem = new RequestPathParam(req, "/*", null);
-		when(pathParams.getRemainder()).thenReturn(rem);
+		var pathParams = pathParamsWithRemainder(req, null);
 		when(req.getPathParams()).thenReturn(pathParams);
 		assertNull(new RequestPathVar().resolve(sessionWith(req), "REMAINDER"));
 	}
