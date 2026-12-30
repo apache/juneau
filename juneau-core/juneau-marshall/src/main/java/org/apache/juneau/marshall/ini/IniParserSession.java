@@ -113,6 +113,12 @@ public class IniParserSession extends ReaderParserSession implements RecordReada
 				throw new ParseException(this, "INI format requires bean or Map<String,?> target. Got: %s", type.inner().getName());
 			if (type.isMap()) {
 				var result = buildMapFromSections(sections, findParentPaths(sections), indexDescendants(sections), "");
+				// Section values are untyped maps; bind them to the declared value type (e.g. Map<String,Bean>).
+				var valueType = type.getValueType();
+				if (valueType != null && ! valueType.isObject() && ! JsonMap.class.isAssignableFrom(type.inner())) {
+					for (var e : result.entrySet())
+						e.setValue(convertToMemberType(null, e.getValue(), valueType));
+				}
 				return (T) convertMapToTarget(result, type);
 			}
 			var bm = toBeanMap(type.newInstance(getOuter()));

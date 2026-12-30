@@ -564,10 +564,8 @@ class JobsRest_Test extends TestBase {
 
 	@Test void g08_theKeyEndpointIsPostOnly() throws Exception {
 		var c = client();
-		var status = c.get("/console/ops/jobs/species/DOG/key").run().getStatusCode();
-		assertTrue(status == 404 || status == 405, "GET on the key endpoint must not be served; got " + status);
-		status = c.get("/console/ops/jobs/groom-runs/x/key").run().getStatusCode();
-		assertTrue(status == 404 || status == 405, "GET on the key endpoint must not be served; got " + status);
+		c.get("/console/ops/jobs/species/DOG/key").run().assertStatus(405);
+		c.get("/console/ops/jobs/groom-runs/x/key").run().assertStatus(405);
 	}
 
 	//-----------------------------------------------------------------------------------------------------------------

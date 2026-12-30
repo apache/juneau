@@ -26,6 +26,7 @@ import java.util.concurrent.*;
 import org.apache.juneau.commons.bean.*;
 import org.apache.juneau.commons.collections.*;
 import org.apache.juneau.marshall.*;
+import org.apache.juneau.marshall.annotated.*;
 import org.apache.juneau.marshall.serializer.*;
 import org.apache.juneau.marshall.stream.*;
 
@@ -46,7 +47,7 @@ import org.apache.juneau.marshall.stream.*;
 	"java:S9149", // Per-format static factories intentionally shadow the parent's.
 	"resource" // Closeable resources are owned by the caller's serializer session; Eclipse JDT @Owning warning is by design.
 })
-public class ParquetSerializer extends OutputStreamSerializer implements ParquetMetaProvider, RecordWritable, ArrayRecordWritable {
+public class ParquetSerializer extends OutputStreamSerializer implements ParquetMetaProvider, RecordWritable, ArrayRecordWritable, BinaryAnnotatable {
 
 	/** Default serializer. */
 	public static final ParquetSerializer DEFAULT = new ParquetSerializer(create());
@@ -335,6 +336,26 @@ public class ParquetSerializer extends OutputStreamSerializer implements Parquet
 		return ParquetSerializerSession.create(this);
 	}
 
+	@Override /* Overridden from Context */
+	public ParquetSerializerSession getSession() {
+		return createSession().build();
+	}
+
+	/**
+	 * Serializes the specified object using default session arguments and reports what each byte range of the output means.
+	 *
+	 * <p>
+	 * The bytes are identical to those produced by {@link #write(Object)}.
+	 *
+	 * @param o The object to serialize.
+	 * @return The bytes together with their segments.  Never <jk>null</jk>.
+	 * @throws SerializeException If a problem occurred trying to convert the output.
+	 */
+	@Override /* BinaryAnnotatable */
+	public AnnotatedBinary annotate(Object o) throws SerializeException {
+		return getSession().annotate(o);
+	}
+
 	@Override
 	public ParquetBeanPropertyMeta getParquetBeanPropertyMeta(BeanPropertyMeta bpm) {
 		return bpm == null ? ParquetBeanPropertyMeta.DEFAULT
@@ -357,7 +378,7 @@ public class ParquetSerializer extends OutputStreamSerializer implements Parquet
 	 */
 	@Override /* RecordWritable */
 	public RecordWriter writeRecords(Object output) throws IOException {
-		return ((RecordWritable) getSession()).writeRecords(output);
+		return getSession().writeRecords(output);
 	}
 
 	/**
@@ -371,7 +392,7 @@ public class ParquetSerializer extends OutputStreamSerializer implements Parquet
 	 */
 	@Override /* ArrayRecordWritable */
 	public RecordWriter writeArrayRecords(Object output) throws IOException {
-		return ((ArrayRecordWritable) getSession()).writeArrayRecords(output);
+		return getSession().writeArrayRecords(output);
 	}
 
 	/**

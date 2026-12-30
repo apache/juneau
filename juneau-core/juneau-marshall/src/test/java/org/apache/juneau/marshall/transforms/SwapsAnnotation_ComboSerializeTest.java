@@ -275,8 +275,8 @@ class SwapsAnnotation_ComboSerializeTest extends ComboSerializeTest_Base {
 			.urlEnc("foo")
 			.urlEncT("foo")
 			.urlEncR("foo")
-			.msgPack("666F6F")
-			.msgPackT("666F6F")
+			.msgPack("A3666F6F")
+			.msgPackT("A3666F6F")
 			.build(),
 		tester(11, "TestTemplates", TestTemplates::new)
 			.json("JSON")
@@ -298,8 +298,8 @@ class SwapsAnnotation_ComboSerializeTest extends ComboSerializeTest_Base {
 			.urlEnc("URLENCODING")
 			.urlEncT("URLENCODING")
 			.urlEncR("URLENCODING")
-			.msgPack("4D53475041434B")
-			.msgPackT("4D53475041434B")
+			.msgPack("A74D53475041434B")
+			.msgPackT("A74D53475041434B")
 			.build(),
 		tester(12, "TestProgrammaticTemplates", TestProgrammaticTemplates::new)
 			.json("JSON")
@@ -321,8 +321,8 @@ class SwapsAnnotation_ComboSerializeTest extends ComboSerializeTest_Base {
 			.urlEnc("URLENCODING")
 			.urlEncT("URLENCODING")
 			.urlEncR("URLENCODING")
-			.msgPack("4D53475041434B")
-			.msgPackT("4D53475041434B")
+			.msgPack("A74D53475041434B")
+			.msgPackT("A74D53475041434B")
 			.build(),
 		tester(13, "TestContextSwap", TestContextSwap::new)
 			.json("TEMPLATE")
@@ -344,8 +344,8 @@ class SwapsAnnotation_ComboSerializeTest extends ComboSerializeTest_Base {
 			.urlEnc("TEMPLATE")
 			.urlEncT("TEMPLATE")
 			.urlEncR("TEMPLATE")
-			.msgPack("54454D504C415445")
-			.msgPackT("54454D504C415445")
+			.msgPack("A854454D504C415445")
+			.msgPackT("A854454D504C415445")
 			.build(),
 		tester(14, "TestContextSwaps", TestContextSwaps::new)
 			.json("JSON")
@@ -367,8 +367,8 @@ class SwapsAnnotation_ComboSerializeTest extends ComboSerializeTest_Base {
 			.urlEnc("URLENCODING")
 			.urlEncT("URLENCODING")
 			.urlEncR("URLENCODING")
-			.msgPack("4D53475041434B")
-			.msgPackT("4D53475041434B")
+			.msgPack("A74D53475041434B")
+			.msgPackT("A74D53475041434B")
 			.build(),
 		tester(15, "BeanA", BeanA::new)
 			.json("SWAPPED")
@@ -413,8 +413,8 @@ class SwapsAnnotation_ComboSerializeTest extends ComboSerializeTest_Base {
 			.urlEnc("SWAPPED")
 			.urlEncT("SWAPPED")
 			.urlEncR("SWAPPED")
-			.msgPack("53574150504544")
-			.msgPackT("53574150504544")
+			.msgPack("A753574150504544")
+			.msgPackT("A753574150504544")
 			.build()
 	};
 

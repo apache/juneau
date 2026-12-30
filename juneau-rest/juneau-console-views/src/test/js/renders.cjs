@@ -222,6 +222,14 @@ out.pill_specialScript = String(out.pill_specialLabel + out.pill_specialField + 
 out.pill_specialEscaped = String(out.pill_specialLabel).includes('&lt;img')
 	&& !String(out.pill_specialLabel).includes('<img');
 // pill IS a fill-sink built-in, but its sink renderer is a distinct DISPLAY-ONLY variant of the cell renderer.
+// Pill labels: the visible text comes from meta.labels; class tokens, tone lookups and fallbacks use the raw value.
+out.pill_lbl = pillHtml('WON', { field: 'stage', labels: { WON: 'Gagn\u00e9e' }, tones: { WON: 'success' } });
+out.pill_lblEscaped = pillHtml('WON', { field: 'stage', labels: { WON: '<b>x</b>' } });
+out.pill_lblUnlabelled = pillHtml('LOST', { field: 'stage', labels: { WON: 'Gagn\u00e9e' } });
+out.pill_lblProto = pillHtml('constructor', { field: 'stage', labels: { WON: 'Gagn\u00e9e' } });
+out.pill_lblBadEntries = pillHtml('A', { labels: { A: 5 } }) + '|' + pillHtml('B', { labels: { B: '' } });
+out.pill_lblFilter = pill.filter('WON', {}, { labels: { WON: 'Gagn\u00e9e' } });
+out.pill_lblFilterPlain = pill.filter('WON', {}, {});
 const sinkPill = NS.resolveSinkRenderer('pill');
 function sinkPillHtml(cell, meta) {
 	return String(sinkPill.display(cell, {}, meta || {}));
@@ -275,5 +283,7 @@ const dashStart = Date.now();
 const dashToken = tagToken(dashRun);
 out.tagToken_adversarialMs = Date.now() - dashStart;
 out.tagToken_adversarialUnchanged = dashToken === dashRun;
+
+out.sinkPill_lbl = String(NS.resolveSinkRenderer('pill').display('WON', {}, { field: 'stage', labels: { WON: 'Gagn\u00e9e' } }));
 
 console.log(JSON.stringify(out));

@@ -27,6 +27,7 @@ import org.apache.juneau.console.views.*;
 import org.apache.juneau.http.response.*;
 import org.apache.juneau.marshall.cp.*;
 import org.apache.juneau.petstore.console.dev.*;
+import org.apache.juneau.petstore.console.deals.*;
 import org.apache.juneau.petstore.console.pages.*;
 import org.apache.juneau.petstore.service.*;
 import org.apache.juneau.rest.server.*;
@@ -179,7 +180,7 @@ public abstract class PetstoreConsolePage extends BasicRestServlet {
 		// assetUrl('/console/petstore.js') versions the shared page script served by PetstoreConsoleResource.
 		return new LabelledMixin(ConsoleFreemarkerMixin.create().basePath(TEMPLATES).chromeTemplate("base.ftlh")
 			.adopterAssets(PetstoreConsolePage.class.getClassLoader(), "org/apache/juneau/petstore")
-			.cardType(new InventoryGaugeCardType()).requirePacks("charts")
+			.cardType(new InventoryGaugeCardType()).cardType(new BoardCardType()).requirePacks("charts")
 			.registerToolkitPack(exportPack()));
 	}
 

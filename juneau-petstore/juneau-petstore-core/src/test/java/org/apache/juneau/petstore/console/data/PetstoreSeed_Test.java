@@ -176,7 +176,7 @@ class PetstoreSeed_Test extends TestBase {
 	}
 
 	@Test void a11_ownersAreTheSixRepsAndTwoManagers() {
-		assertEquals(List.of("rep01", "rep02", "rep03", "rep04", "rep05", "rep06", "mgr01", "mgr02"), PetstoreSeed.OWNERS);
+		assertEquals(PetstoreSeed.OWNERS, List.of("rep01", "rep02", "rep03", "rep04", "rep05", "rep06", "mgr01", "mgr02"));
 		var s = seeded(SeedScale.SMALL);
 		for (var d : s.getDeals())
 			assertTrue(PetstoreSeed.OWNERS.contains(d.getOwner()), "deal " + d.getId() + " owner " + d.getOwner());

@@ -17,6 +17,7 @@
 package org.apache.juneau.petstore.console.contacts;
 
 import static org.apache.juneau.commons.utils.Shorts.*;
+import static org.apache.juneau.console.views.ConsoleDsl.*;
 
 import java.io.*;
 import java.time.*;
@@ -78,9 +79,9 @@ public class ContactsRest extends PetstoreConsolePage implements RowDetailMixin,
 		"resource" // The bus lives as long as the application; nothing closes it before the JVM exits.
 	})
 	// The console's own boundary already guards every /console path, so any caller that reaches the bus may read contact rows.
-	private static final ServerBus BUS = ServerBus.create(BusPolicy.create().anyCaller().principal(ConsoleWrites::principalOf).downstream(ROWS_TOPIC, false).build());
+	private static final ServerBus BUS = ServerBus.create(busPolicy().anyCaller().principal(ConsoleWrites::principalOf).downstream(ROWS_TOPIC, false).build());
 
-	private static final RowFrames ROWS = RowFrames.create(BUS, ROWS_TOPIC);
+	private static final RowFrames ROWS = rowFrames(BUS, ROWS_TOPIC);
 
 	/** What a browser that missed some live frames catches up from; each upsert is logged once per audience kind. */
 	private static final ChangeLog CHANGES = ChangeLog.create().maxAge(Duration.ofMinutes(30)).build();
@@ -275,28 +276,28 @@ public class ContactsRest extends PetstoreConsolePage implements RowDetailMixin,
 		var c = id == null ? new Contact().setStatus(ContactStatus.ACTIVE).setOwner(user) : require(id);
 		ConsoleWrites.requireEdit(req, id == null ? user : c.getOwner());
 		var l = labels(req);
-		var status = FormDef.Input.of("status", l.text("petstore.contacts.field.status"), "select");
+		var status = formInput("status", l.text("petstore.contacts.field.status"), "select");
 		for (var v : ContactStatus.values())
 			status.option(v.name(), v.name().charAt(0) + v.name().substring(1).toLowerCase());
 		status.value(c.getStatus().name());
-		var primary = FormDef.Input.of("primary", l.text("petstore.contacts.field.primary"), "checkbox");
+		var primary = formInput("primary", l.text("petstore.contacts.field.primary"), "checkbox");
 		if (c.isPrimary())
 			primary.value("true");
-		var account = FormDef.Input.of("accountId", l.text("petstore.contacts.field.account"), "lookup")
+		var account = formInput("accountId", l.text("petstore.contacts.field.account"), "lookup")
 			.lookupUrl("/console/accounts/lookup").help(l.text("petstore.contacts.field.account.placeholder")).required();
 		if (id != null)
 			account.value(String.valueOf(c.getAccountId())).valueLabel(accountName(c.getAccountId()));
-		var form = FormDef.create()
+		var form = formDef()
 			.field(account)
-			.field(FormDef.Input.of("firstName", l.text("petstore.contacts.field.firstName"), "text").required().value(c.getFirstName()))
-			.field(FormDef.Input.of("lastName", l.text("petstore.contacts.field.lastName"), "text").required().value(c.getLastName()))
-			.field(FormDef.Input.of("title", l.text("petstore.contacts.field.title"), "text").value(c.getTitle()))
-			.field(FormDef.Input.of("email", l.text("petstore.contacts.field.email"), "text").value(c.getEmail()))
-			.field(FormDef.Input.of("phone", l.text("petstore.contacts.field.phone"), "text").value(c.getPhone()))
-			.field(FormDef.Input.of("owner", l.text("petstore.contacts.field.owner"), "text").value(c.getOwner()))
+			.field(formInput("firstName", l.text("petstore.contacts.field.firstName"), "text").required().value(c.getFirstName()))
+			.field(formInput("lastName", l.text("petstore.contacts.field.lastName"), "text").required().value(c.getLastName()))
+			.field(formInput("title", l.text("petstore.contacts.field.title"), "text").value(c.getTitle()))
+			.field(formInput("email", l.text("petstore.contacts.field.email"), "text").value(c.getEmail()))
+			.field(formInput("phone", l.text("petstore.contacts.field.phone"), "text").value(c.getPhone()))
+			.field(formInput("owner", l.text("petstore.contacts.field.owner"), "text").value(c.getOwner()))
 			.field(status)
 			.field(primary);
-		return ModalDef.create(id == null ? l.text("petstore.contacts.dialog.add") : f(l.text("petstore.contacts.dialog.edit"), c.getFirstName(), c.getLastName())).form(form);
+		return modalDef(id == null ? l.text("petstore.contacts.dialog.add") : f(l.text("petstore.contacts.dialog.edit"), c.getFirstName(), c.getLastName())).form(form);
 	}
 
 	/**

@@ -28,6 +28,7 @@ import java.util.function.*;
 
 import org.apache.juneau.commons.bean.*;
 import org.apache.juneau.marshall.*;
+import org.apache.juneau.marshall.annotated.*;
 import org.apache.juneau.marshall.serializer.*;
 import org.apache.juneau.marshall.stream.*;
 
@@ -50,7 +51,7 @@ import org.apache.juneau.marshall.stream.*;
 	"resource", // Output streams managed by calling code
 	"unchecked" // Cast from raw type is safe by checked conditional above.
 })
-public class BsonSerializerSession extends OutputStreamSerializerSession implements RecordWritable, ArrayRecordWritable {
+public class BsonSerializerSession extends OutputStreamSerializerSession implements RecordWritable, ArrayRecordWritable, BinaryAnnotatable {
 
 	/**
 	 * Builder class.
@@ -101,6 +102,29 @@ public class BsonSerializerSession extends OutputStreamSerializerSession impleme
 	protected BsonSerializerSession(Builder builder) {
 		super(builder);
 		ctx = builder.ctx;
+	}
+
+	/**
+	 * Serializes the specified object and reports what each byte range of the output means.
+	 *
+	 * <p>
+	 * The bytes are identical to those written by {@link #write(Object, Object)}.
+	 *
+	 * @param o The object to serialize.
+	 * @return The bytes together with their segments.  Never <jk>null</jk>.
+	 * @throws SerializeException If a problem occurred trying to convert the output.
+	 */
+	@Override /* BinaryAnnotatable */
+	public AnnotatedBinary annotate(Object o) throws SerializeException {
+		var segments = new ArrayList<BinarySegment>();
+		var baos = new ByteArrayOutputStream();
+		var out = new BsonOutputStream(baos, new BinaryTracer(segments::add));
+		try {
+			write(o, out);
+		} catch (IOException e) {
+			throw new SerializeException(this, e);
+		}
+		return new AnnotatedBinary("bson", baos.toByteArray(), segments);
 	}
 
 	/**
@@ -213,7 +237,7 @@ public class BsonSerializerSession extends OutputStreamSerializerSession impleme
 			var child = out.createChild();
 			child.startDocument();
 			writeArray(child, sType.isArray() ? toList(sType.inner(), o) : (Collection)o, eType);
-			out.writeChildDocument(child);
+			out.writeChildArray(child);
 		} else if (sType.isCharSequence() || sType.isChar() || sType.isEnum()) {
 			out.writeElement(STRING.value, name);
 			out.writeString(trim(o));
@@ -278,7 +302,7 @@ public class BsonSerializerSession extends OutputStreamSerializerSession impleme
 			var child = out.createChild();
 			child.startDocument();
 			writeArray(child, toListFromStreamable(o, sType), eType);
-			out.writeChildDocument(child);
+			out.writeChildArray(child);
 		} else {
 			out.writeElement(STRING.value, name);
 			out.writeString(toString(o));
@@ -309,8 +333,10 @@ public class BsonSerializerSession extends OutputStreamSerializerSession impleme
 
 		for (var x : values) {
 			var pMeta = x.getMeta();
-			if (pMeta.canRead())
+			if (pMeta.canRead()) {
+				out.element(BinaryRole.FIELD_NAME, BinaryRole.VALUE, x.getName());
 				writeElement(out, x.getName(), x.getValue(), (ClassMeta<?>) x.getBeanInfo(), pMeta);
+			}
 		}
 	}
 
@@ -318,8 +344,10 @@ public class BsonSerializerSession extends OutputStreamSerializerSession impleme
 		var elementType = type.getElementType();
 		c = sort(c);
 		var idx = 0;
-		for (var x : c)
+		for (var x : c) {
+			out.element(BinaryRole.ELEMENT, BinaryRole.ELEMENT, "[" + idx + "]");
 			writeElement(out, String.valueOf(idx++), x, elementType, null);
+		}
 	}
 
 	private void writeMap(BsonOutputStream out, Map m, ClassMeta<?> type) throws SerializeException {
@@ -329,6 +357,7 @@ public class BsonSerializerSession extends OutputStreamSerializerSession impleme
 		for (Map.Entry<?,?> entry : ((Map<?,?>)m).entrySet()) {
 			var key = generalize(entry.getKey(), keyType);
 			var name = (key == null) ? ctx.nullKeyString : trim(key);
+			out.element(BinaryRole.MAP_KEY, BinaryRole.VALUE, name);
 			writeElement(out, name, entry.getValue(), valueType, null);
 		}
 	}
@@ -372,6 +401,7 @@ public class BsonSerializerSession extends OutputStreamSerializerSession impleme
 	protected void doWrite(SerializerPipe out, Object o) throws IOException, SerializeException {
 		var bsonOut = getBsonOutputStream(out);
 		bsonOut.startDocument();
+		bsonOut.labelRoot(BinaryRole.ROOT, null);
 
 		var eType = getExpectedRootType(o);
 		var aType = push2("root", o, eType);
@@ -392,6 +422,7 @@ public class BsonSerializerSession extends OutputStreamSerializerSession impleme
 			writeMap(bsonOut, (Map)o, eType);
 		} else {
 			pop();
+			bsonOut.element(BinaryRole.FIELD_NAME, BinaryRole.VALUE, "value");
 			writeElement(bsonOut, "value", o, eType, null);
 		}
 

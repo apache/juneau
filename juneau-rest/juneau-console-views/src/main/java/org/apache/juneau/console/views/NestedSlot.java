@@ -130,6 +130,9 @@ final class NestedSlot {
 	 * @return The slot map, in fixed key order.
 	 * @throws IllegalArgumentException If the table is unusable, or the id is not a fresh valid id.
 	 */
+	@SuppressWarnings({
+		"java:S3776" // Branching is inherent to ofRelated(), which validates and reshapes the copied table.
+	})
 	static Map<String,Object> ofRelated(TableSpec view, String foreignKey, String viewId, int limit, Map<String,String> params) {
 		if (view != null && eq(viewId, view.id()))
 			throw iaex("A related copy of table '%s' needs its own view id.", viewId);

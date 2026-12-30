@@ -56,7 +56,7 @@ public @interface CborConfig {
 	String addBeanTypes() default "";
 
 	/**
-	 * Use CBOR semantic tags for dates and other typed values.
+	 * Write CBOR semantic tags for big integers (2/3), big decimals (4), UUIDs (37), URIs (32) and RFC 3339 date-times (0).
 	 *
 	 * <ul class='values'>
 	 * 	<li><js>"true"</js>

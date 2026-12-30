@@ -20,6 +20,7 @@ import static org.apache.juneau.commons.utils.CollectionUtils.*;
 import static org.junit.jupiter.api.Assertions.*;
 import static org.apache.juneau.bct.BctAssertions.assertSize;
 
+import java.math.*;
 import java.util.*;
 
 import org.apache.juneau.marshall.*;
@@ -222,6 +223,40 @@ class PrototextRoundTrip_Test {
 		assertEquals("2012-12-21T12:34:56Z", b.get("instant"));
 		assertEquals("2012-12-21", b.get("localDate"));
 		assertEquals("PT1H30M", b.get("timeout"));
+	}
+
+	public static class BigNumbers {
+		public BigDecimal d;
+		public BigInteger i;
+		public BigInteger neg;
+		public BigDecimal negD;
+	}
+
+	@Test
+	void a20_bigNumbersRoundTripExactly() {
+		var in = new BigNumbers();
+		in.d = new BigDecimal("12345678901234567890.123");
+		in.i = new BigInteger("123456789012345678901234567890");
+		in.neg = new BigInteger("-123456789012345678901234567890");
+		in.negD = new BigDecimal("-0.1234567890123456789012345");
+		var proto = toPrototext(in);
+		assertTrue(proto.contains("12345678901234567890.123"), proto);
+		assertTrue(proto.contains("123456789012345678901234567890"), proto);
+		var out = fromPrototext(proto, BigNumbers.class);
+		assertEquals(in.d, out.d);
+		assertEquals(in.i, out.i);
+		assertEquals(in.neg, out.neg);
+		assertEquals(in.negD, out.negD);
+	}
+
+	@Test
+	void a21_smallBigNumbersStillParse() {
+		var in = new BigNumbers();
+		in.d = new BigDecimal("1.5");
+		in.i = BigInteger.valueOf(42);
+		var out = fromPrototext(toPrototext(in), BigNumbers.class);
+		assertEquals(0, in.d.compareTo(out.d));
+		assertEquals(in.i, out.i);
 	}
 
 	// Helpers keep the marshaller reference fully-qualified (the simple name Prototext is shadowed by the @Prototext annotation in this package).

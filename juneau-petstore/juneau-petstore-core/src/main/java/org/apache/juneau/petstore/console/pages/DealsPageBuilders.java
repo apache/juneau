@@ -17,6 +17,7 @@
 package org.apache.juneau.petstore.console.pages;
 
 import static org.apache.juneau.commons.utils.Shorts.*;
+import static org.apache.juneau.commons.utils.StringUtils.*;
 import static org.apache.juneau.console.freemarker.FreemarkerDsl.*;
 import static org.apache.juneau.petstore.auth.PetstoreRoles.*;
 
@@ -71,11 +72,87 @@ public final class DealsPageBuilders {
 	 */
 	public static PageSpec deals(List<String> roles, String user, Labels labels) {
 		return pageSpec().tab("deals").toolkit("views", "datatables-buttons", "datatables-export")
+			.html("view-toggle", labels.text("petstore.deals.view.label"), viewToggle(labels, false))
 			.facts(Map.of("viewer", ViewerFacts.of(roles, user)))
 			.topic(topicDecl(ROWS_TOPIC).retain(false).publisher(Publisher.SERVER))
 			.bridge(BridgeDecl.sse("deals-feed", "servlet:/juneau-bus/session").downstream(ROWS_TOPIC))
 			.table(dealsTable(roles, user, labels), c -> c.title(labels.text("petstore.deals.title")).subscribes(Subscription.to(ROWS_TOPIC).as("rows")));
 	}
+
+	/** The table and board links; the current view is plain text, the other one a link. */
+	private static String viewToggle(Labels labels, boolean board) {
+		var label = escapeHtml(labels.text("petstore.deals.view.label"));
+		var table = escapeHtml(labels.text("petstore.deals.view.table"));
+		var cards = escapeHtml(labels.text("petstore.deals.view.board"));
+		var links = board ? "<a href=\"/console/deals\">" + table + "</a> | <strong>" + cards + "</strong>"
+			: "<strong>" + table + "</strong> | <a href=\"/console/deals/board\">" + cards + "</a>";
+		return "<nav aria-label=\"" + label + "\">" + links + "</nav>";
+	}
+
+	/**
+	 * The Deals board page: the table's deals as cards, a column per stage and (by default) a row per owner.
+	 *
+	 * <p>
+	 * The page carries one {@code board} card.  Its body names the deal fields, the stage columns, the endpoint that
+	 * answers the grid and the two calls a move makes (the stage call and, for managers, the owner call); the script
+	 * that draws it ({@code petstore-board.js}) knows none of those names.  The card-level flags {@code canChangeStage}
+	 * and {@code canReassign} on every deal come from the server, so a rep and a viewer see the same page with fewer drop
+	 * targets.
+	 *
+	 * @param roles The viewer's roles.
+	 * @param user The viewer's principal name, or <jk>null</jk> when nobody is signed in.
+	 * @param labels The label lookup for the request language.
+	 * @return The page spec.
+	 */
+	public static PageSpec board(List<String> roles, String user, Labels labels) {
+		var stages = Arrays.stream(DealStage.values()).map(Enum::name).toList();
+		var text = new LinkedHashMap<String,Object>();
+		var stageLabels = new LinkedHashMap<String,Object>();
+		for (var st : stages)
+			stageLabels.put(st, labels.text("petstore.deals.stage." + st.toLowerCase(Locale.ROOT)));
+		text.put("lanes", stageLabels);
+		for (var k : BOARD_LABELS)
+			text.put(k, labels.text("petstore.deals.board." + k));
+		var presets = new ArrayList<Map<String,Object>>();
+		for (var id : List.of("all", "open", "mine", "closing-this-month", "needs-approval")) {
+			var hidden = (eq(id, "mine") && (user == null || user.isBlank())) || (eq(id, "needs-approval") && ! isManager(roles));
+			if (! hidden)
+				presets.add(Map.of("id", id, "label", labels.text("petstore.deals.board.preset." + id)));
+		}
+		var swimlanes = List.of(Map.of("id", "owner", "label", labels.text("petstore.deals.board.swimlane.owner")),
+			Map.of("id", "none", "label", labels.text("petstore.deals.board.swimlane.none")));
+		var move = new LinkedHashMap<String,Object>();
+		move.put("endpoint", "/console/deals/{id}/stage");
+		move.put("method", "PUT");
+		move.put("body", Map.of("stage", "{lane}"));
+		move.put("confirmForm", Map.of("LOST", "lostReason"));
+		var card = new LinkedHashMap<String,Object>();
+		card.put("id", "id");
+		card.put("title", "name");
+		card.put("subtitle", "accountName");
+		card.put("amount", "amount");
+		card.put("date", "expectedClose");
+		card.put("owner", "owner");
+		card.put("priority", "priority");
+		card.put("badge", "pendingApprovals");
+		card.put("href", "/console/deals/{id}/summary");
+		card.put("canMove", "canChangeStage");
+		card.put("canSwimlane", "canReassign");
+		var board = cardSpec("board", "deals-board").title(labels.text("petstore.deals.title"))
+			.body("lane", "stage").body("lanes", stages).body("laneAggregate", Map.of("fn", "SUM", "field", "amount"))
+			.body("swimlane", "owner").body("card", card).body("dataUrl", "/console/deals/board/data")
+			.body("move", move).body("swimlaneMove", Map.of("endpoint", "/console/deals/{id}/owner", "method", "PUT", "body", Map.of("owner", "{swimlane}")))
+			.body("bodyWrap", "fields").body("moreUrl", "/console/deals").body("presets", presets).body("swimlaneOptions", swimlanes).body("labels", text);
+		return pageSpec().tab("deals").toolkit("views")
+			.init("/console/deals/board/petstore-board.js").css("/console/deals/board/petstore-board.css")
+			.html("view-toggle", labels.text("petstore.deals.view.label"), viewToggle(labels, true))
+			.card(board);
+	}
+
+	/** The board's interface strings, under {@code petstore.deals.board.}. */
+	private static final List<String> BOARD_LABELS = List.of("swimlane", "preset", "refresh", "empty", "other", "unassigned", "allDeals", "more",
+		"moveTo", "stage", "owner", "pickedUp", "droppedOn", "cancelled", "moved", "failed", "approvals", "priority", "collapse", "expand", "locked",
+		"loading", "column", "row", "total", "lostReason", "confirm", "cancel");
 
 	/**
 	 * The Deals table: the page builds it, and the query, row and export endpoints reuse it so all of them agree on
@@ -132,12 +209,12 @@ public final class DealsPageBuilders {
 				column("name").href("/console/deals/{id}/summary").searchType(SearchType.TEXT),
 				column("accountName").labelKey("account").searchType(SearchType.TEXT),
 				column("contactName").labelKey("contact").searchType(SearchType.TEXT),
-				column("stage").render(stageRender(roles)).searchType(SearchType.ENUM).groupable(true),
+				column("stage").render(stageRender(roles, labels)).searchType(SearchType.ENUM).groupable(true),
 				column("amount").render(render("decimal").meta("places", 2)).searchType(SearchType.NUMERIC)
 					.aggregate(Aggregate.SUM).aggregateFormat("currency:USD"),
 				column("lineCount").labelKey("lines").searchType(SearchType.NUMERIC),
 				column("probability").searchType(SearchType.NUMERIC),
-				column("approval").render(PillRenders.lineApproval()).searchType(SearchType.TEXT),
+				column("approval").render(PillRenders.lineApproval(labels)).searchType(SearchType.TEXT),
 				column("pendingApprovals").searchType(SearchType.NUMERIC).defaultVisible(false),
 				owner,
 				column("expectedClose").render("date").searchType(SearchType.TIMESTAMP),
@@ -158,8 +235,8 @@ public final class DealsPageBuilders {
 	}
 
 	/** The stage cell: a select edit for a writer (the open stages the row offers), the status pill for everyone else. */
-	private static Render stageRender(List<String> roles) {
-		return isManager(roles) || roles.contains(REP) ? Render.editSelect("edit-stage", "stage").optionsField("stageOptions") : PillRenders.dealStage();
+	private static Render stageRender(List<String> roles, Labels labels) {
+		return isManager(roles) || roles.contains(REP) ? Render.editSelect("edit-stage", "stage").optionsField("stageOptions") : PillRenders.dealStage(labels);
 	}
 
 	/** The "Closing this month" filter: the clock's month, both ends included. */
@@ -234,7 +311,7 @@ public final class DealsPageBuilders {
 				column("quantity").render(quantity).searchType(SearchType.NUMERIC),
 				column("unitPrice").render(price).searchType(SearchType.NUMERIC),
 				column("discountPct").labelKey("discount").render(discount).searchType(SearchType.NUMERIC),
-				column("approval").render(PillRenders.lineApproval()).searchType(SearchType.TEXT),
+				column("approval").render(PillRenders.lineApproval(labels)).searchType(SearchType.TEXT),
 				column("lineTotal").labelKey("total").render(render("decimal").meta("places", 2)).searchType(SearchType.NUMERIC)
 					.aggregate(Aggregate.SUM).aggregateFormat("currency:USD"));
 		if (! writer)
@@ -296,11 +373,11 @@ public final class DealsPageBuilders {
 						column("name"),
 						column("accountName").labelKey("account"),
 						column("contactName").labelKey("contact"),
-						column("stage").render(PillRenders.dealStage()),
+						column("stage").render(PillRenders.dealStage(labels)),
 						column("amount").render(render("decimal").meta("places", 2)),
 						column("lineCount").labelKey("lines"),
 						column("probability"),
-						column("approval").render(PillRenders.lineApproval()),
+						column("approval").render(PillRenders.lineApproval(labels)),
 						column("owner"),
 						column("expectedClose").render("date"))
 					.ribbon(RibbonItem.refresh());

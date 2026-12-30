@@ -16,6 +16,8 @@
  */
 package org.apache.juneau.petstore.console.activities;
 
+import static org.apache.juneau.console.views.ConsoleDsl.*;
+
 import java.time.*;
 import java.util.*;
 
@@ -90,7 +92,7 @@ public final class ActivityTimeline {
 	 * @throws IllegalArgumentException If the cursor is malformed.
 	 */
 	public static TimelinePage page(List<Activity> source, Scope scope, Context ctx, String before, Integer limit, Collection<String> kinds) {
-		return TimelineEntries.of(source).entry(a -> entry(a, scope, ctx)).page(before, limit == null ? TimelineEntries.DEFAULT_LIMIT : limit, kinds);
+		return timelineEntries(source).entry(a -> entry(a, scope, ctx)).page(before, limit == null ? TimelineEntries.DEFAULT_LIMIT : limit, kinds);
 	}
 
 	/**
@@ -138,7 +140,7 @@ public final class ActivityTimeline {
 		var at = a.getAt() == null ? Instant.EPOCH : a.getAt();
 		var kind = a.getKind() == null ? ActivityKind.NOTE : a.getKind();
 		var subject = a.getSubject() == null || a.getSubject().isBlank() ? kind.name() : a.getSubject();
-		var e = TimelineEntry.of(String.valueOf(a.getId()), at.toString(), kind.name(), subject);
+		var e = timelineEntry(String.valueOf(a.getId()), at.toString(), kind.name(), subject);
 		var author = a.getActor() == null ? "" : a.getActor().replaceFirst("^console:?", "");
 		if (! author.isEmpty())
 			e.actor(author);
@@ -148,7 +150,7 @@ public final class ActivityTimeline {
 			if (a.getDueAt() != null)
 				e.due(a.getDueAt().toString(), a.isDone());
 			if (! a.isDone() && PetstoreRoles.canEdit(ctx.roles(), ctx.user(), author))
-				e.action(TimelineEntry.EntryAction.of("done", ctx.labels().text("petstore.timeline.markDone"), "/console/activities/" + a.getId() + "/done", "PUT"));
+				e.action(timelineEntryAction("done", ctx.labels().text("petstore.timeline.markDone"), "/console/activities/" + a.getId() + "/done", "PUT"));
 		}
 		source(a, scope, ctx.store(), e);
 		return e;
@@ -179,7 +181,7 @@ public final class ActivityTimeline {
 	 * @return The definition.
 	 */
 	public static TimelineDef def(Labels labels, Scope scope, String idToken, String feed, List<String> roles) {
-		var def = TimelineDef.of(feed)
+		var def = timelineDef(feed)
 			.kind("CALL", "user_check", StatusTone.INFO)
 			.kind("EMAIL", "push", StatusTone.INFO)
 			.kind("MEETING", "shapes", StatusTone.INFO)

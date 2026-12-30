@@ -21,8 +21,16 @@ import java.math.*;
 import java.nio.charset.*;
 import java.util.*;
 
+import org.apache.juneau.marshall.annotated.*;
+
 /**
  * Low-level Smile writer: token encoders for the wire format, plus the shared name and shared string tables.
+ *
+ * <h2 class='section'>Tracing:</h2>
+ * <p>
+ * When a {@link BinaryTracer} is supplied, each token reports its byte range, kind and a short description, and
+ * back-references to the shared name and shared string tables are reported as {@link BinaryKind#REFERENCE REFERENCE}
+ * segments that name the entry number.  Without a tracer none of this runs and the bytes are written exactly as before.
  *
  * <h2 class='section'>Notes:</h2><ul>
  * 	<li class='note'>This class is not intended for external use.
@@ -74,6 +82,7 @@ final class SmileOutputStream {
 		"resource" // The stream is owned by the caller; this class only writes to it.
 	})
 	private final OutputStream os;
+	private final BinaryTracer tracer;
 	private final boolean sharedNames;
 	private final boolean sharedStrings;
 	private final boolean rawBinary;
@@ -90,10 +99,43 @@ final class SmileOutputStream {
 	 * @param rawBinary Whether binary values are written without the 7-bit safe encoding.
 	 */
 	SmileOutputStream(OutputStream os, boolean sharedNames, boolean sharedStrings, boolean rawBinary) {
-		this.os = os;
+		this(os, sharedNames, sharedStrings, rawBinary, null);
+	}
+
+	/**
+	 * Constructor.
+	 *
+	 * @param os The output stream being wrapped.
+	 * @param sharedNames Whether property names are back-referenced.
+	 * @param sharedStrings Whether short string values are back-referenced.
+	 * @param rawBinary Whether binary values are written without the 7-bit safe encoding.
+	 * @param tracer The tracer that reports what each byte range means.  <jk>null</jk> to turn tracing off.
+	 */
+	SmileOutputStream(OutputStream os, boolean sharedNames, boolean sharedStrings, boolean rawBinary, BinaryTracer tracer) {
+		this.os = tracer == null ? os : tracer.wrap(os);
+		this.tracer = tracer;
 		this.sharedNames = sharedNames;
 		this.sharedStrings = sharedStrings;
 		this.rawBinary = rawBinary;
+	}
+
+	/**
+	 * Arms the role and label for the next token.  Does nothing when tracing is off.
+	 *
+	 * @param role The role of the next token.
+	 * @param label The Java-side name of the slot.  May be <jk>null</jk>.
+	 */
+	void label(BinaryRole role, String label) {
+		if (tracer != null)
+			tracer.label(role, label);
+	}
+
+	private long begin() {
+		return tracer == null ? 0 : tracer.begin();
+	}
+
+	private void end(long start, BinaryKind kind, String detail, String value) {
+		tracer.end(start, kind, detail, value);
 	}
 
 	/**
@@ -102,10 +144,13 @@ final class SmileOutputStream {
 	 * @throws IOException If the underlying stream fails.
 	 */
 	void writeHeader() throws IOException {
+		var t = begin();
 		os.write(0x3A);
 		os.write(0x29);
 		os.write(0x0A);
 		os.write((sharedNames ? HEADER_SHARED_NAMES : 0) | (sharedStrings ? HEADER_SHARED_STRINGS : 0) | (rawBinary ? HEADER_RAW_BINARY : 0));
+		if (tracer != null)
+			end(t, BinaryKind.HEADER, "header" + (sharedNames ? " shared-names" : "") + (sharedStrings ? " shared-strings" : "") + (rawBinary ? " raw-binary" : ""), null);
 	}
 
 	/**
@@ -114,84 +159,125 @@ final class SmileOutputStream {
 	 * @throws IOException If the underlying stream fails.
 	 */
 	void writeEndMarker() throws IOException {
+		var t = begin();
 		os.write(TOKEN_END_CONTENT);
+		if (tracer != null)
+			end(t, BinaryKind.FOOTER, "end-of-content", null);
 	}
 
 	void writeNull() throws IOException {
+		var t = begin();
 		os.write(TOKEN_NULL);
+		if (tracer != null)
+			end(t, BinaryKind.NULL, "null", null);
 	}
 
 	void writeBoolean(boolean v) throws IOException {
+		var t = begin();
 		os.write(v ? TOKEN_TRUE : TOKEN_FALSE);
+		if (tracer != null)
+			end(t, BinaryKind.BOOLEAN, String.valueOf(v), null);
 	}
 
 	void writeStartArray() throws IOException {
+		var t = begin();
 		os.write(TOKEN_START_ARRAY);
+		if (tracer != null)
+			tracer.open(t, BinaryKind.ARRAY, "array(*)", -1);
 	}
 
 	void writeEndArray() throws IOException {
+		var t = begin();
 		os.write(TOKEN_END_ARRAY);
+		if (tracer != null)
+			tracer.close(t, "end array");
 	}
 
 	void writeStartObject() throws IOException {
+		var t = begin();
 		os.write(TOKEN_START_OBJECT);
+		if (tracer != null)
+			tracer.open(t, BinaryKind.MAP, "object(*)", -1);
 	}
 
 	void writeEndObject() throws IOException {
+		var t = begin();
 		os.write(TOKEN_END_OBJECT);
+		if (tracer != null)
+			tracer.close(t, "end object");
 	}
 
 	void writeInt(int v) throws IOException {
-		if (v >= -16 && v <= 15) {
+		var t = begin();
+		var small = v >= -16 && v <= 15;
+		if (small) {
 			os.write(0xC0 | ((v << 1) ^ (v >> 31)));
 		} else {
 			os.write(TOKEN_INT32);
 			writeVInt(((long)v << 1) ^ (v >> 31));
 		}
+		if (tracer != null)
+			end(t, BinaryKind.INTEGER, small ? "small int" : "int32", String.valueOf(v));
 	}
 
 	void writeLong(long v) throws IOException {
 		if (v >= Integer.MIN_VALUE && v <= Integer.MAX_VALUE) {
 			writeInt((int)v);
 		} else {
+			var t = begin();
 			os.write(TOKEN_INT64);
 			writeVInt((v << 1) ^ (v >> 63));
+			if (tracer != null)
+				end(t, BinaryKind.INTEGER, "int64", String.valueOf(v));
 		}
 	}
 
 	void writeBigInteger(BigInteger v) throws IOException {
+		var t = begin();
 		var b = v.toByteArray();
 		os.write(TOKEN_BIG_INTEGER);
 		writeVInt(b.length);
 		write7Bit(b);
+		if (tracer != null)
+			end(t, BinaryKind.INTEGER, "bigint(" + b.length + ")", BinaryTracer.cap(v.toString()));
 	}
 
 	void writeFloat(float v) throws IOException {
+		var t = begin();
 		var bits = Float.floatToRawIntBits(v);
 		os.write(TOKEN_FLOAT32);
 		os.write((bits >>> 28) & 0x0F);
 		for (var shift = 21; shift >= 0; shift -= 7)
 			os.write((bits >>> shift) & 0x7F);
+		if (tracer != null)
+			end(t, BinaryKind.FLOAT, "float32", String.valueOf(v));
 	}
 
 	void writeDouble(double v) throws IOException {
+		var t = begin();
 		var bits = Double.doubleToRawLongBits(v);
 		os.write(TOKEN_FLOAT64);
 		os.write((int)(bits >>> 63));
 		for (var shift = 56; shift >= 0; shift -= 7)
 			os.write((int)((bits >>> shift) & 0x7F));
+		if (tracer != null)
+			end(t, BinaryKind.FLOAT, "float64", String.valueOf(v));
 	}
 
 	void writeBigDecimal(BigDecimal v) throws IOException {
+		var t = begin();
 		var b = v.unscaledValue().toByteArray();
 		os.write(TOKEN_BIG_DECIMAL);
 		var scale = v.scale();
 		writeVInt(((long)scale << 1) ^ (scale >> 31));
 		writeVInt(b.length);
 		write7Bit(b);
+		if (tracer != null)
+			end(t, BinaryKind.FLOAT, "bigdecimal(" + b.length + ")", BinaryTracer.cap(v.toString()));
 	}
 
 	void writeBinary(byte[] b) throws IOException {
+		var t = begin();
 		if (rawBinary) {
 			os.write(TOKEN_BINARY_RAW);
 			writeVInt(b.length);
@@ -201,6 +287,8 @@ final class SmileOutputStream {
 			writeVInt(b.length);
 			write7Bit(b);
 		}
+		if (tracer != null)
+			end(t, BinaryKind.BINARY, (rawBinary ? "raw binary(" : "7-bit binary(") + b.length + ")", BinaryTracer.bytes(b));
 	}
 
 	/**
@@ -210,8 +298,11 @@ final class SmileOutputStream {
 	 * @throws IOException If the underlying stream fails.
 	 */
 	void writeString(String s) throws IOException {
+		var t = begin();
 		if (s.isEmpty()) {
 			os.write(TOKEN_EMPTY_STRING);
+			if (tracer != null)
+				end(t, BinaryKind.STRING, "empty string", BinaryTracer.text(s));
 			return;
 		}
 		var b = s.getBytes(StandardCharsets.UTF_8);
@@ -225,6 +316,8 @@ final class SmileOutputStream {
 					os.write(0xEC | (idx >> 8));
 					os.write(idx & 0xFF);
 				}
+				if (tracer != null)
+					end(t, BinaryKind.REFERENCE, "shared string #" + idx, BinaryTracer.text(s));
 				return;
 			}
 			register(stringTable, s);
@@ -244,6 +337,8 @@ final class SmileOutputStream {
 		os.write(b);
 		if (len > 64)
 			os.write(TOKEN_END_STRING);
+		if (tracer != null)
+			end(t, BinaryKind.STRING, (len > 64 ? "long " : "") + (ascii ? "ascii(" : "unicode(") + len + ")", BinaryTracer.text(s));
 	}
 
 	/**
@@ -253,8 +348,11 @@ final class SmileOutputStream {
 	 * @throws IOException If the underlying stream fails.
 	 */
 	void writeName(String name) throws IOException {
+		var t = begin();
 		if (name.isEmpty()) {
 			os.write(TOKEN_EMPTY_STRING);
+			if (tracer != null)
+				end(t, BinaryKind.STRING, "empty name", BinaryTracer.text(name));
 			return;
 		}
 		if (sharedNames) {
@@ -266,6 +364,8 @@ final class SmileOutputStream {
 					os.write(0x30 + (idx >> 8));
 					os.write(idx & 0xFF);
 				}
+				if (tracer != null)
+					end(t, BinaryKind.REFERENCE, "shared name #" + idx, BinaryTracer.text(name));
 				return;
 			}
 			register(nameTable, name);
@@ -284,6 +384,8 @@ final class SmileOutputStream {
 			os.write(b);
 			os.write(TOKEN_END_STRING);
 		}
+		if (tracer != null)
+			end(t, BinaryKind.STRING, "name " + (ascii ? "ascii(" : "unicode(") + len + ")", BinaryTracer.text(name));
 	}
 
 	/**

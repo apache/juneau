@@ -29,6 +29,7 @@ import java.util.concurrent.atomic.*;
 
 import org.apache.juneau.commons.bean.*;
 import org.apache.juneau.marshall.*;
+import org.apache.juneau.marshall.annotated.*;
 import org.apache.juneau.marshall.serializer.*;
 
 /**
@@ -49,7 +50,7 @@ import org.apache.juneau.marshall.serializer.*;
 	"resource", // Output streams managed by calling code
 	"unchecked" // Type erasure requires unchecked operations
 })
-public class IonBinarySerializerSession extends OutputStreamSerializerSession {
+public class IonBinarySerializerSession extends OutputStreamSerializerSession implements BinaryAnnotatable {
 
 	/**
 	 * Builder class.
@@ -90,6 +91,7 @@ public class IonBinarySerializerSession extends OutputStreamSerializerSession {
 	}
 
 	private final String nullKeyString;
+	private BinaryTracer tracer;
 
 	/**
 	 * Constructor.
@@ -99,6 +101,32 @@ public class IonBinarySerializerSession extends OutputStreamSerializerSession {
 	protected IonBinarySerializerSession(Builder builder) {
 		super(builder);
 		this.nullKeyString = builder.nullKeyString;
+	}
+
+	/**
+	 * Serializes the specified object and reports what each byte range of the output means.
+	 *
+	 * <p>
+	 * The bytes are identical to those written by {@link #write(Object, Object)}.
+	 *
+	 * @param o The object to serialize.
+	 * @return The bytes together with their segments.  Never <jk>null</jk>.
+	 * @throws SerializeException If a problem occurred trying to convert the output.
+	 */
+	@Override /* BinaryAnnotatable */
+	public AnnotatedBinary annotate(Object o) throws SerializeException {
+		var segments = new ArrayList<BinarySegment>();
+		var baos = new ByteArrayOutputStream();
+		tracer = new BinaryTracer(segments::add);
+		try {
+			write(o, baos);
+		} catch (IOException e) {
+			throw new SerializeException(this, e);
+		} finally {
+			tracer.finish();
+			tracer = null;
+		}
+		return new AnnotatedBinary("ion", baos.toByteArray(), segments);
 	}
 
 	/*
@@ -240,7 +268,9 @@ public class IonBinarySerializerSession extends OutputStreamSerializerSession {
 			var pMeta = x.getMeta();
 			var cMeta = (ClassMeta<?>) x.getBeanInfo();
 			var key = x.getName();
+			out.label(BinaryRole.FIELD_NAME, key);
 			out.writeName(key);
+			out.label(BinaryRole.VALUE, key);
 			writeAnything(out, x.getValue(), cMeta, key, pMeta);
 		}
 		out.endStruct();
@@ -252,8 +282,10 @@ public class IonBinarySerializerSession extends OutputStreamSerializerSession {
 		c = sort(c);
 		l.addAll(c);
 		out.startList();
-		for (var x : l)
-			writeAnything(out, x, elementType, "<iterator>", null);
+		for (var i = 0; i < l.size(); i++) {
+			out.label(BinaryRole.ELEMENT, "[" + i + "]");
+			writeAnything(out, l.get(i), elementType, "<iterator>", null);
+		}
 		out.endList();
 	}
 
@@ -270,7 +302,9 @@ public class IonBinarySerializerSession extends OutputStreamSerializerSession {
 		out.startStruct();
 		for (var x : entries) {
 			Object key = generalize(x.key(), keyType);
+			out.label(BinaryRole.MAP_KEY, String.valueOf(key));
 			out.writeName(key == null ? nullKeyString : toString(key));
+			out.label(BinaryRole.VALUE, String.valueOf(key));
 			writeAnything(out, x.value(), valueType, null, null);
 		}
 		out.endStruct();
@@ -284,7 +318,8 @@ public class IonBinarySerializerSession extends OutputStreamSerializerSession {
 
 	@Override /* Overridden from SerializerSession */
 	protected void doWrite(SerializerPipe out, Object o) throws IOException, SerializeException {
-		var w = new IonBinaryWriter(out.getOutputStream());
+		var w = new IonBinaryWriter(out.getOutputStream(), tracer);
+		w.label(BinaryRole.ROOT, null);
 		writeAnything(w, o, getExpectedRootType(o), "root", null);
 		w.finish();
 	}
