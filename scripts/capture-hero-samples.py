@@ -24,6 +24,8 @@ import sys
 import tempfile
 from pathlib import Path
 
+import binary_decoded as bd
+
 DOCS = Path(__file__).resolve().parent.parent
 MARSHALL_PAGE = DOCS / 'pages/topics/03.00.JuneauMarshall.md'
 OUT = DOCS / 'src/data/hero-samples.json'
@@ -374,6 +376,21 @@ def validate_options(ex_id, f):
     return problems
 
 
+def validate_binary(ex_id, f):
+    """Problems of a binary entry: the hex must be whole bytes and any trace must tile exactly those bytes."""
+    name, hex_text, trace = f"{ex_id}/{f['id']}", f.get('hex', ''), f.get('trace')
+    if not re.fullmatch(r'(?:[0-9a-f]{2})+', hex_text):
+        return [f'{name}: hex is missing or not whole lowercase bytes']
+    if trace is None:
+        return []
+    pos = 0
+    for row in trace['segments']:
+        if len(row) != len(SEGMENT_KEYS) or row[0] != pos or row[1] <= 0:
+            return [f'{name}: trace segment {row[:3]} does not start at byte {pos}']
+        pos += row[1]
+    return [] if pos == len(hex_text) // 2 else [f'{name}: trace covers {pos} bytes but the hex has {len(hex_text) // 2}']
+
+
 def validate_example(ex, badge_ids):
     """Return the data-shape problems of one Example file's content (empty when it is fine)."""
     problems = []
@@ -391,6 +408,8 @@ def validate_example(ex, badge_ids):
             problems.append(f"{ex.get('id')}/{fid}: needs exactly one of output or error (output={has_out}, error={has_err})")
         if f.get('options'):
             problems += validate_options(ex.get('id'), f)
+        if f.get('binary'):
+            problems += validate_binary(ex.get('id'), f)
     return problems
 
 
@@ -430,6 +449,16 @@ public class HeroCapture {
 				b = describe(e).getBytes("UTF-8");
 			}
 			System.out.println(id + "\t" + p[1] + "\t" + kind + "\t" + Base64.getEncoder().encodeToString(b));
+			if (kind.equals("B")) {
+				// The serializer's own byte-by-byte report, as JSON; a format without one prints nothing here.
+				try {
+					Object t = Class.forName(p[0]).getMethod("annotate", Object.class).invoke(null, arg);
+					String json = (String) t.getClass().getMethod("toJson").invoke(t);
+					System.out.println(id + "\t" + p[1] + "\tA\t" + Base64.getEncoder().encodeToString(json.getBytes("UTF-8")));
+				} catch (NoSuchMethodException | InvocationTargetException e) {
+					// no annotate output for this format (or this value): Hex view only
+				}
+			}
 		}
 		for (String[] q : REQUESTS.getOrDefault(id, List.of())) {
 			String kind;
@@ -546,11 +575,26 @@ def parse_lines(stdout):
         parts = line.split('\t')
         if len(parts) == 5:
             continue
-        if len(parts) != 4 or parts[2] not in ('T', 'B', 'E'):
+        if len(parts) != 4 or parts[2] not in ('T', 'B', 'E', 'A'):
             raise ValueError(f'malformed capture line {n}: {line[:80]!r}')
         ex_id, label, kind, b64 = parts
+        if kind == 'A':
+            continue
         rows.setdefault(ex_id, {})[label] = (kind, base64.b64decode(b64))
     return rows
+
+
+def parse_traces(stdout):
+    """{example id: {badge label: AnnotatedBinary JSON object}} from the 'A' rows (the serializers' own annotate output)."""
+    out = {}
+    for n, line in enumerate(stdout.splitlines(), 1):
+        parts = line.split('\t')
+        if len(parts) == 4 and parts[2] == 'A':
+            try:
+                out.setdefault(parts[0], {})[parts[1]] = json.loads(base64.b64decode(parts[3]))
+            except ValueError as e:
+                raise ValueError(f'malformed trace line {n}: {e}') from e
+    return out
 
 
 def parse_option_rows(stdout):
@@ -592,7 +636,41 @@ def check_defaults(rows, probe):
                          f'  facade : {_normalized(*facade)[1][:80]!r}\n  variant: {_normalized(*variant)[1][:80]!r}')
 
 
-def build_example(ex, rows, labels, option_data=None):
+SEGMENT_KEYS = ('offset', 'length', 'depth', 'kind', 'role', 'detail', 'label', 'value')
+
+
+def binary_views(raw, trace):
+    """The extra keys of a binary entry: 'hex' (every byte, compact lowercase hex) and, when the serializer reported one,
+    'trace' (its segments as [offset, length, depth, kind, role, detail, label, value] rows) and 'decoded' (value text).
+
+    The hex comes from the trace when there is one, so the bytes and their segments always belong together (Avro writes a
+    random sync marker, so two runs give different bytes)."""
+    if trace is None:
+        return {'hex': raw.hex()}
+    segments = [[s.get(k) for k in SEGMENT_KEYS] for s in trace['segments']]
+    hex_text = trace['hex'].lower()
+    views = {'hex': hex_text, 'trace': {'format': trace['format'], 'segments': segments}}
+    decoded = bd.decoded_text(trace['format'], bytes.fromhex(hex_text), segments)
+    if decoded is not None:
+        views['decoded'] = decoded
+    if trace['format'] == 'parquet':
+        views['summary'] = bd.parquet_summary(segments)
+    return views
+
+
+def dump_example(ex):
+    """The Example's JSON text: indented, but with each trace segment and summary row on one line to keep the diff readable."""
+    marked = json.loads(json.dumps(ex))
+    for f in marked['formats']:
+        if 'trace' in f:
+            f['trace']['segments'] = ['\x00' + json.dumps(r, ensure_ascii=False) + '\x00' for r in f['trace']['segments']]
+        if 'summary' in f:
+            f['summary'] = ['\x00' + json.dumps(r, ensure_ascii=False) + '\x00' for r in f['summary']]
+    text = json.dumps(marked, indent=2, ensure_ascii=False)
+    return re.sub(r'"\\u0000(.*?)\\u0000"', lambda m: json.loads('"' + m.group(1) + '"'), text) + '\n'
+
+
+def build_example(ex, rows, labels, option_data=None, traces=None):
     """The content of one src/data/examples/<id>.json from the captured rows (a missing row is left out and fails validation)."""
     formats = []
     for i, label in enumerate(labels):
@@ -609,6 +687,7 @@ def build_example(ex, rows, labels, option_data=None):
             entry['output'] = raw.decode('utf-8').rstrip('\n')
         elif kind == 'B':
             entry['output'] = hexdump(raw)
+            entry.update(binary_views(raw, (traces or {}).get(ex['id'], {}).get(label)))
         else:
             entry['error'] = raw.decode('utf-8')
         entry.update((option_data or {}).get(ex['id'], {}).get(label, {}))
@@ -616,16 +695,16 @@ def build_example(ex, rows, labels, option_data=None):
     return {'id': ex['id'], 'label': ex['label'], 'input': ex['input'], 'formats': formats}
 
 
-def write_outputs(rows, labels, out_dir, hero_path, option_data=None):
+def write_outputs(rows, labels, out_dir, hero_path, option_data=None, traces=None):
     """Validate every Example, then write the Example files and the hero file; write nothing if anything is wrong.
 
     Returns {example id: (format count, error count)}."""
-    built = [build_example(ex, rows, labels, option_data) for ex in EXAMPLES]
+    built = [build_example(ex, rows, labels, option_data, traces) for ex in EXAMPLES]
     ids = [FACADES[l][0] for l in labels]
     problems = [p for b in built for p in validate_example(b, ids)]
     record = next(b for b in built if b['id'] == 'record')
     problems += [f"record/{f['id']}: the hero cannot show an error ({f['error']})" for f in record['formats'] if f['error']]
-    texts = {b['id']: json.dumps(b, indent=2, ensure_ascii=False) + '\n' for b in built}
+    texts = {b['id']: dump_example(b) for b in built}
     for ex_id, text in texts.items():
         size = len(text.encode('utf-8'))
         status = size_status(size)
@@ -658,6 +737,8 @@ def run_java(src, cp, specs, requests_text, cwd):
 def main():
     ap = argparse.ArgumentParser(description=__doc__)
     ap.add_argument('--juneau-root', default=os.environ.get('JUNEAU_ROOT', str(Path.home() / 'git/apache/juneau')))
+    ap.add_argument('--marshall-classes', help='directory of compiled juneau-marshall classes put ahead of the installed jars '
+                    '(for annotate output that is not in the installed SNAPSHOT yet)')
     ap.add_argument('--classpath-file', help='file holding the classpath; default: build it with Maven')
     args = ap.parse_args()
     labels = BADGE_RE.findall(MARSHALL_PAGE.read_text(encoding='utf-8'))
@@ -666,7 +747,7 @@ def main():
         sys.exit(f'badge labels and FACADES disagree: unknown={unknown}, badges={len(labels)}, facades={len(FACADES)}')
     cp = classpath(args)
     jars = [str(j) for j in Path.home().glob('.m2/repository/org/apache/juneau/juneau-marshall*/10.0.0-SNAPSHOT/*-10.0.0-SNAPSHOT.jar')]
-    cp = ':'.join([cp] + jars)
+    cp = ':'.join(([args.marshall_classes] if args.marshall_classes else []) + [cp] + jars)
     specs = [f"{(CORE_PKG if i < CORE_COUNT else RDF_PKG)}.{FACADES[l][0]}:{l}" for i, l in enumerate(labels)]
     ids = [e['id'] for e in EXAMPLES]
     option_labels = [l for l in FORMAT_OPTIONS if l in labels]
@@ -691,7 +772,7 @@ def main():
         out_b = run_java(src, cp, specs, variant_request_lines(relevant_by_cell), d)
         # The facade rows come from this run, so they and the variants share one JVM (and one set of Object.toString() hashes).
         try:
-            rows, variants = parse_lines(out_b), parse_option_rows(out_b)
+            rows, variants, traces = parse_lines(out_b), parse_option_rows(out_b), parse_traces(out_b)
         except ValueError as e:
             sys.exit(str(e))
     option_data = {}
@@ -700,7 +781,7 @@ def main():
         facade_call = call_text(FACADES[label][0], ex['expr'], None)
         option_data.setdefault(ex_id, {})[label] = build_option_block(label, relevant, variants[ex_id][label], facade_call, ex['expr'])
     # The check that every stored toggle has a differing pair runs in validate_example (called by write_outputs).
-    summary = write_outputs(rows, labels, EXAMPLES_DIR, OUT, option_data)
+    summary = write_outputs(rows, labels, EXAMPLES_DIR, OUT, option_data, traces)
     print(f'wrote {len(rows["record"])} samples to {OUT.relative_to(DOCS)}')
     for ex_id, (n, errs) in summary.items():
         cells = len(option_data.get(ex_id, {}))

@@ -647,7 +647,25 @@
       "language": "text",
       "binary": true,
       "output": "a5 64 68 75 67 65 78 1e 31 32 33 34 35 36 37 38 39 30 31 32 33 34 35 36 37 38 39 30 31 32 33 34 35 36 37 38 39 30 68 69 6e 66 69 6e 69 74 79 fb 7f f0 00 00 00 00 00 00 63 6d 61 78 1b 7f ff ff ff ff ff ff ff 6a 6e 6f 74 41 4e 75 6d 62 65 72 fb 7f f8 00 00 00 00 00 00 65 70 72 69 63 65 65 ...",
-      "error": null
+      "error": null,
+      "hex": "a56468756765781e31323334353637383930313233343536373839303132333435363738393068696e66696e697479fb7ff0000000000000636d61781b7fffffffffffffff6a6e6f74414e756d626572fb7ff80000000000006570726963656531392e3939",
+      "trace": {
+        "format": "cbor",
+        "segments": [
+          [0, 1, 0, "MAP", "ROOT", "map(5)", null, null],
+          [1, 5, 1, "STRING", "FIELD_NAME", "text(4)", "huge", "\"huge\""],
+          [6, 32, 1, "STRING", "VALUE", "text(30)", "huge", "\"123456789012345678901234567890\""],
+          [38, 9, 1, "STRING", "FIELD_NAME", "text(8)", "infinity", "\"infinity\""],
+          [47, 9, 1, "FLOAT", "VALUE", "float64", "infinity", "Infinity"],
+          [56, 4, 1, "STRING", "FIELD_NAME", "text(3)", "max", "\"max\""],
+          [60, 9, 1, "INTEGER", "VALUE", "uint", "max", "9223372036854775807"],
+          [69, 11, 1, "STRING", "FIELD_NAME", "text(10)", "notANumber", "\"notANumber\""],
+          [80, 9, 1, "FLOAT", "VALUE", "float64", "notANumber", "NaN"],
+          [89, 6, 1, "STRING", "FIELD_NAME", "text(5)", "price", "\"price\""],
+          [95, 6, 1, "STRING", "VALUE", "text(5)", "price", "\"19.99\""]
+        ]
+      },
+      "decoded": "{\n  \"huge\": \"123456789012345678901234567890\",\n  \"infinity\": Infinity,\n  \"max\": 9223372036854775807,\n  \"notANumber\": NaN,\n  \"price\": \"19.99\"\n}"
     },
     {
       "id": "Bson",
@@ -657,7 +675,26 @@
       "language": "text",
       "binary": true,
       "output": "65 00 00 00 13 68 75 67 65 00 d2 0a 3f 4e ee e0 73 c3 f6 0f e9 8e 01 00 40 30 01 69 6e 66 69 6e 69 74 79 00 00 00 00 00 00 00 f0 7f 12 6d 61 78 00 ff ff ff ff ff ff ff 7f 01 6e 6f 74 41 4e 75 6d 62 65 72 00 00 00 00 00 00 00 f8 7f 13 70 72 69 63 65 00 cf 07 00 00 00 00 00 00 00 00 00 00 ...",
-      "error": null
+      "error": null,
+      "hex": "65000000136875676500d20a3f4eeee073c3f60fe98e0100403001696e66696e69747900000000000000f07f126d617800ffffffffffffff7f016e6f74414e756d62657200000000000000f87f13707269636500cf070000000000000000000000003c3000",
+      "trace": {
+        "format": "bson",
+        "segments": [
+          [0, 4, 0, "LENGTH", "ROOT", "document length", null, "101"],
+          [4, 6, 1, "FIELD_HEADER", "FIELD_NAME", "decimal128 \"huge\"", "huge", null],
+          [10, 16, 1, "FLOAT", "VALUE", "decimal128", "huge", "123456789012345678901234567890"],
+          [26, 10, 1, "FIELD_HEADER", "FIELD_NAME", "double \"infinity\"", "infinity", null],
+          [36, 8, 1, "FLOAT", "VALUE", "double", "infinity", "Infinity"],
+          [44, 5, 1, "FIELD_HEADER", "FIELD_NAME", "int64 \"max\"", "max", null],
+          [49, 8, 1, "INTEGER", "VALUE", "int64", "max", "9223372036854775807"],
+          [57, 12, 1, "FIELD_HEADER", "FIELD_NAME", "double \"notANumber\"", "notANumber", null],
+          [69, 8, 1, "FLOAT", "VALUE", "double", "notANumber", "NaN"],
+          [77, 7, 1, "FIELD_HEADER", "FIELD_NAME", "decimal128 \"price\"", "price", null],
+          [84, 16, 1, "FLOAT", "VALUE", "decimal128", "price", "19.99"],
+          [100, 1, 1, "PADDING", "STRUCTURE", "terminator", null, null]
+        ]
+      },
+      "decoded": "{\n  \"huge\": 123456789012345678901234567890,\n  \"infinity\": Infinity,\n  \"max\": 9223372036854775807,\n  \"notANumber\": NaN,\n  \"price\": 19.99\n}"
     },
     {
       "id": "MsgPack",
@@ -677,7 +714,25 @@
       "language": "text",
       "binary": true,
       "output": "0a 1e 31 32 33 34 35 36 37 38 39 30 31 32 33 34 35 36 37 38 39 30 31 32 33 34 35 36 37 38 39 30 11 00 00 00 00 00 00 f0 7f 18 ff ff ff ff ff ff ff ff 7f 21 00 00 00 00 00 00 f8 7f 2a 05 31 39 2e 39 39",
-      "error": null
+      "error": null,
+      "hex": "0a1e31323334353637383930313233343536373839303132333435363738393011000000000000f07f18ffffffffffffffff7f21000000000000f87f2a0531392e3939",
+      "trace": {
+        "format": "protobuf",
+        "segments": [
+          [0, 1, 0, "FIELD_HEADER", "FIELD_NAME", "field 1, len", "huge", null],
+          [1, 1, 0, "LENGTH", "VALUE", "string length", "huge", "30"],
+          [2, 30, 0, "STRING", "VALUE", "string(30)", "huge", "\"123456789012345678901234567890\""],
+          [32, 1, 0, "FIELD_HEADER", "FIELD_NAME", "field 2, i64", "infinity", null],
+          [33, 8, 0, "FLOAT", "VALUE", "double", "infinity", "Infinity"],
+          [41, 1, 0, "FIELD_HEADER", "FIELD_NAME", "field 3, varint", "max", null],
+          [42, 9, 0, "INTEGER", "VALUE", "int64", "max", "9223372036854775807"],
+          [51, 1, 0, "FIELD_HEADER", "FIELD_NAME", "field 4, i64", "notANumber", null],
+          [52, 8, 0, "FLOAT", "VALUE", "double", "notANumber", "NaN"],
+          [60, 1, 0, "FIELD_HEADER", "FIELD_NAME", "field 5, len", "price", null],
+          [61, 1, 0, "LENGTH", "VALUE", "string length", "price", "5"],
+          [62, 5, 0, "STRING", "VALUE", "string(5)", "price", "\"19.99\""]
+        ]
+      }
     },
     {
       "id": "Prototext",
@@ -845,7 +900,37 @@
       "language": "text",
       "binary": true,
       "output": "50 41 52 31 15 00 15 50 15 50 2c 15 02 15 00 15 06 15 06 00 00 02 00 00 00 03 01 1e 00 00 00 31 32 33 34 35 36 37 38 39 30 31 32 33 34 35 36 37 38 39 30 31 32 33 34 35 36 37 38 39 30 15 00 15 1c 15 1c 2c 15 02 15 00 15 06 15 06 00 00 02 00 00 00 03 01 00 00 00 00 00 00 f0 7f 15 00 15 1c ...",
-      "error": null
+      "error": null,
+      "hex": "504152311500155015502c150215001506150600000200000003011e0000003132333435363738393031323334353637383930313233343536373839301500151c151c2c15021500150615060000020000000301000000000000f07f1500151c151c2c15021500150615060000020000000301ffffffffffffff7f1500151c151c2c15021500150615060000020000000301000000000000f87f1500151e151e2c150215001506150600000200000003010500000031392e39391502196c4804726f6f74150a00150c2502180468756765250000150a25021808696e66696e697479001504250218036d6178252400150a2502180a6e6f74414e756d62657200150c2502180570726963652500001602191c195c26081c150c19250006192804726f6f740468756765150016021650167226080000267a1c150a19250006192804726f6f7408696e66696e69747915001602161c163e267a000026b8011c150419250006192804726f6f74036d617815001602161c163e26b801000026f6011c150a19250006192804726f6f740a6e6f74414e756d62657215001602161c163e26f601000026b4021c150c19250006192804726f6f7405707269636515001602161e164026b402000016c2011602260816ec0200280d417061636865204a756e656175002a01000050415231",
+      "trace": {
+        "format": "parquet",
+        "segments": [
+          [0, 4, 0, "HEADER", "STRUCTURE", "opening magic", null, "\"PAR1\""],
+          [4, 17, 0, "HEADER", "VALUE", "thrift page header: row group 0 page 0, DATA_PAGE, 1 values, 40 bytes (40 stored)", "root.huge", null],
+          [21, 40, 0, "BINARY", "VALUE", "page data: row group 0 page 0, UNCOMPRESSED, PLAIN values, RLE levels", "root.huge", "0200000003011E0000003132333435363738393031323334353637383930313…"],
+          [61, 17, 0, "HEADER", "VALUE", "thrift page header: row group 0 page 0, DATA_PAGE, 1 values, 14 bytes (14 stored)", "root.infinity", null],
+          [78, 14, 0, "BINARY", "VALUE", "page data: row group 0 page 0, UNCOMPRESSED, PLAIN values, RLE levels", "root.infinity", "020000000301000000000000F07F"],
+          [92, 17, 0, "HEADER", "VALUE", "thrift page header: row group 0 page 0, DATA_PAGE, 1 values, 14 bytes (14 stored)", "root.max", null],
+          [109, 14, 0, "BINARY", "VALUE", "page data: row group 0 page 0, UNCOMPRESSED, PLAIN values, RLE levels", "root.max", "020000000301FFFFFFFFFFFFFF7F"],
+          [123, 17, 0, "HEADER", "VALUE", "thrift page header: row group 0 page 0, DATA_PAGE, 1 values, 14 bytes (14 stored)", "root.notANumber", null],
+          [140, 14, 0, "BINARY", "VALUE", "page data: row group 0 page 0, UNCOMPRESSED, PLAIN values, RLE levels", "root.notANumber", "020000000301000000000000F87F"],
+          [154, 17, 0, "HEADER", "VALUE", "thrift page header: row group 0 page 0, DATA_PAGE, 1 values, 15 bytes (15 stored)", "root.price", null],
+          [171, 15, 0, "BINARY", "VALUE", "page data: row group 0 page 0, UNCOMPRESSED, PLAIN values, RLE levels", "root.price", "0200000003010500000031392E3939"],
+          [186, 298, 0, "FOOTER", "STRUCTURE", "thrift FileMetaData: 1 rows, 6 schema elements, 1 row groups, codec UNCOMPRESSED; schema [root.huge:BYTE_ARRAY, root.infinity:DOUBLE, root.max:INT64, root.notANumber:DOUBLE, root.price:BYTE_ARRAY]; row group 0: 1 rows, 5 column chunks, 97 bytes uncompressed, 182 stored, at 4", "FileMetaData", null],
+          [484, 4, 0, "LENGTH", "STRUCTURE", "footer length 298", null, null],
+          [488, 4, 0, "FOOTER", "STRUCTURE", "closing magic", null, "\"PAR1\""]
+        ]
+      },
+      "summary": [
+        ["File", "1 rows, 6 schema elements, 1 row groups, codec UNCOMPRESSED"],
+        ["Schema", "root.huge:BYTE_ARRAY, root.infinity:DOUBLE, root.max:INT64, root.notANumber:DOUBLE, root.price:BYTE_ARRAY"],
+        ["Row group 0", "1 rows, 5 column chunks, 97 bytes uncompressed, 182 stored, at 4"],
+        ["Page of root.huge", "row group 0 page 0, DATA_PAGE, 1 values, 40 bytes (40 stored)"],
+        ["Page of root.infinity", "row group 0 page 0, DATA_PAGE, 1 values, 14 bytes (14 stored)"],
+        ["Page of root.max", "row group 0 page 0, DATA_PAGE, 1 values, 14 bytes (14 stored)"],
+        ["Page of root.notANumber", "row group 0 page 0, DATA_PAGE, 1 values, 14 bytes (14 stored)"],
+        ["Page of root.price", "row group 0 page 0, DATA_PAGE, 1 values, 15 bytes (15 stored)"]
+      ]
     },
     {
       "id": "JavaProps",
@@ -865,7 +950,27 @@
       "language": "text",
       "binary": true,
       "output": "3a 29 0a 01 fa 83 68 75 67 65 26 8d 00 63 5d 10 7f 5b 06 73 70 3b 49 63 78 2b 12 87 69 6e 66 69 6e 69 74 79 29 00 7f 78 00 00 00 00 00 00 00 82 6d 61 78 25 03 7f 7f 7f 7f 7f 7f 7f 7f be 89 6e 6f 74 41 4e 75 6d 62 65 72 29 00 7f 7c 00 00 00 00 00 00 00 84 70 72 69 63 65 2a 84 82 03 73 03 ...",
-      "error": null
+      "error": null,
+      "hex": "3a290a01fa8368756765268d00635d107f5b0673703b4963782b1287696e66696e69747929007f7800000000000000826d617825037f7f7f7f7f7f7f7fbe896e6f74414e756d62657229007f7c000000000000008470726963652a8482037303fb",
+      "trace": {
+        "format": "smile",
+        "segments": [
+          [0, 4, 0, "HEADER", "STRUCTURE", "header shared-names", null, null],
+          [4, 1, 0, "MAP", "ROOT", "object(*)", null, null],
+          [5, 5, 1, "STRING", "FIELD_NAME", "name ascii(4)", "huge", "\"huge\""],
+          [10, 17, 1, "INTEGER", "VALUE", "bigint(13)", "huge", "123456789012345678901234567890"],
+          [27, 9, 1, "STRING", "FIELD_NAME", "name ascii(8)", "infinity", "\"infinity\""],
+          [36, 11, 1, "FLOAT", "VALUE", "float64", "infinity", "Infinity"],
+          [47, 4, 1, "STRING", "FIELD_NAME", "name ascii(3)", "max", "\"max\""],
+          [51, 11, 1, "INTEGER", "VALUE", "int64", "max", "9223372036854775807"],
+          [62, 11, 1, "STRING", "FIELD_NAME", "name ascii(10)", "notANumber", "\"notANumber\""],
+          [73, 11, 1, "FLOAT", "VALUE", "float64", "notANumber", "NaN"],
+          [84, 6, 1, "STRING", "FIELD_NAME", "name ascii(5)", "price", "\"price\""],
+          [90, 6, 1, "FLOAT", "VALUE", "bigdecimal(2)", "price", "19.99"],
+          [96, 1, 0, "BREAK", "STRUCTURE", "end object", null, null]
+        ]
+      },
+      "decoded": "{\n  \"huge\": 123456789012345678901234567890,\n  \"infinity\": Infinity,\n  \"max\": 9223372036854775807,\n  \"notANumber\": NaN,\n  \"price\": 19.99\n}"
     },
     {
       "id": "Ion",
@@ -885,7 +990,36 @@
       "language": "text",
       "binary": true,
       "output": "e0 01 00 ea ee aa 81 83 de a6 87 be a3 84 68 75 67 65 88 69 6e 66 69 6e 69 74 79 83 6d 61 78 8a 6e 6f 74 41 4e 75 6d 62 65 72 85 70 72 69 63 65 de b2 8a 2d 01 8e e9 0f f6 c3 73 e0 ee 4e 3f 0a d2 8b 48 7f f0 00 00 00 00 00 00 8c 28 7f ff ff ff ff ff ff ff 8d 48 7f f8 00 00 00 00 00 00 8e ...",
-      "error": null
+      "error": null,
+      "hex": "e00100eaeeaa8183dea687bea3846875676588696e66696e697479836d61788a6e6f74414e756d626572857072696365deb28a2d018ee90ff6c373e0ee4e3f0ad28b487ff00000000000008c287fffffffffffffff8d487ff80000000000008e53c207cf",
+      "trace": {
+        "format": "ion",
+        "segments": [
+          [0, 4, 0, "HEADER", "STRUCTURE", "ion 1.0 version marker", null, null],
+          [4, 2, 0, "HEADER", "STRUCTURE", "annotation wrapper(42)", null, null],
+          [6, 2, 0, "REFERENCE", "STRUCTURE", "annotation sid 3 ($ion_symbol_table)", null, null],
+          [8, 2, 0, "MAP", "STRUCTURE", "struct(38)", null, null],
+          [10, 1, 1, "REFERENCE", "FIELD_NAME", "field name sid 7", "symbols", "\"symbols\""],
+          [11, 2, 1, "ARRAY", "VALUE", "list(35)", "symbols", null],
+          [13, 5, 2, "STRING", "ELEMENT", "symbol sid 10 string(4)", "[0]", "\"huge\""],
+          [18, 9, 2, "STRING", "ELEMENT", "symbol sid 11 string(8)", "[1]", "\"infinity\""],
+          [27, 4, 2, "STRING", "ELEMENT", "symbol sid 12 string(3)", "[2]", "\"max\""],
+          [31, 11, 2, "STRING", "ELEMENT", "symbol sid 13 string(10)", "[3]", "\"notANumber\""],
+          [42, 6, 2, "STRING", "ELEMENT", "symbol sid 14 string(5)", "[4]", "\"price\""],
+          [48, 2, 0, "MAP", "ROOT", "struct(50)", null, null],
+          [50, 1, 1, "REFERENCE", "FIELD_NAME", "field name sid 10", "huge", "\"huge\""],
+          [51, 14, 1, "INTEGER", "VALUE", "posint(13)", "huge", "123456789012345678901234567890"],
+          [65, 1, 1, "REFERENCE", "FIELD_NAME", "field name sid 11", "infinity", "\"infinity\""],
+          [66, 9, 1, "FLOAT", "VALUE", "float(8)", "infinity", "Infinity"],
+          [75, 1, 1, "REFERENCE", "FIELD_NAME", "field name sid 12", "max", "\"max\""],
+          [76, 9, 1, "INTEGER", "VALUE", "posint(8)", "max", "9223372036854775807"],
+          [85, 1, 1, "REFERENCE", "FIELD_NAME", "field name sid 13", "notANumber", "\"notANumber\""],
+          [86, 9, 1, "FLOAT", "VALUE", "float(8)", "notANumber", "NaN"],
+          [95, 1, 1, "REFERENCE", "FIELD_NAME", "field name sid 14", "price", "\"price\""],
+          [96, 4, 1, "FLOAT", "VALUE", "decimal(3)", "price", "19.99"]
+        ]
+      },
+      "decoded": "{\n  \"huge\": 123456789012345678901234567890,\n  \"infinity\": Infinity,\n  \"max\": 9223372036854775807,\n  \"notANumber\": NaN,\n  \"price\": 19.99\n}"
     },
     {
       "id": "Avro",
@@ -895,7 +1029,37 @@
       "language": "text",
       "binary": true,
       "output": "4f 62 6a 01 04 16 61 76 72 6f 2e 73 63 68 65 6d 61 86 04 7b 22 74 79 70 65 22 3a 22 72 65 63 6f 72 64 22 2c 22 6e 61 6d 65 22 3a 22 48 65 72 6f 43 61 70 74 75 72 65 5f 45 78 5f 6e 75 6d 62 65 72 73 5f 4d 65 61 73 75 72 65 6d 65 6e 74 73 22 2c 22 66 69 65 6c 64 73 22 3a 5b 7b 22 6e 61 6d ...",
-      "error": null
+      "error": null,
+      "hex": "4f626a0104166176726f2e736368656d6186047b2274797065223a227265636f7264222c226e616d65223a224865726f436170747572655f45785f6e756d626572735f4d6561737572656d656e7473222c226669656c6473223a5b7b226e616d65223a2268756765222c2274797065223a5b226e756c6c222c22737472696e67225d7d2c7b226e616d65223a22696e66696e697479222c2274797065223a22646f75626c65227d2c7b226e616d65223a226d6178222c2274797065223a226c6f6e67227d2c7b226e616d65223a226e6f74414e756d626572222c2274797065223a22646f75626c65227d2c7b226e616d65223a227072696365222c2274797065223a5b226e756c6c222c22737472696e67225d7d5d7d166a756e6561752e726f6f740c73696e676c65001581c322053c38bf6b54d6ed2c6caa64028201023c313233343536373839303132333435363738393031323334353637383930000000000000f07ffeffffffffffffffff01000000000000f87f020a31392e39391581c322053c38bf6b54d6ed2c6caa64",
+      "trace": {
+        "format": "avro",
+        "segments": [
+          [0, 4, 0, "HEADER", "STRUCTURE", "magic", null, "4F626A01"],
+          [4, 1, 0, "MAP", "VALUE", "map block(2)", "metadata", null],
+          [5, 1, 1, "LENGTH", "MAP_KEY", "string length", "avro.schema", "11"],
+          [6, 11, 1, "STRING", "MAP_KEY", "string(11)", "avro.schema", "\"avro.schema\""],
+          [17, 2, 1, "LENGTH", "VALUE", "bytes length", "avro.schema", "259"],
+          [19, 259, 1, "BINARY", "VALUE", "bytes(259)", "avro.schema", "\"{\\\"type\\\":\\\"record\\\",\\\"name\\\":\\\"HeroCapture_Ex_numbers_Measure…"],
+          [278, 1, 1, "LENGTH", "MAP_KEY", "string length", "juneau.root", "11"],
+          [279, 11, 1, "STRING", "MAP_KEY", "string(11)", "juneau.root", "\"juneau.root\""],
+          [290, 1, 1, "LENGTH", "VALUE", "bytes length", "juneau.root", "6"],
+          [291, 6, 1, "BINARY", "VALUE", "bytes(6)", "juneau.root", "\"single\""],
+          [297, 1, 0, "BREAK", "STRUCTURE", "block end", null, null],
+          [298, 16, 0, "HEADER", "STRUCTURE", "sync marker", null, "1581C322053C38BF6B54D6ED2C6CAA64"],
+          [314, 1, 0, "INTEGER", "STRUCTURE", "block object count", null, "1"],
+          [315, 2, 0, "LENGTH", "STRUCTURE", "block size", null, "65"],
+          [317, 1, 1, "TAG", "VALUE", "union branch 1: string", "huge", "1"],
+          [318, 1, 1, "LENGTH", "VALUE", "string length", "huge", "30"],
+          [319, 30, 1, "STRING", "VALUE", "string(30)", "huge", "\"123456789012345678901234567890\""],
+          [349, 8, 1, "FLOAT", "VALUE", "double", "infinity", "Infinity"],
+          [357, 10, 1, "INTEGER", "VALUE", "long", "max", "9223372036854775807"],
+          [367, 8, 1, "FLOAT", "VALUE", "double", "notANumber", "NaN"],
+          [375, 1, 1, "TAG", "VALUE", "union branch 1: string", "price", "1"],
+          [376, 1, 1, "LENGTH", "VALUE", "string length", "price", "5"],
+          [377, 5, 1, "STRING", "VALUE", "string(5)", "price", "\"19.99\""],
+          [382, 16, 0, "FOOTER", "STRUCTURE", "sync marker", null, "1581C322053C38BF6B54D6ED2C6CAA64"]
+        ]
+      }
     },
     {
       "id": "Markdown",
@@ -1092,8 +1256,9 @@
       "call": "RdfProto.of(m)",
       "language": "text",
       "binary": true,
-      "output": "27 0a 25 0a 02 6a 70 12 1f 68 74 74 70 3a 2f 2f 77 77 77 2e 61 70 61 63 68 65 2e 6f 72 67 2f 6a 75 6e 65 61 75 62 70 2f 24 0a 22 0a 01 6a 12 1d 68 74 74 70 3a 2f 2f 77 77 77 2e 61 70 61 63 68 65 2e 6f 72 67 2f 6a 75 6e 65 61 75 2f 7b 12 79 0a 28 12 26 0a 24 64 37 36 37 32 36 62 66 2d 34 ...",
-      "error": null
+      "output": "27 0a 25 0a 02 6a 70 12 1f 68 74 74 70 3a 2f 2f 77 77 77 2e 61 70 61 63 68 65 2e 6f 72 67 2f 6a 75 6e 65 61 75 62 70 2f 24 0a 22 0a 01 6a 12 1d 68 74 74 70 3a 2f 2f 77 77 77 2e 61 70 61 63 68 65 2e 6f 72 67 2f 6a 75 6e 65 61 75 2f 7b 12 79 0a 28 12 26 0a 24 62 38 38 32 31 36 34 63 2d 37 ...",
+      "error": null,
+      "hex": "270a250a026a70121f687474703a2f2f7777772e6170616368652e6f72672f6a756e65617562702f240a220a016a121d687474703a2f2f7777772e6170616368652e6f72672f6a756e6561752f7b12790a2812260a2462383832313634632d373237352d343563382d623235302d35316266656233646561316112270a250a23687474703a2f2f7777772e6170616368652e6f72672f6a756e65617562702f687567651a241a220a1e31323334353637383930313233343536373839303132333435363738393048016912670a2812260a2462383832313634632d373237352d343563382d623235302d353162666562336465613161122b0a290a27687474703a2f2f7777772e6170616368652e6f72672f6a756e65617562702f696e66696e6974791a0e1a0c0a08496e66696e69747948016f126d0a2812260a2462383832313634632d373237352d343563382d623235302d35316266656233646561316112260a240a22687474703a2f2f7777772e6170616368652e6f72672f6a756e65617562702f6d61781a191a170a133932323333373230333638353437373538303748016612640a2812260a2462383832313634632d373237352d343563382d623235302d353162666562336465613161122d0a2b0a29687474703a2f2f7777772e6170616368652e6f72672f6a756e65617562702f6e6f74414e756d6265721a091a070a034e614e48016312610a2812260a2462383832313634632d373237352d343563382d623235302d35316266656233646561316112280a260a24687474703a2f2f7777772e6170616368652e6f72672f6a756e65617562702f70726963651a0b1a090a0531392e39394801"
     },
     {
       "id": "RdfThrift",
@@ -1102,8 +1267,9 @@
       "call": "RdfThrift.of(m)",
       "language": "text",
       "binary": true,
-      "output": "1c 18 02 6a 70 18 1f 68 74 74 70 3a 2f 2f 77 77 77 2e 61 70 61 63 68 65 2e 6f 72 67 2f 6a 75 6e 65 61 75 62 70 2f 00 00 1c 18 01 6a 18 1d 68 74 74 70 3a 2f 2f 77 77 77 2e 61 70 61 63 68 65 2e 6f 72 67 2f 6a 75 6e 65 61 75 2f 00 00 2c 1c 2c 18 24 37 65 39 66 63 31 38 37 2d 34 30 35 38 2d ...",
-      "error": null
+      "output": "1c 18 02 6a 70 18 1f 68 74 74 70 3a 2f 2f 77 77 77 2e 61 70 61 63 68 65 2e 6f 72 67 2f 6a 75 6e 65 61 75 62 70 2f 00 00 1c 18 01 6a 18 1d 68 74 74 70 3a 2f 2f 77 77 77 2e 61 70 61 63 68 65 2e 6f 72 67 2f 6a 75 6e 65 61 75 2f 00 00 2c 1c 2c 18 24 33 66 33 30 32 66 61 63 2d 32 38 62 65 2d ...",
+      "error": null,
+      "hex": "1c18026a70181f687474703a2f2f7777772e6170616368652e6f72672f6a756e65617562702f00001c18016a181d687474703a2f2f7777772e6170616368652e6f72672f6a756e6561752f00002c1c2c182433663330326661632d323862652d346136392d393362652d32336262623035663338326200001c4c18026a7018046875676500001c3c181e313233343536373839303132333435363738393031323334353637383930000000002c1c2c182433663330326661632d323862652d346136392d393362652d32336262623035663338326200001c4c18026a701808696e66696e69747900001c3c1808496e66696e697479000000002c1c2c182433663330326661632d323862652d346136392d393362652d32336262623035663338326200001c4c18026a7018036d617800001c3c181339323233333732303336383534373735383037000000002c1c2c182433663330326661632d323862652d346136392d393362652d32336262623035663338326200001c4c18026a70180a6e6f74414e756d62657200001c3c18034e614e000000002c1c2c182433663330326661632d323862652d346136392d393362652d32336262623035663338326200001c4c18026a701805707269636500001c3c180531392e393900000000"
     }
   ]
 }

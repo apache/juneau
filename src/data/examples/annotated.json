@@ -449,7 +449,21 @@
       "language": "text",
       "binary": true,
       "output": "a3 62 69 64 07 65 74 69 74 6c 65 6e 57 72 69 74 65 20 74 68 65 20 64 6f 63 73 64 64 6f 6e 65 f4",
-      "error": null
+      "error": null,
+      "hex": "a362696407657469746c656e57726974652074686520646f637364646f6e65f4",
+      "trace": {
+        "format": "cbor",
+        "segments": [
+          [0, 1, 0, "MAP", "ROOT", "map(3)", null, null],
+          [1, 3, 1, "STRING", "FIELD_NAME", "text(2)", "id", "\"id\""],
+          [4, 1, 1, "INTEGER", "VALUE", "uint", "id", "7"],
+          [5, 6, 1, "STRING", "FIELD_NAME", "text(5)", "title", "\"title\""],
+          [11, 15, 1, "STRING", "VALUE", "text(14)", "title", "\"Write the docs\""],
+          [26, 5, 1, "STRING", "FIELD_NAME", "text(4)", "done", "\"done\""],
+          [31, 1, 1, "BOOLEAN", "VALUE", "false", "done", null]
+        ]
+      },
+      "decoded": "{\"id\": 7, \"title\": \"Write the docs\", \"done\": false}"
     },
     {
       "id": "Bson",
@@ -459,7 +473,22 @@
       "language": "text",
       "binary": true,
       "output": "2e 00 00 00 10 69 64 00 07 00 00 00 02 74 69 74 6c 65 00 0f 00 00 00 57 72 69 74 65 20 74 68 65 20 64 6f 63 73 00 08 64 6f 6e 65 00 00 00",
-      "error": null
+      "error": null,
+      "hex": "2e0000001069640007000000027469746c65000f00000057726974652074686520646f63730008646f6e65000000",
+      "trace": {
+        "format": "bson",
+        "segments": [
+          [0, 4, 0, "LENGTH", "ROOT", "document length", null, "46"],
+          [4, 4, 1, "FIELD_HEADER", "FIELD_NAME", "int32 \"id\"", "id", null],
+          [8, 4, 1, "INTEGER", "VALUE", "int32", "id", "7"],
+          [12, 7, 1, "FIELD_HEADER", "FIELD_NAME", "string \"title\"", "title", null],
+          [19, 19, 1, "STRING", "VALUE", "string(14)", "title", "\"Write the docs\""],
+          [38, 6, 1, "FIELD_HEADER", "FIELD_NAME", "boolean \"done\"", "done", null],
+          [44, 1, 1, "BOOLEAN", "VALUE", "boolean", "done", "false"],
+          [45, 1, 1, "PADDING", "STRUCTURE", "terminator", null, null]
+        ]
+      },
+      "decoded": "{\"id\": 7, \"title\": \"Write the docs\", \"done\": false}"
     },
     {
       "id": "MsgPack",
@@ -469,7 +498,21 @@
       "language": "text",
       "binary": true,
       "output": "83 a2 69 64 07 a5 74 69 74 6c 65 ae 57 72 69 74 65 20 74 68 65 20 64 6f 63 73 a4 64 6f 6e 65 c2",
-      "error": null
+      "error": null,
+      "hex": "83a2696407a57469746c65ae57726974652074686520646f6373a4646f6e65c2",
+      "trace": {
+        "format": "msgpack",
+        "segments": [
+          [0, 1, 0, "MAP", "ROOT", "fixmap(3)", null, null],
+          [1, 3, 1, "STRING", "FIELD_NAME", "fixstr(2)", "id", "\"id\""],
+          [4, 1, 1, "INTEGER", "VALUE", "fixint", "id", "7"],
+          [5, 6, 1, "STRING", "FIELD_NAME", "fixstr(5)", "title", "\"title\""],
+          [11, 15, 1, "STRING", "VALUE", "fixstr(14)", "title", "\"Write the docs\""],
+          [26, 5, 1, "STRING", "FIELD_NAME", "fixstr(4)", "done", "\"done\""],
+          [31, 1, 1, "BOOLEAN", "VALUE", "false", "done", null]
+        ]
+      },
+      "decoded": "{\"id\": 7, \"title\": \"Write the docs\", \"done\": false}"
     },
     {
       "id": "Protobuf",
@@ -479,7 +522,20 @@
       "language": "text",
       "binary": true,
       "output": "08 00 10 07 1a 0e 57 72 69 74 65 20 74 68 65 20 64 6f 63 73",
-      "error": null
+      "error": null,
+      "hex": "080010071a0e57726974652074686520646f6373",
+      "trace": {
+        "format": "protobuf",
+        "segments": [
+          [0, 1, 0, "FIELD_HEADER", "FIELD_NAME", "field 1, varint", "done", null],
+          [1, 1, 0, "BOOLEAN", "VALUE", "bool", "done", "false"],
+          [2, 1, 0, "FIELD_HEADER", "FIELD_NAME", "field 2, varint", "id", null],
+          [3, 1, 0, "INTEGER", "VALUE", "int32", "id", "7"],
+          [4, 1, 0, "FIELD_HEADER", "FIELD_NAME", "field 3, len", "title", null],
+          [5, 1, 0, "LENGTH", "VALUE", "string length", "title", "14"],
+          [6, 14, 0, "STRING", "VALUE", "string(14)", "title", "\"Write the docs\""]
+        ]
+      }
     },
     {
       "id": "Prototext",
@@ -605,7 +661,31 @@
       "language": "text",
       "binary": true,
       "output": "50 41 52 31 15 00 15 14 15 14 2c 15 02 15 00 15 06 15 06 00 00 02 00 00 00 03 01 07 00 00 00 15 00 15 30 15 30 2c 15 02 15 00 15 06 15 06 00 00 02 00 00 00 03 01 0e 00 00 00 57 72 69 74 65 20 74 68 65 20 64 6f 63 73 15 00 15 0e 15 0e 2c 15 02 15 00 15 06 15 06 00 00 02 00 00 00 03 01 00 ...",
-      "error": null
+      "error": null,
+      "hex": "504152311500151415142c15021500150615060000020000000301070000001500153015302c150215001506150600000200000003010e00000057726974652074686520646f63731500150e150e2c15021500150615060000020000000301001502194c4804726f6f741506001502250218026964252200150c250218057469746c65250000150025021804646f6e65001602191c193c26081c150219250006192804726f6f74026964150016021614163626080000263e1c150c19250006192804726f6f74057469746c651500160216301652263e00002690011c150019250006192804726f6f7404646f6e6515001602160e1630269001000016521602260816b80100280d417061636865204a756e65617500b500000050415231",
+      "trace": {
+        "format": "parquet",
+        "segments": [
+          [0, 4, 0, "HEADER", "STRUCTURE", "opening magic", null, "\"PAR1\""],
+          [4, 17, 0, "HEADER", "VALUE", "thrift page header: row group 0 page 0, DATA_PAGE, 1 values, 10 bytes (10 stored)", "root.id", null],
+          [21, 10, 0, "BINARY", "VALUE", "page data: row group 0 page 0, UNCOMPRESSED, PLAIN values, RLE levels", "root.id", "02000000030107000000"],
+          [31, 17, 0, "HEADER", "VALUE", "thrift page header: row group 0 page 0, DATA_PAGE, 1 values, 24 bytes (24 stored)", "root.title", null],
+          [48, 24, 0, "BINARY", "VALUE", "page data: row group 0 page 0, UNCOMPRESSED, PLAIN values, RLE levels", "root.title", "0200000003010E00000057726974652074686520646F6373"],
+          [72, 17, 0, "HEADER", "VALUE", "thrift page header: row group 0 page 0, DATA_PAGE, 1 values, 7 bytes (7 stored)", "root.done", null],
+          [89, 7, 0, "BINARY", "VALUE", "page data: row group 0 page 0, UNCOMPRESSED, PLAIN values, RLE levels", "root.done", "02000000030100"],
+          [96, 181, 0, "FOOTER", "STRUCTURE", "thrift FileMetaData: 1 rows, 4 schema elements, 1 row groups, codec UNCOMPRESSED; schema [root.id:INT32, root.title:BYTE_ARRAY, root.done:BOOLEAN]; row group 0: 1 rows, 3 column chunks, 41 bytes uncompressed, 92 stored, at 4", "FileMetaData", null],
+          [277, 4, 0, "LENGTH", "STRUCTURE", "footer length 181", null, null],
+          [281, 4, 0, "FOOTER", "STRUCTURE", "closing magic", null, "\"PAR1\""]
+        ]
+      },
+      "summary": [
+        ["File", "1 rows, 4 schema elements, 1 row groups, codec UNCOMPRESSED"],
+        ["Schema", "root.id:INT32, root.title:BYTE_ARRAY, root.done:BOOLEAN"],
+        ["Row group 0", "1 rows, 3 column chunks, 41 bytes uncompressed, 92 stored, at 4"],
+        ["Page of root.id", "row group 0 page 0, DATA_PAGE, 1 values, 10 bytes (10 stored)"],
+        ["Page of root.title", "row group 0 page 0, DATA_PAGE, 1 values, 24 bytes (24 stored)"],
+        ["Page of root.done", "row group 0 page 0, DATA_PAGE, 1 values, 7 bytes (7 stored)"]
+      ]
     },
     {
       "id": "JavaProps",
@@ -625,7 +705,23 @@
       "language": "text",
       "binary": true,
       "output": "3a 29 0a 01 fa 81 69 64 ce 84 74 69 74 6c 65 4d 57 72 69 74 65 20 74 68 65 20 64 6f 63 73 83 64 6f 6e 65 22 fb",
-      "error": null
+      "error": null,
+      "hex": "3a290a01fa816964ce847469746c654d57726974652074686520646f637383646f6e6522fb",
+      "trace": {
+        "format": "smile",
+        "segments": [
+          [0, 4, 0, "HEADER", "STRUCTURE", "header shared-names", null, null],
+          [4, 1, 0, "MAP", "ROOT", "object(*)", null, null],
+          [5, 3, 1, "STRING", "FIELD_NAME", "name ascii(2)", "id", "\"id\""],
+          [8, 1, 1, "INTEGER", "VALUE", "small int", "id", "7"],
+          [9, 6, 1, "STRING", "FIELD_NAME", "name ascii(5)", "title", "\"title\""],
+          [15, 15, 1, "STRING", "VALUE", "ascii(14)", "title", "\"Write the docs\""],
+          [30, 5, 1, "STRING", "FIELD_NAME", "name ascii(4)", "done", "\"done\""],
+          [35, 1, 1, "BOOLEAN", "VALUE", "false", "done", null],
+          [36, 1, 0, "BREAK", "STRUCTURE", "end object", null, null]
+        ]
+      },
+      "decoded": "{\"id\": 7, \"title\": \"Write the docs\", \"done\": false}"
     },
     {
       "id": "Ion",
@@ -645,7 +741,30 @@
       "language": "text",
       "binary": true,
       "output": "e0 01 00 ea ee 95 81 83 de 91 87 be 8e 82 69 64 85 74 69 74 6c 65 84 64 6f 6e 65 de 96 8a 21 07 8b 8e 8e 57 72 69 74 65 20 74 68 65 20 64 6f 63 73 8c 10",
-      "error": null
+      "error": null,
+      "hex": "e00100eaee958183de9187be8e826964857469746c6584646f6e65de968a21078b8e8e57726974652074686520646f63738c10",
+      "trace": {
+        "format": "ion",
+        "segments": [
+          [0, 4, 0, "HEADER", "STRUCTURE", "ion 1.0 version marker", null, null],
+          [4, 2, 0, "HEADER", "STRUCTURE", "annotation wrapper(21)", null, null],
+          [6, 2, 0, "REFERENCE", "STRUCTURE", "annotation sid 3 ($ion_symbol_table)", null, null],
+          [8, 2, 0, "MAP", "STRUCTURE", "struct(17)", null, null],
+          [10, 1, 1, "REFERENCE", "FIELD_NAME", "field name sid 7", "symbols", "\"symbols\""],
+          [11, 2, 1, "ARRAY", "VALUE", "list(14)", "symbols", null],
+          [13, 3, 2, "STRING", "ELEMENT", "symbol sid 10 string(2)", "[0]", "\"id\""],
+          [16, 6, 2, "STRING", "ELEMENT", "symbol sid 11 string(5)", "[1]", "\"title\""],
+          [22, 5, 2, "STRING", "ELEMENT", "symbol sid 12 string(4)", "[2]", "\"done\""],
+          [27, 2, 0, "MAP", "ROOT", "struct(22)", null, null],
+          [29, 1, 1, "REFERENCE", "FIELD_NAME", "field name sid 10", "id", "\"id\""],
+          [30, 2, 1, "INTEGER", "VALUE", "posint(1)", "id", "7"],
+          [32, 1, 1, "REFERENCE", "FIELD_NAME", "field name sid 11", "title", "\"title\""],
+          [33, 16, 1, "STRING", "VALUE", "string(14)", "title", "\"Write the docs\""],
+          [49, 1, 1, "REFERENCE", "FIELD_NAME", "field name sid 12", "done", "\"done\""],
+          [50, 1, 1, "BOOLEAN", "VALUE", "bool false", "done", "false"]
+        ]
+      },
+      "decoded": "{\"id\": 7, \"title\": \"Write the docs\", \"done\": false}"
     },
     {
       "id": "Avro",
@@ -655,7 +774,33 @@
       "language": "text",
       "binary": true,
       "output": "4f 62 6a 01 04 16 61 76 72 6f 2e 73 63 68 65 6d 61 d2 02 7b 22 74 79 70 65 22 3a 22 72 65 63 6f 72 64 22 2c 22 6e 61 6d 65 22 3a 22 48 65 72 6f 43 61 70 74 75 72 65 5f 45 78 5f 61 6e 6e 6f 74 61 74 65 64 5f 54 61 73 6b 22 2c 22 66 69 65 6c 64 73 22 3a 5b 7b 22 6e 61 6d 65 22 3a 22 69 64 ...",
-      "error": null
+      "error": null,
+      "hex": "4f626a0104166176726f2e736368656d61d2027b2274797065223a227265636f7264222c226e616d65223a224865726f436170747572655f45785f616e6e6f74617465645f5461736b222c226669656c6473223a5b7b226e616d65223a226964222c2274797065223a22696e74227d2c7b226e616d65223a227469746c65222c2274797065223a5b226e756c6c222c22737472696e67225d7d2c7b226e616d65223a22646f6e65222c2274797065223a22626f6f6c65616e227d5d7d166a756e6561752e726f6f740c73696e676c6500d6cc815c61a22e50016e9606d808b3f402240e021c57726974652074686520646f637300d6cc815c61a22e50016e9606d808b3f4",
+      "trace": {
+        "format": "avro",
+        "segments": [
+          [0, 4, 0, "HEADER", "STRUCTURE", "magic", null, "4F626A01"],
+          [4, 1, 0, "MAP", "VALUE", "map block(2)", "metadata", null],
+          [5, 1, 1, "LENGTH", "MAP_KEY", "string length", "avro.schema", "11"],
+          [6, 11, 1, "STRING", "MAP_KEY", "string(11)", "avro.schema", "\"avro.schema\""],
+          [17, 2, 1, "LENGTH", "VALUE", "bytes length", "avro.schema", "169"],
+          [19, 169, 1, "BINARY", "VALUE", "bytes(169)", "avro.schema", "\"{\\\"type\\\":\\\"record\\\",\\\"name\\\":\\\"HeroCapture_Ex_annotated_Task\\…"],
+          [188, 1, 1, "LENGTH", "MAP_KEY", "string length", "juneau.root", "11"],
+          [189, 11, 1, "STRING", "MAP_KEY", "string(11)", "juneau.root", "\"juneau.root\""],
+          [200, 1, 1, "LENGTH", "VALUE", "bytes length", "juneau.root", "6"],
+          [201, 6, 1, "BINARY", "VALUE", "bytes(6)", "juneau.root", "\"single\""],
+          [207, 1, 0, "BREAK", "STRUCTURE", "block end", null, null],
+          [208, 16, 0, "HEADER", "STRUCTURE", "sync marker", null, "D6CC815C61A22E50016E9606D808B3F4"],
+          [224, 1, 0, "INTEGER", "STRUCTURE", "block object count", null, "1"],
+          [225, 1, 0, "LENGTH", "STRUCTURE", "block size", null, "18"],
+          [226, 1, 1, "INTEGER", "VALUE", "int", "id", "7"],
+          [227, 1, 1, "TAG", "VALUE", "union branch 1: string", "title", "1"],
+          [228, 1, 1, "LENGTH", "VALUE", "string length", "title", "14"],
+          [229, 14, 1, "STRING", "VALUE", "string(14)", "title", "\"Write the docs\""],
+          [243, 1, 1, "BOOLEAN", "VALUE", "boolean", "done", "false"],
+          [244, 16, 0, "FOOTER", "STRUCTURE", "sync marker", null, "D6CC815C61A22E50016E9606D808B3F4"]
+        ]
+      }
     },
     {
       "id": "Markdown",
@@ -804,8 +949,9 @@
       "call": "RdfProto.of(task)",
       "language": "text",
       "binary": true,
-      "output": "27 0a 25 0a 02 6a 70 12 1f 68 74 74 70 3a 2f 2f 77 77 77 2e 61 70 61 63 68 65 2e 6f 72 67 2f 6a 75 6e 65 61 75 62 70 2f 24 0a 22 0a 01 6a 12 1d 68 74 74 70 3a 2f 2f 77 77 77 2e 61 70 61 63 68 65 2e 6f 72 67 2f 6a 75 6e 65 61 75 2f 5c 12 5a 0a 28 12 26 0a 24 38 34 61 34 32 35 39 33 2d 61 ...",
-      "error": null
+      "output": "27 0a 25 0a 02 6a 70 12 1f 68 74 74 70 3a 2f 2f 77 77 77 2e 61 70 61 63 68 65 2e 6f 72 67 2f 6a 75 6e 65 61 75 62 70 2f 24 0a 22 0a 01 6a 12 1d 68 74 74 70 3a 2f 2f 77 77 77 2e 61 70 61 63 68 65 2e 6f 72 67 2f 6a 75 6e 65 61 75 2f 5c 12 5a 0a 28 12 26 0a 24 30 63 62 38 66 31 35 65 2d 36 ...",
+      "error": null,
+      "hex": "270a250a026a70121f687474703a2f2f7777772e6170616368652e6f72672f6a756e65617562702f240a220a016a121d687474703a2f2f7777772e6170616368652e6f72672f6a756e6561752f5c125a0a2812260a2430636238663135652d363836342d343038372d613238362d36383338646434353930343412250a230a21687474703a2f2f7777772e6170616368652e6f72672f6a756e65617562702f69641a071a050a013748016c126a0a2812260a2430636238663135652d363836342d343038372d613238362d36383338646434353930343412280a260a24687474703a2f2f7777772e6170616368652e6f72672f6a756e65617562702f7469746c651a141a120a0e57726974652074686520646f637348016212600a2812260a2430636238663135652d363836342d343038372d613238362d36383338646434353930343412270a250a23687474703a2f2f7777772e6170616368652e6f72672f6a756e65617562702f646f6e651a0b1a090a0566616c73654801"
     },
     {
       "id": "RdfThrift",
@@ -814,8 +960,9 @@
       "call": "RdfThrift.of(task)",
       "language": "text",
       "binary": true,
-      "output": "1c 18 02 6a 70 18 1f 68 74 74 70 3a 2f 2f 77 77 77 2e 61 70 61 63 68 65 2e 6f 72 67 2f 6a 75 6e 65 61 75 62 70 2f 00 00 1c 18 01 6a 18 1d 68 74 74 70 3a 2f 2f 77 77 77 2e 61 70 61 63 68 65 2e 6f 72 67 2f 6a 75 6e 65 61 75 2f 00 00 2c 1c 2c 18 24 31 66 33 33 39 34 61 64 2d 30 30 34 61 2d ...",
-      "error": null
+      "output": "1c 18 02 6a 70 18 1f 68 74 74 70 3a 2f 2f 77 77 77 2e 61 70 61 63 68 65 2e 6f 72 67 2f 6a 75 6e 65 61 75 62 70 2f 00 00 1c 18 01 6a 18 1d 68 74 74 70 3a 2f 2f 77 77 77 2e 61 70 61 63 68 65 2e 6f 72 67 2f 6a 75 6e 65 61 75 2f 00 00 2c 1c 2c 18 24 33 30 34 31 63 35 64 62 2d 66 30 65 34 2d ...",
+      "error": null,
+      "hex": "1c18026a70181f687474703a2f2f7777772e6170616368652e6f72672f6a756e65617562702f00001c18016a181d687474703a2f2f7777772e6170616368652e6f72672f6a756e6561752f00002c1c2c182433303431633564622d663065342d343137302d396361312d32363935353961633436616400001c4c18026a701802696400001c3c180137000000002c1c2c182433303431633564622d663065342d343137302d396361312d32363935353961633436616400001c4c18026a7018057469746c6500001c3c180e57726974652074686520646f6373000000002c1c2c182433303431633564622d663065342d343137302d396361312d32363935353961633436616400001c4c18026a701804646f6e6500001c3c180566616c736500000000"
     }
   ]
 }

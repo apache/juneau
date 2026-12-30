@@ -50,9 +50,49 @@ test('an unsupported shape shows the framework message', async ({page}) => {
   await expect(page.locator('main pre').last()).toContainText('requires a bean root type');
 });
 
-test('a binary format is shown as hex', async ({page}) => {
+test('a binary format opens on a wrapped hex dump with a Hex, Annotated and Decoded switch', async ({page}) => {
   await page.goto('/docs/topics/Examples/?format=Cbor&example=record');
-  await expect(page.getByText('Output (binary, shown as hex)')).toBeVisible();
+  await expect(page.getByText('Output (binary)')).toBeVisible();
+  await expect(page.getByRole('tab')).toHaveText(['Hex', 'Annotated', 'Decoded']);
+  await expect(page.getByRole('tab', {name: 'Hex'})).toHaveAttribute('aria-selected', 'true');
+  const dump = page.getByLabel(/^Hex dump/);
+  await expect(dump).toContainText('00000000');
+  await expect(dump).toContainText('a2 63 61 67 65 18 24 64');
+  await expect(dump).toContainText('.cage');
+});
+
+test('the Annotated view lists one row per segment and hovering a row highlights its bytes', async ({page}) => {
+  await page.goto('/docs/topics/Examples/?format=Cbor&example=record');
+  await page.getByRole('tab', {name: 'Annotated'}).click();
+  const rows = page.getByRole('row').filter({hasText: 'text('});
+  await expect(rows.first()).toContainText('"age"');
+  const dump = page.getByLabel(/^Hex dump/);
+  await expect(dump.locator('[class*=hot]')).toHaveCount(0);
+  await rows.first().hover();
+  // The "age" field name is bytes 1 to 4: four bytes in the byte column and four characters in the ASCII gutter.
+  await expect(dump.locator('[class*=hot]')).toHaveCount(8);
+});
+
+test('the view switch works from the keyboard', async ({page}) => {
+  await page.goto('/docs/topics/Examples/?format=Cbor&example=record');
+  await page.getByRole('tab', {name: 'Hex'}).focus();
+  await page.keyboard.press('ArrowRight');
+  await expect(page.getByRole('tab', {name: 'Annotated'})).toHaveAttribute('aria-selected', 'true');
+  await page.keyboard.press('ArrowRight');
+  await expect(page.getByRole('tab', {name: 'Decoded'})).toHaveAttribute('aria-selected', 'true');
+  await expect(page.locator('main pre').last()).toContainText('"age": 36');
+});
+
+test('a binary format with no trace shows the hex dump only', async ({page}) => {
+  await page.goto('/docs/topics/Examples/?format=RdfProto&example=record');
+  await expect(page.getByRole('tab')).toHaveCount(0);
+  await expect(page.getByLabel(/^Hex dump/)).toBeVisible();
+});
+
+test('Parquet shows its structure summary beside the hex dump', async ({page}) => {
+  await page.goto('/docs/topics/Examples/?format=Parquet&example=record');
+  await expect(page.getByLabel('Structure summary')).toContainText('row group');
+  await expect(page.getByLabel(/^Hex dump/)).toContainText('50 41 52 31');
 });
 
 const ALL_EXAMPLES = ['record', 'bean', 'list', 'beanlist', 'map', 'beanmap', 'nulls', 'misc', 'numbers', 'arrays',

@@ -1097,6 +1097,11 @@ const sidebars: SidebarsConfig = {
 									id: 'topics/03.53.Avro',
 									label: 'Avro',
 								},
+								{
+									type: 'doc',
+									id: 'topics/03.54.AnnotatedBinaryOutput',
+									label: 'Annotated Binary Output',
+								},
 							],
 							link: {
 								type: 'doc',
@@ -2247,6 +2252,11 @@ const sidebars: SidebarsConfig = {
 													type: 'doc',
 													id: 'topics/10.66.16.RichTableViewsFooterGrouping',
 													label: 'Footer Totals and Grouping',
+												},
+												{
+													type: 'doc',
+													id: 'topics/10.66.17.RichTableViewsCachedTables',
+													label: 'Cached Tables',
 												},
 											],
 										},
