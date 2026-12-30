@@ -17,6 +17,7 @@
 package org.apache.juneau.petstore.console.ops;
 
 import static org.apache.juneau.commons.utils.Shorts.*;
+import static org.apache.juneau.console.views.ConsoleDsl.*;
 
 import java.io.*;
 import java.time.*;
@@ -376,10 +377,10 @@ public class JobsRest extends PetstoreConsolePage implements AsyncJobsMixin, Ter
 	 */
 	@RestGet(path="/restock-form")
 	public ModalDef restockForm() {
-		var form = FormDef.create();
+		var form = formDef();
 		for (var s : Species.values())
-			form.field(FormDef.Input.of(s.name(), s.name().charAt(0) + s.name().substring(1).toLowerCase() + " (0-50)", "text").value("0"));
-		return ModalDef.create("Restock the store").form(form)
+			form.field(formInput(s.name(), s.name().charAt(0) + s.name().substring(1).toLowerCase() + " (0-50)", "text").value("0"));
+		return modalDef("Restock the store").form(form)
 			.idempotencyKey(IdempotencyKey.mintSelfTargeted(ACTION).value()).selfTargeted(true);
 	}
 
@@ -541,10 +542,10 @@ public class JobsRest extends PetstoreConsolePage implements AsyncJobsMixin, Ter
 	 */
 	@RestGet(path="/groom-form")
 	public ModalDef groomForm() {
-		var form = FormDef.create();
-		form.field(FormDef.Input.of("pet", "Pet name", "text").value("Rex"));
-		form.field(FormDef.Input.of("verbose", "Verbose (8000 extra lines)", "checkbox"));
-		return ModalDef.create("Groom a pet").form(form)
+		var form = formDef();
+		form.field(formInput("pet", "Pet name", "text").value("Rex"));
+		form.field(formInput("verbose", "Verbose (8000 extra lines)", "checkbox"));
+		return modalDef("Groom a pet").form(form)
 			.idempotencyKey(IdempotencyKey.mintSelfTargeted(GROOM_JOB).value()).selfTargeted(true);
 	}
 

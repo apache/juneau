@@ -17,6 +17,7 @@
 package org.apache.juneau.petstore.console.activities;
 
 import static org.apache.juneau.commons.utils.Shorts.*;
+import static org.apache.juneau.console.views.ConsoleDsl.*;
 
 import java.io.*;
 import java.time.*;
@@ -172,26 +173,26 @@ public class ActivitiesRest extends PetstoreConsolePage implements AsyncJobsMixi
 	public ModalDef form(RestRequest req, @Query("kind") String kindName, @Query("scoped") Boolean scoped) {
 		ConsoleWrites.requireEdit(req, ConsoleWrites.author(ConsoleWrites.actor(req)));
 		var preset = kindOf(kindName);
-		var kind = FormDef.Input.of("kind", "Kind", "select");
+		var kind = formInput("kind", "Kind", "select");
 		for (var v : ActivityKind.values())
 			if (v != ActivityKind.CHANGE)
 				kind.option(v.name(), v.name().charAt(0) + v.name().substring(1).toLowerCase());
 		kind.value(preset.name());
-		var form = FormDef.create();
+		var form = formDef();
 		var inTimeline = Boolean.TRUE.equals(scoped);
 		if (! inTimeline)
-			form.field(FormDef.Input.of("accountId", "Account id", "text").required());
+			form.field(formInput("accountId", "Account id", "text").required());
 		form.field(kind)
-			.field(FormDef.Input.of("subject", "Subject", "text").required())
-			.field(FormDef.Input.of("body", "Details", "textarea").maxLength(MAX_BODY))
-			.field(FormDef.Input.of("dueAt", "Due date (tasks)", "date"));
+			.field(formInput("subject", "Subject", "text").required())
+			.field(formInput("body", "Details", "textarea").maxLength(MAX_BODY))
+			.field(formInput("dueAt", "Due date (tasks)", "date"));
 		var l = labels(req);
 		var title = inTimeline ? l.text(switch (preset) {
 			case CALL -> "petstore.timeline.logCall";
 			case TASK -> "petstore.timeline.addTask";
 			default -> "petstore.timeline.addNote";
 		}) : l.text("petstore.activities.dialog.add");
-		return ModalDef.create(title).form(form);
+		return modalDef(title).form(form);
 	}
 
 	/**

@@ -24,6 +24,7 @@ import java.util.*;
 import org.apache.juneau.bean.html5.Div;
 import org.apache.juneau.commons.beanquery.*;
 import org.apache.juneau.console.*;
+import org.apache.juneau.console.bus.*;
 import org.apache.juneau.console.widgets.*;
 import org.apache.juneau.rest.server.*;
 import org.apache.juneau.terminal.report.*;
@@ -49,6 +50,11 @@ import org.apache.juneau.terminal.report.*;
  * 		.columns(<jsm>column</jsm>(<js>"firstName"</js>), <jsm>column</jsm>(<js>"lastName"</js>))
  * 		.rowActions(<jsm>rowAction</jsm>(<js>"delete"</js>).endpoint(<js>"/contacts/{id}"</js>));
  * </p>
+ *
+ * <p>
+ * <b>Bus aliases:</b> {@code serverBus}, {@code busPolicy} and {@code rowFrames} delegate to the
+ * {@code juneau-console-bus} module, which this module declares as an optional dependency.  A page that calls them
+ * adds that module itself; every other alias works without it.
  *
  * <p>
  * <b>Disjointness invariant:</b> no alias name equals a public static method name of {@code Shorts} or
@@ -346,6 +352,160 @@ public class ConsoleDsl {
 	 * @see CalendarLayout#of(CalendarDef,int,int)
 	 */
 	public static CalendarLayout.MonthLayout monthLayout(CalendarDef def, int year, int month) { return CalendarLayout.of(def, year, month); }
+	/**
+	 * Alias for {@link CalendarDef#create()}.
+	 *
+	 * @return The result of the canonical factory.
+	 * @see CalendarDef#create()
+	 */
+	public static CalendarDef calendarDef() { return CalendarDef.create(); }
+	/**
+	 * Alias for {@link CalendarEvent#create()}.
+	 *
+	 * @return The result of the canonical factory.
+	 * @see CalendarEvent#create()
+	 */
+	public static CalendarEvent calendarEvent() { return CalendarEvent.create(); }
+
+	// ---- Form ----
+	/**
+	 * Alias for {@link FormDef.Input#of(String,String,String)}.
+	 *
+	 * @param name The input name.
+	 * @param label The visible label.
+	 * @param type The input type.
+	 * @return The result of the canonical factory.
+	 * @see FormDef.Input#of(String,String,String)
+	 */
+	public static FormDef.Input formInput(String name, String label, String type) { return FormDef.Input.of(name, label, type); }
+	/**
+	 * Alias for {@link FormDef#create()}.
+	 *
+	 * @return The result of the canonical factory.
+	 * @see FormDef#create()
+	 */
+	public static FormDef formDef() { return FormDef.create(); }
+	/**
+	 * Alias for {@link FormDef.Section#of(String,String)}.
+	 *
+	 * @param id The stable id.
+	 * @param label The visible label.
+	 * @return The result of the canonical factory.
+	 * @see FormDef.Section#of(String,String)
+	 */
+	public static FormDef.Section formSection(String id, String label) { return FormDef.Section.of(id, label); }
+	/**
+	 * Alias for {@link FormDef.Input.Option#of(String,String)}.
+	 *
+	 * @param value The submit value.
+	 * @param label The visible option text.
+	 * @return The result of the canonical factory.
+	 * @see FormDef.Input.Option#of(String,String)
+	 */
+	public static FormDef.Input.Option formOption(String value, String label) { return FormDef.Input.Option.of(value, label); }
+	/**
+	 * Alias for {@link FormDef#ofTemplate(String)}.
+	 *
+	 * @param template The template reference.
+	 * @return The result of the canonical factory.
+	 * @see FormDef#ofTemplate(String)
+	 */
+	public static FormDef formDefTemplate(String template) { return FormDef.ofTemplate(template); }
+
+	// ---- Modal ----
+	/**
+	 * Alias for {@link ModalDef#create(String)}.
+	 *
+	 * @param title The modal title.
+	 * @return The result of the canonical factory.
+	 * @see ModalDef#create(String)
+	 */
+	public static ModalDef modalDef(String title) { return ModalDef.create(title); }
+	/**
+	 * Alias for {@link ModalDef.Step#of(String)}.
+	 *
+	 * @param id The stable id.
+	 * @return The result of the canonical factory.
+	 * @see ModalDef.Step#of(String)
+	 */
+	public static ModalDef.Step modalStep(String id) { return ModalDef.Step.of(id); }
+	/**
+	 * Alias for {@link ModalDef.Field#of(String,String)}.
+	 *
+	 * @param label The visible label.
+	 * @param value The value.
+	 * @return The result of the canonical factory.
+	 * @see ModalDef.Field#of(String,String)
+	 */
+	public static ModalDef.Field modalField(String label, String value) { return ModalDef.Field.of(label, value); }
+	/**
+	 * Alias for {@link ModalDef.ChildAction#of(String,String)}.
+	 *
+	 * @param id The stable id.
+	 * @param label The visible label.
+	 * @return The result of the canonical factory.
+	 * @see ModalDef.ChildAction#of(String,String)
+	 */
+	public static ModalDef.ChildAction modalChildAction(String id, String label) { return ModalDef.ChildAction.of(id, label); }
+
+	// ---- Timeline ----
+	/**
+	 * Alias for {@link TimelineDef#of(String)}.
+	 *
+	 * @param endpoint The endpoint URL.
+	 * @return The result of the canonical factory.
+	 * @see TimelineDef#of(String)
+	 */
+	public static TimelineDef timelineDef(String endpoint) { return TimelineDef.of(endpoint); }
+	/**
+	 * Alias for {@link TimelineEntry#of(String,String,String,String)}.
+	 *
+	 * @param id The stable id.
+	 * @param at The timestamp text.
+	 * @param kind The entry kind.
+	 * @param title The entry title.
+	 * @return The result of the canonical factory.
+	 * @see TimelineEntry#of(String,String,String,String)
+	 */
+	public static TimelineEntry timelineEntry(String id, String at, String kind, String title) { return TimelineEntry.of(id, at, kind, title); }
+	/**
+	 * Alias for {@link TimelineEntries#of(List)}.
+	 *
+	 * @param source The source rows.
+	 * @return The result of the canonical factory.
+	 * @see TimelineEntries#of(List)
+	 */
+	public static <T> TimelineEntries<T> timelineEntries(List<T> source) { return TimelineEntries.of(source); }
+	/**
+	 * Alias for {@link TimelinePage#of(List,boolean,Integer)}.
+	 *
+	 * @param entries The entries.
+	 * @param hasMore Whether more entries are available.
+	 * @param total The total entry count, or <jk>null</jk>.
+	 * @return The result of the canonical factory.
+	 * @see TimelinePage#of(List,boolean,Integer)
+	 */
+	public static TimelinePage timelinePage(List<TimelineEntry> entries, boolean hasMore, Integer total) { return TimelinePage.of(entries, hasMore, total); }
+	/**
+	 * Alias for {@link TimelineEntry.EntryAction#of(String,String,String,String)}.
+	 *
+	 * @param id The stable id.
+	 * @param label The visible label.
+	 * @param endpoint The endpoint URL.
+	 * @param method The HTTP method.
+	 * @return The result of the canonical factory.
+	 * @see TimelineEntry.EntryAction#of(String,String,String,String)
+	 */
+	public static TimelineEntry.EntryAction timelineEntryAction(String id, String label, String endpoint, String method) { return TimelineEntry.EntryAction.of(id, label, endpoint, method); }
+	/**
+	 * Alias for {@link TimelineEntry.Source#of(String,String)}.
+	 *
+	 * @param label The visible label.
+	 * @param href The link target.
+	 * @return The result of the canonical factory.
+	 * @see TimelineEntry.Source#of(String,String)
+	 */
+	public static TimelineEntry.Source timelineSource(String label, String href) { return TimelineEntry.Source.of(label, href); }
 
 	// ---- Terminal view ----
 	/**
@@ -525,4 +685,30 @@ public class ConsoleDsl {
 	 * @see TempFileExportArtifactStore#create()
 	 */
 	public static TempFileExportArtifactStore.Builder tempFileExportArtifactStore() { return TempFileExportArtifactStore.create(); }
+
+	// ---- Bus ----
+	/**
+	 * Alias for {@link ServerBus#create(BusPolicy)}.
+	 *
+	 * @param policy The bus policy.
+	 * @return The result of the canonical factory.
+	 * @see ServerBus#create(BusPolicy)
+	 */
+	public static ServerBus serverBus(BusPolicy policy) { return ServerBus.create(policy); }
+	/**
+	 * Alias for {@link BusPolicy#create()}.
+	 *
+	 * @return The result of the canonical factory.
+	 * @see BusPolicy#create()
+	 */
+	public static BusPolicy.Builder busPolicy() { return BusPolicy.create(); }
+	/**
+	 * Alias for {@link RowFrames#create(ServerBus,String)}.
+	 *
+	 * @param bus The bus.
+	 * @param topic The downstream topic.
+	 * @return The result of the canonical factory.
+	 * @see RowFrames#create(ServerBus,String)
+	 */
+	public static RowFrames rowFrames(ServerBus bus, String topic) { return RowFrames.create(bus, topic); }
 }

@@ -21,6 +21,7 @@ import static org.apache.juneau.commons.utils.Shorts.*;
 import static org.apache.juneau.commons.utils.StringUtils.isEmpty;
 
 import java.io.*;
+import java.math.*;
 import java.util.*;
 import java.util.Map.*;
 
@@ -205,7 +206,7 @@ public class PrototextParserSession extends ReaderParserSession implements Recor
 		if (tok.type() == PrototextToken.TokenType.DEC_INT
 			|| tok.type() == PrototextToken.TokenType.HEX_INT
 			|| tok.type() == PrototextToken.TokenType.OCT_INT)
-			return Long.toString(t.read().numberValue().longValue());
+			return t.read().numberValue().toString();
 		return null;
 	}
 
@@ -275,7 +276,7 @@ public class PrototextParserSession extends ReaderParserSession implements Recor
 		}
 		return switch (tok.type()) {
 			case DEC_INT, OCT_INT, HEX_INT -> tok.numberValue();
-			case FLOAT -> tok.numberValue().doubleValue();
+			case FLOAT -> tok.numberValue() instanceof PrototextDecimalLiteral ? tok.numberValue() : (Object)tok.numberValue().doubleValue();
 			case IDENT -> {
 				var s = tok.stringValue();
 				if (s == null) yield null;
@@ -301,7 +302,7 @@ public class PrototextParserSession extends ReaderParserSession implements Recor
 			var inner = type.inner();
 			if (JsonMap.class.isAssignableFrom(inner)) {
 				if (map instanceof JsonMap map2)
-					return (T) map2;
+					return (T) PrototextDecimalLiteral.unwrap(map2);
 				return (T) toJsonMap(map);
 			}
 			// Coerce keys when the declared key type isn't String/Object.
@@ -327,7 +328,7 @@ public class PrototextParserSession extends ReaderParserSession implements Recor
 	private Map<String,Object> convertMapValues(Map<String,Object> map, ClassMeta<?> type) throws ParseException, ExecutableException {
 		var valueType = type.getValueType();
 		if (valueType == null || valueType.isObject())
-			return map;
+			return (Map<String,Object>)PrototextDecimalLiteral.unwrap(map);
 		var result = new LinkedHashMap<String,Object>();
 		for (var e : map.entrySet())
 			result.put(e.getKey(), convertValue(e.getValue(), valueType));
@@ -363,9 +364,21 @@ public class PrototextParserSession extends ReaderParserSession implements Recor
 		}
 	}
 
+	private BigDecimal toBigDecimal(PrototextDecimalLiteral literal) throws ParseException {
+		try {
+			return literal.toBigDecimal();
+		} catch (NumberFormatException e) {
+			throw new ParseException(this, e.getMessage());
+		}
+	}
+
 	private Object convertValue(Object val, ClassMeta<?> targetType) throws ParseException, ExecutableException {
 		if (val == null)
 			return null;
+		if (val instanceof PrototextDecimalLiteral val2)
+			val = targetType.inner() == BigDecimal.class ? toBigDecimal(val2) : val2.exact();
+		else if (targetType.isObject())
+			val = PrototextDecimalLiteral.unwrap(val);
 		// A repeated field with a single occurrence parses as a bare value rather than a one-element list,
 		// and a nested list is wrapped in a "_value" message (see PrototextSerializerSession); normalize both
 		// before dispatching on the declared collection/array type.

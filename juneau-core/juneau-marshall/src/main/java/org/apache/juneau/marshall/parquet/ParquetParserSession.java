@@ -945,13 +945,23 @@ public class ParquetParserSession extends InputStreamParserSession implements Re
 		if (!schemaRepetition.isEmpty())
 			checkRowGroupHasColumns(numRows, group.columns().size());
 		var columnData = new LinkedHashMap<String,List<Object>>();
+		var mapListProps = new HashSet<String>();
+		for (var cc : group.columns()) {
+			var path = String.join(".", cc.pathInSchema());
+			if (isMapListValueColumnPath(path))
+				mapListProps.add(mapPropertyPath(rowRelativePath(path)));
+		}
 		var maxLength = effectiveMaxLength();
 		var maxCount = effectiveMaxCount();
 		for (var cc : group.columns()) {
 			var path = String.join(".", cc.pathInSchema());
 			List<Object> values;
 			var trim = isTrimStrings();
-			if (isListColumnPath(path))
+			if (isMapListValueColumnPath(path))
+				values = readMapListColumnChunk(fileBytes, cc, true, numRows, trim, maxLength, maxCount, budget);
+			else if (path.endsWith(".key_value.key") && mapListProps.contains(mapPropertyPath(rowRelativePath(path))))
+				values = readMapListColumnChunk(fileBytes, cc, false, numRows, trim, maxLength, maxCount, budget);
+			else if (isListColumnPath(path))
 				values = readListColumnChunk(fileBytes, cc, numRows, trim, maxLength, maxCount, budget);
 			else if (isMapKeyValueColumnPath(path))
 				values = readMapKeyValueColumnChunk(fileBytes, cc, numRows, trim, maxLength, maxCount, budget);
@@ -972,6 +982,11 @@ public class ParquetParserSession extends InputStreamParserSession implements Re
 
 	private static boolean isListColumnPath(String path) {
 		return path.endsWith(".list.element") || path.contains(".list.element.");
+	}
+
+	/** Returns true for the element column of a map property whose values are lists (e.g. root.m.key_value.value.list.element). */
+	private static boolean isMapListValueColumnPath(String path) {
+		return path.endsWith(".key_value.value.list.element");
 	}
 
 	private static boolean isMapKeyValueColumnPath(String path) {
@@ -1170,9 +1185,59 @@ public class ParquetParserSession extends InputStreamParserSession implements Re
 	private static final int MAP_MAX_REP = 1;
 
 	private static List<Object> readMapKeyValueColumnChunk(byte[] fileBytes, ColumnChunkMeta cc, int numRows, boolean trimStrings, int maxLength, long maxCount, DecompressionBudget budget) throws ParseException {
+		var flattened = readLeveledEntries(fileBytes, cc, MAP_MAX_DEF, MAP_MAX_REP, trimStrings, maxLength, maxCount, budget);
+		return reconstructRowsFromListColumn(flattened, numRows, MAP_MAX_DEF, maxCount);
+	}
+
+	/**
+	 * Reads one column of a map property whose values are lists.
+	 *
+	 * <p>
+	 * The key column has levels 0 (map null), 1 (map empty) and 2 (key); each row is <jk>null</jk> or the list of keys.
+	 * The value column also has levels 3 (empty list), 4 (null element) and 5 (element); each row is <jk>null</jk>
+	 * or a list holding, per entry, <jk>null</jk> or the list of elements.
+	 */
+	private static List<Object> readMapListColumnChunk(byte[] fileBytes, ColumnChunkMeta cc, boolean valueColumn, int numRows, boolean trimStrings, int maxLength, long maxCount, DecompressionBudget budget) throws ParseException {
+		int maxDef = valueColumn ? 5 : 2;
+		int maxRep = valueColumn ? 2 : 1;
+		var entries = readLeveledEntries(fileBytes, cc, maxDef, maxRep, trimStrings, maxLength, maxCount, budget);
+		var result = new ArrayList<>(clampCapacity(numRows, maxCount));
+		List<Object> row = null;
+		List<Object> inner = null;
+		for (var e : entries) {
+			var val = e[0];
+			int rep = (Integer)e[1];
+			int def = (Integer)e[2];
+			if (rep == 0) {
+				row = def == 0 ? null : new ArrayList<>();
+				result.add(row);
+			}
+			if (def > 1) {
+				if (row == null)
+					throw new ParseException("Invalid repetition levels in column '%s'", String.join(".", cc.pathInSchema()));
+				if (! valueColumn) {
+					row.add(val);
+				} else {
+					if (rep < 2) {
+						inner = def == 2 ? null : new ArrayList<>();
+						row.add(inner);
+					}
+					if (def >= 4) {
+						if (inner == null)
+							throw new ParseException("Invalid repetition levels in column '%s'", String.join(".", cc.pathInSchema()));
+						inner.add(val);
+					}
+				}
+			}
+		}
+		while (result.size() < numRows)
+			result.add(null);
+		return result;
+	}
+
+	/** Decodes the single data page of a repeated column into (value, repetition level, definition level) triples. */
+	private static List<Object[]> readLeveledEntries(byte[] fileBytes, ColumnChunkMeta cc, int maxDef, int maxRep, boolean trimStrings, int maxLength, long maxCount, DecompressionBudget budget) throws ParseException {
 		try {
-			int maxDef = MAP_MAX_DEF;
-			int maxRep = MAP_MAX_REP;
 			int defBitWidth = 32 - Integer.numberOfLeadingZeros(maxDef);
 			int repBitWidth = 32 - Integer.numberOfLeadingZeros(maxRep);
 
@@ -1221,7 +1286,7 @@ public class ParquetParserSession extends InputStreamParserSession implements Re
 				flattened.add(new Object[] { val, rep, def });
 			}
 
-			return reconstructRowsFromListColumn(flattened, numRows, maxDef, maxCount);
+			return flattened;
 		} catch (IOException e) {
 			throw new ParseException(e);
 		}
@@ -1590,7 +1655,8 @@ public class ParquetParserSession extends InputStreamParserSession implements Re
 			for (var e : mapColumns.entrySet()) {
 				var mapProp = e.getKey();
 				var columnsInGroup = e.getValue();
-				var mergedMap = mergeMapColumns(columnsInGroup, columnData, i);
+				// A null key list means the whole map is null (as opposed to empty).
+				var mergedMap = isNullMapRow(columnsInGroup, columnData, i) ? null : mergeMapColumns(columnsInGroup, columnData, i);
 				setByPath(row, mapProp, mergedMap);
 			}
 			replaceNullKeySentinel(row);
@@ -1637,6 +1703,7 @@ public class ParquetParserSession extends InputStreamParserSession implements Re
 	private static final class MapColumnInfo {
 		String keyColumnPath;
 		String valueColumnPath;
+		String valueListColumnPath;
 		final Map<String,String> valuePropColumnPaths = new LinkedHashMap<>();
 	}
 
@@ -1654,14 +1721,30 @@ public class ParquetParserSession extends InputStreamParserSession implements Re
 				info.keyColumnPath = fullPath;
 			else if (rowRelPath.endsWith(".key_value.value"))
 				info.valueColumnPath = fullPath;
+			else if (isMapListValueColumnPath(rowRelPath))
+				info.valueListColumnPath = fullPath;
 			else if (markerIdx >= 0)
 				info.valuePropColumnPaths.put(rowRelPath.substring(markerIdx + valuePropMarker.length()), fullPath);
 		}
 		return groups;
 	}
 
+	private static boolean isNullMapRow(MapColumnInfo info, Map<String,List<Object>> columnData, int rowIndex) {
+		return info.valueListColumnPath != null && columnData.get(info.keyColumnPath).get(rowIndex) == null;
+	}
+
 	private Map<Object,Object> mergeMapColumns(MapColumnInfo info, Map<String,List<Object>> columnData, int rowIndex) throws ParseException {
 		var keyList = (List<?>) columnData.get(info.keyColumnPath).get(rowIndex);
+		if (info.valueListColumnPath != null) {
+			var valueList = (List<?>) columnData.get(info.valueListColumnPath).get(rowIndex);
+			if (valueList == null || valueList.size() != keyList.size())
+				throw new ParseException("Map key and value columns have different entry counts");
+			var mapResult = m();
+			int entryIdx = 0;
+			for (var k : keyList)
+				mapResult.put(ctx.nullKeyString.equals(String.valueOf(k)) ? null : k, valueList.get(entryIdx++));
+			return mapResult;
+		}
 		if (keyList.isEmpty())
 			return m();
 		var result = m();
@@ -1735,7 +1818,7 @@ public class ParquetParserSession extends InputStreamParserSession implements Re
 	/** Collapses Parquet optional-group {value: X} wrappers so MarshallingSession receives unwrapped values for Optional properties. */
 	private void collapseOptionalWrappers(Map<?,?> row, ClassMeta<?> elementType) {
 		var bm = elementType.getBeanMeta();
-		boolean hasOptional = bm.getProperties().values().stream().anyMatch(p -> p.getBeanInfo() != null && p.getBeanInfo().isOptional());
+		boolean hasOptional = bm.getProperties().values().stream().anyMatch(p -> p.getBeanInfo() != null && (p.getBeanInfo().isOptional() || isOptionalValuedMap((ClassMeta<?>)p.getBeanInfo())));
 		if (!hasOptional)
 			return;
 		for (var pMeta : bm.getProperties().values()) {
@@ -1756,9 +1839,17 @@ public class ParquetParserSession extends InputStreamParserSession implements Re
 					var collapsed = collapseOptionalValue(inner, elemType);
 					((Map<String,Object>)row).put(name, collapsed);
 				}
+			} else if (isOptionalValuedMap(propType) && val instanceof Map<?,?> val2) {
+				var valueType = propType.getValueType();
+				for (var entry : ((Map<Object,Object>)val2).entrySet())
+					entry.setValue(collapseOptionalValue(entry.getValue(), valueType));
 			} else if (propType.isBean() && val instanceof Map<?,?> val2)
 				collapseOptionalWrappers(val2, propType);
 		}
+	}
+
+	private static boolean isOptionalValuedMap(ClassMeta<?> type) {
+		return type.isMap() && nn(type.getValueType()) && type.getValueType().isOptional();
 	}
 
 	/**
