@@ -277,7 +277,10 @@ public class ProtobufParserSession extends InputStreamParserSession {
 	private void setProperty(BeanMap<?> m, ProtobufFieldEntry entry, Object value) {
 		var cm = entry.propertyType();
 		try {
-			entry.property().set(m, entry.name(), convertToType(value, cm));
+			var converted = convertToType(value, cm);
+			if (((ClassMeta<?>) entry.property().getBeanInfo()).isOptional())
+				converted = Optional.ofNullable(converted);
+			entry.property().set(m, entry.name(), converted);
 		} catch (BeanRuntimeException e) {
 			onBeanSetterException(entry.property(), e);
 			throw e;

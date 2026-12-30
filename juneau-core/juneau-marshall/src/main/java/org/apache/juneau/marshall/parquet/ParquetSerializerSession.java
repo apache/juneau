@@ -252,7 +252,8 @@ public class ParquetSerializerSession extends OutputStreamSerializerSession impl
 				return List.of();
 			return collectBeans(inner);
 		}
-		var sType = getExpectedRootType(o);
+		// Parquet has no type-name column, so addRootType must not hide the root's real shape (map, collection or array).
+		var sType = getClassMetaForObject(o);
 		if (sType.isMap()) {
 			var m = (Map<?,?>) o;
 			if (m.isEmpty())
@@ -285,6 +286,7 @@ public class ParquetSerializerSession extends OutputStreamSerializerSession impl
 			if (cn(list).startsWith("java.util.ImmutableCollections"))
 				list = new ArrayList<>(list);
 			var result = new ArrayList<BeanMap<?>>(list.size());
+			Class<?> rowClass = null;
 			for (var e : list) {
 				if (e == null) {
 					result.add(toBeanMap(createWrapperBean(null)));
@@ -301,6 +303,12 @@ public class ParquetSerializerSession extends OutputStreamSerializerSession impl
 				else
 					toUse = swapped;
 				var useType = getClassMetaForObject(toUse);
+				if (useType.isBean() && ! (toUse instanceof ValueHolder)) {
+					// Every row shares the first row's schema, so rows of another bean class would silently lose their own columns.
+					if (rowClass != null && rowClass != useType.inner())
+						throw new SerializeException("Parquet rows must all be of the same bean type, but found %s and %s", rowClass.getName(), useType.inner().getName());
+					rowClass = useType.inner();
+				}
 				if (useType.isBean())
 					result.add(toBeanMap(toUse));
 				else
@@ -359,6 +367,8 @@ public class ParquetSerializerSession extends OutputStreamSerializerSession impl
 	 * writeAnything} dispatcher.  No-op for values whose runtime type has no registered swap.
 	 */
 	private Object applyDefaultSwap(Object value) throws SerializeException {
+		if (value == null)
+			return null;
 		var cm = getClassMetaForObject(value);
 		var swap = cm.getSwap(this);
 		if (nn(swap))
@@ -717,8 +727,9 @@ public class ParquetSerializerSession extends OutputStreamSerializerSession impl
 		// Count how many "list" segments have appeared up to and including partIndex.
 		// This gives the true nesting depth regardless of non-list path segments (e.g. "value" for Optional).
 		int listDepthHere = 0;
+		// Only a "list" segment directly followed by "element" is a list level; a bean property can itself be named "list".
 		for (int di = 0; di <= partIndex; di++)
-			if ("list".equals(parts[di]))
+			if ("list".equals(parts[di]) && di + 1 < parts.length && "element".equals(parts[di + 1]))
 				listDepthHere++;
 		// def levels for null/empty: 2*(depth-1) and 2*(depth-1)+1, so depth=1 → 0,1; depth=2 → 2,3.
 		int nullDef  = 2 * (listDepthHere - 1);

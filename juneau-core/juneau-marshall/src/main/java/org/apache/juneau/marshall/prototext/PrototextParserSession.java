@@ -93,23 +93,29 @@ public class PrototextParserSession extends ReaderParserSession implements Recor
 				return null;
 			var t = new PrototextTokenizer(r);
 			Map<String,Object> root = readMessage(t, false);
-			if (isEmpty(root))
-				return type.canCreateNewBean(getOuter()) ? type.newInstance(getOuter()) : null;
-			if (root.size() == 1 && root.containsKey("_value")) {
-				var raw = root.get("_value");
-				// Top-level only: when the root payload is a String-shaped byte[], consult the configured
-				// BinaryFormat's variant BinarySwap before falling through to convertValue's default
-				// String → byte[] UTF-8 coercion.  The collection-element route (Prototext's repeated
-				// bytes field) is intentionally not touched here.
-				if (raw instanceof String raw2 && type.inner() == byte[].class) {
-					var swap = type.getSwap(this);
-					if (swap != null)
-						return (T) unswap(swap, raw2, type);
-				}
-				return (T) convertValue(raw, type);
-			}
-			return convertMapToType(root, type);
+			if (type.isOptional())
+				return (T) Optional.ofNullable(isEmpty(root) ? null : readRoot(root, type.getElementType()));
+			return (T) readRoot(root, type);
 		}
+	}
+
+	private Object readRoot(Map<String,Object> root, ClassMeta<?> type) throws ParseException, ExecutableException {
+		if (isEmpty(root))
+			return type.canCreateNewBean(getOuter()) ? type.newInstance(getOuter()) : null;
+		if (root.size() == 1 && root.containsKey("_value")) {
+			var raw = root.get("_value");
+			// Top-level only: when the root payload is a String-shaped byte[], consult the configured
+			// BinaryFormat's variant BinarySwap before falling through to convertValue's default
+			// String → byte[] UTF-8 coercion.  The collection-element route (Prototext's repeated
+			// bytes field) is intentionally not touched here.
+			if (raw instanceof String raw2 && type.inner() == byte[].class) {
+				var swap = type.getSwap(this);
+				if (swap != null)
+					return unswap(swap, raw2, type);
+			}
+			return convertValue(raw, type);
+		}
+		return convertMapToType(root, type);
 	}
 
 	private Map<String,Object> readMessage(PrototextTokenizer t, boolean requireBraces) throws IOException, ParseException {
@@ -378,6 +384,13 @@ public class PrototextParserSession extends ReaderParserSession implements Recor
 		if (val instanceof Map val2) {
 			if (JsonMap.class.isAssignableFrom(targetType.inner()))
 				return toJsonMap(val2);
+			// A type with a swap is read as the swap's surrogate class and then unswapped.
+			var swap = targetType.getSwap(this);
+			if (nn(swap)) {
+				var swapType = swap.getSwapClassMeta(this);
+				if (!swapType.isObject())
+					return unswap(swap, convertValue(val2, swapType), targetType);
+			}
 			if (targetType.isBean()) {
 				var typeName = (String) val2.get(getBeanTypePropertyName(targetType));
 				var beanType = targetType;

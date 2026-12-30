@@ -275,18 +275,25 @@ public class YamlSerializerSession extends WriterSerializerSession implements Re
 
 			addAtt.ifSet(() -> out.yamlIndent(i)).set();
 
-			ClassMeta<?> actualType = value == null ? cMeta : getClassMetaForObject(value, cMeta);
-			if (value != null && isComplexValue(actualType)) {
+			// Unwrap Optional so the layout (inline vs. block) is chosen from the wrapped value.
+			var v = value;
+			var cm = cMeta;
+			if (v != null && isOptional(getClassMetaForObject(v, cMeta))) {
+				v = getOptionalValue(v);
+				cm = getOptionalType(cMeta);
+			}
+			ClassMeta<?> actualType = v == null ? cm : getClassMetaForObject(v, cm);
+			if (v != null && isComplexValue(actualType)) {
 				out.keyName(key).w(": ");
 				if (actualType.isCollectionOrArrayOrOptional()) {
-					writeAnything(out, value, cMeta, key, pMeta, false);
+					writeAnything(out, v, cm, key, pMeta, false);
 				} else {
 					out.yamlIndent(i + 1);
-					writeAnything(out, value, cMeta, key, pMeta, true);
+					writeAnything(out, v, cm, key, pMeta, true);
 				}
 			} else {
 				out.key(key);
-				writeAnything(out, value, cMeta, key, pMeta, true);
+				writeAnything(out, v, cm, key, pMeta, true);
 			}
 		});
 
@@ -313,18 +320,25 @@ public class YamlSerializerSession extends WriterSerializerSession implements Re
 			Object value = x.getValue();
 			Object key = generalize(x.getKey(), keyType);
 
-			ClassMeta<?> actualType = value == null ? valueType : getClassMetaForObject(value, valueType);
-			if (value != null && isComplexValue(actualType)) {
+			// Unwrap Optional so the layout (inline vs. block) is chosen from the wrapped value.
+			var v = value;
+			var vt = valueType;
+			if (v != null && isOptional(getClassMetaForObject(v, valueType))) {
+				v = getOptionalValue(v);
+				vt = getOptionalType(valueType);
+			}
+			ClassMeta<?> actualType = v == null ? vt : getClassMetaForObject(v, vt);
+			if (v != null && isComplexValue(actualType)) {
 				out.keyName(toString(key)).w(": ");
 				if (actualType.isCollectionOrArrayOrOptional()) {
-					writeAnything(out, value, valueType, (key == null ? null : toString(key)), null, false);
+					writeAnything(out, v, vt, (key == null ? null : toString(key)), null, false);
 				} else {
 					out.yamlIndent(i + 1);
-					writeAnything(out, value, valueType, (key == null ? null : toString(key)), null, true);
+					writeAnything(out, v, vt, (key == null ? null : toString(key)), null, true);
 				}
 			} else {
 				out.key(toString(key));
-				writeAnything(out, value, valueType, (key == null ? null : toString(key)), null, true);
+				writeAnything(out, v, vt, (key == null ? null : toString(key)), null, true);
 			}
 		});
 
