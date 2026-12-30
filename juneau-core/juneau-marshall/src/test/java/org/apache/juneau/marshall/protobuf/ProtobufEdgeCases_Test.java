@@ -165,4 +165,22 @@ class ProtobufEdgeCases_Test extends TestBase {
 		// nulls skipped -> two tagged strings.
 		assertEquals("12 01 61 12 01 62", ser(a));
 	}
+
+	public static class OptionalHolder {
+		public Optional<String> name;
+		public Optional<Integer> count;
+		public String plain;
+		public OptionalHolder() { /* Public no-arg constructor required for Juneau bean recognition. */ }
+	}
+
+	@Test
+	void a11_emptyOptionalRoundTripsAsEmpty() throws Exception {
+		var a = new OptionalHolder();
+		a.name = Optional.empty();
+		a.count = Optional.of(5);
+		var b = roundTrip(a, OptionalHolder.class);
+		assertEquals(Optional.empty(), b.name);
+		assertEquals(Optional.of(5), b.count);
+		assertNull(b.plain);
+	}
 }

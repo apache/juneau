@@ -182,6 +182,11 @@ public class ProtobufParserSession extends InputStreamParserSession {
 			setProperty(m, entry, convertToType(map, entry.propertyType()));
 		});
 
+		// An empty Optional is omitted on the wire, so an Optional property that is still unset was empty.
+		m.getMeta().getProperties().values().stream()
+			.filter(pm -> pm.canRead() && pm.canWrite() && ((ClassMeta<?>)pm.getBeanInfo()).isOptional() && m.get(pm.getName()) == null)
+			.forEach(pm -> m.put(pm.getName(), Optional.empty()));
+
 		return checkRequired(m).getBean();
 	}
 

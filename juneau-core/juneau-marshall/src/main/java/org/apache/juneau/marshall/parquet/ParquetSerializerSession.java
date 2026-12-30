@@ -142,7 +142,15 @@ public class ParquetSerializerSession extends OutputStreamSerializerSession impl
 			writeEmptyFile(out);
 			return;
 		}
-		var first = rows.get(0);
+		// A leading null element is written as an empty wrapper row; take the schema from the first real row instead,
+		// so that the bean rows that follow keep their columns.
+		Object first = rows.get(0);
+		for (Object r : rows) {
+			if (! isNullPlaceholder(r)) {
+				first = r;
+				break;
+			}
+		}
 		List<ParquetSchemaElement> schema;
 		// collectBeans() always returns rows whose first element is a BeanMap (bean / collection / array /
 		// single-value roots, all BeanMap-wrapped) or a Map (string-keyed and non-string-keyed map roots),
@@ -333,6 +341,10 @@ public class ParquetSerializerSession extends OutputStreamSerializerSession impl
 	public static class ValueHolder {
 		/** The wrapped value. */
 		public Object value;
+	}
+
+	private static boolean isNullPlaceholder(Object row) {
+		return row instanceof BeanMap<?> bm && bm.getBean() instanceof ValueHolder h && h.value == null;
 	}
 
 	private static Object createWrapperBean(Object value) throws SerializeException {

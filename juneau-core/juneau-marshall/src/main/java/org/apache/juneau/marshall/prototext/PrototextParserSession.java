@@ -384,11 +384,13 @@ public class PrototextParserSession extends ReaderParserSession implements Recor
 		if (val instanceof Map val2) {
 			if (JsonMap.class.isAssignableFrom(targetType.inner()))
 				return toJsonMap(val2);
-			// A type with a swap is read as the swap's surrogate class and then unswapped.
+			// A type with a swap to a bean or map is read as the swap's surrogate class and then unswapped.  This
+			// mirrors the serializer, which only swaps bean/map surrogates; any other surrogate (e.g. String) is not
+			// applied to a message, so the wire map still holds the original bean's fields.
 			var swap = targetType.getSwap(this);
 			if (nn(swap)) {
 				var swapType = swap.getSwapClassMeta(this);
-				if (!swapType.isObject())
+				if (swapType.isBean() || swapType.isMap())
 					return unswap(swap, convertValue(val2, swapType), targetType);
 			}
 			if (targetType.isBean()) {

@@ -339,10 +339,12 @@ public class MarkdownSerializerSession extends WriterSerializerSession implement
 						row[i + colOffset] = bm.getPropertyMeta(headers[i]) == null ? "" : writeInlineValue(bm.get(headers[i]));
 					}
 				} else if (swappedCm.isMap()) {
-					var map = (Map<?,?>) swapped;
+					// Columns are named by the key's text (see addColumns), so look cells up by that text too.
+					var byColumn = new HashMap<String,Object>();
+					((Map<?,?>) swapped).forEach((k, v) -> byColumn.put(columnName(k), v));
 					for (var i = 0; i < headers.length; i++) {
 						// A column this row's map does not have (rows share the union of keys) is left empty.
-						row[i + colOffset] = map.containsKey(headers[i]) ? writeInlineValue(map.get(headers[i])) : "";
+						row[i + colOffset] = byColumn.containsKey(headers[i]) ? writeInlineValue(byColumn.get(headers[i])) : "";
 					}
 				}
 				w.tableRow(row);
@@ -560,8 +562,13 @@ public class MarkdownSerializerSession extends WriterSerializerSession implement
 			// Skip write-only properties: they are never serialized, so they get no column.
 			bm.keySet().stream().filter(k -> bm.getProperty(k).getMeta().canRead()).forEach(columns::add);
 		} else if (item instanceof Map<?,?> map2) {
-			map2.keySet().stream().map(Object::toString).forEach(columns::add);
+			map2.keySet().forEach(k -> columns.add(columnName(k)));
 		}
+	}
+
+	/** Returns the column name for a map key; a null key is named like {@link #writeMap} writes it. */
+	private String columnName(Object key) {
+		return key == null ? nullValue : toString(key);
 	}
 
 	/**

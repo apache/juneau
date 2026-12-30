@@ -540,9 +540,10 @@ public class MarkdownParserSession extends ReaderParserSession implements Record
 			var m = newGenericMap();
 			for (var i = 0; i < headers.size(); i++) {
 				var header = headers.get(i);
-				if (eq(header, "_type"))
-					continue;
 				var val = i < cells.size() ? cells.get(i) : null;
+				// An empty cell is a column that this row does not have (heterogeneous rows share the union of columns).
+				if (eq(header, "_type") || val == null || val.isBlank())
+					continue;
 				m.put(header, readCellValue(val, object(), null));
 			}
 			if (typeColIndex >= 0 && m.size() > 0)
@@ -575,11 +576,9 @@ public class MarkdownParserSession extends ReaderParserSession implements Record
 			var valueType = actualType.getValueType() != null ? actualType.getValueType() : object();
 			for (var i = 0; i < headers.size(); i++) {
 				var header = headers.get(i);
-				if (eq(header, "_type"))
-					continue;
 				var rawVal = i < cells.size() ? cells.get(i) : null;
 				// An empty cell is a key that this row's map does not have (rows share the union of keys).
-				if (rawVal == null || rawVal.isBlank())
+				if (eq(header, "_type") || rawVal == null || rawVal.isBlank())
 					continue;
 				var key = convertAttrToType(map, header, keyType);
 				// Pass the map being built as the outer when parsing values - mirrors the
