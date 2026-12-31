@@ -1186,7 +1186,10 @@ public class ParquetParserSession extends InputStreamParserSession implements Re
 
 	private static List<Object> readMapKeyValueColumnChunk(byte[] fileBytes, ColumnChunkMeta cc, int numRows, boolean trimStrings, int maxLength, long maxCount, DecompressionBudget budget) throws ParseException {
 		var flattened = readLeveledEntries(fileBytes, cc, MAP_MAX_DEF, MAP_MAX_REP, trimStrings, maxLength, maxCount, budget);
-		return reconstructRowsFromListColumn(flattened, numRows, MAP_MAX_DEF, maxCount);
+		var rows = reconstructRowsFromListColumn(flattened, numRows, MAP_MAX_DEF, maxCount);
+		// A row written with definition level 0 had no entries; it reads back as an empty entry list.
+		rows.replaceAll(r -> r == null ? l() : r);
+		return rows;
 	}
 
 	/**

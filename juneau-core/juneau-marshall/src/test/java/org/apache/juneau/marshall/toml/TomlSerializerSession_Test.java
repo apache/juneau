@@ -24,6 +24,7 @@ import java.util.*;
 import java.util.concurrent.*;
 
 import org.apache.juneau.*;
+import org.apache.juneau.marshall.*;
 import org.junit.jupiter.api.*;
 
 /**
@@ -723,5 +724,42 @@ class TomlSerializerSession_Test extends TestBase {
 		var toml = TomlSerializer.DEFAULT.write(m);
 		assertTrue(toml.contains("tags = ["), () -> "Expected inline array but got: " + toml);
 		assertTrue(toml.contains("\"red\""));
+	}
+
+	//-----------------------------------------------------------------------------------------------------------------
+	// Custom type-property name round trip
+	//-----------------------------------------------------------------------------------------------------------------
+
+	@Marshalled(dictionary={Z_Cat.class, Z_Dog.class}, typePropertyName="kind")
+	public static class Z_Animal {
+		public String name;
+	}
+
+	@Marshalled(typeName="cat")
+	public static class Z_Cat extends Z_Animal {
+		public int lives;
+	}
+
+	@Marshalled(typeName="dog")
+	public static class Z_Dog extends Z_Animal {
+		public boolean barks;
+	}
+
+	public static class Z_Owner {
+		public Z_Animal pet;
+	}
+
+	@Test
+	void z01_customTypePropertyName_roundTrip() throws Exception {
+		var o = new Z_Owner();
+		var c = new Z_Cat();
+		c.name = "Tom";
+		c.lives = 9;
+		o.pet = c;
+		var toml = TomlSerializer.create().addBeanTypes().build().write(o);
+		assertTrue(toml.contains("kind"), toml);
+		var o2 = TomlParser.DEFAULT.read(toml, Z_Owner.class);
+		assertInstanceOf(Z_Cat.class, o2.pet);
+		assertEquals(9, ((Z_Cat)o2.pet).lives);
 	}
 }

@@ -246,9 +246,12 @@ public class TomlSerializerSession extends WriterSerializerSession implements Re
 			cMeta = object();
 		ClassMeta<?> aType = value == null ? cMeta : getClassMetaForObject(value, cMeta);
 
-		// Apply swap
+		// Apply swap.  Without a swap the declared type is passed through so the bean type marker
+		// (and its type-property name) can be resolved against it.
+		var declaredType = cMeta;
 		var swap = aType.getSwap(this);
 		if (nn(swap)) {
+			declaredType = null;
 			value = swap(swap, value);
 			aType = swap.getSwapClassMeta(this);
 			if (aType.isObject())
@@ -263,7 +266,7 @@ public class TomlSerializerSession extends WriterSerializerSession implements Re
 		if (value == null)
 			w.stringValue(ctx.getNullValue());
 		else
-			writeValue(w, value, aType, pMeta);
+			writeValue(w, value, declaredType == null ? aType : declaredType, pMeta);
 		w.w('\n');
 	}
 
@@ -306,7 +309,7 @@ public class TomlSerializerSession extends WriterSerializerSession implements Re
 		}
 		// A bean or map in value position (after '=' or inside an array) can only be an inline table.
 		if (aType.isBean()) {
-			writeInlineTable(w, toBeanMap(value), typeName);
+			writeInlineTable(w, toBeanMap(value), typeName, declaredType);
 		} else if (aType.isMap()) {
 			writeInlineTable(w, (Map<?,?>)value);
 		} else if (aType.isNumber()) {
@@ -392,12 +395,12 @@ public class TomlSerializerSession extends WriterSerializerSession implements Re
 		writeValue(w, value, aType, null);
 	}
 
-	private void writeInlineTable(TomlWriter w, BeanMap<?> bm, String typeName) throws SerializeException {
+	private void writeInlineTable(TomlWriter w, BeanMap<?> bm, String typeName, ClassMeta<?> declaredType) throws SerializeException {
 		w.inlineTableStart();
 		boolean[] first = {true};
 		if (nn(typeName)) {
 			first[0] = false;
-			writeKey(w, getBeanTypePropertyName());
+			writeKey(w, getBeanTypePropertyName(declaredType));
 			w.w(" = ");
 			w.stringValue(typeName);
 		}
