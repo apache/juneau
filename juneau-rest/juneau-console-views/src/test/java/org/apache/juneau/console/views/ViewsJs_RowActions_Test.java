@@ -193,7 +193,7 @@ class ViewsJs_RowActions_Test extends TestBase {
 		var fn = functionBody(body, "function buildActionRequest(");
 		// The 5th param, and the substitution call hoisted into a local (so the resolved-URL guards
 		// can see it) - `url: url`, not `url: action.endpoint` and not the inline substitution call anymore.
-		assertTrue(fn.contains("buildActionRequest(action, token, headerName, extra, rowData)"), fn);
+		assertTrue(fn.contains("buildActionRequest(action, token, headerName, extra, rowData, context)"), fn);
 		assertTrue(fn.contains("substituteRowActionEndpoint(action.endpoint, rowData)"), fn);
 		assertTrue(fn.contains("url: url"), fn);
 		assertFalse(fn.contains("url: action.endpoint"), fn);

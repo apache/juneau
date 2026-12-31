@@ -424,6 +424,120 @@ public abstract class BeanQuerySession<T> implements AutoCloseable {
 	}
 
 	/**
+	 * Groups every matching row of one query by one or more fields, optionally keeping member rows per group.
+	 *
+	 * <p>
+	 * The default implementation reads the matches with {@link #scanValues} in pages of 1000, so every session gets it;
+	 * a backend may override it to push grouping down.  The query's filter, search and sort apply.  Its position and
+	 * limit are ignored, because grouping always sees the whole match set.  The query's view, when set, must include
+	 * every grouped field.
+	 *
+	 * <h4 class='section'>Details:</h4>
+	 * <ul>
+	 * 	<li>A key entry is the raw property value; a blank string or <jk>null</jk> becomes a <jk>null</jk> entry.
+	 * 	<li>Member rows keep the query's sort order.
+	 * 	<li>Groups come in the order keys were first met, after any seeded by {@link GroupBy#complete(int, List)}.
+	 * </ul>
+	 *
+	 * @param <A> The accumulator type.
+	 * @param query The query.  Must not be <jk>null</jk>.
+	 * @param spec The grouping.  Must not be <jk>null</jk>.
+	 * @return The groups.
+	 * @throws BeanQuerySyntaxException If the query breaks a rule.
+	 * @throws BeanQueryExecutionException If the engine fails.
+	 */
+	@SuppressWarnings({
+		"java:S3776" // Grouping interleaves paging, seeding, overflow and member-row limits in a single pass.
+	})
+	public <A> Grouped<A> group(BeanQuery query, GroupBy<A> spec) {
+		reqnn("query", query);
+		reqnn("spec", spec);
+		var scanQuery = query;
+		if (query.getPosition() != null && query.getPosition() != 0)
+			scanQuery = query.copy().position(0).build();
+		var fields = spec.fields();
+		var groups = new LinkedHashMap<List<Object>,GroupAcc<A>>();
+		seedGroups(spec, groups);
+		var overflow = new boolean[] { false };
+		var rowsPer = spec.rows();
+		var from = spec.rowsOffset();
+		var limit = spec.maxRows();
+		var seen = new long[] { 0 };
+		var delivered = scanValues(scanQuery, 1000, limit == Long.MAX_VALUE ? limit : limit + 1, page -> {
+			for (var row : page) {
+				if (++seen[0] > limit)
+					return false;  // One row past the cap proves the scan was cut short.
+				var key = new ArrayList<Object>(fields.size());
+				for (var f : fields)
+					key.add(groupKeyPart(row.get(f)));
+				var acc = groups.get(key);
+				if (acc == null) {
+					if (groups.size() >= spec.maxGroups()) {
+						overflow[0] = true;
+						continue;  // Drop only the extra key; later rows for existing keys still count.
+					}
+					acc = new GroupAcc<>(spec.init() == null ? null : spec.init().get());
+					groups.put(key, acc);
+				}
+				if (acc.count >= from && acc.rows.size() < rowsPer)
+					acc.rows.add(new LinkedHashMap<>(row));
+				acc.count++;
+				if (spec.add() != null)
+					spec.add().accept(acc.reduced, row);
+			}
+			return true;
+		});
+		var out = new ArrayList<Group<A>>(groups.size());
+		for (var e : groups.entrySet()) {
+			var a = e.getValue();
+			out.add(new Group<>(Collections.unmodifiableList(e.getKey()), a.count, Collections.unmodifiableList(a.rows), rowsPer > 0 && a.count > (long)from + rowsPer, a.reduced));
+		}
+		var truncated = delivered > limit;
+		return new Grouped<>(Collections.unmodifiableList(out), Math.min(delivered, limit), truncated, overflow[0]);
+	}
+
+	private static final class GroupAcc<A> {
+		long count;
+		final List<Map<String,Object>> rows = new ArrayList<>();
+		final A reduced;
+
+		GroupAcc(A reduced) {
+			this.reduced = reduced;
+		}
+	}
+
+	private static Object groupKeyPart(Object v) {
+		if (v instanceof CharSequence cs && cs.toString().isBlank())
+			return null;
+		return v;
+	}
+
+	private static <A> void seedGroups(GroupBy<A> spec, Map<List<Object>,GroupAcc<A>> groups) {
+		var n = spec.fields().size();
+		for (var i = 0; i < n; i++)
+			if (spec.completeKeys(i) == null)
+				return;
+		var keys = new ArrayList<List<Object>>();
+		keys.add(new ArrayList<>());
+		for (var i = 0; i < n; i++) {
+			var next = new ArrayList<List<Object>>();
+			for (var prefix : keys) {
+				for (var k : spec.completeKeys(i)) {
+					var l = new ArrayList<>(prefix);
+					l.add(groupKeyPart(k));
+					next.add(l);
+				}
+			}
+			keys = next;
+		}
+		for (var k : keys) {
+			if (groups.size() >= spec.maxGroups())
+				return;
+			groups.putIfAbsent(k, new GroupAcc<>(spec.init() == null ? null : spec.init().get()));
+		}
+	}
+
+	/**
 	 * Engine hook behind {@link #scanValues}.  The default pages through the resolved query with offsets.
 	 *
 	 * @param query The resolved query.

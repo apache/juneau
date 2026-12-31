@@ -28,8 +28,9 @@ import org.junit.jupiter.api.condition.*;
 import org.junit.jupiter.api.extension.*;
 
 /**
- * The Deals board in the real browser: a rep's new deal shows in its own row and the manager moves it to another
- * stage through the "Move to" menu, the move is kept after a reload, and a viewer sees the board with no move menus.
+ * The Deals board in the real browser: the table's board view, with a rep's new deal in its own row and the manager
+ * moving it to another stage through the "Move to" menu, the move kept after a reload, the board and the table
+ * switching by the URL, a card opening its detail dialog, and a viewer seeing the board with no move menus.
  */
 @EnabledIfSystemProperty(named=PetstoreBrowser.GATE, matches="true", disabledReason=PetstoreBrowser.DISABLED)
 class PetstoreDealsBoard_BrowserTest extends TestBase {
@@ -39,6 +40,7 @@ class PetstoreDealsBoard_BrowserTest extends TestBase {
 
 	private static final String DAY = "2033-06-01";
 	private static final String NAME = "Board browser deal";
+	private static final String BOARD = "/console/deals?state=view(board)";
 
 	private static Map<String,Map<String,Object>> report;
 
@@ -51,7 +53,9 @@ class PetstoreDealsBoard_BrowserTest extends TestBase {
 	}
 
 	/** The card for the test deal, found by its title. */
-	private static final String CARD = "[...document.querySelectorAll('.jc-board-card')].find(c => c.textContent.includes('" + NAME + "'))";
+	private static final String CARD = "[...document.querySelectorAll('.juneau-board-card')].find(c => c.textContent.includes('" + NAME + "'))";
+
+	private static final String LANE = CARD + ".closest('.juneau-board-cell').getAttribute('data-lane')";
 
 	@BeforeAll
 	static void probe() throws Exception {
@@ -61,23 +65,44 @@ class PetstoreDealsBoard_BrowserTest extends TestBase {
 		PetstoreTestServer.consoleCall(base, "POST", "/console/deals/" + id + "/lines", "{\"petId\":1,\"quantity\":1,\"unitPrice\":100}", "petstore-rep");
 
 		report = run("deals-board", base, List.of(
-			Map.of("name", "manager", "path", "/console/deals/board", "headers", Map.of("Authorization", "Bearer petstore-manager"),
+			Map.of("name", "manager", "path", BOARD, "headers", Map.of("Authorization", "Bearer petstore-manager"),
 				"actions", List.of(
 					wait(CARD),
-					eval("window.__laneBefore = " + CARD + ".closest('.jc-board-cell').dataset.lane"),
-					eval("window.__menus = document.querySelectorAll('.jc-board-menu-button').length"),
-					eval(CARD + ".querySelector('.jc-board-menu-button').click()"),
-					wait("document.querySelector('.jc-board-menu [role=menuitem]')"),
-					eval("document.querySelector('.jc-board-menu [role=menuitem]').click()"),
-					wait("(() => { const c = " + CARD + "; return c && c.closest('.jc-board-cell').dataset.lane !== window.__laneBefore; })()")),
-				"queries", Map.of("menus", "window.__menus", "before", "window.__laneBefore", "after", CARD + ".closest('.jc-board-cell').dataset.lane",
-					"rows", "document.querySelectorAll('.jc-board-row-head').length")),
-			Map.of("name", "reload", "path", "/console/deals/board", "headers", Map.of("Authorization", "Bearer petstore-manager"),
+					eval("window.__laneBefore = " + LANE),
+					eval("window.__menus = document.querySelectorAll('.juneau-board-menu-button').length"),
+					eval(CARD + ".querySelector('.juneau-board-menu-button').click()"),
+					wait("document.querySelector('.juneau-board-menu [role=menuitem]')"),
+					eval("[...document.querySelectorAll('.juneau-board-menu [role=menuitem]')].find(i => i.textContent.includes('Qualified')).click()"),
+					wait("(() => { const c = " + CARD + "; return c && c.closest('.juneau-board-cell').getAttribute('data-lane') === 'QUALIFIED'; })()")),
+				"queries", Map.of("menus", "window.__menus", "before", "window.__laneBefore", "after", LANE,
+					"rows", "document.querySelectorAll('.juneau-board-row-head').length")),
+			Map.of("name", "reload", "path", BOARD, "headers", Map.of("Authorization", "Bearer petstore-manager"),
 				"actions", List.of(wait(CARD)),
-				"queries", Map.of("lane", CARD + ".closest('.jc-board-cell').dataset.lane")),
-			Map.of("name", "viewer", "path", "/console/deals/board", "headers", Map.of("Authorization", "Bearer petstore-viewer"),
-				"actions", List.of(wait(CARD)),
-				"queries", Map.of("menus", "document.querySelectorAll('.jc-board-menu-button').length", "cards", "document.querySelectorAll('.jc-board-card').length"))));
+				"queries", Map.of("lane", LANE)),
+			Map.of("name", "toggle", "path", BOARD, "headers", Map.of("Authorization", "Bearer petstore-manager"),
+				"actions", List.of(
+					wait(CARD),
+					eval("document.querySelector('[data-view=table]').click()"),
+					wait("[...document.querySelectorAll('.juneau-board-card')].every(c => c.offsetParent === null)"),
+					eval("window.__tableUrl = location.search"),
+					eval("document.querySelector('[data-view=board]').click()"),
+					wait(CARD)),
+				"queries", Map.of("tableUrl", "window.__tableUrl", "boardUrl", "location.search")),
+			Map.of("name", "detail", "path", BOARD, "headers", Map.of("Authorization", "Bearer petstore-manager"),
+				"actions", List.of(
+					wait(CARD),
+					eval(CARD + ".focus()"),
+					eval(CARD + ".dispatchEvent(new KeyboardEvent('keydown', {key: 'Enter', bubbles: true}))"),
+					wait("document.querySelector('dialog[open]')")),
+				"queries", Map.of("dialog", "document.querySelectorAll('dialog[open]').length")),
+			Map.of("name", "viewer", "path", BOARD, "headers", Map.of("Authorization", "Bearer petstore-viewer"),
+				"actions", List.of(
+					wait(CARD),
+					eval(CARD + ".querySelector('.juneau-board-menu-button')?.click()"),
+					wait("document.querySelector('.juneau-board-menu [role=menuitem]')")),
+				"queries", Map.of("moves", "[...document.querySelectorAll('.juneau-board-menu [role=menuitem]')].filter(i => i.textContent.includes('Qualified')).length",
+					"items", "document.querySelectorAll('.juneau-board-menu [role=menuitem]').length",
+					"cards", "document.querySelectorAll('.juneau-board-card').length"))));
 	}
 
 	@Test void a01_aManagerSeesTheDealAndMovesItWithTheMenu() {
@@ -85,17 +110,28 @@ class PetstoreDealsBoard_BrowserTest extends TestBase {
 		assertTrue(((Number)query(c, "menus")).intValue() > 0, "a manager can move cards");
 		assertTrue(((Number)query(c, "rows")).intValue() > 0, "swimlane rows render");
 		assertNotEquals(query(c, "before"), query(c, "after"));
+		assertEquals("QUALIFIED", query(c, "after"));
 	}
 
 	@Test void a02_theMoveSurvivesAReload() {
 		var c = assertClean(report, "reload");
-		var m = assertClean(report, "manager");
-		assertEquals(query(m, "after"), query(c, "lane"));
+		assertEquals("QUALIFIED", query(c, "lane"));
 	}
 
-	@Test void b01_aViewerSeesCardsButNoMoveMenus() {
+	@Test void a03_theViewSwitchesByTheUrl() {
+		var c = assertClean(report, "toggle");
+		assertFalse(String.valueOf(query(c, "tableUrl")).contains("view(board)"), String.valueOf(query(c, "tableUrl")));
+		assertTrue(String.valueOf(query(c, "boardUrl")).contains("view(board)"), String.valueOf(query(c, "boardUrl")));
+	}
+
+	@Test void a04_enterOnACardOpensTheDetailDialog() {
+		var c = assertClean(report, "detail");
+		assertEquals(1, ((Number)query(c, "dialog")).intValue());
+	}
+
+	@Test void b01_aViewerSeesCardsButNoMoveItems() {
 		var c = assertClean(report, "viewer");
-		assertEquals(0, ((Number)query(c, "menus")).intValue());
+		assertEquals(0, ((Number)query(c, "moves")).intValue());
 		assertTrue(((Number)query(c, "cards")).intValue() > 0);
 	}
 }

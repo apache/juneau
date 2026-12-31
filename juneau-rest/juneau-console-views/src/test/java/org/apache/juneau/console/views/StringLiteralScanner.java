@@ -85,8 +85,6 @@ final class StringLiteralScanner {
 
 	private static final Pattern LETTERS = Pattern.compile("[A-Za-z]{2,}");
 
-	private static final Pattern TWO_WORDS = Pattern.compile("(?<![A-Za-z])(?:[A-Za-z]{2,}+\\s++[A-Za-z]|[A-Za-z]\\s++[A-Za-z]{2})");
-
 	private static final Pattern ERROR_CODE = Pattern.compile("E-[A-Z]++-\\d++.*+");
 
 	private static final Pattern CLASSISH_MARK = Pattern.compile("[-_.#\\[:]");
@@ -420,8 +418,48 @@ final class StringLiteralScanner {
 		}
 	}
 
+	private static boolean isAsciiLetter(char c) {
+		return c >= 'A' && c <= 'Z' || c >= 'a' && c <= 'z';
+	}
+
+	private static boolean isRegexSpace(char c) {
+		return c == ' ' || c == '\t' || c == '\n' || c == '\u000B' || c == '\f' || c == '\r';
+	}
+
+	/**
+	 * True when a word is followed, after whitespace, by another word, and at least one of the two has two or more letters.
+	 *
+	 * <p>
+	 * A linear scan: it replaces a regular expression whose alternatives could backtrack over long runs.
+	 */
+	private static boolean hasTwoWords(String text) {
+		var n = text.length();
+		var i = 0;
+		while (i < n) {
+			if (! isAsciiLetter(text.charAt(i))) {
+				i++;
+				continue;
+			}
+			var runEnd = i;
+			while (runEnd < n && isAsciiLetter(text.charAt(runEnd)))
+				runEnd++;
+			var next = runEnd;
+			while (next < n && isRegexSpace(text.charAt(next)))
+				next++;
+			if (next > runEnd && next < n && isAsciiLetter(text.charAt(next))) {
+				var nextEnd = next;
+				while (nextEnd < n && isAsciiLetter(text.charAt(nextEnd)))
+					nextEnd++;
+				if (runEnd - i >= 2 || nextEnd - next >= 2)
+					return true;
+			}
+			i = runEnd;
+		}
+		return false;
+	}
+
 	private static boolean isProse(String text) {
-		if (! TWO_WORDS.matcher(text).find() || text.startsWith("<"))
+		if (! hasTwoWords(text) || text.startsWith("<"))
 			return false;
 		var classish = false;
 		var all = true;

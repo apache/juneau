@@ -17,7 +17,6 @@
 package org.apache.juneau.petstore.console.pages;
 
 import static org.apache.juneau.commons.utils.Shorts.*;
-import static org.apache.juneau.commons.utils.StringUtils.*;
 import static org.apache.juneau.console.freemarker.FreemarkerDsl.*;
 import static org.apache.juneau.petstore.auth.PetstoreRoles.*;
 
@@ -31,6 +30,7 @@ import org.apache.juneau.console.freemarker.*;
 import org.apache.juneau.console.views.*;
 import org.apache.juneau.console.views.RowAction.*;
 import org.apache.juneau.console.views.TableSpec.*;
+import org.apache.juneau.console.widgets.*;
 import org.apache.juneau.petstore.console.data.*;
 import org.apache.juneau.petstore.console.activities.*;
 import org.apache.juneau.petstore.dto.*;
@@ -72,87 +72,11 @@ public final class DealsPageBuilders {
 	 */
 	public static PageSpec deals(List<String> roles, String user, Labels labels) {
 		return pageSpec().tab("deals").toolkit("views", "datatables-buttons", "datatables-export")
-			.html("view-toggle", labels.text("petstore.deals.view.label"), viewToggle(labels, false))
 			.facts(Map.of("viewer", ViewerFacts.of(roles, user)))
 			.topic(topicDecl(ROWS_TOPIC).retain(false).publisher(Publisher.SERVER))
 			.bridge(BridgeDecl.sse("deals-feed", "servlet:/juneau-bus/session").downstream(ROWS_TOPIC))
 			.table(dealsTable(roles, user, labels), c -> c.title(labels.text("petstore.deals.title")).subscribes(Subscription.to(ROWS_TOPIC).as("rows")));
 	}
-
-	/** The table and board links; the current view is plain text, the other one a link. */
-	private static String viewToggle(Labels labels, boolean board) {
-		var label = escapeHtml(labels.text("petstore.deals.view.label"));
-		var table = escapeHtml(labels.text("petstore.deals.view.table"));
-		var cards = escapeHtml(labels.text("petstore.deals.view.board"));
-		var links = board ? "<a href=\"/console/deals\">" + table + "</a> | <strong>" + cards + "</strong>"
-			: "<strong>" + table + "</strong> | <a href=\"/console/deals/board\">" + cards + "</a>";
-		return "<nav aria-label=\"" + label + "\">" + links + "</nav>";
-	}
-
-	/**
-	 * The Deals board page: the table's deals as cards, a column per stage and (by default) a row per owner.
-	 *
-	 * <p>
-	 * The page carries one {@code board} card.  Its body names the deal fields, the stage columns, the endpoint that
-	 * answers the grid and the two calls a move makes (the stage call and, for managers, the owner call); the script
-	 * that draws it ({@code petstore-board.js}) knows none of those names.  The card-level flags {@code canChangeStage}
-	 * and {@code canReassign} on every deal come from the server, so a rep and a viewer see the same page with fewer drop
-	 * targets.
-	 *
-	 * @param roles The viewer's roles.
-	 * @param user The viewer's principal name, or <jk>null</jk> when nobody is signed in.
-	 * @param labels The label lookup for the request language.
-	 * @return The page spec.
-	 */
-	public static PageSpec board(List<String> roles, String user, Labels labels) {
-		var stages = Arrays.stream(DealStage.values()).map(Enum::name).toList();
-		var text = new LinkedHashMap<String,Object>();
-		var stageLabels = new LinkedHashMap<String,Object>();
-		for (var st : stages)
-			stageLabels.put(st, labels.text("petstore.deals.stage." + st.toLowerCase(Locale.ROOT)));
-		text.put("lanes", stageLabels);
-		for (var k : BOARD_LABELS)
-			text.put(k, labels.text("petstore.deals.board." + k));
-		var presets = new ArrayList<Map<String,Object>>();
-		for (var id : List.of("all", "open", "mine", "closing-this-month", "needs-approval")) {
-			var hidden = (eq(id, "mine") && (user == null || user.isBlank())) || (eq(id, "needs-approval") && ! isManager(roles));
-			if (! hidden)
-				presets.add(Map.of("id", id, "label", labels.text("petstore.deals.board.preset." + id)));
-		}
-		var swimlanes = List.of(Map.of("id", "owner", "label", labels.text("petstore.deals.board.swimlane.owner")),
-			Map.of("id", "none", "label", labels.text("petstore.deals.board.swimlane.none")));
-		var move = new LinkedHashMap<String,Object>();
-		move.put("endpoint", "/console/deals/{id}/stage");
-		move.put("method", "PUT");
-		move.put("body", Map.of("stage", "{lane}"));
-		move.put("confirmForm", Map.of("LOST", "lostReason"));
-		var card = new LinkedHashMap<String,Object>();
-		card.put("id", "id");
-		card.put("title", "name");
-		card.put("subtitle", "accountName");
-		card.put("amount", "amount");
-		card.put("date", "expectedClose");
-		card.put("owner", "owner");
-		card.put("priority", "priority");
-		card.put("badge", "pendingApprovals");
-		card.put("href", "/console/deals/{id}/summary");
-		card.put("canMove", "canChangeStage");
-		card.put("canSwimlane", "canReassign");
-		var board = cardSpec("board", "deals-board").title(labels.text("petstore.deals.title"))
-			.body("lane", "stage").body("lanes", stages).body("laneAggregate", Map.of("fn", "SUM", "field", "amount"))
-			.body("swimlane", "owner").body("card", card).body("dataUrl", "/console/deals/board/data")
-			.body("move", move).body("swimlaneMove", Map.of("endpoint", "/console/deals/{id}/owner", "method", "PUT", "body", Map.of("owner", "{swimlane}")))
-			.body("bodyWrap", "fields").body("moreUrl", "/console/deals").body("presets", presets).body("swimlaneOptions", swimlanes).body("labels", text);
-		return pageSpec().tab("deals").toolkit("views")
-			.init("/console/deals/board/petstore-board.js").css("/console/deals/board/petstore-board.css")
-			.html("view-toggle", labels.text("petstore.deals.view.label"), viewToggle(labels, true))
-			.card(board);
-	}
-
-	/** The board's interface strings, under {@code petstore.deals.board.}. */
-	private static final List<String> BOARD_LABELS = List.of("swimlane", "preset", "refresh", "empty", "other", "unassigned", "allDeals", "more",
-		"moveTo", "stage", "owner", "pickedUp", "droppedOn", "cancelled", "moved", "failed", "approvals", "priority", "collapse", "expand", "locked",
-		"loading", "column", "row", "total", "lostReason", "confirm", "cancel");
 
 	/**
 	 * The Deals table: the page builds it, and the query, row and export endpoints reuse it so all of them agree on
@@ -197,7 +121,7 @@ public final class DealsPageBuilders {
 			t.filterPreset(filterPreset("mine").filter("owner", "$eq($me)").filter("stage", "$in(LEAD,QUALIFIED,PROPOSAL,NEGOTIATION)").sort("expectedClose", Sort.ASC));
 		if (manager)
 			t.filterPreset(filterPreset("needs-approval").labelKey("needsApproval").filter("pendingApprovals", "$gt(0)").sort("expectedClose", Sort.ASC));
-		var owner = column("owner").searchType(SearchType.TEXT);
+		var owner = column("owner").searchType(SearchType.TEXT).groupable(true);
 		if (canReassign(roles))
 			owner.render(Render.editSelect("edit-owner", "owner").options(PetstoreSeed.OWNERS.toArray(String[]::new)));
 		t.defaultFilter("open")
@@ -222,6 +146,7 @@ public final class DealsPageBuilders {
 			.ribbon(ribbon.export().copy().build());
 		if (writer)
 			t.rowActions(rowActions(manager, labels));
+		t.board(board(manager, writer, labels));
 		if (manager) {
 			var selection = selectionDef("id").selectAll(true).scope(SelectionDef.Scope.PERSISTENT).labelField("name");
 			t.selection(selection)
@@ -232,6 +157,39 @@ public final class DealsPageBuilders {
 						.bulkMode(BulkMode.AGGREGATE).form("/console/deals/bulk/stage-form")));
 		}
 		return t;
+	}
+
+	/**
+	 * The Deals board: a lane per stage, with the amounts totalled and, by default, a row per owner.
+	 *
+	 * <p>
+	 * A writer gets the stage move (each deal's own {@code canChangeStage} flag gates it) and the reason dialog a move to
+	 * Lost asks for; a manager also gets the owner move between rows.  A viewer sees the board and can move nothing.
+	 *
+	 * @param manager Whether the viewer is a manager.
+	 * @param writer Whether the viewer may change deals.
+	 * @param labels The label lookup for the request language.
+	 * @return The board definition.
+	 */
+	private static BoardDef board(boolean manager, boolean writer, Labels labels) {
+		var stages = Arrays.stream(DealStage.values()).map(Enum::name).toArray(String[]::new);
+		var stageLabels = new LinkedHashMap<String,String>();
+		for (var st : stages)
+			stageLabels.put(st, labels.text("petstore.deals.stage." + st.toLowerCase(Locale.ROOT)));
+		var def = BoardDef.create("stage").lanes(stages).laneLabels(stageLabels).laneAggregate(Aggregate.SUM, "amount").laneLimit(50)
+			.swimlanes("owner").swimlaneLimit(12).swimlaneValues(PetstoreSeed.OWNERS.toArray(String[]::new)).lockedLanes(DealStage.WON.name())
+			.card(BoardCard.create().title("{name}").subtitle("{accountName}").fields("amount", "expectedClose").chip("owner").chip("priority").badge("pendingApprovals"));
+		if (! writer)
+			return def;
+		def.move(rowAction("move-stage").labelKey("stage").endpoint("/console/deals/{id}/stage").method(Method.PUT).body("stage", "{lane}").noConfirm()
+			.enabledWhen("canChangeStage", Op.EQ, true, labels.text("petstore.deals.action.stageLocked")).onSuccess(OnSuccess.MERGE_ROW));
+		def.moveConfirm(DealStage.LOST.name(), rowAction("lose").labelKey("stage").endpoint("/console/deals/{id}/stage").method(Method.PUT).body("stage", DealStage.LOST.name())
+			.form("/console/deals/{id}/lost-form").present(Present.DIALOG)
+			.enabledWhen("canChangeStage", Op.EQ, true, labels.text("petstore.deals.action.stageLocked")).onSuccess(OnSuccess.MERGE_ROW));
+		if (manager)
+			def.swimlaneMove(rowAction("move-owner").labelKey("reassign").endpoint("/console/deals/{id}/owner").method(Method.PUT).body("owner", "{swimlane}").noConfirm()
+				.enabledWhen("canReassign", Op.EQ, true, labels.text("petstore.deals.action.ownerLocked")).onSuccess(OnSuccess.MERGE_ROW));
+		return def;
 	}
 
 	/** The stage cell: a select edit for a writer (the open stages the row offers), the status pill for everyone else. */

@@ -348,6 +348,7 @@ function bannerOf(x) { const b = x.table.__juneauPendingBanner; return b ? { tex
 	const settle = [];
 	t.ctx.rowCache = { sync: function (force) {
 		gapLog.push('sync:' + force);
+		// NOSONAR javascript:S7739 - the code under test feature-detects a thenable, so this stub must expose then
 		return { then: function (ok) { settle.push(ok); return this; } };
 	} };
 	TB.reloadAfterGap(t.table, t.ctx);
@@ -357,6 +358,7 @@ function bannerOf(x) { const b = x.table.__juneauPendingBanner; return b ? { tex
 	// a failed catch-up still reloads
 	t = makeTable('client');
 	const failed = [];
+	// NOSONAR javascript:S7739 - the code under test feature-detects a thenable, so this stub must expose then
 	t.ctx.rowCache = { sync: function () { return { then: function (ok, bad) { failed.push(bad); return this; } }; } };
 	TB.reloadAfterGap(t.table, t.ctx);
 	failed.forEach(function (bad) { bad(new Error('x')); });

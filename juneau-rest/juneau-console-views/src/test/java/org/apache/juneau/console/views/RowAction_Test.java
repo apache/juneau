@@ -39,4 +39,29 @@ class RowAction_Test extends TestBase {
 		assertEquals("mergeRow", RowAction.OnSuccess.MERGE_ROW.wire());
 		assertEquals("navigate", RowAction.OnSuccess.NAVIGATE.wire());
 	}
+
+	@Test void b01_body_serializesInInsertionOrder() {
+		var a = RowAction.create("m").method(RowAction.Method.PUT).endpoint("/x/{id}").body("stage", "{lane}").body("owner", "{swimlane}");
+		var json = Json.of(a);
+		assertTrue(json.contains("\"body\":{\"stage\":\"{lane}\",\"owner\":\"{swimlane}\"}"), json);
+		assertTrue(json.indexOf("\"body\"") > json.indexOf("\"endpoint\""), json);
+	}
+
+	@Test void b02_body_omittedWhenUnset() {
+		var json = Json.of(RowAction.create("m").method(RowAction.Method.PUT).endpoint("/x/{id}"));
+		assertFalse(json.contains("body"), json);
+	}
+
+	@Test void b03_body_reservedNamesRejected() {
+		var action = RowAction.create("m");
+		for (var name : new String[] { "action", "targetId", "idempotencyKey", "fields" }) {
+			var ex = assertThrows(IllegalArgumentException.class, () -> action.body(name, "x"));
+			assertTrue(ex.getMessage().contains(name), ex.getMessage());
+		}
+		assertThrows(IllegalArgumentException.class, () -> action.body(" ", "x"));
+	}
+
+	@Test void b04_body_nullTemplateBecomesBlank() {
+		assertEquals("", RowAction.create("m").body("stage", null).body.get("stage"));
+	}
 }

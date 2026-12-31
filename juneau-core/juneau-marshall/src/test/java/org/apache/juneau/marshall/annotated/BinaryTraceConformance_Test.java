@@ -108,7 +108,7 @@ class BinaryTraceConformance_Test extends TestBase {
 	}
 
 	@Test
-	void a01_cbor_invariants() throws Exception {
+	void a01_cbor_invariants() {
 		var count = 0;
 		for (var o : samples()) {
 			var ab = Cbor.annotate(o);
@@ -123,7 +123,7 @@ class BinaryTraceConformance_Test extends TestBase {
 	}
 
 	@Test
-	void a02_msgpack_invariants() throws Exception {
+	void a02_msgpack_invariants() {
 		for (var o : samples()) {
 			var ab = MsgPack.annotate(o);
 			var plain = MsgPack.of(o);
@@ -135,7 +135,7 @@ class BinaryTraceConformance_Test extends TestBase {
 	}
 
 	@Test
-	void a02b_bson_invariants() throws Exception {
+	void a02b_bson_invariants() {
 		for (var o : samples()) {
 			var ab = Bson.annotate(o);
 			var plain = Bson.of(o);
@@ -147,7 +147,7 @@ class BinaryTraceConformance_Test extends TestBase {
 	}
 
 	@Test
-	void a02c_smile_invariants() throws Exception {
+	void a02c_smile_invariants() {
 		var configured = new Smile(SmileSerializer.create().sharedStrings().endMarker().build(), SmileParser.DEFAULT);
 		var rawBinary = new Smile(SmileSerializer.create().rawBinary().sharedNames(false).build(), SmileParser.DEFAULT);
 		for (var o : samples()) {
@@ -167,7 +167,7 @@ class BinaryTraceConformance_Test extends TestBase {
 	}
 
 	@Test
-	void a02d_ion_binary_invariants() throws Exception {
+	void a02d_ion_binary_invariants() {
 		for (var o : samples()) {
 			var ab = IonBinary.annotate(o);
 			var plain = IonBinary.of(o);
@@ -179,7 +179,7 @@ class BinaryTraceConformance_Test extends TestBase {
 	}
 
 	@Test
-	void a02e_protobuf_invariants() throws Exception {
+	void a02e_protobuf_invariants() {
 		var samples = new ArrayList<Object>();
 		samples.add(new ProtobufAnnotate_Test.Bean());
 		samples.add(ProtobufAnnotate_Test.outer());
@@ -228,7 +228,7 @@ class BinaryTraceConformance_Test extends TestBase {
 	}
 
 	@Test
-	void a02g_parquet_invariants() throws Exception {
+	void a02g_parquet_invariants() {
 		var samples = new ArrayList<Object>();
 		samples.add(ParquetAnnotate_Test.people(1));
 		samples.add(ParquetAnnotate_Test.people(2));
@@ -255,7 +255,7 @@ class BinaryTraceConformance_Test extends TestBase {
 	}
 
 	@Test
-	void a03_instance_form_matches_static_form() throws Exception {
+	void a03_instance_form_matches_static_form() {
 		var o = new Bean();
 		assertEquals(Cbor.annotate(o).toText(), Cbor.DEFAULT.annotate(o).toText());
 		assertEquals(Cbor.annotate(o).toText(), Cbor.DEFAULT.writeAnnotated(o).toText());
@@ -275,7 +275,7 @@ class BinaryTraceConformance_Test extends TestBase {
 	}
 
 	@Test
-	void a04_reader_value_is_traced_as_string() throws Exception {
+	void a04_reader_value_is_traced_as_string() {
 		var m = new LinkedHashMap<String,Object>();
 		m.put("r", new StringReader("abc"));
 		var m2 = new LinkedHashMap<String,Object>();
@@ -288,7 +288,7 @@ class BinaryTraceConformance_Test extends TestBase {
 	}
 
 	@Test
-	void a05_values_are_capped() throws Exception {
+	void a05_values_are_capped() {
 		var ab = Cbor.annotate(repeat(500));
 		var v = ab.segments().get(0).value();
 		assertEquals(BinaryTracer.MAX_VALUE_LENGTH, v.length());
@@ -298,7 +298,7 @@ class BinaryTraceConformance_Test extends TestBase {
 	}
 
 	@Test
-	void a06_roles_and_labels() throws Exception {
+	void a06_roles_and_labels() {
 		var o = new LinkedHashMap<String,Object>();
 		o.put("list", List.of(7, 8));
 		o.put("n", 1);
@@ -317,7 +317,7 @@ class BinaryTraceConformance_Test extends TestBase {
 	}
 
 	@Test
-	void a07_bean_roles() throws Exception {
+	void a07_bean_roles() {
 		var s = Cbor.annotate(new Bean()).segments();
 		assertEquals(BinaryRole.FIELD_NAME, s.get(1).role());
 		assertEquals("age", s.get(1).label());
@@ -366,7 +366,7 @@ class BinaryTraceConformance_Test extends TestBase {
 	}
 
 	@Test
-	void a10_tracing_off_is_the_default() throws Exception {
+	void a10_tracing_off_is_the_default() {
 		// The plain serializer keeps working and never allocates a tracer; bytes are unchanged.
 		var o = new Bean();
 		assertArrayEquals(Cbor.of(o), Cbor.annotate(o).bytes());

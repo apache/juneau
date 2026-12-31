@@ -147,7 +147,7 @@ public final class ExportFormat {
 		if (v instanceof Time v2)
 			return v2.toLocalTime().toString();
 		if (v instanceof Date v2)
-			return Instant.ofEpochMilli(v2.getTime()).toString();   // not toInstant(): other java.sql types throw there: other java.sql types throw there
+			return Instant.ofEpochMilli(v2.getTime()).toString();   // not toInstant(): other java.sql types throw there
 		if (v instanceof Instant v2)
 			return v2.toString();
 		if (v instanceof OffsetDateTime v2)

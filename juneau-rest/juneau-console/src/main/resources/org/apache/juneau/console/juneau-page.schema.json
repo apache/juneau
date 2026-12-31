@@ -420,6 +420,8 @@
         "stickyHeader":  { "anyOf": [ { "type": "boolean" }, { "type": "string", "pattern": "^[0-9]+(\\.[0-9]+)?(px|em|rem|vh|dvh|svh|lvh|%)$" } ] },
         "maxSortKeys":   { "type": "integer", "minimum": 1, "maximum": 8 },
         "keyboardGrid":  { "type": "boolean" },
+        "board":         { "$ref": "#/$defs/board" },
+        "defaultView":   { "const": "board" },
         "freezeColumns": { "type": "integer", "minimum": 0 },
         "columnResize":  { "type": "boolean" },
         "responsive":    { "type": "boolean" },
@@ -602,6 +604,39 @@
         "onSuccess":       { "enum": ["redraw", "mergeRow"] },
         "enabledWhen":     { "type": "array", "items": { "$ref": "#/$defs/enabledRule" } },
         "visibleWhen":     { "type": "array", "items": { "$ref": "#/$defs/visibleRule" }, "description": "Rules that must all match, tested against the clicked point's fields (not the page facts). Always an array: a single object is refused." }
+      }
+    },
+    "board": {
+      "type": "object",
+      "required": ["lane", "lanes", "card"],
+      "description": "The board view of a table: a lane per value of one column, optional swimlanes, and a card template.",
+      "properties": {
+        "lane":              { "type": "string", "minLength": 1 },
+        "lanes":             { "type": "array", "minItems": 1, "items": { "type": "string" } },
+        "laneLabels":        { "type": "object", "additionalProperties": { "type": "string" } },
+        "laneAggregate":     { "type": "object", "required": ["fn"], "properties": { "fn": { "type": "string" }, "column": { "type": "string" } } },
+        "laneLimit":         { "type": "integer", "minimum": 1 },
+        "lockedLanes":       { "type": "array", "items": { "type": "string" } },
+        "swimlanes":         { "type": "string", "minLength": 1 },
+        "swimlaneLimit":     { "type": "integer", "minimum": 1 },
+        "swimlaneCollapsed": { "type": "boolean" },
+        "swimlaneOrder":     { "type": "string" },
+        "swimlaneValues":    { "type": "array", "items": { "type": "string" } },
+        "card": {
+          "type": "object",
+          "required": ["title"],
+          "properties": {
+            "title":    { "type": "string" },
+            "subtitle": { "type": "string" },
+            "fields":   { "type": "array", "items": { "type": "string" } },
+            "chips":    { "type": "array", "items": { "type": "string" } },
+            "badge":    { "type": "string" },
+            "menu":     { "type": "array", "items": { "$ref": "#/$defs/rowAction" } }
+          }
+        },
+        "move":              { "$ref": "#/$defs/rowAction" },
+        "moveConfirm":       { "type": "object", "additionalProperties": { "$ref": "#/$defs/rowAction" } },
+        "swimlaneMove":      { "$ref": "#/$defs/rowAction" }
       }
     },
     "enabledRule": { "type": "object", "required": ["field", "op"], "properties": { "field": { "type": "string" }, "op": { "type": "string" }, "value": true, "reason": { "type": "string" } } },

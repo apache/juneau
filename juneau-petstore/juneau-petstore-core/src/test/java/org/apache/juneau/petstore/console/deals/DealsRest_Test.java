@@ -330,4 +330,100 @@ class DealsRest_Test extends TestBase {
 			.get("/console/deals").accept("application/json").run().assertStatus(200).getContent().asString();
 		assertTrue(html.contains("petstore.deals.title"));
 	}
+
+	//-----------------------------------------------------------------------------------------------------------------
+	// e - flat bodies, and flat plus dialog fields
+	//-----------------------------------------------------------------------------------------------------------------
+
+	@Test void e01_mixedBodyStoresBoth() throws Exception {
+		var d = newDeal("rep01", "Mixed Body");
+		as("petstore-rep").put("/console/deals/" + d.getId() + "/stage", "{\"stage\":\"LOST\",\"fields\":{\"lostReason\":\"Budget\"}}").contentType("application/json").run().assertStatus(200);
+		var stored = store().getDeal(d.getId());
+		assertEquals(DealStage.LOST, stored.getStage());
+		assertEquals("Budget", stored.getLostReason());
+	}
+
+	@Test void e02_fieldsMapWinsOverFlat() throws Exception {
+		var d = newDeal("rep01", "Map Wins");
+		as("petstore-rep").put("/console/deals/" + d.getId() + "/stage", "{\"stage\":\"WON\",\"fields\":{\"stage\":\"LOST\",\"lostReason\":\"x\"}}").contentType("application/json").run().assertStatus(200);
+		assertEquals(DealStage.LOST, store().getDeal(d.getId()).getStage());
+	}
+
+	@Test void e03_flatWithFrameworkMembers() throws Exception {
+		var d = newDeal("rep01", "Framework Members");
+		as("petstore-rep").put("/console/deals/" + d.getId() + "/stage", "{\"action\":\"move-stage\",\"targetId\":\"1\",\"idempotencyKey\":\"k\",\"stage\":\"QUALIFIED\"}").contentType("application/json").run().assertStatus(200);
+		assertEquals(DealStage.QUALIFIED, store().getDeal(d.getId()).getStage());
+	}
+
+	@Test void e04_flatOwnerManagerOkRep403() throws Exception {
+		var d = newDeal("rep01", "Flat Owner");
+		as("petstore-rep").put("/console/deals/" + d.getId() + "/owner", "{\"owner\":\"rep02\"}").contentType("application/json").run().assertStatus(403);
+		as("petstore-manager").put("/console/deals/" + d.getId() + "/owner", "{\"owner\":\"rep02\"}").contentType("application/json").run().assertStatus(200);
+		assertEquals("rep02", store().getDeal(d.getId()).getOwner());
+	}
+
+	//-----------------------------------------------------------------------------------------------------------------
+	// g - the board facet
+	//-----------------------------------------------------------------------------------------------------------------
+
+	private static JsonMap boardOf(String token) throws Exception {
+		var table = assertPage(page(as(token), "/console/deals")).card("deals").getMap("table");
+		return table.getMap("board");
+	}
+
+	@Test void g01_boardIsDeclaredOnTheDealsTable() throws Exception {
+		var manager = boardOf("petstore-manager");
+		assertSize(6, manager.getList("lanes"));
+		assertEquals("{lane}", manager.getMap("move").getMap("body").getString("stage"));
+		assertEquals("{swimlane}", manager.getMap("swimlaneMove").getMap("body").getString("owner"));
+		assertTrue(manager.getMap("moveConfirm").containsKey("LOST"), manager.toString());
+		var rep = boardOf("petstore-rep");
+		assertNotNull(rep.get("move"));
+		assertNull(rep.get("swimlaneMove"), rep.toString());
+		var viewer = boardOf("petstore-viewer");
+		assertNull(viewer.get("move"), viewer.toString());
+		assertNull(viewer.get("moveConfirm"), viewer.toString());
+		assertNull(viewer.get("swimlaneMove"), viewer.toString());
+	}
+
+	@Test void g02_ownerIsGroupable() throws Exception {
+		var cols = assertPage(page(as("petstore-manager"), "/console/deals")).card("deals").getMap("table").getList("columns").elements(JsonMap.class);
+		var owner = new ArrayList<JsonMap>();
+		for (var c : cols)
+			if ("owner".equals(c.getString("key")))
+				owner.add(c);
+		assertSize(1, owner);
+		assertEquals(Boolean.TRUE, owner.get(0).get("groupable"), owner.toString());
+	}
+
+	@Test void g03_queryWithGroupRowsCarriesCallerFlags() throws Exception {
+		var d = newDeal("rep02", "Flags Deal");
+		var body = "{\"draw\":1,\"length\":1,\"columns\":[{\"data\":\"id\"}],\"juneau\":{\"groups\":{\"by\":[\"stage\",\"owner\"],\"aggregates\":[{\"column\":\"amount\",\"fn\":\"sum\"}],\"rows\":{\"limit\":500,\"offset\":0}}}}";
+		var flags = new HashMap<String,List<String>>();
+		for (var token : new String[] {"petstore-manager", "petstore-rep"}) {
+			var out = query(as(token), body);
+			var seen = new ArrayList<String>();
+			assertNotNull(out.getList("groups"), out.toString());
+			for (var g : out.getList("groups").elements(JsonMap.class))
+				for (var row : g.getList("rows").elements(JsonMap.class))
+					if (row.getLong("id") == d.getId())
+						seen.add(row.get("canChangeStage") + "/" + row.get("canReassign"));
+			flags.put(token, seen);
+		}
+		assertEquals(List.of("true/true"), flags.get("petstore-manager"), flags.toString());
+		assertEquals(List.of("false/false"), flags.get("petstore-rep"), flags.toString());
+	}
+
+	@Test void g04_theBoardRoutesAreGone() throws Exception {
+		// "board" is no longer a route of its own, so it reads as a deal id and is refused as one.
+		client().get("/console/deals/board").run().assertStatus(400);
+		client().get("/console/deals/board/data").run().assertStatus(400);
+	}
+
+	@Test void g05_lostFormAsksForTheReason() throws Exception {
+		var d = newDeal("rep01", "Lost Form");
+		var form = as("petstore-rep").get("/console/deals/" + d.getId() + "/lost-form").run().assertStatus(200).getContent().asString();
+		assertTrue(form.contains("lostReason"), form);
+		as("petstore-rep").get("/console/deals/" + newDeal("rep02", "Not Mine").getId() + "/lost-form").run().assertStatus(403);
+	}
 }

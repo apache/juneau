@@ -23,7 +23,6 @@ import static org.apache.juneau.bct.BctAssertions.assertSize;
 import java.math.*;
 import java.util.*;
 
-import org.apache.juneau.*;
 import org.apache.juneau.marshall.*;
 import org.apache.juneau.marshall.swap.spi.*;
 import org.apache.juneau.marshall.collections.*;

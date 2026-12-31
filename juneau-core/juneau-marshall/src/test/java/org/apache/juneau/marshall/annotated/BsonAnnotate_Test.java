@@ -51,7 +51,7 @@ class BsonAnnotate_Test extends TestBase {
 	}
 
 	@Test
-	void a01_bean_golden() throws Exception {
+	void a01_bean_golden() {
 		var ab = Bson.annotate(new Bean());
 		assertEquals("bson", ab.format());
 		assertEquals("1C0000001061676500" + "1E000000" + "026E616D6500" + "04000000426F6200" + "00", hex(ab.bytes()));
@@ -68,7 +68,7 @@ class BsonAnnotate_Test extends TestBase {
 	}
 
 	@Test
-	void a02_hexdump_golden() throws Exception {
+	void a02_hexdump_golden() {
 		assertEquals(String.join("\n",
 			"00000000  1C 00 00 00 10 61 67 65  00 1E 00 00 00 02 6E 61  |.....age......na|",
 			"00000010  6D 65 00 04 00 00 00 42  6F 62 00 00              |me.....Bob..|",
@@ -76,7 +76,7 @@ class BsonAnnotate_Test extends TestBase {
 	}
 
 	@Test
-	void a03_lengths_are_back_filled() throws Exception {
+	void a03_lengths_are_back_filled() {
 		var ab = Bson.annotate(new Outer());
 		assertTiles(ab);
 		var lengths = ab.segments().stream().filter(s -> s.kind() == BinaryKind.LENGTH).toList();
@@ -100,7 +100,7 @@ class BsonAnnotate_Test extends TestBase {
 	}
 
 	@Test
-	void a04_nested_documents_and_arrays() throws Exception {
+	void a04_nested_documents_and_arrays() {
 		var ab = Bson.annotate(new Outer());
 		var s = ab.segments();
 		assertEquals(BinaryRole.ROOT, s.get(0).role());
@@ -121,7 +121,7 @@ class BsonAnnotate_Test extends TestBase {
 	}
 
 	@Test
-	void a05_every_element_type() throws Exception {
+	void a05_every_element_type() {
 		var m = new LinkedHashMap<String,Object>();
 		m.put("str", "h\u00e9llo");
 		m.put("i32", 7);
@@ -169,7 +169,7 @@ class BsonAnnotate_Test extends TestBase {
 	}
 
 	@Test
-	void a06_dates_as_strings_and_duration() throws Exception {
+	void a06_dates_as_strings_and_duration() {
 		var m = Bson.create().build();
 		var o = new LinkedHashMap<String,Object>();
 		o.put("d", Duration.ofSeconds(5));
@@ -180,7 +180,7 @@ class BsonAnnotate_Test extends TestBase {
 	}
 
 	@Test
-	void a07_root_scalar_is_wrapped() throws Exception {
+	void a07_root_scalar_is_wrapped() {
 		var ab = Bson.annotate("x");
 		assertTiles(ab);
 		var s = ab.segments();
@@ -191,7 +191,7 @@ class BsonAnnotate_Test extends TestBase {
 	}
 
 	@Test
-	void a08_empty_documents() throws Exception {
+	void a08_empty_documents() {
 		var ab = Bson.annotate(Map.of());
 		assertEquals("0500000000", hex(ab.bytes()));
 		assertEquals(2, ab.segments().size());
@@ -203,7 +203,7 @@ class BsonAnnotate_Test extends TestBase {
 	}
 
 	@Test
-	void a09_deep_nesting_offsets_increase() throws Exception {
+	void a09_deep_nesting_offsets_increase() {
 		Object o = "leaf";
 		for (var i = 0; i < 20; i++)
 			o = Map.of("n", List.of(o));
@@ -214,7 +214,7 @@ class BsonAnnotate_Test extends TestBase {
 	}
 
 	@Test
-	void a10_round_trip_unchanged() throws Exception {
+	void a10_round_trip_unchanged() {
 		var o = new Outer();
 		var ab = Bson.annotate(o);
 		assertArrayEquals(Bson.of(o), ab.bytes());
@@ -224,7 +224,7 @@ class BsonAnnotate_Test extends TestBase {
 	}
 
 	@Test
-	void a11_stream_without_tracer_is_unchanged() throws Exception {
+	void a11_stream_without_tracer_is_unchanged() {
 		var baos = new ByteArrayOutputStream();
 		var out = new BsonOutputStream(baos);
 		out.startDocument();
