@@ -168,7 +168,7 @@ test('pretty print adds line breaks and .ws() to the code line, and unchecking r
   await expect(code).toContainText('Json.of(');
   await page.getByRole('checkbox', {name: 'Pretty print'}).check();
   await expect(code).toContainText('.ws()');
-  await expect(code).toContainText('JsonSerializer.create()');
+  await expect(code).toContainText('Json.create().ws().build().write(person)');
   await expect(out).toContainText('\n');
   await page.getByRole('checkbox', {name: 'Pretty print'}).uncheck();
   await expect(code).toContainText('Json.of(');
@@ -222,9 +222,9 @@ test('toggle state survives an Example change and a format change, and checking 
   await expect.poll(() => page.url()).toContain('example=beanlist');
 });
 
-test('a toggle whose variant throws shows the Not supported note with the framework message', async ({page}) => {
-  // Trimming empty collections makes the Arrays example throw for byte[] bean properties.
-  await page.goto('/docs/topics/Examples/?format=Json&example=arrays&opts=trim');
+test('a format that cannot serialize the shape shows the Not supported note with the framework message', async ({page}) => {
+  // Protobuf needs a bean root, so the Map example throws for it. No option variant throws any more.
+  await page.goto('/docs/topics/Examples/?format=Protobuf&example=map');
   await expect(page.getByText('Not supported for this shape.')).toBeVisible();
   await expect(page.locator('main pre').last()).toContainText('SerializeException');
 });
