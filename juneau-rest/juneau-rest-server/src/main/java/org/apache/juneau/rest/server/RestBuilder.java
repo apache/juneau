@@ -16,10 +16,15 @@
  */
 package org.apache.juneau.rest.server;
 
+import java.util.function.*;
+
+import org.apache.juneau.commons.inject.*;
 import org.apache.juneau.marshall.encoders.*;
 import org.apache.juneau.marshall.httppart.*;
+import org.apache.juneau.marshall.parser.*;
 import org.apache.juneau.marshall.serializer.*;
 import org.apache.juneau.rest.server.arg.*;
+import org.apache.juneau.rest.server.auth.*;
 import org.apache.juneau.rest.server.converter.*;
 import org.apache.juneau.rest.server.guard.*;
 import org.apache.juneau.rest.server.openapi.*;
@@ -89,10 +94,52 @@ public interface RestBuilder<SELF extends RestBuilder<SELF>> {
 	/**
 	 * Specifies the {@link Rest#children() child resources} for this resource.
 	 *
+	 * <p>
+	 * Appends on every call. The entries mount after the children declared through the {@code @Rest} chain, in call order.
+	 * A class listed twice is a duplicate-path error.
+	 *
 	 * @param value The new value for this property.
 	 * @return This object.
 	 */
 	SELF children(Class<?>... value);
+
+	/**
+	 * Adds children in call order.
+	 *
+	 * <p>
+	 * A {@link Class} element is a class child (constructed through the bean store); any other element is a prebuilt
+	 * instance. Like {@link #children(Class[])}, these entries are appended on every call and share one ordered
+	 * list that mounts after the children declared through the {@code @Rest} chain.
+	 *
+	 * @param value The children.
+	 * @return This object.
+	 */
+	SELF children(Object... value);
+
+	/**
+	 * Adds children from an iterable, in iteration order, with the same semantics as {@link #children(Object[])}.
+	 *
+	 * @param value The children. Must not be <jk>null</jk>.
+	 * @return This object.
+	 */
+	SELF children(Iterable<?> value);
+
+	/**
+	 * Adds one child (a {@link Class} or an instance).
+	 *
+	 * @param value The child.
+	 * @return This object.
+	 */
+	SELF child(Object value);
+
+	/**
+	 * Adds one child mounted at an explicit path, overriding any {@code @Rest(path)} on the child.
+	 *
+	 * @param path The mount path.
+	 * @param value The child (a {@link Class} or an instance).
+	 * @return This object.
+	 */
+	SELF child(String path, Object value);
 
 	/**
 	 * Specifies the {@link Rest#mixins() mixins} for this resource.
@@ -109,6 +156,38 @@ public interface RestBuilder<SELF extends RestBuilder<SELF>> {
 	 * @return This object.
 	 */
 	SELF mixinDefs(Mixin... value);
+
+	/**
+	 * Attaches a mixin class together with per-mixin configuration.
+	 *
+	 * <p>
+	 * Values set on the supplied {@link MixinBuilder} apply to that mixin's endpoints only.  They take precedence over
+	 * the mixin class's own {@link Rest @Rest} annotation and are not merged into the host.
+	 * {@code path}/{@code paths} re-mount the mixin and {@code mergeIntoHost} behaves as on {@link Mixin @Mixin}.
+	 * Configuring {@code child}, {@code children} or {@code beanStore} on a mixin fails when the host context is built.
+	 *
+	 * <p>
+	 * Configuring the same class twice, or by builder and by {@link Rest#mixinDefs() mixinDefs}, fails at build time.
+	 *
+	 * @param <M> The mixin type.
+	 * @param type The mixin class.  Must not be <jk>null</jk>.
+	 * @param config Callback that configures the mixin.  Must not be <jk>null</jk>.
+	 * @return This object.
+	 */
+	<M> SELF mixin(Class<M> type, Consumer<MixinBuilder<M>> config);
+
+	/**
+	 * Attaches a mixin class together with a prepared per-mixin configuration.
+	 *
+	 * <p>
+	 * Same as {@link #mixin(Class, Consumer)} with a pre-built {@link MixinBuilder}.
+	 *
+	 * @param <M> The mixin type.
+	 * @param type The mixin class.  Must not be <jk>null</jk>.
+	 * @param config The configuration, created for the same class.  Must not be <jk>null</jk>.
+	 * @return This object.
+	 */
+	<M> SELF mixin(Class<M> type, MixinBuilder<M> config);
 
 	/**
 	 * Specifies the {@link Rest#uriAuthority() uriAuthority} for this resource.
@@ -155,6 +234,18 @@ public interface RestBuilder<SELF extends RestBuilder<SELF>> {
 	SELF serializers(Class<? extends Serializer>... value);
 
 	/**
+	 * Adds serializer instances, registered after any serializer classes at the same level.
+	 *
+	 * <p>
+	 * A no-argument or <jk>null</jk> call is ambiguous between this and {@link #serializers(Class[])}; pass a typed
+	 * empty array if one is needed.
+	 *
+	 * @param value The serializers.
+	 * @return This object.
+	 */
+	SELF serializers(Serializer... value);
+
+	/**
 	 * Specifies the {@link Rest#parsers() parsers} for this resource.
 	 *
 	 * @param value The new value for this property.
@@ -163,12 +254,36 @@ public interface RestBuilder<SELF extends RestBuilder<SELF>> {
 	SELF parsers(Class<?>... value);
 
 	/**
+	 * Adds parser instances, registered after any parser classes at the same level.
+	 *
+	 * <p>
+	 * A no-argument or <jk>null</jk> call is ambiguous between this and {@link #parsers(Class[])}; pass a typed empty
+	 * array if one is needed.
+	 *
+	 * @param value The parsers.
+	 * @return This object.
+	 */
+	SELF parsers(Parser... value);
+
+	/**
 	 * Specifies the {@link Rest#encoders() encoders} for this resource.
 	 *
 	 * @param value The new value for this property.
 	 * @return This object.
 	 */
 	SELF encoders(Class<? extends Encoder>... value);
+
+	/**
+	 * Adds encoder instances, registered after any encoder classes at the same level.
+	 *
+	 * <p>
+	 * A no-argument or <jk>null</jk> call is ambiguous between this and {@link #encoders(Class[])}; pass a typed empty
+	 * array if one is needed.
+	 *
+	 * @param value The encoders.
+	 * @return This object.
+	 */
+	SELF encoders(Encoder... value);
 
 	/**
 	 * Specifies the {@link Rest#partSerializer() partSerializer} for this resource.
@@ -395,6 +510,23 @@ public interface RestBuilder<SELF extends RestBuilder<SELF>> {
 	SELF guards(Class<? extends RestGuard>... value);
 
 	/**
+	 * Adds guard instances, applied after any guard classes at the same level.
+	 *
+	 * <p>
+	 * A no-argument or <jk>null</jk> call is ambiguous between this and {@link #guards(Class[])}; pass a typed empty
+	 * array (for example <code><jk>new</jk> RestGuard[0]</code>) if one is needed.
+	 *
+	 * <p>
+	 * Instances follow the same inheritance as guard classes: a host's instances also protect its mixins' operations
+	 * unless the mixin declares {@code noInherit}, and regular child resources never inherit them.  They are ignored
+	 * when the resource supplies a {@code RestGuardList} bean, which replaces the whole list.
+	 *
+	 * @param value The guards.
+	 * @return This object.
+	 */
+	SELF guards(RestGuard... value);
+
+	/**
 	 * Specifies the {@link Rest#roleGuard() roleGuard} for this resource.
 	 *
 	 * @param value The new value for this property.
@@ -417,6 +549,18 @@ public interface RestBuilder<SELF extends RestBuilder<SELF>> {
 	 * @return This object.
 	 */
 	SELF converters(Class<? extends RestConverter>... value);
+
+	/**
+	 * Adds converter instances, applied after any converter classes at the same level.
+	 *
+	 * <p>
+	 * A no-argument or <jk>null</jk> call is ambiguous between this and {@link #converters(Class[])}; pass a typed
+	 * empty array if one is needed.  Instances follow the same inheritance as converter classes.
+	 *
+	 * @param value The converters.
+	 * @return This object.
+	 */
+	SELF converters(RestConverter... value);
 
 	//-----------------------------------------------------------------------------------------------------------------
 	// Lifecycle / perf
@@ -538,6 +682,38 @@ public interface RestBuilder<SELF extends RestBuilder<SELF>> {
 	SELF siteName(String value);
 
 	/**
+	 * Specifies the {@link Rest#authenticator() authenticator} for this resource.
+	 *
+	 * @param value The new value for this property.
+	 * @return This object.
+	 */
+	SELF authenticator(Class<? extends RestAuthenticator> value);
+
+	/**
+	 * Specifies the {@link Rest#childrenDefs() child declarations} that carry per-child path information.
+	 *
+	 * @param value The new value for this property.
+	 * @return This object.
+	 */
+	SELF childrenDefs(Child... value);
+
+	/**
+	 * Specifies the {@link Rest#mergeResponseProcessorsIntoHost() mergeResponseProcessorsIntoHost} flag for this resource.
+	 *
+	 * @param value The new value for this property.
+	 * @return This object.
+	 */
+	SELF mergeResponseProcessorsIntoHost(boolean value);
+
+	/**
+	 * Specifies the {@link Rest#swagger() swagger} annotation for this resource.
+	 *
+	 * @param value The new value for this property.
+	 * @return This object.
+	 */
+	SELF swagger(Swagger value);
+
+	/**
 	 * Specifies the {@link Rest#swaggerProvider() swaggerProvider} for this resource.
 	 *
 	 * @param value The new value for this property.
@@ -618,4 +794,17 @@ public interface RestBuilder<SELF extends RestBuilder<SELF>> {
 	 * @return This object.
 	 */
 	SELF set(String key, Object value);
+
+	/**
+	 * Sets a bean store used as the regular parent of the root's bootstrap store.
+	 *
+	 * <p>
+	 * Root resources only: a regular child or a mixin (any context with a parent) rejects it at context build. The
+	 * framework never writes into the supplied store, and a {@code @Bean WritableBeanStore} factory on the resource is
+	 * not consulted when this is set.
+	 *
+	 * @param value The bean store.
+	 * @return This object.
+	 */
+	SELF beanStore(BeanStore value);
 }

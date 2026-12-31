@@ -23,6 +23,7 @@ import static org.apache.juneau.commons.utils.Shorts.*;
 import static org.apache.juneau.commons.utils.ThrowableUtils.*;
 
 import java.io.*;
+import java.util.*;
 import java.util.concurrent.atomic.*;
 import java.util.function.*;
 import java.util.logging.*;
@@ -77,6 +78,10 @@ public abstract class RestServlet extends HttpServlet {
 
 	private final AtomicReference<RestContext> context = new AtomicReference<>();
 	private final AtomicReference<Exception> initException = new AtomicReference<>();
+
+	private final transient List<PendingChild> pendingChildren = new ArrayList<>();
+
+	private record PendingChild(String path, Object resource) {}
 
 	/**
 	 * The programmatic configuration builder stashed on this instance, or <jk>null</jk> when the
@@ -270,6 +275,7 @@ public abstract class RestServlet extends HttpServlet {
 			context.set(new RestContext(new RestContext.Args(this.getClass(), null, servletConfig, () -> this, "", null, null, null, RestContext.ContextKind.ROOT, restBuilder)));
 			context.get().postInit();
 			context.get().postInitChildFirst();
+			drainPendingChildren(context.get());
 		} catch (ServletException e) {
 			initException.set(e);
 			log(SEVERE, e, "Servlet init error on class '%s'", cn(this));
@@ -380,8 +386,60 @@ public abstract class RestServlet extends HttpServlet {
 		if (this.context.get() == null) {
 			super.init(context.getBuilder());
 			this.context.set(context);
+			drainPendingChildren(context);
 		}
 	}
+
+	/**
+	 * Adds a child now when the context exists, otherwise queues it for mounting once the context is set.
+	 *
+	 * <p>
+	 * Synchronized with {@link #init(ServletConfig)} and {@link #setContext(RestContext)}, so an add that races
+	 * context creation either lands in the queue (and is drained) or goes straight to the live context.
+	 *
+	 * @param path The explicit mount path, or <jk>null</jk> to resolve it from the child.
+	 * @param resource A child {@link Class} or instance. Must not be <jk>null</jk>.
+	 * @return The child context, or <jk>null</jk> when the child was queued.
+	 * @throws ServletException If mounting fails.
+	 */
+	protected synchronized RestContext addChildOrQueue(String path, Object resource) throws ServletException {
+		var c = context.get();
+		if (c == null) {
+			pendingChildren.add(new PendingChild(path, resource));
+			return null;
+		}
+		return mountChild(c, path, resource);
+	}
+
+	private static RestContext mountChild(RestContext c, String path, Object resource) throws ServletException {
+		var children = c.getRestChildren();
+		if (resource instanceof Class<?> k)
+			return path == null ? children.addChild(k) : children.addChild(path, k);
+		return path == null ? children.addChild(resource) : children.addChild(path, resource);
+	}
+
+	/**
+	 * Mounts every queued child.
+	 *
+	 * <p>
+	 * Fail-fast: the queue is cleared first, so a failure leaves no half-drained state, and the first failure propagates.
+	 *
+	 * @param c The context to mount the children on.
+	 * @throws ServletException If mounting a child fails.
+	 */
+	private void drainPendingChildren(RestContext c) throws ServletException {
+		var work = new ArrayList<>(pendingChildren);
+		pendingChildren.clear();
+		for (var p : work)
+			mountChild(c, p.path(), p.resource());
+	}
+
+	/**
+	 * Returns the number of children currently queued for mounting once the context exists.
+	 *
+	 * @return The number of queued children.
+	 */
+	public synchronized int pendingChildCount() { return pendingChildren.size(); }
 
 	/**
 	 * Fluent builder for programmatically configuring a {@link RestServlet} subclass.

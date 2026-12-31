@@ -204,6 +204,7 @@ public class RestChildren {
 		 * @return This object.
 		 */
 		public Builder add(RestContext value) {
+			noteOrigin(value.getPath(), "annotation child " + value.getResourceClass().getName());
 			list.add(value);
 			return this;
 		}
@@ -249,8 +250,30 @@ public class RestChildren {
 		Builder addLazy(RestContext.ResolvedChild resolvedChild, String path) {
 			var resourceClass = resolvedChild.type();
 			var resolvedPath = isNotEmpty(path) ? trimLeadingSlashes(path) : LazyChildEntry.resolvePathForClass(resourceClass);
+			noteOrigin(resolvedPath, "annotation child " + resourceClass.getName());
 			lazyList.add(new LazyChildEntry(resolvedChild, resolvedPath, parent, beanStore, servletConfig));
 			return this;
+		}
+
+		private final Map<String,String> origins = new HashMap<>();
+
+		/**
+		 * Reserves a path for an origin, rejecting duplicates.
+		 *
+		 * @param path The mount path. Leading slashes are ignored.
+		 * @param origin A human-readable description of who is claiming it.
+		 * @throws IllegalStateException If the path is already claimed.
+		 */
+		void claimPath(String path, String origin) {
+			var key = trimLeadingSlashes(path);
+			var prior = origins.putIfAbsent(key, origin);
+			if (prior != null)
+				throw new IllegalStateException("Duplicate child path '" + key + "': already claimed by " + prior + ", also claimed by " + origin);
+		}
+
+		/** Records an annotation-declared child without enforcing uniqueness. */
+		private void noteOrigin(String path, String origin) {
+			origins.putIfAbsent(trimLeadingSlashes(path), origin);
 		}
 
 		/**
@@ -457,6 +480,8 @@ public class RestChildren {
 	 * @throws IllegalStateException If a child is already registered at the resolved path.
 	 */
 	public RestContext addChild(Object resource) throws ServletException {
+		if (resource instanceof Class<?> k)
+			return addChild(k);
 		return addChildInternal(resource.getClass(), resource, "", false);
 	}
 
@@ -488,7 +513,36 @@ public class RestChildren {
 	 * @throws IllegalStateException If a child is already registered at the resolved path.
 	 */
 	public RestContext addChild(String path, Object resource) throws ServletException {
+		if (resource instanceof Class<?> k)
+			return addChild(path, k);
 		return addChildInternal(resource.getClass(), resource, path, false);
+	}
+
+	/**
+	 * Dynamically registers a child REST resource class at an explicit path.
+	 *
+	 * <p>
+	 * Use this instead of {@link #addChild(String, Object)} for a {@link Class}; the {@code Object} overload would
+	 * treat the {@code Class} object itself as the resource instance.
+	 *
+	 * @param path The path segment under this parent at which to mount the child.
+	 * @param resourceClass The {@code @Rest}-annotated resource class.
+	 * @return The newly-built child {@link RestContext}.
+	 * @throws ServletException If construction or lifecycle initialization of the child fails.
+	 */
+	public RestContext addChild(String path, Class<?> resourceClass) throws ServletException {
+		return addChildInternal(resourceClass, null, path, false);
+	}
+
+	/**
+	 * Resolves the mount path a class child would get, without building its context.
+	 *
+	 * @param type The child class.
+	 * @param explicitPath The explicit path, or <jk>null</jk>/empty to read {@code @Rest(path)}.
+	 * @return The trimmed path; empty if none.
+	 */
+	static String resolveChildPath(Class<?> type, String explicitPath) {
+		return isNotEmpty(explicitPath) ? trimLeadingSlashes(explicitPath) : LazyChildEntry.resolvePathForClass(type);
 	}
 
 	/**
