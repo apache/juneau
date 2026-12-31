@@ -468,7 +468,7 @@ public final class DataTablesAggregates {
 			var sort = query.getSort();
 			if (sort == null || sort.isBlank())
 				query.setSort(rowIdField);
-			else if (sort.contains(rowIdField))
+			else if (sortsOn(sort, rowIdField))
 				query.setSort(sort);
 			else
 				query.setSort(sort + "," + rowIdField);
@@ -799,5 +799,20 @@ public final class DataTablesAggregates {
 		String text() {
 			return instant.toString();
 		}
+	}
+
+	/** Whether the comma-separated sort names the column as one of its keys, ignoring any direction marker. */
+	static boolean sortsOn(String sort, String column) {
+		for (var token : sort.split(",")) {
+			var key = token.strip();
+			var colon = key.indexOf(':');
+			if (colon >= 0)
+				key = key.substring(0, colon).strip();
+			if (key.endsWith("-") || key.endsWith("+"))
+				key = key.substring(0, key.length() - 1).strip();
+			if (eq(key, column))
+				return true;
+		}
+		return false;
 	}
 }

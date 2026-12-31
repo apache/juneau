@@ -143,7 +143,7 @@ public final class GroupBy<A> {
 	}
 
 	/**
-	 * Sets the most groups to build; further new keys are dropped and flagged as overflow.
+	 * Sets the most groups to build; rows with a further new key are dropped and flagged as overflow, while rows for the groups already built are still counted.
 	 *
 	 * @param n The limit.  Must be positive.
 	 * @return A new spec.

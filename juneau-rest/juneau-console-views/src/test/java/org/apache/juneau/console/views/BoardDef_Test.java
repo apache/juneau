@@ -140,6 +140,11 @@ class BoardDef_Test extends TestBase {
 		assertMentions(e, "rowIdField");
 	}
 
+	@Test void a10b_cardMenuLinkActionPasses() {
+		assertDoesNotThrow(() -> board().card(BoardCard.create().title("{name}").menu(RowAction.link("open", "/deals/{id}"))).validate(table()));
+		assertMentions(fails(board().card(BoardCard.create().title("{name}").menu(RowAction.create("bare")))), "BoardCard.menu");
+	}
+
 	@Test void a11_copyIsIndependent() {
 		var b = board().lockedLanes("WON");
 		var c = b.copy();

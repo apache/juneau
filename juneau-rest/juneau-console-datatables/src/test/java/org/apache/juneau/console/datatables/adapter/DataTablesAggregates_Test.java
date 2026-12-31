@@ -515,6 +515,15 @@ class DataTablesAggregates_Test extends TestBase {
 		assertEquals(List.of(5, 4, 3), rowsOf(byName).stream().map(x -> x.get("id")).toList());
 	}
 
+	@Test void g04b_rowIdTiebreakMatchesWholeKeysOnly() {
+		assertFalse(DataTablesAggregates.sortsOn("valid", "id"));
+		assertFalse(DataTablesAggregates.sortsOn("name,identifier:desc", "id"));
+		assertTrue(DataTablesAggregates.sortsOn("id", "id"));
+		assertTrue(DataTablesAggregates.sortsOn("name, id:desc", "id"));
+		assertTrue(DataTablesAggregates.sortsOn("name,id-", "id"));
+		assertTrue(DataTablesAggregates.sortsOn("id+", "id"));
+	}
+
 	@Test void g05_showMoreFilterOnNullKey() throws Exception {
 		// A column filter of $blank() keeps only the rows whose qty is null or blank; that is the null-key filter the board sends.
 		var r = rowsGroups(groupEngine().build(), "10", "", "$blank()", "{\"by\":[\"tenant\"],\"aggregates\":[],\"rows\":{\"limit\":5,\"offset\":0}}");

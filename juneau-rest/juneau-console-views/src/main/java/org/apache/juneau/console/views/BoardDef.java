@@ -438,7 +438,7 @@ public final class BoardDef {
 			checkMove("moveConfirm[" + e.getKey() + "]", e.getValue(), null);
 		}
 		for (var a : card.actions())
-			if (ib(a.method) || ib(a.endpoint) && a.href == null)
+			if ((ib(a.method) || ib(a.endpoint)) && a.href == null)
 				throw iaex("BoardCard.menu action '%s' needs a method and an endpoint.", a.id);
 		if (table.serverQueried() && table.maxSortKeys() < TableSpec.GROUP_COLUMNS_LIMIT + 1)
 			throw iaex("BoardDef in server mode needs TableSpec '%s' maxSortKeys of at least %s (was %s).", tid, TableSpec.GROUP_COLUMNS_LIMIT + 1, table.maxSortKeys());

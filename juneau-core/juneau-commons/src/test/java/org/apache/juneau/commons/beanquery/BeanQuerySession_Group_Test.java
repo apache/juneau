@@ -170,6 +170,17 @@ class BeanQuerySession_Group_Test extends TestBase {
 	}
 
 	@Test
+	void a07b_maxGroupsDropsOnlyTheExtraKey() {
+		var rows = List.of(new Deal(1, "A", "x", 1), new Deal(2, "B", "x", 2), new Deal(3, "A", "x", 3));
+		try (var s = session(rows)) {
+			var g = s.group(q(), GroupBy.by("stage").maxGroups(1));
+			assertTrue(g.overflow());
+			assertEquals(1, g.groups().size());
+			assertEquals(2, find(g, "A").count());
+		}
+	}
+
+	@Test
 	void a08_maxRowsTruncated() {
 		try (var s = session(deals())) {
 			var g = s.group(q(), GroupBy.by("stage").maxRows(3));

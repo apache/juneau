@@ -474,7 +474,7 @@ public abstract class BeanQuerySession<T> implements AutoCloseable {
 				if (acc == null) {
 					if (groups.size() >= spec.maxGroups()) {
 						overflow[0] = true;
-						return false;
+						continue;  // Drop only the extra key; later rows for existing keys still count.
 					}
 					acc = new GroupAcc<>(spec.init() == null ? null : spec.init().get());
 					groups.put(key, acc);
