@@ -195,7 +195,12 @@ def scalar_node(seg):
     if kind == 'BOOLEAN':
         return ('lit', value if value in ('true', 'false') else detail.split()[-1])
     if kind == 'BINARY':
-        return ('lit', json.dumps(base64.b64encode(bytes.fromhex(value or '')).decode()))
+        try:
+            return ('lit', json.dumps(base64.b64encode(bytes.fromhex(value or '')).decode()))
+        except ValueError:
+            # Long values are cut with an ellipsis in the trace, so the hex is incomplete:
+            # show the text as captured instead of failing the whole capture.
+            return ('lit', json.dumps(value, ensure_ascii=False))
     if value is None:
         return ('lit', 'null')
     return ('lit', value)

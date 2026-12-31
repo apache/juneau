@@ -27,6 +27,11 @@ def test_cbor_array_with_byte_string():
     assert bd.decoded_text('cbor', bytes.fromhex('83010243aabbcc'), []) == "[1, 2, h'aabbcc']"
 
 
+def test_truncated_binary_value_is_shown_as_captured():
+    seg = [0, 40, 0, 'BINARY', 'VALUE', 'bytes', None, 'aabbcc\u2026']
+    assert bd.scalar_node(seg) == ('lit', json.dumps('aabbcc\u2026', ensure_ascii=False))
+
+
 def test_formats_without_a_tree_have_no_decoded_text():
     for fmt in ('protobuf', 'avro', 'parquet'):
         assert bd.decoded_text(fmt, b'', []) is None
