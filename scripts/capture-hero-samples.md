@@ -20,6 +20,7 @@ python3 scripts/capture-hero-samples.py --classpath-file /tmp/hero-cp.txt
 | Option | Argument | Default | Meaning |
 |---|---|---|---|
 | `--juneau-root` | PATH | `$JUNEAU_ROOT`, then `~/git/apache/juneau` | Juneau checkout used to build the classpath. |
+| `--marshall-classes` | DIR | none | Put this juneau-marshall `target/classes` directory ahead of the jars, for when the installed SNAPSHOT jar is older than the checkout and lacks the annotate API. |
 | `--classpath-file` | FILE | none | Use this classpath instead of running `mvn dependency:build-classpath` (through the Maven lock wrapper) in juneau-marshall-rdf. |
 
 ## What it does
@@ -31,6 +32,17 @@ It reads the format badges from the JuneauMarshall page (the order and the 31 co
 - Every Example is written to `src/data/examples/<id>.json` with `id`, `label`, `input` (the Java shown on the page) and one entry per badge format (`id`, `label`, `group`, `call`, `language`, `binary`, `output`, `error`).
 - SSE only serializes `SseEvent`, so its call wraps the Json output in an event.
 - Everything is validated before anything is written (all-or-nothing).
+
+### Binary views
+
+For each binary output the program also calls the facade's `annotate(value)` (by reflection; formats without one, RdfProto and RdfThrift, are skipped) and prints its JSON as an `A` row. Each binary entry then gets:
+
+- `hex`: every byte as compact lowercase hex (taken from the trace when there is one, since Avro writes a random sync marker).
+- `trace`: `{format, segments}` with rows `[offset, length, depth, kind, role, detail, label, value]`, written one row per line.
+- `decoded`: CBOR diagnostic notation or JSON-like text (CBOR, MsgPack, Smile, Ion, BSON only), from `binary_decoded.py`.
+- `summary`: `[[heading, text], ...]` for Parquet only.
+
+Validation fails the run when the hex is not whole lowercase bytes or the segments do not tile the bytes exactly.
 
 ### Options pass
 

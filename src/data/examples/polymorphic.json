@@ -1163,7 +1163,25 @@
       "language": "text",
       "binary": true,
       "output": "82 a2 66 69 6e 64 6f 6f 72 f5 64 6e 61 6d 65 63 54 6f 6d a2 6a 62 61 72 6b 56 6f 6c 75 6d 65 08 64 6e 61 6d 65 63 52 65 78",
-      "error": null
+      "error": null,
+      "hex": "82a266696e646f6f72f5646e616d6563546f6da26a6261726b566f6c756d6508646e616d6563526578",
+      "trace": {
+        "format": "cbor",
+        "segments": [
+          [0, 1, 0, "ARRAY", "ROOT", "array(2)", null, null],
+          [1, 1, 1, "MAP", "ELEMENT", "map(2)", "[0]", null],
+          [2, 7, 2, "STRING", "FIELD_NAME", "text(6)", "indoor", "\"indoor\""],
+          [9, 1, 2, "BOOLEAN", "VALUE", "true", "indoor", null],
+          [10, 5, 2, "STRING", "FIELD_NAME", "text(4)", "name", "\"name\""],
+          [15, 4, 2, "STRING", "VALUE", "text(3)", "name", "\"Tom\""],
+          [19, 1, 1, "MAP", "ELEMENT", "map(2)", "[1]", null],
+          [20, 11, 2, "STRING", "FIELD_NAME", "text(10)", "barkVolume", "\"barkVolume\""],
+          [31, 1, 2, "INTEGER", "VALUE", "uint", "barkVolume", "8"],
+          [32, 5, 2, "STRING", "FIELD_NAME", "text(4)", "name", "\"name\""],
+          [37, 4, 2, "STRING", "VALUE", "text(3)", "name", "\"Rex\""]
+        ]
+      },
+      "decoded": "[\n  {\"indoor\": true, \"name\": \"Tom\"},\n  {\"barkVolume\": 8, \"name\": \"Rex\"}\n]"
     },
     {
       "id": "Bson",
@@ -1173,7 +1191,33 @@
       "language": "text",
       "binary": true,
       "output": "56 00 00 00 04 76 61 6c 75 65 00 4a 00 00 00 03 30 00 1c 00 00 00 08 69 6e 64 6f 6f 72 00 01 02 6e 61 6d 65 00 04 00 00 00 54 6f 6d 00 00 03 31 00 23 00 00 00 10 62 61 72 6b 56 6f 6c 75 6d 65 00 08 00 00 00 02 6e 61 6d 65 00 04 00 00 00 52 65 78 00 00 00 00",
-      "error": null
+      "error": null,
+      "hex": "560000000476616c7565004a0000000330001c00000008696e646f6f720001026e616d650004000000546f6d000003310023000000106261726b566f6c756d650008000000026e616d65000400000052657800000000",
+      "trace": {
+        "format": "bson",
+        "segments": [
+          [0, 4, 0, "LENGTH", "ROOT", "document length", null, "86"],
+          [4, 7, 1, "FIELD_HEADER", "FIELD_NAME", "array \"value\"", "value", null],
+          [11, 4, 1, "LENGTH", "VALUE", "array length", "value", "74"],
+          [15, 3, 2, "FIELD_HEADER", "ELEMENT", "document \"0\"", "[0]", null],
+          [18, 4, 2, "LENGTH", "ELEMENT", "document length", "[0]", "28"],
+          [22, 8, 3, "FIELD_HEADER", "FIELD_NAME", "boolean \"indoor\"", "indoor", null],
+          [30, 1, 3, "BOOLEAN", "VALUE", "boolean", "indoor", "true"],
+          [31, 6, 3, "FIELD_HEADER", "FIELD_NAME", "string \"name\"", "name", null],
+          [37, 8, 3, "STRING", "VALUE", "string(3)", "name", "\"Tom\""],
+          [45, 1, 3, "PADDING", "STRUCTURE", "terminator", null, null],
+          [46, 3, 2, "FIELD_HEADER", "ELEMENT", "document \"1\"", "[1]", null],
+          [49, 4, 2, "LENGTH", "ELEMENT", "document length", "[1]", "35"],
+          [53, 12, 3, "FIELD_HEADER", "FIELD_NAME", "int32 \"barkVolume\"", "barkVolume", null],
+          [65, 4, 3, "INTEGER", "VALUE", "int32", "barkVolume", "8"],
+          [69, 6, 3, "FIELD_HEADER", "FIELD_NAME", "string \"name\"", "name", null],
+          [75, 8, 3, "STRING", "VALUE", "string(3)", "name", "\"Rex\""],
+          [83, 1, 3, "PADDING", "STRUCTURE", "terminator", null, null],
+          [84, 1, 2, "PADDING", "STRUCTURE", "terminator", null, null],
+          [85, 1, 1, "PADDING", "STRUCTURE", "terminator", null, null]
+        ]
+      },
+      "decoded": "{\n  \"value\": [\n    {\"indoor\": true, \"name\": \"Tom\"},\n    {\"barkVolume\": 8, \"name\": \"Rex\"}\n  ]\n}"
     },
     {
       "id": "MsgPack",
@@ -1183,7 +1227,25 @@
       "language": "text",
       "binary": true,
       "output": "92 82 a6 69 6e 64 6f 6f 72 c3 a4 6e 61 6d 65 a3 54 6f 6d 82 aa 62 61 72 6b 56 6f 6c 75 6d 65 08 a4 6e 61 6d 65 a3 52 65 78",
-      "error": null
+      "error": null,
+      "hex": "9282a6696e646f6f72c3a46e616d65a3546f6d82aa6261726b566f6c756d6508a46e616d65a3526578",
+      "trace": {
+        "format": "msgpack",
+        "segments": [
+          [0, 1, 0, "ARRAY", "ROOT", "fixarray(2)", null, null],
+          [1, 1, 1, "MAP", "ELEMENT", "fixmap(2)", "[0]", null],
+          [2, 7, 2, "STRING", "FIELD_NAME", "fixstr(6)", "indoor", "\"indoor\""],
+          [9, 1, 2, "BOOLEAN", "VALUE", "true", "indoor", null],
+          [10, 5, 2, "STRING", "FIELD_NAME", "fixstr(4)", "name", "\"name\""],
+          [15, 4, 2, "STRING", "VALUE", "fixstr(3)", "name", "\"Tom\""],
+          [19, 1, 1, "MAP", "ELEMENT", "fixmap(2)", "[1]", null],
+          [20, 11, 2, "STRING", "FIELD_NAME", "fixstr(10)", "barkVolume", "\"barkVolume\""],
+          [31, 1, 2, "INTEGER", "VALUE", "fixint", "barkVolume", "8"],
+          [32, 5, 2, "STRING", "FIELD_NAME", "fixstr(4)", "name", "\"name\""],
+          [37, 4, 2, "STRING", "VALUE", "fixstr(3)", "name", "\"Rex\""]
+        ]
+      },
+      "decoded": "[\n  {\"indoor\": true, \"name\": \"Tom\"},\n  {\"barkVolume\": 8, \"name\": \"Rex\"}\n]"
     },
     {
       "id": "Protobuf",
@@ -1367,7 +1429,28 @@
       "language": "text",
       "binary": true,
       "output": "50 41 52 31 15 00 15 0e 15 0e 2c 15 04 15 00 15 06 15 06 00 00 02 00 00 00 03 01 01 15 00 15 28 15 28 2c 15 04 15 00 15 06 15 06 00 00 02 00 00 00 03 03 03 00 00 00 54 6f 6d 03 00 00 00 52 65 78 15 02 19 3c 48 04 72 6f 6f 74 15 04 00 15 00 25 02 18 06 69 6e 64 6f 6f 72 00 15 0c 25 02 18 ...",
-      "error": null
+      "error": null,
+      "hex": "504152311500150e150e2c15041500150615060000020000000301011500152815282c1504150015061506000002000000030303000000546f6d030000005265781502193c4804726f6f74150400150025021806696e646f6f7200150c250218046e616d652500001604191c192c26081c150019250006192804726f6f7406696e646f6f7215001604160e16302608000026381c150c19250006192804726f6f74046e616d65150016041628164a26380000163616042608167a00280d417061636865204a756e656175008a00000050415231",
+      "trace": {
+        "format": "parquet",
+        "segments": [
+          [0, 4, 0, "HEADER", "STRUCTURE", "opening magic", null, "\"PAR1\""],
+          [4, 17, 0, "HEADER", "VALUE", "thrift page header: row group 0 page 0, DATA_PAGE, 2 values, 7 bytes (7 stored)", "root.indoor", null],
+          [21, 7, 0, "BINARY", "VALUE", "page data: row group 0 page 0, UNCOMPRESSED, PLAIN values, RLE levels", "root.indoor", "02000000030101"],
+          [28, 17, 0, "HEADER", "VALUE", "thrift page header: row group 0 page 0, DATA_PAGE, 2 values, 20 bytes (20 stored)", "root.name", null],
+          [45, 20, 0, "BINARY", "VALUE", "page data: row group 0 page 0, UNCOMPRESSED, PLAIN values, RLE levels", "root.name", "02000000030303000000546F6D03000000526578"],
+          [65, 138, 0, "FOOTER", "STRUCTURE", "thrift FileMetaData: 2 rows, 3 schema elements, 1 row groups, codec UNCOMPRESSED; schema [root.indoor:BOOLEAN, root.name:BYTE_ARRAY]; row group 0: 2 rows, 2 column chunks, 27 bytes uncompressed, 61 stored, at 4", "FileMetaData", null],
+          [203, 4, 0, "LENGTH", "STRUCTURE", "footer length 138", null, null],
+          [207, 4, 0, "FOOTER", "STRUCTURE", "closing magic", null, "\"PAR1\""]
+        ]
+      },
+      "summary": [
+        ["File", "2 rows, 3 schema elements, 1 row groups, codec UNCOMPRESSED"],
+        ["Schema", "root.indoor:BOOLEAN, root.name:BYTE_ARRAY"],
+        ["Row group 0", "2 rows, 2 column chunks, 27 bytes uncompressed, 61 stored, at 4"],
+        ["Page of root.indoor", "row group 0 page 0, DATA_PAGE, 2 values, 7 bytes (7 stored)"],
+        ["Page of root.name", "row group 0 page 0, DATA_PAGE, 2 values, 20 bytes (20 stored)"]
+      ]
     },
     {
       "id": "JavaProps",
@@ -1387,7 +1470,29 @@
       "language": "text",
       "binary": true,
       "output": "3a 29 0a 01 f8 fa 85 69 6e 64 6f 6f 72 23 83 6e 61 6d 65 42 54 6f 6d fb fa 89 62 61 72 6b 56 6f 6c 75 6d 65 d0 41 42 52 65 78 fb f9",
-      "error": null
+      "error": null,
+      "hex": "3a290a01f8fa85696e646f6f7223836e616d6542546f6dfbfa896261726b566f6c756d65d04142526578fbf9",
+      "trace": {
+        "format": "smile",
+        "segments": [
+          [0, 4, 0, "HEADER", "STRUCTURE", "header shared-names", null, null],
+          [4, 1, 0, "ARRAY", "ROOT", "array(*)", null, null],
+          [5, 1, 1, "MAP", "ELEMENT", "object(*)", "[0]", null],
+          [6, 7, 2, "STRING", "FIELD_NAME", "name ascii(6)", "indoor", "\"indoor\""],
+          [13, 1, 2, "BOOLEAN", "VALUE", "true", "indoor", null],
+          [14, 5, 2, "STRING", "FIELD_NAME", "name ascii(4)", "name", "\"name\""],
+          [19, 4, 2, "STRING", "VALUE", "ascii(3)", "name", "\"Tom\""],
+          [23, 1, 1, "BREAK", "STRUCTURE", "end object", null, null],
+          [24, 1, 1, "MAP", "ELEMENT", "object(*)", "[1]", null],
+          [25, 11, 2, "STRING", "FIELD_NAME", "name ascii(10)", "barkVolume", "\"barkVolume\""],
+          [36, 1, 2, "INTEGER", "VALUE", "small int", "barkVolume", "8"],
+          [37, 1, 2, "REFERENCE", "FIELD_NAME", "shared name #1", "name", "\"name\""],
+          [38, 4, 2, "STRING", "VALUE", "ascii(3)", "name", "\"Rex\""],
+          [42, 1, 1, "BREAK", "STRUCTURE", "end object", null, null],
+          [43, 1, 0, "BREAK", "STRUCTURE", "end array", null, null]
+        ]
+      },
+      "decoded": "[\n  {\"indoor\": true, \"name\": \"Tom\"},\n  {\"barkVolume\": 8, \"name\": \"Rex\"}\n]"
     },
     {
       "id": "Ion",
@@ -1407,7 +1512,34 @@
       "language": "text",
       "binary": true,
       "output": "e0 01 00 ea ee 9e 81 83 de 9a 87 be 97 86 69 6e 64 6f 6f 72 84 6e 61 6d 65 8a 62 61 72 6b 56 6f 6c 75 6d 65 be 91 d7 8a 11 8b 83 54 6f 6d d8 8c 21 08 8b 83 52 65 78",
-      "error": null
+      "error": null,
+      "hex": "e00100eaee9e8183de9a87be9786696e646f6f72846e616d658a6261726b566f6c756d65be91d78a118b83546f6dd88c21088b83526578",
+      "trace": {
+        "format": "ion",
+        "segments": [
+          [0, 4, 0, "HEADER", "STRUCTURE", "ion 1.0 version marker", null, null],
+          [4, 2, 0, "HEADER", "STRUCTURE", "annotation wrapper(30)", null, null],
+          [6, 2, 0, "REFERENCE", "STRUCTURE", "annotation sid 3 ($ion_symbol_table)", null, null],
+          [8, 2, 0, "MAP", "STRUCTURE", "struct(26)", null, null],
+          [10, 1, 1, "REFERENCE", "FIELD_NAME", "field name sid 7", "symbols", "\"symbols\""],
+          [11, 2, 1, "ARRAY", "VALUE", "list(23)", "symbols", null],
+          [13, 7, 2, "STRING", "ELEMENT", "symbol sid 10 string(6)", "[0]", "\"indoor\""],
+          [20, 5, 2, "STRING", "ELEMENT", "symbol sid 11 string(4)", "[1]", "\"name\""],
+          [25, 11, 2, "STRING", "ELEMENT", "symbol sid 12 string(10)", "[2]", "\"barkVolume\""],
+          [36, 2, 0, "ARRAY", "ROOT", "list(17)", null, null],
+          [38, 1, 1, "MAP", "ELEMENT", "struct(7)", "[0]", null],
+          [39, 1, 2, "REFERENCE", "FIELD_NAME", "field name sid 10", "indoor", "\"indoor\""],
+          [40, 1, 2, "BOOLEAN", "VALUE", "bool true", "indoor", "true"],
+          [41, 1, 2, "REFERENCE", "FIELD_NAME", "field name sid 11", "name", "\"name\""],
+          [42, 4, 2, "STRING", "VALUE", "string(3)", "name", "\"Tom\""],
+          [46, 1, 1, "MAP", "ELEMENT", "struct(8)", "[1]", null],
+          [47, 1, 2, "REFERENCE", "FIELD_NAME", "field name sid 12", "barkVolume", "\"barkVolume\""],
+          [48, 2, 2, "INTEGER", "VALUE", "posint(1)", "barkVolume", "8"],
+          [50, 1, 2, "REFERENCE", "FIELD_NAME", "field name sid 11", "name", "\"name\""],
+          [51, 4, 2, "STRING", "VALUE", "string(3)", "name", "\"Rex\""]
+        ]
+      },
+      "decoded": "[\n  {\"indoor\": true, \"name\": \"Tom\"},\n  {\"barkVolume\": 8, \"name\": \"Rex\"}\n]"
     },
     {
       "id": "Avro",
@@ -1417,7 +1549,38 @@
       "language": "text",
       "binary": true,
       "output": "4f 62 6a 01 04 16 61 76 72 6f 2e 73 63 68 65 6d 61 c6 04 5b 7b 22 74 79 70 65 22 3a 22 72 65 63 6f 72 64 22 2c 22 6e 61 6d 65 22 3a 22 48 65 72 6f 43 61 70 74 75 72 65 5f 45 78 5f 70 6f 6c 79 6d 6f 72 70 68 69 63 5f 43 61 74 22 2c 22 66 69 65 6c 64 73 22 3a 5b 7b 22 6e 61 6d 65 22 3a 22 ...",
-      "error": null
+      "error": null,
+      "hex": "4f626a0104166176726f2e736368656d61c6045b7b2274797065223a227265636f7264222c226e616d65223a224865726f436170747572655f45785f706f6c796d6f72706869635f436174222c226669656c6473223a5b7b226e616d65223a22696e646f6f72222c2274797065223a22626f6f6c65616e227d2c7b226e616d65223a226e616d65222c2274797065223a5b226e756c6c222c22737472696e67225d7d5d7d2c7b2274797065223a227265636f7264222c226e616d65223a224865726f436170747572655f45785f706f6c796d6f72706869635f446f67222c226669656c6473223a5b7b226e616d65223a226261726b566f6c756d65222c2274797065223a22696e74227d2c7b226e616d65223a226e616d65222c2274797065223a5b226e756c6c222c22737472696e67225d7d5d7d5d166a756e6561752e726f6f74086c697374005d2aaa962f41bf5f27edc7c31fbf84a9041c00010206546f6d021002065265785d2aaa962f41bf5f27edc7c31fbf84a9",
+      "trace": {
+        "format": "avro",
+        "segments": [
+          [0, 4, 0, "HEADER", "STRUCTURE", "magic", null, "4F626A01"],
+          [4, 1, 0, "MAP", "VALUE", "map block(2)", "metadata", null],
+          [5, 1, 1, "LENGTH", "MAP_KEY", "string length", "avro.schema", "11"],
+          [6, 11, 1, "STRING", "MAP_KEY", "string(11)", "avro.schema", "\"avro.schema\""],
+          [17, 2, 1, "LENGTH", "VALUE", "bytes length", "avro.schema", "291"],
+          [19, 291, 1, "BINARY", "VALUE", "bytes(291)", "avro.schema", "\"[{\\\"type\\\":\\\"record\\\",\\\"name\\\":\\\"HeroCapture_Ex_polymorphic_Ca…"],
+          [310, 1, 1, "LENGTH", "MAP_KEY", "string length", "juneau.root", "11"],
+          [311, 11, 1, "STRING", "MAP_KEY", "string(11)", "juneau.root", "\"juneau.root\""],
+          [322, 1, 1, "LENGTH", "VALUE", "bytes length", "juneau.root", "4"],
+          [323, 4, 1, "BINARY", "VALUE", "bytes(4)", "juneau.root", "\"list\""],
+          [327, 1, 0, "BREAK", "STRUCTURE", "block end", null, null],
+          [328, 16, 0, "HEADER", "STRUCTURE", "sync marker", null, "5D2AAA962F41BF5F27EDC7C31FBF84A9"],
+          [344, 1, 0, "INTEGER", "STRUCTURE", "block object count", null, "2"],
+          [345, 1, 0, "LENGTH", "STRUCTURE", "block size", null, "14"],
+          [346, 1, 1, "TAG", "ELEMENT", "union branch 0: HeroCapture_Ex_polymorphic_Cat", "[0]", "0"],
+          [347, 1, 1, "BOOLEAN", "VALUE", "boolean", "indoor", "true"],
+          [348, 1, 1, "TAG", "VALUE", "union branch 1: string", "name", "1"],
+          [349, 1, 1, "LENGTH", "VALUE", "string length", "name", "3"],
+          [350, 3, 1, "STRING", "VALUE", "string(3)", "name", "\"Tom\""],
+          [353, 1, 1, "TAG", "ELEMENT", "union branch 1: HeroCapture_Ex_polymorphic_Dog", "[1]", "1"],
+          [354, 1, 1, "INTEGER", "VALUE", "int", "barkVolume", "8"],
+          [355, 1, 1, "TAG", "VALUE", "union branch 1: string", "name", "1"],
+          [356, 1, 1, "LENGTH", "VALUE", "string length", "name", "3"],
+          [357, 3, 1, "STRING", "VALUE", "string(3)", "name", "\"Rex\""],
+          [360, 16, 0, "FOOTER", "STRUCTURE", "sync marker", null, "5D2AAA962F41BF5F27EDC7C31FBF84A9"]
+        ]
+      }
     },
     {
       "id": "Markdown",
@@ -1614,8 +1777,9 @@
       "call": "RdfProto.of(pets)",
       "language": "text",
       "binary": true,
-      "output": "27 0a 25 0a 02 6a 70 12 1f 68 74 74 70 3a 2f 2f 77 77 77 2e 61 70 61 63 68 65 2e 6f 72 67 2f 6a 75 6e 65 61 75 62 70 2f 24 0a 22 0a 01 6a 12 1d 68 74 74 70 3a 2f 2f 77 77 77 2e 61 70 61 63 68 65 2e 6f 72 67 2f 6a 75 6e 65 61 75 2f 64 12 62 0a 28 12 26 0a 24 31 30 61 64 33 36 38 31 2d 65 ...",
-      "error": null
+      "output": "27 0a 25 0a 02 6a 70 12 1f 68 74 74 70 3a 2f 2f 77 77 77 2e 61 70 61 63 68 65 2e 6f 72 67 2f 6a 75 6e 65 61 75 62 70 2f 24 0a 22 0a 01 6a 12 1d 68 74 74 70 3a 2f 2f 77 77 77 2e 61 70 61 63 68 65 2e 6f 72 67 2f 6a 75 6e 65 61 75 2f 64 12 62 0a 28 12 26 0a 24 33 37 31 39 65 64 38 32 2d 35 ...",
+      "error": null,
+      "hex": "270a250a026a70121f687474703a2f2f7777772e6170616368652e6f72672f6a756e65617562702f240a220a016a121d687474703a2f2f7777772e6170616368652e6f72672f6a756e6561752f6412620a2812260a2433373139656438322d353431352d343066302d613832632d643238363664656434333037122d0a2b0a29687474703a2f2f7777772e6170616368652e6f72672f6a756e65617562702f6261726b566f6c756d651a071a050a0138480160125e0a2812260a2433373139656438322d353431352d343066302d613832632d64323836366465643433303712270a250a23687474703a2f2f7777772e6170616368652e6f72672f6a756e65617562702f6e616d651a091a070a0352657848018a011287010a2812260a2461313366343030342d663137342d346439622d396630332d34353865316362636533326612310a2f0a2d687474703a2f2f7777772e77332e6f72672f313939392f30322f32322d7264662d73796e7461782d6e73235f321a2812260a2433373139656438322d353431352d343066302d613832632d6432383636646564343330378a011287010a2812260a2461313366343030342d663137342d346439622d396630332d34353865316362636533326612310a2f0a2d687474703a2f2f7777772e77332e6f72672f313939392f30322f32322d7264662d73796e7461782d6e73235f311a2812260a2434656562376635302d323430612d343036652d623864302d61323130376535666531356596011293010a2812260a2461313366343030342d663137342d346439622d396630332d34353865316362636533326612330a310a2f687474703a2f2f7777772e77332e6f72672f313939392f30322f32322d7264662d73796e7461782d6e7323747970651a320a300a2e687474703a2f2f7777772e77332e6f72672f313939392f30322f32322d7264662d73796e7461782d6e73235365716312610a2812260a2434656562376635302d323430612d343036652d623864302d61323130376535666531356512290a270a25687474703a2f2f7777772e6170616368652e6f72672f6a756e65617562702f696e646f6f721a0a1a080a0474727565480160125e0a2812260a2434656562376635302d323430612d343036652d623864302d61323130376535666531356512270a250a23687474703a2f2f7777772e6170616368652e6f72672f6a756e65617562702f6e616d651a091a070a03546f6d4801"
     },
     {
       "id": "RdfThrift",
@@ -1624,8 +1788,9 @@
       "call": "RdfThrift.of(pets)",
       "language": "text",
       "binary": true,
-      "output": "1c 18 02 6a 70 18 1f 68 74 74 70 3a 2f 2f 77 77 77 2e 61 70 61 63 68 65 2e 6f 72 67 2f 6a 75 6e 65 61 75 62 70 2f 00 00 1c 18 01 6a 18 1d 68 74 74 70 3a 2f 2f 77 77 77 2e 61 70 61 63 68 65 2e 6f 72 67 2f 6a 75 6e 65 61 75 2f 00 00 2c 1c 2c 18 24 63 66 36 32 30 35 39 38 2d 37 66 35 33 2d ...",
-      "error": null
+      "output": "1c 18 02 6a 70 18 1f 68 74 74 70 3a 2f 2f 77 77 77 2e 61 70 61 63 68 65 2e 6f 72 67 2f 6a 75 6e 65 61 75 62 70 2f 00 00 1c 18 01 6a 18 1d 68 74 74 70 3a 2f 2f 77 77 77 2e 61 70 61 63 68 65 2e 6f 72 67 2f 6a 75 6e 65 61 75 2f 00 00 2c 1c 2c 18 24 38 63 38 65 30 35 32 36 2d 38 63 39 61 2d ...",
+      "error": null,
+      "hex": "1c18026a70181f687474703a2f2f7777772e6170616368652e6f72672f6a756e65617562702f00001c18016a181d687474703a2f2f7777772e6170616368652e6f72672f6a756e6561752f00002c1c2c182438633865303532362d386339612d343333312d616664652d35636162646130633165303600001c4c18026a70180a6261726b566f6c756d6500001c3c180138000000002c1c2c182438633865303532362d386339612d343333312d616664652d35636162646130633165303600001c4c18026a7018046e616d6500001c3c1803526578000000002c1c2c182463353439363338642d643262662d343233352d393263342d35656138373231346162356200001c4c18026a701806696e646f6f7200001c3c180474727565000000002c1c2c182463353439363338642d643262662d343233352d393263342d35656138373231346162356200001c4c18026a7018046e616d6500001c3c1803546f6d000000002c1c2c182434323532626661372d386434662d343030362d626539342d33393165666632623938343300001c1c182d687474703a2f2f7777772e77332e6f72672f313939392f30322f32322d7264662d73796e7461782d6e73235f3200001c2c182438633865303532362d386339612d343333312d616664652d356361626461306331653036000000002c1c2c182434323532626661372d386434662d343030362d626539342d33393165666632623938343300001c1c182d687474703a2f2f7777772e77332e6f72672f313939392f30322f32322d7264662d73796e7461782d6e73235f3100001c2c182463353439363338642d643262662d343233352d393263342d356561383732313461623562000000002c1c2c182434323532626661372d386434662d343030362d626539342d33393165666632623938343300001c1c182f687474703a2f2f7777772e77332e6f72672f313939392f30322f32322d7264662d73796e7461782d6e73237479706500001c1c182e687474703a2f2f7777772e77332e6f72672f313939392f30322f32322d7264662d73796e7461782d6e732353657100000000"
     }
   ]
 }

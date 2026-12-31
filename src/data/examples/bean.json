@@ -785,7 +785,25 @@
       "language": "text",
       "binary": true,
       "output": "a3 67 61 64 64 72 65 73 73 a2 64 63 69 74 79 66 4c 6f 6e 64 6f 6e 66 73 74 72 65 65 74 71 31 32 20 41 6e 61 6c 79 74 69 63 61 6c 20 57 61 79 63 61 67 65 18 24 64 6e 61 6d 65 63 41 64 61",
-      "error": null
+      "error": null,
+      "hex": "a36761646472657373a26463697479664c6f6e646f6e6673747265657471313220416e616c79746963616c20576179636167651824646e616d6563416461",
+      "trace": {
+        "format": "cbor",
+        "segments": [
+          [0, 1, 0, "MAP", "ROOT", "map(3)", null, null],
+          [1, 8, 1, "STRING", "FIELD_NAME", "text(7)", "address", "\"address\""],
+          [9, 1, 1, "MAP", "VALUE", "map(2)", "address", null],
+          [10, 5, 2, "STRING", "FIELD_NAME", "text(4)", "city", "\"city\""],
+          [15, 7, 2, "STRING", "VALUE", "text(6)", "city", "\"London\""],
+          [22, 7, 2, "STRING", "FIELD_NAME", "text(6)", "street", "\"street\""],
+          [29, 18, 2, "STRING", "VALUE", "text(17)", "street", "\"12 Analytical Way\""],
+          [47, 4, 1, "STRING", "FIELD_NAME", "text(3)", "age", "\"age\""],
+          [51, 2, 1, "INTEGER", "VALUE", "uint", "age", "36"],
+          [53, 5, 1, "STRING", "FIELD_NAME", "text(4)", "name", "\"name\""],
+          [58, 4, 1, "STRING", "VALUE", "text(3)", "name", "\"Ada\""]
+        ]
+      },
+      "decoded": "{\n  \"address\": {\"city\": \"London\", \"street\": \"12 Analytical Way\"},\n  \"age\": 36,\n  \"name\": \"Ada\"\n}"
     },
     {
       "id": "Bson",
@@ -795,7 +813,27 @@
       "language": "text",
       "binary": true,
       "output": "59 00 00 00 03 61 64 64 72 65 73 73 00 34 00 00 00 02 63 69 74 79 00 07 00 00 00 4c 6f 6e 64 6f 6e 00 02 73 74 72 65 65 74 00 12 00 00 00 31 32 20 41 6e 61 6c 79 74 69 63 61 6c 20 57 61 79 00 00 10 61 67 65 00 24 00 00 00 02 6e 61 6d 65 00 04 00 00 00 41 64 61 00 00",
-      "error": null
+      "error": null,
+      "hex": "5900000003616464726573730034000000026369747900070000004c6f6e646f6e00027374726565740012000000313220416e616c79746963616c205761790000106167650024000000026e616d6500040000004164610000",
+      "trace": {
+        "format": "bson",
+        "segments": [
+          [0, 4, 0, "LENGTH", "ROOT", "document length", null, "89"],
+          [4, 9, 1, "FIELD_HEADER", "FIELD_NAME", "document \"address\"", "address", null],
+          [13, 4, 1, "LENGTH", "VALUE", "document length", "address", "52"],
+          [17, 6, 2, "FIELD_HEADER", "FIELD_NAME", "string \"city\"", "city", null],
+          [23, 11, 2, "STRING", "VALUE", "string(6)", "city", "\"London\""],
+          [34, 8, 2, "FIELD_HEADER", "FIELD_NAME", "string \"street\"", "street", null],
+          [42, 22, 2, "STRING", "VALUE", "string(17)", "street", "\"12 Analytical Way\""],
+          [64, 1, 2, "PADDING", "STRUCTURE", "terminator", null, null],
+          [65, 5, 1, "FIELD_HEADER", "FIELD_NAME", "int32 \"age\"", "age", null],
+          [70, 4, 1, "INTEGER", "VALUE", "int32", "age", "36"],
+          [74, 6, 1, "FIELD_HEADER", "FIELD_NAME", "string \"name\"", "name", null],
+          [80, 8, 1, "STRING", "VALUE", "string(3)", "name", "\"Ada\""],
+          [88, 1, 1, "PADDING", "STRUCTURE", "terminator", null, null]
+        ]
+      },
+      "decoded": "{\n  \"address\": {\"city\": \"London\", \"street\": \"12 Analytical Way\"},\n  \"age\": 36,\n  \"name\": \"Ada\"\n}"
     },
     {
       "id": "MsgPack",
@@ -805,7 +843,25 @@
       "language": "text",
       "binary": true,
       "output": "83 a7 61 64 64 72 65 73 73 82 a4 63 69 74 79 a6 4c 6f 6e 64 6f 6e a6 73 74 72 65 65 74 b1 31 32 20 41 6e 61 6c 79 74 69 63 61 6c 20 57 61 79 a3 61 67 65 24 a4 6e 61 6d 65 a3 41 64 61",
-      "error": null
+      "error": null,
+      "hex": "83a76164647265737382a463697479a64c6f6e646f6ea6737472656574b1313220416e616c79746963616c20576179a361676524a46e616d65a3416461",
+      "trace": {
+        "format": "msgpack",
+        "segments": [
+          [0, 1, 0, "MAP", "ROOT", "fixmap(3)", null, null],
+          [1, 8, 1, "STRING", "FIELD_NAME", "fixstr(7)", "address", "\"address\""],
+          [9, 1, 1, "MAP", "VALUE", "fixmap(2)", "address", null],
+          [10, 5, 2, "STRING", "FIELD_NAME", "fixstr(4)", "city", "\"city\""],
+          [15, 7, 2, "STRING", "VALUE", "fixstr(6)", "city", "\"London\""],
+          [22, 7, 2, "STRING", "FIELD_NAME", "fixstr(6)", "street", "\"street\""],
+          [29, 18, 2, "STRING", "VALUE", "fixstr(17)", "street", "\"12 Analytical Way\""],
+          [47, 4, 1, "STRING", "FIELD_NAME", "fixstr(3)", "age", "\"age\""],
+          [51, 1, 1, "INTEGER", "VALUE", "fixint", "age", "36"],
+          [52, 5, 1, "STRING", "FIELD_NAME", "fixstr(4)", "name", "\"name\""],
+          [57, 4, 1, "STRING", "VALUE", "fixstr(3)", "name", "\"Ada\""]
+        ]
+      },
+      "decoded": "{\n  \"address\": {\"city\": \"London\", \"street\": \"12 Analytical Way\"},\n  \"age\": 36,\n  \"name\": \"Ada\"\n}"
     },
     {
       "id": "Protobuf",
@@ -815,7 +871,26 @@
       "language": "text",
       "binary": true,
       "output": "0a 1b 0a 06 4c 6f 6e 64 6f 6e 12 11 31 32 20 41 6e 61 6c 79 74 69 63 61 6c 20 57 61 79 10 24 1a 03 41 64 61",
-      "error": null
+      "error": null,
+      "hex": "0a1b0a064c6f6e646f6e1211313220416e616c79746963616c2057617910241a03416461",
+      "trace": {
+        "format": "protobuf",
+        "segments": [
+          [0, 1, 0, "FIELD_HEADER", "FIELD_NAME", "field 1, len", "address", null],
+          [1, 1, 0, "LENGTH", "VALUE", "message length", "address", "27"],
+          [2, 1, 1, "FIELD_HEADER", "FIELD_NAME", "field 1, len", "city", null],
+          [3, 1, 1, "LENGTH", "VALUE", "string length", "city", "6"],
+          [4, 6, 1, "STRING", "VALUE", "string(6)", "city", "\"London\""],
+          [10, 1, 1, "FIELD_HEADER", "FIELD_NAME", "field 2, len", "street", null],
+          [11, 1, 1, "LENGTH", "VALUE", "string length", "street", "17"],
+          [12, 17, 1, "STRING", "VALUE", "string(17)", "street", "\"12 Analytical Way\""],
+          [29, 1, 0, "FIELD_HEADER", "FIELD_NAME", "field 2, varint", "age", null],
+          [30, 1, 0, "INTEGER", "VALUE", "int32", "age", "36"],
+          [31, 1, 0, "FIELD_HEADER", "FIELD_NAME", "field 3, len", "name", null],
+          [32, 1, 0, "LENGTH", "VALUE", "string length", "name", "3"],
+          [33, 3, 0, "STRING", "VALUE", "string(3)", "name", "\"Ada\""]
+        ]
+      }
     },
     {
       "id": "Prototext",
@@ -1013,7 +1088,34 @@
       "language": "text",
       "binary": true,
       "output": "50 41 52 31 15 00 15 22 15 22 2c 15 02 15 00 15 06 15 06 00 00 03 00 00 00 03 01 00 06 00 00 00 4c 6f 6e 64 6f 6e 15 00 15 38 15 38 2c 15 02 15 00 15 06 15 06 00 00 03 00 00 00 03 01 00 11 00 00 00 31 32 20 41 6e 61 6c 79 74 69 63 61 6c 20 57 61 79 15 00 15 14 15 14 2c 15 02 15 00 15 06 ...",
-      "error": null
+      "error": null,
+      "hex": "504152311500152215222c1502150015061506000003000000030100060000004c6f6e646f6e1500153815382c150215001506150600000300000003010011000000313220416e616c79746963616c205761791500151415142c15021500150615060000020000000301240000001500151a151a2c15021500150615060000020000000301030000004164611502196c4804726f6f741506003502180761646472657373150400150c2502180463697479250000150c25021806737472656574250000150225021803616765252200150c250218046e616d652500001602191c194c26081c150c19250006193804726f6f7407616464726573730463697479150016021622164426080000264c1c150c19250006193804726f6f74076164647265737306737472656574150016021638165a264c000026a6011c150219250006192804726f6f7403616765150016021614163626a601000026dc011c150c19250006192804726f6f74046e616d6515001602161a163c26dc0100001688011602260816900200280d417061636865204a756e656175000a01000050415231",
+      "trace": {
+        "format": "parquet",
+        "segments": [
+          [0, 4, 0, "HEADER", "STRUCTURE", "opening magic", null, "\"PAR1\""],
+          [4, 17, 0, "HEADER", "VALUE", "thrift page header: row group 0 page 0, DATA_PAGE, 1 values, 17 bytes (17 stored)", "root.address.city", null],
+          [21, 17, 0, "BINARY", "VALUE", "page data: row group 0 page 0, UNCOMPRESSED, PLAIN values, RLE levels", "root.address.city", "03000000030100060000004C6F6E646F6E"],
+          [38, 17, 0, "HEADER", "VALUE", "thrift page header: row group 0 page 0, DATA_PAGE, 1 values, 28 bytes (28 stored)", "root.address.street", null],
+          [55, 28, 0, "BINARY", "VALUE", "page data: row group 0 page 0, UNCOMPRESSED, PLAIN values, RLE levels", "root.address.street", "0300000003010011000000313220416E616C79746963616C20576179"],
+          [83, 17, 0, "HEADER", "VALUE", "thrift page header: row group 0 page 0, DATA_PAGE, 1 values, 10 bytes (10 stored)", "root.age", null],
+          [100, 10, 0, "BINARY", "VALUE", "page data: row group 0 page 0, UNCOMPRESSED, PLAIN values, RLE levels", "root.age", "02000000030124000000"],
+          [110, 17, 0, "HEADER", "VALUE", "thrift page header: row group 0 page 0, DATA_PAGE, 1 values, 13 bytes (13 stored)", "root.name", null],
+          [127, 13, 0, "BINARY", "VALUE", "page data: row group 0 page 0, UNCOMPRESSED, PLAIN values, RLE levels", "root.name", "02000000030103000000416461"],
+          [140, 266, 0, "FOOTER", "STRUCTURE", "thrift FileMetaData: 1 rows, 6 schema elements, 1 row groups, codec UNCOMPRESSED; schema [root.address.city:BYTE_ARRAY, root.address.street:BYTE_ARRAY, root.age:INT32, root.name:BYTE_ARRAY]; row group 0: 1 rows, 4 column chunks, 68 bytes uncompressed, 136 stored, at 4", "FileMetaData", null],
+          [406, 4, 0, "LENGTH", "STRUCTURE", "footer length 266", null, null],
+          [410, 4, 0, "FOOTER", "STRUCTURE", "closing magic", null, "\"PAR1\""]
+        ]
+      },
+      "summary": [
+        ["File", "1 rows, 6 schema elements, 1 row groups, codec UNCOMPRESSED"],
+        ["Schema", "root.address.city:BYTE_ARRAY, root.address.street:BYTE_ARRAY, root.age:INT32, root.name:BYTE_ARRAY"],
+        ["Row group 0", "1 rows, 4 column chunks, 68 bytes uncompressed, 136 stored, at 4"],
+        ["Page of root.address.city", "row group 0 page 0, DATA_PAGE, 1 values, 17 bytes (17 stored)"],
+        ["Page of root.address.street", "row group 0 page 0, DATA_PAGE, 1 values, 28 bytes (28 stored)"],
+        ["Page of root.age", "row group 0 page 0, DATA_PAGE, 1 values, 10 bytes (10 stored)"],
+        ["Page of root.name", "row group 0 page 0, DATA_PAGE, 1 values, 13 bytes (13 stored)"]
+      ]
     },
     {
       "id": "JavaProps",
@@ -1033,7 +1135,28 @@
       "language": "text",
       "binary": true,
       "output": "3a 29 0a 01 fa 86 61 64 64 72 65 73 73 fa 83 63 69 74 79 45 4c 6f 6e 64 6f 6e 85 73 74 72 65 65 74 50 31 32 20 41 6e 61 6c 79 74 69 63 61 6c 20 57 61 79 fb 82 61 67 65 24 01 88 83 6e 61 6d 65 42 41 64 61 fb",
-      "error": null
+      "error": null,
+      "hex": "3a290a01fa8661646472657373fa8363697479454c6f6e646f6e8573747265657450313220416e616c79746963616c20576179fb82616765240188836e616d6542416461fb",
+      "trace": {
+        "format": "smile",
+        "segments": [
+          [0, 4, 0, "HEADER", "STRUCTURE", "header shared-names", null, null],
+          [4, 1, 0, "MAP", "ROOT", "object(*)", null, null],
+          [5, 8, 1, "STRING", "FIELD_NAME", "name ascii(7)", "address", "\"address\""],
+          [13, 1, 1, "MAP", "VALUE", "object(*)", "address", null],
+          [14, 5, 2, "STRING", "FIELD_NAME", "name ascii(4)", "city", "\"city\""],
+          [19, 7, 2, "STRING", "VALUE", "ascii(6)", "city", "\"London\""],
+          [26, 7, 2, "STRING", "FIELD_NAME", "name ascii(6)", "street", "\"street\""],
+          [33, 18, 2, "STRING", "VALUE", "ascii(17)", "street", "\"12 Analytical Way\""],
+          [51, 1, 1, "BREAK", "STRUCTURE", "end object", null, null],
+          [52, 4, 1, "STRING", "FIELD_NAME", "name ascii(3)", "age", "\"age\""],
+          [56, 3, 1, "INTEGER", "VALUE", "int32", "age", "36"],
+          [59, 5, 1, "STRING", "FIELD_NAME", "name ascii(4)", "name", "\"name\""],
+          [64, 4, 1, "STRING", "VALUE", "ascii(3)", "name", "\"Ada\""],
+          [68, 1, 0, "BREAK", "STRUCTURE", "end object", null, null]
+        ]
+      },
+      "decoded": "{\n  \"address\": {\"city\": \"London\", \"street\": \"12 Analytical Way\"},\n  \"age\": 36,\n  \"name\": \"Ada\"\n}"
     },
     {
       "id": "Ion",
@@ -1053,7 +1176,36 @@
       "language": "text",
       "binary": true,
       "output": "e0 01 00 ea ee a4 81 83 de a0 87 be 9d 87 61 64 64 72 65 73 73 84 63 69 74 79 86 73 74 72 65 65 74 83 61 67 65 84 6e 61 6d 65 de a7 8a de 9c 8b 86 4c 6f 6e 64 6f 6e 8c 8e 91 31 32 20 41 6e 61 6c 79 74 69 63 61 6c 20 57 61 79 8d 21 24 8e 83 41 64 61",
-      "error": null
+      "error": null,
+      "hex": "e00100eaeea48183dea087be9d876164647265737384636974798673747265657483616765846e616d65dea78ade9c8b864c6f6e646f6e8c8e91313220416e616c79746963616c205761798d21248e83416461",
+      "trace": {
+        "format": "ion",
+        "segments": [
+          [0, 4, 0, "HEADER", "STRUCTURE", "ion 1.0 version marker", null, null],
+          [4, 2, 0, "HEADER", "STRUCTURE", "annotation wrapper(36)", null, null],
+          [6, 2, 0, "REFERENCE", "STRUCTURE", "annotation sid 3 ($ion_symbol_table)", null, null],
+          [8, 2, 0, "MAP", "STRUCTURE", "struct(32)", null, null],
+          [10, 1, 1, "REFERENCE", "FIELD_NAME", "field name sid 7", "symbols", "\"symbols\""],
+          [11, 2, 1, "ARRAY", "VALUE", "list(29)", "symbols", null],
+          [13, 8, 2, "STRING", "ELEMENT", "symbol sid 10 string(7)", "[0]", "\"address\""],
+          [21, 5, 2, "STRING", "ELEMENT", "symbol sid 11 string(4)", "[1]", "\"city\""],
+          [26, 7, 2, "STRING", "ELEMENT", "symbol sid 12 string(6)", "[2]", "\"street\""],
+          [33, 4, 2, "STRING", "ELEMENT", "symbol sid 13 string(3)", "[3]", "\"age\""],
+          [37, 5, 2, "STRING", "ELEMENT", "symbol sid 14 string(4)", "[4]", "\"name\""],
+          [42, 2, 0, "MAP", "ROOT", "struct(39)", null, null],
+          [44, 1, 1, "REFERENCE", "FIELD_NAME", "field name sid 10", "address", "\"address\""],
+          [45, 2, 1, "MAP", "VALUE", "struct(28)", "address", null],
+          [47, 1, 2, "REFERENCE", "FIELD_NAME", "field name sid 11", "city", "\"city\""],
+          [48, 7, 2, "STRING", "VALUE", "string(6)", "city", "\"London\""],
+          [55, 1, 2, "REFERENCE", "FIELD_NAME", "field name sid 12", "street", "\"street\""],
+          [56, 19, 2, "STRING", "VALUE", "string(17)", "street", "\"12 Analytical Way\""],
+          [75, 1, 1, "REFERENCE", "FIELD_NAME", "field name sid 13", "age", "\"age\""],
+          [76, 2, 1, "INTEGER", "VALUE", "posint(1)", "age", "36"],
+          [78, 1, 1, "REFERENCE", "FIELD_NAME", "field name sid 14", "name", "\"name\""],
+          [79, 4, 1, "STRING", "VALUE", "string(3)", "name", "\"Ada\""]
+        ]
+      },
+      "decoded": "{\n  \"address\": {\"city\": \"London\", \"street\": \"12 Analytical Way\"},\n  \"age\": 36,\n  \"name\": \"Ada\"\n}"
     },
     {
       "id": "Avro",
@@ -1063,7 +1215,39 @@
       "language": "text",
       "binary": true,
       "output": "4f 62 6a 01 04 16 61 76 72 6f 2e 73 63 68 65 6d 61 fc 04 7b 22 74 79 70 65 22 3a 22 72 65 63 6f 72 64 22 2c 22 6e 61 6d 65 22 3a 22 48 65 72 6f 43 61 70 74 75 72 65 5f 45 78 5f 62 65 61 6e 5f 50 65 72 73 6f 6e 22 2c 22 66 69 65 6c 64 73 22 3a 5b 7b 22 6e 61 6d 65 22 3a 22 61 64 64 72 65 ...",
-      "error": null
+      "error": null,
+      "hex": "4f626a0104166176726f2e736368656d61fc047b2274797065223a227265636f7264222c226e616d65223a224865726f436170747572655f45785f6265616e5f506572736f6e222c226669656c6473223a5b7b226e616d65223a2261646472657373222c2274797065223a5b226e756c6c222c7b2274797065223a227265636f7264222c226e616d65223a224865726f436170747572655f45785f6265616e5f41646472657373222c226669656c6473223a5b7b226e616d65223a2263697479222c2274797065223a5b226e756c6c222c22737472696e67225d7d2c7b226e616d65223a22737472656574222c2274797065223a5b226e756c6c222c22737472696e67225d7d5d7d5d7d2c7b226e616d65223a22616765222c2274797065223a22696e74227d2c7b226e616d65223a226e616d65222c2274797065223a5b226e756c6c222c22737472696e67225d7d5d7d166a756e6561752e726f6f740c73696e676c65000fe797790bc8cb8259fe429a95549dba024402020c4c6f6e646f6e0222313220416e616c79746963616c205761794802064164610fe797790bc8cb8259fe429a95549dba",
+      "trace": {
+        "format": "avro",
+        "segments": [
+          [0, 4, 0, "HEADER", "STRUCTURE", "magic", null, "4F626A01"],
+          [4, 1, 0, "MAP", "VALUE", "map block(2)", "metadata", null],
+          [5, 1, 1, "LENGTH", "MAP_KEY", "string length", "avro.schema", "11"],
+          [6, 11, 1, "STRING", "MAP_KEY", "string(11)", "avro.schema", "\"avro.schema\""],
+          [17, 2, 1, "LENGTH", "VALUE", "bytes length", "avro.schema", "318"],
+          [19, 318, 1, "BINARY", "VALUE", "bytes(318)", "avro.schema", "\"{\\\"type\\\":\\\"record\\\",\\\"name\\\":\\\"HeroCapture_Ex_bean_Person\\\",\\…"],
+          [337, 1, 1, "LENGTH", "MAP_KEY", "string length", "juneau.root", "11"],
+          [338, 11, 1, "STRING", "MAP_KEY", "string(11)", "juneau.root", "\"juneau.root\""],
+          [349, 1, 1, "LENGTH", "VALUE", "bytes length", "juneau.root", "6"],
+          [350, 6, 1, "BINARY", "VALUE", "bytes(6)", "juneau.root", "\"single\""],
+          [356, 1, 0, "BREAK", "STRUCTURE", "block end", null, null],
+          [357, 16, 0, "HEADER", "STRUCTURE", "sync marker", null, "0FE797790BC8CB8259FE429A95549DBA"],
+          [373, 1, 0, "INTEGER", "STRUCTURE", "block object count", null, "1"],
+          [374, 1, 0, "LENGTH", "STRUCTURE", "block size", null, "34"],
+          [375, 1, 1, "TAG", "VALUE", "union branch 1: HeroCapture_Ex_bean_Address", "address", "1"],
+          [376, 1, 1, "TAG", "VALUE", "union branch 1: string", "city", "1"],
+          [377, 1, 1, "LENGTH", "VALUE", "string length", "city", "6"],
+          [378, 6, 1, "STRING", "VALUE", "string(6)", "city", "\"London\""],
+          [384, 1, 1, "TAG", "VALUE", "union branch 1: string", "street", "1"],
+          [385, 1, 1, "LENGTH", "VALUE", "string length", "street", "17"],
+          [386, 17, 1, "STRING", "VALUE", "string(17)", "street", "\"12 Analytical Way\""],
+          [403, 1, 1, "INTEGER", "VALUE", "int", "age", "36"],
+          [404, 1, 1, "TAG", "VALUE", "union branch 1: string", "name", "1"],
+          [405, 1, 1, "LENGTH", "VALUE", "string length", "name", "3"],
+          [406, 3, 1, "STRING", "VALUE", "string(3)", "name", "\"Ada\""],
+          [409, 16, 0, "FOOTER", "STRUCTURE", "sync marker", null, "0FE797790BC8CB8259FE429A95549DBA"]
+        ]
+      }
     },
     {
       "id": "Markdown",
@@ -1260,8 +1444,9 @@
       "call": "RdfProto.of(person)",
       "language": "text",
       "binary": true,
-      "output": "27 0a 25 0a 02 6a 70 12 1f 68 74 74 70 3a 2f 2f 77 77 77 2e 61 70 61 63 68 65 2e 6f 72 67 2f 6a 75 6e 65 61 75 62 70 2f 24 0a 22 0a 01 6a 12 1d 68 74 74 70 3a 2f 2f 77 77 77 2e 61 70 61 63 68 65 2e 6f 72 67 2f 6a 75 6e 65 61 75 2f 83 01 12 80 01 0a 28 12 26 0a 24 36 31 61 63 37 63 61 32 ...",
-      "error": null
+      "output": "27 0a 25 0a 02 6a 70 12 1f 68 74 74 70 3a 2f 2f 77 77 77 2e 61 70 61 63 68 65 2e 6f 72 67 2f 6a 75 6e 65 61 75 62 70 2f 24 0a 22 0a 01 6a 12 1d 68 74 74 70 3a 2f 2f 77 77 77 2e 61 70 61 63 68 65 2e 6f 72 67 2f 6a 75 6e 65 61 75 2f 63 12 61 0a 28 12 26 0a 24 30 64 61 38 65 36 34 35 2d 31 ...",
+      "error": null,
+      "hex": "270a250a026a70121f687474703a2f2f7777772e6170616368652e6f72672f6a756e65617562702f240a220a016a121d687474703a2f2f7777772e6170616368652e6f72672f6a756e6561752f6312610a2812260a2430646138653634352d316330382d343633352d383930382d35376139363631316134613212270a250a23687474703a2f2f7777772e6170616368652e6f72672f6a756e65617562702f636974791a0c1a0a0a064c6f6e646f6e480170126e0a2812260a2430646138653634352d316330382d343633352d383930382d35376139363631316134613212290a270a25687474703a2f2f7777772e6170616368652e6f72672f6a756e65617562702f7374726565741a171a150a11313220416e616c79746963616c20576179480183011280010a2812260a2462656161626339632d666363612d346563622d383534372d383938386332623366626230122a0a280a26687474703a2f2f7777772e6170616368652e6f72672f6a756e65617562702f616464726573731a2812260a2430646138653634352d316330382d343633352d383930382d3537613936363131613461325e125c0a2812260a2462656161626339632d666363612d346563622d383534372d38393838633262336662623012260a240a22687474703a2f2f7777772e6170616368652e6f72672f6a756e65617562702f6167651a081a060a023336480160125e0a2812260a2462656161626339632d666363612d346563622d383534372d38393838633262336662623012270a250a23687474703a2f2f7777772e6170616368652e6f72672f6a756e65617562702f6e616d651a091a070a034164614801"
     },
     {
       "id": "RdfThrift",
@@ -1270,8 +1455,9 @@
       "call": "RdfThrift.of(person)",
       "language": "text",
       "binary": true,
-      "output": "1c 18 02 6a 70 18 1f 68 74 74 70 3a 2f 2f 77 77 77 2e 61 70 61 63 68 65 2e 6f 72 67 2f 6a 75 6e 65 61 75 62 70 2f 00 00 1c 18 01 6a 18 1d 68 74 74 70 3a 2f 2f 77 77 77 2e 61 70 61 63 68 65 2e 6f 72 67 2f 6a 75 6e 65 61 75 2f 00 00 2c 1c 2c 18 24 39 32 30 63 63 66 61 36 2d 62 30 35 31 2d ...",
-      "error": null
+      "output": "1c 18 02 6a 70 18 1f 68 74 74 70 3a 2f 2f 77 77 77 2e 61 70 61 63 68 65 2e 6f 72 67 2f 6a 75 6e 65 61 75 62 70 2f 00 00 1c 18 01 6a 18 1d 68 74 74 70 3a 2f 2f 77 77 77 2e 61 70 61 63 68 65 2e 6f 72 67 2f 6a 75 6e 65 61 75 2f 00 00 2c 1c 2c 18 24 62 39 61 35 32 66 36 64 2d 61 61 66 37 2d ...",
+      "error": null,
+      "hex": "1c18026a70181f687474703a2f2f7777772e6170616368652e6f72672f6a756e65617562702f00001c18016a181d687474703a2f2f7777772e6170616368652e6f72672f6a756e6561752f00002c1c2c182462396135326636642d616166372d343763652d623063372d63633134613766316534633200001c4c18026a7018076164647265737300001c2c182431313238346637372d326137312d343136662d393433332d303239356131633736396432000000002c1c2c182462396135326636642d616166372d343763652d623063372d63633134613766316534633200001c4c18026a70180361676500001c3c18023336000000002c1c2c182462396135326636642d616166372d343763652d623063372d63633134613766316534633200001c4c18026a7018046e616d6500001c3c1803416461000000002c1c2c182431313238346637372d326137312d343136662d393433332d30323935613163373639643200001c4c18026a7018046369747900001c3c18064c6f6e646f6e000000002c1c2c182431313238346637372d326137312d343136662d393433332d30323935613163373639643200001c4c18026a70180673747265657400001c3c1811313220416e616c79746963616c2057617900000000"
     }
   ]
 }

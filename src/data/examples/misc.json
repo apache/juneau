@@ -1307,7 +1307,25 @@
       "language": "text",
       "binary": true,
       "output": "a5 67 63 72 65 61 74 65 64 6a 32 30 32 36 2d 31 32 2d 32 38 64 6e 61 6d 65 66 57 69 64 67 65 74 68 6e 69 63 6b 6e 61 6d 65 61 77 66 73 74 61 74 75 73 66 41 43 54 49 56 45 67 75 70 64 61 74 65 64 74 32 30 32 36 2d 31 32 2d 32 38 54 30 39 3a 33 30 3a 30 30 5a",
-      "error": null
+      "error": null,
+      "hex": "a567637265617465646a323032362d31322d3238646e616d6566576964676574686e69636b6e616d6561776673746174757366414354495645677570646174656474323032362d31322d32385430393a33303a30305a",
+      "trace": {
+        "format": "cbor",
+        "segments": [
+          [0, 1, 0, "MAP", "ROOT", "map(5)", null, null],
+          [1, 8, 1, "STRING", "FIELD_NAME", "text(7)", "created", "\"created\""],
+          [9, 11, 1, "STRING", "VALUE", "text(10)", "created", "\"2026-12-28\""],
+          [20, 5, 1, "STRING", "FIELD_NAME", "text(4)", "name", "\"name\""],
+          [25, 7, 1, "STRING", "VALUE", "text(6)", "name", "\"Widget\""],
+          [32, 9, 1, "STRING", "FIELD_NAME", "text(8)", "nickname", "\"nickname\""],
+          [41, 2, 1, "STRING", "VALUE", "text(1)", "nickname", "\"w\""],
+          [43, 7, 1, "STRING", "FIELD_NAME", "text(6)", "status", "\"status\""],
+          [50, 7, 1, "STRING", "VALUE", "text(6)", "status", "\"ACTIVE\""],
+          [57, 8, 1, "STRING", "FIELD_NAME", "text(7)", "updated", "\"updated\""],
+          [65, 21, 1, "STRING", "VALUE", "text(20)", "updated", "\"2026-12-28T09:30:00Z\""]
+        ]
+      },
+      "decoded": "{\n  \"created\": \"2026-12-28\",\n  \"name\": \"Widget\",\n  \"nickname\": \"w\",\n  \"status\": \"ACTIVE\",\n  \"updated\": \"2026-12-28T09:30:00Z\"\n}"
     },
     {
       "id": "Bson",
@@ -1317,7 +1335,26 @@
       "language": "text",
       "binary": true,
       "output": "73 00 00 00 02 63 72 65 61 74 65 64 00 0b 00 00 00 32 30 32 36 2d 31 32 2d 32 38 00 02 6e 61 6d 65 00 07 00 00 00 57 69 64 67 65 74 00 02 6e 69 63 6b 6e 61 6d 65 00 02 00 00 00 77 00 02 73 74 61 74 75 73 00 07 00 00 00 41 43 54 49 56 45 00 02 75 70 64 61 74 65 64 00 15 00 00 00 32 30 32 ...",
-      "error": null
+      "error": null,
+      "hex": "730000000263726561746564000b000000323032362d31322d323800026e616d65000700000057696467657400026e69636b6e616d65000200000077000273746174757300070000004143544956450002757064617465640015000000323032362d31322d32385430393a33303a30305a0000",
+      "trace": {
+        "format": "bson",
+        "segments": [
+          [0, 4, 0, "LENGTH", "ROOT", "document length", null, "115"],
+          [4, 9, 1, "FIELD_HEADER", "FIELD_NAME", "string \"created\"", "created", null],
+          [13, 15, 1, "STRING", "VALUE", "string(10)", "created", "\"2026-12-28\""],
+          [28, 6, 1, "FIELD_HEADER", "FIELD_NAME", "string \"name\"", "name", null],
+          [34, 11, 1, "STRING", "VALUE", "string(6)", "name", "\"Widget\""],
+          [45, 10, 1, "FIELD_HEADER", "FIELD_NAME", "string \"nickname\"", "nickname", null],
+          [55, 6, 1, "STRING", "VALUE", "string(1)", "nickname", "\"w\""],
+          [61, 8, 1, "FIELD_HEADER", "FIELD_NAME", "string \"status\"", "status", null],
+          [69, 11, 1, "STRING", "VALUE", "string(6)", "status", "\"ACTIVE\""],
+          [80, 9, 1, "FIELD_HEADER", "FIELD_NAME", "string \"updated\"", "updated", null],
+          [89, 25, 1, "STRING", "VALUE", "string(20)", "updated", "\"2026-12-28T09:30:00Z\""],
+          [114, 1, 1, "PADDING", "STRUCTURE", "terminator", null, null]
+        ]
+      },
+      "decoded": "{\n  \"created\": \"2026-12-28\",\n  \"name\": \"Widget\",\n  \"nickname\": \"w\",\n  \"status\": \"ACTIVE\",\n  \"updated\": \"2026-12-28T09:30:00Z\"\n}"
     },
     {
       "id": "MsgPack",
@@ -1327,7 +1364,25 @@
       "language": "text",
       "binary": true,
       "output": "85 a7 63 72 65 61 74 65 64 aa 32 30 32 36 2d 31 32 2d 32 38 a4 6e 61 6d 65 a6 57 69 64 67 65 74 a8 6e 69 63 6b 6e 61 6d 65 a1 77 a6 73 74 61 74 75 73 a6 41 43 54 49 56 45 a7 75 70 64 61 74 65 64 b4 32 30 32 36 2d 31 32 2d 32 38 54 30 39 3a 33 30 3a 30 30 5a",
-      "error": null
+      "error": null,
+      "hex": "85a763726561746564aa323032362d31322d3238a46e616d65a6576964676574a86e69636b6e616d65a177a6737461747573a6414354495645a775706461746564b4323032362d31322d32385430393a33303a30305a",
+      "trace": {
+        "format": "msgpack",
+        "segments": [
+          [0, 1, 0, "MAP", "ROOT", "fixmap(5)", null, null],
+          [1, 8, 1, "STRING", "FIELD_NAME", "fixstr(7)", "created", "\"created\""],
+          [9, 11, 1, "STRING", "VALUE", "fixstr(10)", "created", "\"2026-12-28\""],
+          [20, 5, 1, "STRING", "FIELD_NAME", "fixstr(4)", "name", "\"name\""],
+          [25, 7, 1, "STRING", "VALUE", "fixstr(6)", "name", "\"Widget\""],
+          [32, 9, 1, "STRING", "FIELD_NAME", "fixstr(8)", "nickname", "\"nickname\""],
+          [41, 2, 1, "STRING", "VALUE", "fixstr(1)", "nickname", "\"w\""],
+          [43, 7, 1, "STRING", "FIELD_NAME", "fixstr(6)", "status", "\"status\""],
+          [50, 7, 1, "STRING", "VALUE", "fixstr(6)", "status", "\"ACTIVE\""],
+          [57, 8, 1, "STRING", "FIELD_NAME", "fixstr(7)", "updated", "\"updated\""],
+          [65, 21, 1, "STRING", "VALUE", "fixstr(20)", "updated", "\"2026-12-28T09:30:00Z\""]
+        ]
+      },
+      "decoded": "{\n  \"created\": \"2026-12-28\",\n  \"name\": \"Widget\",\n  \"nickname\": \"w\",\n  \"status\": \"ACTIVE\",\n  \"updated\": \"2026-12-28T09:30:00Z\"\n}"
     },
     {
       "id": "Protobuf",
@@ -1337,7 +1392,27 @@
       "language": "text",
       "binary": true,
       "output": "0a 0a 32 30 32 36 2d 31 32 2d 32 38 12 06 57 69 64 67 65 74 1a 0b 4f 70 74 69 6f 6e 61 6c 5b 77 5d 28 00 32 14 32 30 32 36 2d 31 32 2d 32 38 54 30 39 3a 33 30 3a 30 30 5a",
-      "error": null
+      "error": null,
+      "hex": "0a0a323032362d31322d323812065769646765741a0b4f7074696f6e616c5b775d28003214323032362d31322d32385430393a33303a30305a",
+      "trace": {
+        "format": "protobuf",
+        "segments": [
+          [0, 1, 0, "FIELD_HEADER", "FIELD_NAME", "field 1, len", "created", null],
+          [1, 1, 0, "LENGTH", "VALUE", "string length", "created", "10"],
+          [2, 10, 0, "STRING", "VALUE", "string(10)", "created", "\"2026-12-28\""],
+          [12, 1, 0, "FIELD_HEADER", "FIELD_NAME", "field 2, len", "name", null],
+          [13, 1, 0, "LENGTH", "VALUE", "string length", "name", "6"],
+          [14, 6, 0, "STRING", "VALUE", "string(6)", "name", "\"Widget\""],
+          [20, 1, 0, "FIELD_HEADER", "FIELD_NAME", "field 3, len", "nickname", null],
+          [21, 1, 0, "LENGTH", "VALUE", "string length", "nickname", "11"],
+          [22, 11, 0, "STRING", "VALUE", "string(11)", "nickname", "\"Optional[w]\""],
+          [33, 1, 0, "FIELD_HEADER", "FIELD_NAME", "field 5, varint", "status", null],
+          [34, 1, 0, "INTEGER", "VALUE", "enum", "status", "ACTIVE = 0"],
+          [35, 1, 0, "FIELD_HEADER", "FIELD_NAME", "field 6, len", "updated", null],
+          [36, 1, 0, "LENGTH", "VALUE", "string length", "updated", "20"],
+          [37, 20, 0, "STRING", "VALUE", "string(20)", "updated", "\"2026-12-28T09:30:00Z\""]
+        ]
+      }
     },
     {
       "id": "Prototext",
@@ -1565,7 +1640,40 @@
       "language": "text",
       "binary": true,
       "output": "50 41 52 31 15 00 15 28 15 28 2c 15 02 15 00 15 06 15 06 00 00 02 00 00 00 03 01 0a 00 00 00 32 30 32 36 2d 31 32 2d 32 38 15 00 15 20 15 20 2c 15 02 15 00 15 06 15 06 00 00 02 00 00 00 03 01 06 00 00 00 57 69 64 67 65 74 15 00 15 18 15 18 2c 15 02 15 00 15 06 15 06 00 00 03 00 00 00 03 ...",
-      "error": null
+      "error": null,
+      "hex": "504152311500152815282c150215001506150600000200000003010a000000323032362d31322d32381500152015202c15021500150615060000020000000301060000005769646765741500151815182c150215001506150600000300000003010001000000771500150c150c2c150215001506150600000200000003001500152015202c15021500150615060000020000000301060000004143544956451500153c153c2c1502150015061506000002000000030114000000323032362d31322d32385430393a33303a30305a1502198c4804726f6f74150c00150c2502180763726561746564250000150c250218046e616d65250000350218086e69636b6e616d65150200150c2502180576616c7565250000150c250218056e6f746573250000150c25021806737461747573250800150c25021807757064617465642500001602191c196c26081c150c19250006192804726f6f740763726561746564150016021628164a2608000026521c150c19250006192804726f6f74046e616d651500160216201642265200002694011c150c19250006193804726f6f74086e69636b6e616d650576616c7565150016021618163a269401000026ce011c150c19250006192804726f6f74056e6f74657315001602160c162e26ce01000026fc011c150c19250006192804726f6f7406737461747573150016021620164226fc01000026be021c150c19250006192804726f6f74077570646174656415001602163c165e26be02000016c8011602260816940300280d417061636865204a756e656175007601000050415231",
+      "trace": {
+        "format": "parquet",
+        "segments": [
+          [0, 4, 0, "HEADER", "STRUCTURE", "opening magic", null, "\"PAR1\""],
+          [4, 17, 0, "HEADER", "VALUE", "thrift page header: row group 0 page 0, DATA_PAGE, 1 values, 20 bytes (20 stored)", "root.created", null],
+          [21, 20, 0, "BINARY", "VALUE", "page data: row group 0 page 0, UNCOMPRESSED, PLAIN values, RLE levels", "root.created", "0200000003010A000000323032362D31322D3238"],
+          [41, 17, 0, "HEADER", "VALUE", "thrift page header: row group 0 page 0, DATA_PAGE, 1 values, 16 bytes (16 stored)", "root.name", null],
+          [58, 16, 0, "BINARY", "VALUE", "page data: row group 0 page 0, UNCOMPRESSED, PLAIN values, RLE levels", "root.name", "02000000030106000000576964676574"],
+          [74, 17, 0, "HEADER", "VALUE", "thrift page header: row group 0 page 0, DATA_PAGE, 1 values, 12 bytes (12 stored)", "root.nickname.value", null],
+          [91, 12, 0, "BINARY", "VALUE", "page data: row group 0 page 0, UNCOMPRESSED, PLAIN values, RLE levels", "root.nickname.value", "030000000301000100000077"],
+          [103, 17, 0, "HEADER", "VALUE", "thrift page header: row group 0 page 0, DATA_PAGE, 1 values, 6 bytes (6 stored)", "root.notes", null],
+          [120, 6, 0, "BINARY", "VALUE", "page data: row group 0 page 0, UNCOMPRESSED, PLAIN values, RLE levels", "root.notes", "020000000300"],
+          [126, 17, 0, "HEADER", "VALUE", "thrift page header: row group 0 page 0, DATA_PAGE, 1 values, 16 bytes (16 stored)", "root.status", null],
+          [143, 16, 0, "BINARY", "VALUE", "page data: row group 0 page 0, UNCOMPRESSED, PLAIN values, RLE levels", "root.status", "02000000030106000000414354495645"],
+          [159, 17, 0, "HEADER", "VALUE", "thrift page header: row group 0 page 0, DATA_PAGE, 1 values, 30 bytes (30 stored)", "root.updated", null],
+          [176, 30, 0, "BINARY", "VALUE", "page data: row group 0 page 0, UNCOMPRESSED, PLAIN values, RLE levels", "root.updated", "02000000030114000000323032362D31322D32385430393A33303A30305A"],
+          [206, 374, 0, "FOOTER", "STRUCTURE", "thrift FileMetaData: 1 rows, 8 schema elements, 1 row groups, codec UNCOMPRESSED; schema [root.created:BYTE_ARRAY, root.name:BYTE_ARRAY, root.nickname.value:BYTE_ARRAY, root.notes:BYTE_ARRAY, root.status:BYTE_ARRAY, root.updated:BYTE_ARRAY]; row group 0: 1 rows, 6 column chunks, 100 bytes uncompressed, 202 stored, at 4", "FileMetaData", null],
+          [580, 4, 0, "LENGTH", "STRUCTURE", "footer length 374", null, null],
+          [584, 4, 0, "FOOTER", "STRUCTURE", "closing magic", null, "\"PAR1\""]
+        ]
+      },
+      "summary": [
+        ["File", "1 rows, 8 schema elements, 1 row groups, codec UNCOMPRESSED"],
+        ["Schema", "root.created:BYTE_ARRAY, root.name:BYTE_ARRAY, root.nickname.value:BYTE_ARRAY, root.notes:BYTE_ARRAY, root.status:BYTE_ARRAY, root.updated:BYTE_ARRAY"],
+        ["Row group 0", "1 rows, 6 column chunks, 100 bytes uncompressed, 202 stored, at 4"],
+        ["Page of root.created", "row group 0 page 0, DATA_PAGE, 1 values, 20 bytes (20 stored)"],
+        ["Page of root.name", "row group 0 page 0, DATA_PAGE, 1 values, 16 bytes (16 stored)"],
+        ["Page of root.nickname.value", "row group 0 page 0, DATA_PAGE, 1 values, 12 bytes (12 stored)"],
+        ["Page of root.notes", "row group 0 page 0, DATA_PAGE, 1 values, 6 bytes (6 stored)"],
+        ["Page of root.status", "row group 0 page 0, DATA_PAGE, 1 values, 16 bytes (16 stored)"],
+        ["Page of root.updated", "row group 0 page 0, DATA_PAGE, 1 values, 30 bytes (30 stored)"]
+      ]
     },
     {
       "id": "JavaProps",
@@ -1585,7 +1693,27 @@
       "language": "text",
       "binary": true,
       "output": "3a 29 0a 01 fa 86 63 72 65 61 74 65 64 49 32 30 32 36 2d 31 32 2d 32 38 83 6e 61 6d 65 45 57 69 64 67 65 74 87 6e 69 63 6b 6e 61 6d 65 40 77 85 73 74 61 74 75 73 45 41 43 54 49 56 45 86 75 70 64 61 74 65 64 53 32 30 32 36 2d 31 32 2d 32 38 54 30 39 3a 33 30 3a 30 30 5a fb",
-      "error": null
+      "error": null,
+      "hex": "3a290a01fa866372656174656449323032362d31322d3238836e616d6545576964676574876e69636b6e616d6540778573746174757345414354495645867570646174656453323032362d31322d32385430393a33303a30305afb",
+      "trace": {
+        "format": "smile",
+        "segments": [
+          [0, 4, 0, "HEADER", "STRUCTURE", "header shared-names", null, null],
+          [4, 1, 0, "MAP", "ROOT", "object(*)", null, null],
+          [5, 8, 1, "STRING", "FIELD_NAME", "name ascii(7)", "created", "\"created\""],
+          [13, 11, 1, "STRING", "VALUE", "ascii(10)", "created", "\"2026-12-28\""],
+          [24, 5, 1, "STRING", "FIELD_NAME", "name ascii(4)", "name", "\"name\""],
+          [29, 7, 1, "STRING", "VALUE", "ascii(6)", "name", "\"Widget\""],
+          [36, 9, 1, "STRING", "FIELD_NAME", "name ascii(8)", "nickname", "\"nickname\""],
+          [45, 2, 1, "STRING", "VALUE", "ascii(1)", "nickname", "\"w\""],
+          [47, 7, 1, "STRING", "FIELD_NAME", "name ascii(6)", "status", "\"status\""],
+          [54, 7, 1, "STRING", "VALUE", "ascii(6)", "status", "\"ACTIVE\""],
+          [61, 8, 1, "STRING", "FIELD_NAME", "name ascii(7)", "updated", "\"updated\""],
+          [69, 21, 1, "STRING", "VALUE", "ascii(20)", "updated", "\"2026-12-28T09:30:00Z\""],
+          [90, 1, 0, "BREAK", "STRUCTURE", "end object", null, null]
+        ]
+      },
+      "decoded": "{\n  \"created\": \"2026-12-28\",\n  \"name\": \"Widget\",\n  \"nickname\": \"w\",\n  \"status\": \"ACTIVE\",\n  \"updated\": \"2026-12-28T09:30:00Z\"\n}"
     },
     {
       "id": "Ion",
@@ -1605,7 +1733,36 @@
       "language": "text",
       "binary": true,
       "output": "e0 01 00 ea ee ac 81 83 de a8 87 be a5 87 63 72 65 61 74 65 64 84 6e 61 6d 65 88 6e 69 63 6b 6e 61 6d 65 86 73 74 61 74 75 73 87 75 70 64 61 74 65 64 de b6 8a 8a 32 30 32 36 2d 31 32 2d 32 38 8b 86 57 69 64 67 65 74 8c 81 77 8d 86 41 43 54 49 56 45 8e 8e 94 32 30 32 36 2d 31 32 2d 32 38 ...",
-      "error": null
+      "error": null,
+      "hex": "e00100eaeeac8183dea887bea58763726561746564846e616d65886e69636b6e616d65867374617475738775706461746564deb68a8a323032362d31322d32388b865769646765748c81778d864143544956458e8e94323032362d31322d32385430393a33303a30305a",
+      "trace": {
+        "format": "ion",
+        "segments": [
+          [0, 4, 0, "HEADER", "STRUCTURE", "ion 1.0 version marker", null, null],
+          [4, 2, 0, "HEADER", "STRUCTURE", "annotation wrapper(44)", null, null],
+          [6, 2, 0, "REFERENCE", "STRUCTURE", "annotation sid 3 ($ion_symbol_table)", null, null],
+          [8, 2, 0, "MAP", "STRUCTURE", "struct(40)", null, null],
+          [10, 1, 1, "REFERENCE", "FIELD_NAME", "field name sid 7", "symbols", "\"symbols\""],
+          [11, 2, 1, "ARRAY", "VALUE", "list(37)", "symbols", null],
+          [13, 8, 2, "STRING", "ELEMENT", "symbol sid 10 string(7)", "[0]", "\"created\""],
+          [21, 5, 2, "STRING", "ELEMENT", "symbol sid 11 string(4)", "[1]", "\"name\""],
+          [26, 9, 2, "STRING", "ELEMENT", "symbol sid 12 string(8)", "[2]", "\"nickname\""],
+          [35, 7, 2, "STRING", "ELEMENT", "symbol sid 13 string(6)", "[3]", "\"status\""],
+          [42, 8, 2, "STRING", "ELEMENT", "symbol sid 14 string(7)", "[4]", "\"updated\""],
+          [50, 2, 0, "MAP", "ROOT", "struct(54)", null, null],
+          [52, 1, 1, "REFERENCE", "FIELD_NAME", "field name sid 10", "created", "\"created\""],
+          [53, 11, 1, "STRING", "VALUE", "string(10)", "created", "\"2026-12-28\""],
+          [64, 1, 1, "REFERENCE", "FIELD_NAME", "field name sid 11", "name", "\"name\""],
+          [65, 7, 1, "STRING", "VALUE", "string(6)", "name", "\"Widget\""],
+          [72, 1, 1, "REFERENCE", "FIELD_NAME", "field name sid 12", "nickname", "\"nickname\""],
+          [73, 2, 1, "STRING", "VALUE", "string(1)", "nickname", "\"w\""],
+          [75, 1, 1, "REFERENCE", "FIELD_NAME", "field name sid 13", "status", "\"status\""],
+          [76, 7, 1, "STRING", "VALUE", "string(6)", "status", "\"ACTIVE\""],
+          [83, 1, 1, "REFERENCE", "FIELD_NAME", "field name sid 14", "updated", "\"updated\""],
+          [84, 22, 1, "STRING", "VALUE", "string(20)", "updated", "\"2026-12-28T09:30:00Z\""]
+        ]
+      },
+      "decoded": "{\n  \"created\": \"2026-12-28\",\n  \"name\": \"Widget\",\n  \"nickname\": \"w\",\n  \"status\": \"ACTIVE\",\n  \"updated\": \"2026-12-28T09:30:00Z\"\n}"
     },
     {
       "id": "Avro",
@@ -1615,7 +1772,43 @@
       "language": "text",
       "binary": true,
       "output": "4f 62 6a 01 04 16 61 76 72 6f 2e 73 63 68 65 6d 61 9a 06 7b 22 74 79 70 65 22 3a 22 72 65 63 6f 72 64 22 2c 22 6e 61 6d 65 22 3a 22 48 65 72 6f 43 61 70 74 75 72 65 5f 45 78 5f 6d 69 73 63 5f 49 74 65 6d 22 2c 22 66 69 65 6c 64 73 22 3a 5b 7b 22 6e 61 6d 65 22 3a 22 63 72 65 61 74 65 64 ...",
-      "error": null
+      "error": null,
+      "hex": "4f626a0104166176726f2e736368656d619a067b2274797065223a227265636f7264222c226e616d65223a224865726f436170747572655f45785f6d6973635f4974656d222c226669656c6473223a5b7b226e616d65223a2263726561746564222c2274797065223a5b226e756c6c222c22737472696e67225d7d2c7b226e616d65223a226e616d65222c2274797065223a5b226e756c6c222c22737472696e67225d7d2c7b226e616d65223a226e69636b6e616d65222c2274797065223a5b226e756c6c222c22737472696e67225d7d2c7b226e616d65223a226e6f746573222c2274797065223a5b226e756c6c222c22737472696e67225d7d2c7b226e616d65223a22737461747573222c2274797065223a5b226e756c6c222c7b2274797065223a22656e756d222c226e616d65223a224865726f436170747572655f45785f6d6973635f537461747573222c2273796d626f6c73223a5b22414354495645222c2253555350454e444544225d7d5d7d2c7b226e616d65223a2275706461746564222c2274797065223a5b226e756c6c222c22737472696e67225d7d5d7d166a756e6561752e726f6f740c73696e676c65008d234592c9885e25297dc49f22a33b9d02600214323032362d31322d3238020c5769646765740202770002000228323032362d31322d32385430393a33303a30305a8d234592c9885e25297dc49f22a33b9d",
+      "trace": {
+        "format": "avro",
+        "segments": [
+          [0, 4, 0, "HEADER", "STRUCTURE", "magic", null, "4F626A01"],
+          [4, 1, 0, "MAP", "VALUE", "map block(2)", "metadata", null],
+          [5, 1, 1, "LENGTH", "MAP_KEY", "string length", "avro.schema", "11"],
+          [6, 11, 1, "STRING", "MAP_KEY", "string(11)", "avro.schema", "\"avro.schema\""],
+          [17, 2, 1, "LENGTH", "VALUE", "bytes length", "avro.schema", "397"],
+          [19, 397, 1, "BINARY", "VALUE", "bytes(397)", "avro.schema", "\"{\\\"type\\\":\\\"record\\\",\\\"name\\\":\\\"HeroCapture_Ex_misc_Item\\\",\\\"f…"],
+          [416, 1, 1, "LENGTH", "MAP_KEY", "string length", "juneau.root", "11"],
+          [417, 11, 1, "STRING", "MAP_KEY", "string(11)", "juneau.root", "\"juneau.root\""],
+          [428, 1, 1, "LENGTH", "VALUE", "bytes length", "juneau.root", "6"],
+          [429, 6, 1, "BINARY", "VALUE", "bytes(6)", "juneau.root", "\"single\""],
+          [435, 1, 0, "BREAK", "STRUCTURE", "block end", null, null],
+          [436, 16, 0, "HEADER", "STRUCTURE", "sync marker", null, "8D234592C9885E25297DC49F22A33B9D"],
+          [452, 1, 0, "INTEGER", "STRUCTURE", "block object count", null, "1"],
+          [453, 1, 0, "LENGTH", "STRUCTURE", "block size", null, "48"],
+          [454, 1, 1, "TAG", "VALUE", "union branch 1: string", "created", "1"],
+          [455, 1, 1, "LENGTH", "VALUE", "string length", "created", "10"],
+          [456, 10, 1, "STRING", "VALUE", "string(10)", "created", "\"2026-12-28\""],
+          [466, 1, 1, "TAG", "VALUE", "union branch 1: string", "name", "1"],
+          [467, 1, 1, "LENGTH", "VALUE", "string length", "name", "6"],
+          [468, 6, 1, "STRING", "VALUE", "string(6)", "name", "\"Widget\""],
+          [474, 1, 1, "TAG", "VALUE", "union branch 1: string", "nickname", "1"],
+          [475, 1, 1, "LENGTH", "VALUE", "string length", "nickname", "1"],
+          [476, 1, 1, "STRING", "VALUE", "string(1)", "nickname", "\"w\""],
+          [477, 1, 1, "NULL", "VALUE", "union branch 0: null", "notes", null],
+          [478, 1, 1, "TAG", "VALUE", "union branch 1: HeroCapture_Ex_misc_Status", "status", "1"],
+          [479, 1, 1, "INTEGER", "VALUE", "enum", "status", "ACTIVE = 0"],
+          [480, 1, 1, "TAG", "VALUE", "union branch 1: string", "updated", "1"],
+          [481, 1, 1, "LENGTH", "VALUE", "string length", "updated", "20"],
+          [482, 20, 1, "STRING", "VALUE", "string(20)", "updated", "\"2026-12-28T09:30:00Z\""],
+          [502, 16, 0, "FOOTER", "STRUCTURE", "sync marker", null, "8D234592C9885E25297DC49F22A33B9D"]
+        ]
+      }
     },
     {
       "id": "Markdown",
@@ -1812,8 +2005,9 @@
       "call": "RdfProto.of(item)",
       "language": "text",
       "binary": true,
-      "output": "27 0a 25 0a 02 6a 70 12 1f 68 74 74 70 3a 2f 2f 77 77 77 2e 61 70 61 63 68 65 2e 6f 72 67 2f 6a 75 6e 65 61 75 62 70 2f 24 0a 22 0a 01 6a 12 1d 68 74 74 70 3a 2f 2f 77 77 77 2e 61 70 61 63 68 65 2e 6f 72 67 2f 6a 75 6e 65 61 75 2f 6a 12 68 0a 28 12 26 0a 24 65 37 30 63 66 61 61 32 2d 33 ...",
-      "error": null
+      "output": "27 0a 25 0a 02 6a 70 12 1f 68 74 74 70 3a 2f 2f 77 77 77 2e 61 70 61 63 68 65 2e 6f 72 67 2f 6a 75 6e 65 61 75 62 70 2f 24 0a 22 0a 01 6a 12 1d 68 74 74 70 3a 2f 2f 77 77 77 2e 61 70 61 63 68 65 2e 6f 72 67 2f 6a 75 6e 65 61 75 2f 6a 12 68 0a 28 12 26 0a 24 37 61 33 32 37 33 33 66 2d 37 ...",
+      "error": null,
+      "hex": "270a250a026a70121f687474703a2f2f7777772e6170616368652e6f72672f6a756e65617562702f240a220a016a121d687474703a2f2f7777772e6170616368652e6f72672f6a756e6561752f6a12680a2812260a2437613332373333662d373034652d346233372d383938392d616661303637373030376163122a0a280a26687474703a2f2f7777772e6170616368652e6f72672f6a756e65617562702f637265617465641a101a0e0a0a323032362d31322d323848016312610a2812260a2437613332373333662d373034652d346233372d383938392d61666130363737303037616312270a250a23687474703a2f2f7777772e6170616368652e6f72672f6a756e65617562702f6e616d651a0c1a0a0a0657696467657448016212600a2812260a2437613332373333662d373034652d346233372d383938392d616661303637373030376163122b0a290a27687474703a2f2f7777772e6170616368652e6f72672f6a756e65617562702f6e69636b6e616d651a071a050a017748016512630a2812260a2437613332373333662d373034652d346233372d383938392d61666130363737303037616312290a270a25687474703a2f2f7777772e6170616368652e6f72672f6a756e65617562702f7374617475731a0c1a0a0a0641435449564548017412720a2812260a2437613332373333662d373034652d346233372d383938392d616661303637373030376163122a0a280a26687474703a2f2f7777772e6170616368652e6f72672f6a756e65617562702f757064617465641a1a1a180a14323032362d31322d32385430393a33303a30305a4801"
     },
     {
       "id": "RdfThrift",
@@ -1822,8 +2016,9 @@
       "call": "RdfThrift.of(item)",
       "language": "text",
       "binary": true,
-      "output": "1c 18 02 6a 70 18 1f 68 74 74 70 3a 2f 2f 77 77 77 2e 61 70 61 63 68 65 2e 6f 72 67 2f 6a 75 6e 65 61 75 62 70 2f 00 00 1c 18 01 6a 18 1d 68 74 74 70 3a 2f 2f 77 77 77 2e 61 70 61 63 68 65 2e 6f 72 67 2f 6a 75 6e 65 61 75 2f 00 00 2c 1c 2c 18 24 31 37 63 61 37 66 30 37 2d 32 61 65 62 2d ...",
-      "error": null
+      "output": "1c 18 02 6a 70 18 1f 68 74 74 70 3a 2f 2f 77 77 77 2e 61 70 61 63 68 65 2e 6f 72 67 2f 6a 75 6e 65 61 75 62 70 2f 00 00 1c 18 01 6a 18 1d 68 74 74 70 3a 2f 2f 77 77 77 2e 61 70 61 63 68 65 2e 6f 72 67 2f 6a 75 6e 65 61 75 2f 00 00 2c 1c 2c 18 24 36 39 64 66 31 35 38 35 2d 37 34 36 38 2d ...",
+      "error": null,
+      "hex": "1c18026a70181f687474703a2f2f7777772e6170616368652e6f72672f6a756e65617562702f00001c18016a181d687474703a2f2f7777772e6170616368652e6f72672f6a756e6561752f00002c1c2c182436396466313538352d373436382d346564332d383166642d64646132623362636466303400001c4c18026a7018076372656174656400001c3c180a323032362d31322d3238000000002c1c2c182436396466313538352d373436382d346564332d383166642d64646132623362636466303400001c4c18026a7018046e616d6500001c3c1806576964676574000000002c1c2c182436396466313538352d373436382d346564332d383166642d64646132623362636466303400001c4c18026a7018086e69636b6e616d6500001c3c180177000000002c1c2c182436396466313538352d373436382d346564332d383166642d64646132623362636466303400001c4c18026a70180673746174757300001c3c1806414354495645000000002c1c2c182436396466313538352d373436382d346564332d383166642d64646132623362636466303400001c4c18026a7018077570646174656400001c3c1814323032362d31322d32385430393a33303a30305a00000000"
     }
   ]
 }

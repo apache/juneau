@@ -16,9 +16,10 @@ import {useHistory, useLocation} from '@docusaurus/router';
 import CodeBlock from '@theme/CodeBlock';
 import {useEffect, useState} from 'react';
 import {Option, Result, formatOpts, groupedOptions, parseOpts, variantKey} from '@site/src/components/ExampleOptions/options';
+import BinaryOutput, {BinaryData} from './BinaryOutput';
 import styles from './examples.module.css';
 
-interface Format {
+interface Format extends Partial<Omit<BinaryData, 'output'>> {
   id: string;
   label: string;
   group: 'core' | 'rdf';
@@ -206,13 +207,17 @@ export default function ExamplesExplorer() {
           <CodeBlock language="java">{data.input}</CodeBlock>
           <div className={styles.sampleLabel}>Code</div>
           <CodeBlock language="java">{shown.call}</CodeBlock>
-          <div className={styles.sampleLabel}>{sample.binary ? 'Output (binary, shown as hex)' : 'Output'}</div>
+          <div className={styles.sampleLabel}>{sample.binary ? 'Output (binary)' : 'Output'}</div>
           {shown.error !== null && <p className={styles.unsupported}>Not supported for this shape.</p>}
-          <div className={styles.output}>
-            <CodeBlock language={shown.error !== null ? 'text' : sample.language}>
-              {shown.error !== null ? shown.error : shown.output}
-            </CodeBlock>
-          </div>
+          {sample.binary && shown.error === null ? (
+            <BinaryOutput data={{...sample, output: shown.output}} language={sample.language} />
+          ) : (
+            <div className={styles.output}>
+              <CodeBlock language={shown.error !== null ? 'text' : sample.language}>
+                {shown.error !== null ? shown.error : shown.output}
+              </CodeBlock>
+            </div>
+          )}
         </>
       )}
     </div>

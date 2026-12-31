@@ -773,7 +773,25 @@
       "language": "text",
       "binary": true,
       "output": "82 a2 63 61 67 65 18 24 64 6e 61 6d 65 63 41 64 61 a2 63 61 67 65 18 29 64 6e 61 6d 65 64 41 6c 61 6e",
-      "error": null
+      "error": null,
+      "hex": "82a2636167651824646e616d6563416461a2636167651829646e616d6564416c616e",
+      "trace": {
+        "format": "cbor",
+        "segments": [
+          [0, 1, 0, "ARRAY", "ROOT", "array(2)", null, null],
+          [1, 1, 1, "MAP", "ELEMENT", "map(2)", "[0]", null],
+          [2, 4, 2, "STRING", "FIELD_NAME", "text(3)", "age", "\"age\""],
+          [6, 2, 2, "INTEGER", "VALUE", "uint", "age", "36"],
+          [8, 5, 2, "STRING", "FIELD_NAME", "text(4)", "name", "\"name\""],
+          [13, 4, 2, "STRING", "VALUE", "text(3)", "name", "\"Ada\""],
+          [17, 1, 1, "MAP", "ELEMENT", "map(2)", "[1]", null],
+          [18, 4, 2, "STRING", "FIELD_NAME", "text(3)", "age", "\"age\""],
+          [22, 2, 2, "INTEGER", "VALUE", "uint", "age", "41"],
+          [24, 5, 2, "STRING", "FIELD_NAME", "text(4)", "name", "\"name\""],
+          [29, 5, 2, "STRING", "VALUE", "text(4)", "name", "\"Alan\""]
+        ]
+      },
+      "decoded": "[{\"age\": 36, \"name\": \"Ada\"}, {\"age\": 41, \"name\": \"Alan\"}]"
     },
     {
       "id": "Bson",
@@ -783,7 +801,33 @@
       "language": "text",
       "binary": true,
       "output": "50 00 00 00 04 76 61 6c 75 65 00 44 00 00 00 03 30 00 1c 00 00 00 10 61 67 65 00 24 00 00 00 02 6e 61 6d 65 00 04 00 00 00 41 64 61 00 00 03 31 00 1d 00 00 00 10 61 67 65 00 29 00 00 00 02 6e 61 6d 65 00 05 00 00 00 41 6c 61 6e 00 00 00 00",
-      "error": null
+      "error": null,
+      "hex": "500000000476616c756500440000000330001c000000106167650024000000026e616d65000400000041646100000331001d000000106167650029000000026e616d650005000000416c616e00000000",
+      "trace": {
+        "format": "bson",
+        "segments": [
+          [0, 4, 0, "LENGTH", "ROOT", "document length", null, "80"],
+          [4, 7, 1, "FIELD_HEADER", "FIELD_NAME", "array \"value\"", "value", null],
+          [11, 4, 1, "LENGTH", "VALUE", "array length", "value", "68"],
+          [15, 3, 2, "FIELD_HEADER", "ELEMENT", "document \"0\"", "[0]", null],
+          [18, 4, 2, "LENGTH", "ELEMENT", "document length", "[0]", "28"],
+          [22, 5, 3, "FIELD_HEADER", "FIELD_NAME", "int32 \"age\"", "age", null],
+          [27, 4, 3, "INTEGER", "VALUE", "int32", "age", "36"],
+          [31, 6, 3, "FIELD_HEADER", "FIELD_NAME", "string \"name\"", "name", null],
+          [37, 8, 3, "STRING", "VALUE", "string(3)", "name", "\"Ada\""],
+          [45, 1, 3, "PADDING", "STRUCTURE", "terminator", null, null],
+          [46, 3, 2, "FIELD_HEADER", "ELEMENT", "document \"1\"", "[1]", null],
+          [49, 4, 2, "LENGTH", "ELEMENT", "document length", "[1]", "29"],
+          [53, 5, 3, "FIELD_HEADER", "FIELD_NAME", "int32 \"age\"", "age", null],
+          [58, 4, 3, "INTEGER", "VALUE", "int32", "age", "41"],
+          [62, 6, 3, "FIELD_HEADER", "FIELD_NAME", "string \"name\"", "name", null],
+          [68, 9, 3, "STRING", "VALUE", "string(4)", "name", "\"Alan\""],
+          [77, 1, 3, "PADDING", "STRUCTURE", "terminator", null, null],
+          [78, 1, 2, "PADDING", "STRUCTURE", "terminator", null, null],
+          [79, 1, 1, "PADDING", "STRUCTURE", "terminator", null, null]
+        ]
+      },
+      "decoded": "{\n  \"value\": [{\"age\": 36, \"name\": \"Ada\"}, {\"age\": 41, \"name\": \"Alan\"}]\n}"
     },
     {
       "id": "MsgPack",
@@ -793,7 +837,25 @@
       "language": "text",
       "binary": true,
       "output": "92 82 a3 61 67 65 24 a4 6e 61 6d 65 a3 41 64 61 82 a3 61 67 65 29 a4 6e 61 6d 65 a4 41 6c 61 6e",
-      "error": null
+      "error": null,
+      "hex": "9282a361676524a46e616d65a341646182a361676529a46e616d65a4416c616e",
+      "trace": {
+        "format": "msgpack",
+        "segments": [
+          [0, 1, 0, "ARRAY", "ROOT", "fixarray(2)", null, null],
+          [1, 1, 1, "MAP", "ELEMENT", "fixmap(2)", "[0]", null],
+          [2, 4, 2, "STRING", "FIELD_NAME", "fixstr(3)", "age", "\"age\""],
+          [6, 1, 2, "INTEGER", "VALUE", "fixint", "age", "36"],
+          [7, 5, 2, "STRING", "FIELD_NAME", "fixstr(4)", "name", "\"name\""],
+          [12, 4, 2, "STRING", "VALUE", "fixstr(3)", "name", "\"Ada\""],
+          [16, 1, 1, "MAP", "ELEMENT", "fixmap(2)", "[1]", null],
+          [17, 4, 2, "STRING", "FIELD_NAME", "fixstr(3)", "age", "\"age\""],
+          [21, 1, 2, "INTEGER", "VALUE", "fixint", "age", "41"],
+          [22, 5, 2, "STRING", "FIELD_NAME", "fixstr(4)", "name", "\"name\""],
+          [27, 5, 2, "STRING", "VALUE", "fixstr(4)", "name", "\"Alan\""]
+        ]
+      },
+      "decoded": "[{\"age\": 36, \"name\": \"Ada\"}, {\"age\": 41, \"name\": \"Alan\"}]"
     },
     {
       "id": "Protobuf",
@@ -971,7 +1033,28 @@
       "language": "text",
       "binary": true,
       "output": "50 41 52 31 15 00 15 1c 15 1c 2c 15 04 15 00 15 06 15 06 00 00 02 00 00 00 03 03 24 00 00 00 29 00 00 00 15 00 15 2a 15 2a 2c 15 04 15 00 15 06 15 06 00 00 02 00 00 00 03 03 03 00 00 00 41 64 61 04 00 00 00 41 6c 61 6e 15 02 19 3c 48 04 72 6f 6f 74 15 04 00 15 02 25 02 18 03 61 67 65 25 ...",
-      "error": null
+      "error": null,
+      "hex": "504152311500151c151c2c1504150015061506000002000000030324000000290000001500152a152a2c150415001506150600000200000003030300000041646104000000416c616e1502193c4804726f6f74150400150225021803616765252200150c250218046e616d652500001604191c192c26081c150219250006192804726f6f740361676515001604161c163e2608000026461c150c19250006192804726f6f74046e616d6515001604162a164c26460000164616042608168a0100280d417061636865204a756e656175008700000050415231",
+      "trace": {
+        "format": "parquet",
+        "segments": [
+          [0, 4, 0, "HEADER", "STRUCTURE", "opening magic", null, "\"PAR1\""],
+          [4, 17, 0, "HEADER", "VALUE", "thrift page header: row group 0 page 0, DATA_PAGE, 2 values, 14 bytes (14 stored)", "root.age", null],
+          [21, 14, 0, "BINARY", "VALUE", "page data: row group 0 page 0, UNCOMPRESSED, PLAIN values, RLE levels", "root.age", "0200000003032400000029000000"],
+          [35, 17, 0, "HEADER", "VALUE", "thrift page header: row group 0 page 0, DATA_PAGE, 2 values, 21 bytes (21 stored)", "root.name", null],
+          [52, 21, 0, "BINARY", "VALUE", "page data: row group 0 page 0, UNCOMPRESSED, PLAIN values, RLE levels", "root.name", "0200000003030300000041646104000000416C616E"],
+          [73, 135, 0, "FOOTER", "STRUCTURE", "thrift FileMetaData: 2 rows, 3 schema elements, 1 row groups, codec UNCOMPRESSED; schema [root.age:INT32, root.name:BYTE_ARRAY]; row group 0: 2 rows, 2 column chunks, 35 bytes uncompressed, 69 stored, at 4", "FileMetaData", null],
+          [208, 4, 0, "LENGTH", "STRUCTURE", "footer length 135", null, null],
+          [212, 4, 0, "FOOTER", "STRUCTURE", "closing magic", null, "\"PAR1\""]
+        ]
+      },
+      "summary": [
+        ["File", "2 rows, 3 schema elements, 1 row groups, codec UNCOMPRESSED"],
+        ["Schema", "root.age:INT32, root.name:BYTE_ARRAY"],
+        ["Row group 0", "2 rows, 2 column chunks, 35 bytes uncompressed, 69 stored, at 4"],
+        ["Page of root.age", "row group 0 page 0, DATA_PAGE, 2 values, 14 bytes (14 stored)"],
+        ["Page of root.name", "row group 0 page 0, DATA_PAGE, 2 values, 21 bytes (21 stored)"]
+      ]
     },
     {
       "id": "JavaProps",
@@ -991,7 +1074,29 @@
       "language": "text",
       "binary": true,
       "output": "3a 29 0a 01 f8 fa 82 61 67 65 24 01 88 83 6e 61 6d 65 42 41 64 61 fb fa 40 24 01 92 41 43 41 6c 61 6e fb f9",
-      "error": null
+      "error": null,
+      "hex": "3a290a01f8fa82616765240188836e616d6542416461fbfa402401924143416c616efbf9",
+      "trace": {
+        "format": "smile",
+        "segments": [
+          [0, 4, 0, "HEADER", "STRUCTURE", "header shared-names", null, null],
+          [4, 1, 0, "ARRAY", "ROOT", "array(*)", null, null],
+          [5, 1, 1, "MAP", "ELEMENT", "object(*)", "[0]", null],
+          [6, 4, 2, "STRING", "FIELD_NAME", "name ascii(3)", "age", "\"age\""],
+          [10, 3, 2, "INTEGER", "VALUE", "int32", "age", "36"],
+          [13, 5, 2, "STRING", "FIELD_NAME", "name ascii(4)", "name", "\"name\""],
+          [18, 4, 2, "STRING", "VALUE", "ascii(3)", "name", "\"Ada\""],
+          [22, 1, 1, "BREAK", "STRUCTURE", "end object", null, null],
+          [23, 1, 1, "MAP", "ELEMENT", "object(*)", "[1]", null],
+          [24, 1, 2, "REFERENCE", "FIELD_NAME", "shared name #0", "age", "\"age\""],
+          [25, 3, 2, "INTEGER", "VALUE", "int32", "age", "41"],
+          [28, 1, 2, "REFERENCE", "FIELD_NAME", "shared name #1", "name", "\"name\""],
+          [29, 5, 2, "STRING", "VALUE", "ascii(4)", "name", "\"Alan\""],
+          [34, 1, 1, "BREAK", "STRUCTURE", "end object", null, null],
+          [35, 1, 0, "BREAK", "STRUCTURE", "end array", null, null]
+        ]
+      },
+      "decoded": "[{\"age\": 36, \"name\": \"Ada\"}, {\"age\": 41, \"name\": \"Alan\"}]"
     },
     {
       "id": "Ion",
@@ -1011,7 +1116,33 @@
       "language": "text",
       "binary": true,
       "output": "e0 01 00 ea ee 8e 81 83 db 87 b9 83 61 67 65 84 6e 61 6d 65 be 93 d8 8a 21 24 8b 83 41 64 61 d9 8a 21 29 8b 84 41 6c 61 6e",
-      "error": null
+      "error": null,
+      "hex": "e00100eaee8e8183db87b983616765846e616d65be93d88a21248b83416461d98a21298b84416c616e",
+      "trace": {
+        "format": "ion",
+        "segments": [
+          [0, 4, 0, "HEADER", "STRUCTURE", "ion 1.0 version marker", null, null],
+          [4, 2, 0, "HEADER", "STRUCTURE", "annotation wrapper(14)", null, null],
+          [6, 2, 0, "REFERENCE", "STRUCTURE", "annotation sid 3 ($ion_symbol_table)", null, null],
+          [8, 1, 0, "MAP", "STRUCTURE", "struct(11)", null, null],
+          [9, 1, 1, "REFERENCE", "FIELD_NAME", "field name sid 7", "symbols", "\"symbols\""],
+          [10, 1, 1, "ARRAY", "VALUE", "list(9)", "symbols", null],
+          [11, 4, 2, "STRING", "ELEMENT", "symbol sid 10 string(3)", "[0]", "\"age\""],
+          [15, 5, 2, "STRING", "ELEMENT", "symbol sid 11 string(4)", "[1]", "\"name\""],
+          [20, 2, 0, "ARRAY", "ROOT", "list(19)", null, null],
+          [22, 1, 1, "MAP", "ELEMENT", "struct(8)", "[0]", null],
+          [23, 1, 2, "REFERENCE", "FIELD_NAME", "field name sid 10", "age", "\"age\""],
+          [24, 2, 2, "INTEGER", "VALUE", "posint(1)", "age", "36"],
+          [26, 1, 2, "REFERENCE", "FIELD_NAME", "field name sid 11", "name", "\"name\""],
+          [27, 4, 2, "STRING", "VALUE", "string(3)", "name", "\"Ada\""],
+          [31, 1, 1, "MAP", "ELEMENT", "struct(9)", "[1]", null],
+          [32, 1, 2, "REFERENCE", "FIELD_NAME", "field name sid 10", "age", "\"age\""],
+          [33, 2, 2, "INTEGER", "VALUE", "posint(1)", "age", "41"],
+          [35, 1, 2, "REFERENCE", "FIELD_NAME", "field name sid 11", "name", "\"name\""],
+          [36, 5, 2, "STRING", "VALUE", "string(4)", "name", "\"Alan\""]
+        ]
+      },
+      "decoded": "[{\"age\": 36, \"name\": \"Ada\"}, {\"age\": 41, \"name\": \"Alan\"}]"
     },
     {
       "id": "Avro",
@@ -1021,7 +1152,36 @@
       "language": "text",
       "binary": true,
       "output": "4f 62 6a 01 04 16 61 76 72 6f 2e 73 63 68 65 6d 61 fa 01 7b 22 74 79 70 65 22 3a 22 72 65 63 6f 72 64 22 2c 22 6e 61 6d 65 22 3a 22 48 65 72 6f 43 61 70 74 75 72 65 5f 50 65 72 73 6f 6e 22 2c 22 66 69 65 6c 64 73 22 3a 5b 7b 22 6e 61 6d 65 22 3a 22 61 67 65 22 2c 22 74 79 70 65 22 3a 22 ...",
-      "error": null
+      "error": null,
+      "hex": "4f626a0104166176726f2e736368656d61fa017b2274797065223a227265636f7264222c226e616d65223a224865726f436170747572655f506572736f6e222c226669656c6473223a5b7b226e616d65223a22616765222c2274797065223a22696e74227d2c7b226e616d65223a226e616d65222c2274797065223a5b226e756c6c222c22737472696e67225d7d5d7d166a756e6561752e726f6f74086c697374006b925482fa3eef59a0c91d92a5cb33b1041a480206416461520208416c616e6b925482fa3eef59a0c91d92a5cb33b1",
+      "trace": {
+        "format": "avro",
+        "segments": [
+          [0, 4, 0, "HEADER", "STRUCTURE", "magic", null, "4F626A01"],
+          [4, 1, 0, "MAP", "VALUE", "map block(2)", "metadata", null],
+          [5, 1, 1, "LENGTH", "MAP_KEY", "string length", "avro.schema", "11"],
+          [6, 11, 1, "STRING", "MAP_KEY", "string(11)", "avro.schema", "\"avro.schema\""],
+          [17, 2, 1, "LENGTH", "VALUE", "bytes length", "avro.schema", "125"],
+          [19, 125, 1, "BINARY", "VALUE", "bytes(125)", "avro.schema", "\"{\\\"type\\\":\\\"record\\\",\\\"name\\\":\\\"HeroCapture_Person\\\",\\\"fields\\…"],
+          [144, 1, 1, "LENGTH", "MAP_KEY", "string length", "juneau.root", "11"],
+          [145, 11, 1, "STRING", "MAP_KEY", "string(11)", "juneau.root", "\"juneau.root\""],
+          [156, 1, 1, "LENGTH", "VALUE", "bytes length", "juneau.root", "4"],
+          [157, 4, 1, "BINARY", "VALUE", "bytes(4)", "juneau.root", "\"list\""],
+          [161, 1, 0, "BREAK", "STRUCTURE", "block end", null, null],
+          [162, 16, 0, "HEADER", "STRUCTURE", "sync marker", null, "6B925482FA3EEF59A0C91D92A5CB33B1"],
+          [178, 1, 0, "INTEGER", "STRUCTURE", "block object count", null, "2"],
+          [179, 1, 0, "LENGTH", "STRUCTURE", "block size", null, "13"],
+          [180, 1, 1, "INTEGER", "VALUE", "int", "age", "36"],
+          [181, 1, 1, "TAG", "VALUE", "union branch 1: string", "name", "1"],
+          [182, 1, 1, "LENGTH", "VALUE", "string length", "name", "3"],
+          [183, 3, 1, "STRING", "VALUE", "string(3)", "name", "\"Ada\""],
+          [186, 1, 1, "INTEGER", "VALUE", "int", "age", "41"],
+          [187, 1, 1, "TAG", "VALUE", "union branch 1: string", "name", "1"],
+          [188, 1, 1, "LENGTH", "VALUE", "string length", "name", "4"],
+          [189, 4, 1, "STRING", "VALUE", "string(4)", "name", "\"Alan\""],
+          [193, 16, 0, "FOOTER", "STRUCTURE", "sync marker", null, "6B925482FA3EEF59A0C91D92A5CB33B1"]
+        ]
+      }
     },
     {
       "id": "Markdown",
@@ -1218,8 +1378,9 @@
       "call": "RdfProto.of(people)",
       "language": "text",
       "binary": true,
-      "output": "27 0a 25 0a 02 6a 70 12 1f 68 74 74 70 3a 2f 2f 77 77 77 2e 61 70 61 63 68 65 2e 6f 72 67 2f 6a 75 6e 65 61 75 62 70 2f 24 0a 22 0a 01 6a 12 1d 68 74 74 70 3a 2f 2f 77 77 77 2e 61 70 61 63 68 65 2e 6f 72 67 2f 6a 75 6e 65 61 75 2f 5e 12 5c 0a 28 12 26 0a 24 64 35 31 30 34 64 34 34 2d 36 ...",
-      "error": null
+      "output": "27 0a 25 0a 02 6a 70 12 1f 68 74 74 70 3a 2f 2f 77 77 77 2e 61 70 61 63 68 65 2e 6f 72 67 2f 6a 75 6e 65 61 75 62 70 2f 24 0a 22 0a 01 6a 12 1d 68 74 74 70 3a 2f 2f 77 77 77 2e 61 70 61 63 68 65 2e 6f 72 67 2f 6a 75 6e 65 61 75 2f 5e 12 5c 0a 28 12 26 0a 24 62 62 30 30 37 36 66 33 2d 30 ...",
+      "error": null,
+      "hex": "270a250a026a70121f687474703a2f2f7777772e6170616368652e6f72672f6a756e65617562702f240a220a016a121d687474703a2f2f7777772e6170616368652e6f72672f6a756e6561752f5e125c0a2812260a2462623030373666332d303863622d343465372d613834372d37336436366465663737356512260a240a22687474703a2f2f7777772e6170616368652e6f72672f6a756e65617562702f6167651a081a060a023336480160125e0a2812260a2462623030373666332d303863622d343465372d613834372d37336436366465663737356512270a250a23687474703a2f2f7777772e6170616368652e6f72672f6a756e65617562702f6e616d651a091a070a0341646148018a011287010a2812260a2430393533346636362d316161382d346364302d613561382d38666235323136386539373212310a2f0a2d687474703a2f2f7777772e77332e6f72672f313939392f30322f32322d7264662d73796e7461782d6e73235f321a2812260a2466623263303430662d643736372d343438612d613765612d3561353738386564646664368a011287010a2812260a2430393533346636362d316161382d346364302d613561382d38666235323136386539373212310a2f0a2d687474703a2f2f7777772e77332e6f72672f313939392f30322f32322d7264662d73796e7461782d6e73235f311a2812260a2462623030373666332d303863622d343465372d613834372d37336436366465663737356596011293010a2812260a2430393533346636362d316161382d346364302d613561382d38666235323136386539373212330a310a2f687474703a2f2f7777772e77332e6f72672f313939392f30322f32322d7264662d73796e7461782d6e7323747970651a320a300a2e687474703a2f2f7777772e77332e6f72672f313939392f30322f32322d7264662d73796e7461782d6e73235365715e125c0a2812260a2466623263303430662d643736372d343438612d613765612d35613537383865646466643612260a240a22687474703a2f2f7777772e6170616368652e6f72672f6a756e65617562702f6167651a081a060a023431480161125f0a2812260a2466623263303430662d643736372d343438612d613765612d35613537383865646466643612270a250a23687474703a2f2f7777772e6170616368652e6f72672f6a756e65617562702f6e616d651a0a1a080a04416c616e4801"
     },
     {
       "id": "RdfThrift",
@@ -1228,8 +1389,9 @@
       "call": "RdfThrift.of(people)",
       "language": "text",
       "binary": true,
-      "output": "1c 18 02 6a 70 18 1f 68 74 74 70 3a 2f 2f 77 77 77 2e 61 70 61 63 68 65 2e 6f 72 67 2f 6a 75 6e 65 61 75 62 70 2f 00 00 1c 18 01 6a 18 1d 68 74 74 70 3a 2f 2f 77 77 77 2e 61 70 61 63 68 65 2e 6f 72 67 2f 6a 75 6e 65 61 75 2f 00 00 2c 1c 2c 18 24 34 36 63 35 38 64 31 62 2d 36 39 35 38 2d ...",
-      "error": null
+      "output": "1c 18 02 6a 70 18 1f 68 74 74 70 3a 2f 2f 77 77 77 2e 61 70 61 63 68 65 2e 6f 72 67 2f 6a 75 6e 65 61 75 62 70 2f 00 00 1c 18 01 6a 18 1d 68 74 74 70 3a 2f 2f 77 77 77 2e 61 70 61 63 68 65 2e 6f 72 67 2f 6a 75 6e 65 61 75 2f 00 00 2c 1c 2c 18 24 36 34 39 33 64 31 39 37 2d 33 65 32 65 2d ...",
+      "error": null,
+      "hex": "1c18026a70181f687474703a2f2f7777772e6170616368652e6f72672f6a756e65617562702f00001c18016a181d687474703a2f2f7777772e6170616368652e6f72672f6a756e6561752f00002c1c2c182436343933643139372d336532652d343431352d396634332d66353930366237633332313000001c1c182d687474703a2f2f7777772e77332e6f72672f313939392f30322f32322d7264662d73796e7461782d6e73235f3200001c2c182464373662636134322d663031382d343639352d616539632d653634623437613939666539000000002c1c2c182436343933643139372d336532652d343431352d396634332d66353930366237633332313000001c1c182d687474703a2f2f7777772e77332e6f72672f313939392f30322f32322d7264662d73796e7461782d6e73235f3100001c2c182432356231353531312d626335342d343063332d613863382d643731363432383662363333000000002c1c2c182436343933643139372d336532652d343431352d396634332d66353930366237633332313000001c1c182f687474703a2f2f7777772e77332e6f72672f313939392f30322f32322d7264662d73796e7461782d6e73237479706500001c1c182e687474703a2f2f7777772e77332e6f72672f313939392f30322f32322d7264662d73796e7461782d6e7323536571000000002c1c2c182464373662636134322d663031382d343639352d616539632d65363462343761393966653900001c4c18026a70180361676500001c3c18023431000000002c1c2c182464373662636134322d663031382d343639352d616539632d65363462343761393966653900001c4c18026a7018046e616d6500001c3c1804416c616e000000002c1c2c182432356231353531312d626335342d343063332d613863382d64373136343238366236333300001c4c18026a70180361676500001c3c18023336000000002c1c2c182432356231353531312d626335342d343063332d613863382d64373136343238366236333300001c4c18026a7018046e616d6500001c3c180341646100000000"
     }
   ]
 }
