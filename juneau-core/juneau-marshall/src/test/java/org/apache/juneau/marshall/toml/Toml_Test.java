@@ -673,7 +673,7 @@ class Toml_Test {
 	}
 
 	@Test
-	void p04_nonFiniteBeanRoundTrip() throws Exception {
+	void p04_nonFiniteBeanRoundTrip() {
 		var toml = Toml.of(new NonFiniteBean());
 		assertTrue(toml.contains("pos = inf"), toml);
 		assertTrue(toml.contains("neg = -inf"), toml);
