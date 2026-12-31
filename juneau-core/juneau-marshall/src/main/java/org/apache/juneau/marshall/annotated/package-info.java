@@ -70,8 +70,8 @@
  * <p>
  * A label names the slot a token fills, and what it contains depends on the role:
  * <ul class='spaced-list'>
- * 	<li><c>FIELD_NAME</c> - the bean property name (CBOR, MessagePack, Smile, Ion).
- * 	<li><c>MAP_KEY</c> - the string form of the map key (CBOR, MessagePack, Smile, Ion, Avro).
+ * 	<li><c>FIELD_NAME</c> - the bean property name (CBOR, MessagePack, Smile, Ion, BSON, Protobuf).
+ * 	<li><c>MAP_KEY</c> - the string form of the map key (CBOR, MessagePack, Smile, Ion, Avro, BSON, Protobuf).
  * 	<li><c>VALUE</c> - the property name or map key whose value this is.
  * 	<li><c>ELEMENT</c> - the position in the array, written as <js>"[3]"</js>.
  * 	<li><c>ROOT</c> - none.
@@ -82,7 +82,7 @@
  * <ul class='spaced-list'>
  * 	<li>Avro has no field names on the wire, so the property or key is the label of the <c>VALUE</c> token; the container file metadata is labeled <js>"metadata"</js>.
  * 	<li>BSON reports each element header as a <c>FIELD_HEADER</c> segment whose label is the element name, followed by the value.
- * 	<li>Protobuf labels the field tag and the value that follows it with the same slot.
+ * 	<li>Protobuf labels the field tag and the value that follows it with the same slot, except in a repeated field, where the tag carries the field name and each value is an <c>ELEMENT</c> labeled <js>"[3]"</js>.
  * 	<li>Parquet labels page headers and page data with the column name, and the footer with <js>"FileMetaData"</js>.
  * </ul>
  *

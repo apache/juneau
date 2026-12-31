@@ -359,7 +359,11 @@ public final class ParquetSchemaBuilder {
 	private static Class<?> declaredBoxedFloatType(BeanPropertyMeta p) {
 		var f = p.getField();
 		var g = p.getGetter();
-		Class<?> c = f != null ? f.getFieldType().inner() : g != null ? g.getReturnType().inner() : null;
+		Class<?> c = null;
+		if (f != null)
+			c = f.getFieldType().inner();
+		else if (g != null)
+			c = g.getReturnType().inner();
 		return c == Float.class || c == Double.class ? c : null;
 	}
 
