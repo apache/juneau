@@ -208,6 +208,22 @@
 		};
 	}
 
+	/**
+	 * Built-in `view` directive: body `table` or `board`, which of a card's two views is showing.  The card's own
+	 * default (`cfg.defaultView`) is the empty value, so the address bar stays clean until the operator switches away.
+	 */
+	function viewDirectiveCodec(cfg) {
+		const fallback = cfg?.defaultView === 'board' ? 'board' : 'table';
+		return {
+			parse: function (body) {
+				const v = decodeArg(String(body || '')).trim();
+				return v === 'board' || v === 'table' ? v : null;
+			},
+			serialize: function (v) { return encodeArg(v); },
+			isEmpty: function (v) { return v == null || v === '' || v === fallback; }
+		};
+	}
+
 	function realDay(text) {
 		const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(text);
 		if (! m) return null;
@@ -737,7 +753,7 @@
 		directiveNames: directiveNames,
 		encodeArg: encodeArg,
 		decodeArg: decodeArg,
-		builtins: { window: windowDirectiveCodec, ids: idsDirectiveCodec, day: dayDirectiveCodec, group: groupDirectiveCodec },
+		builtins: { window: windowDirectiveCodec, ids: idsDirectiveCodec, day: dayDirectiveCodec, group: groupDirectiveCodec, view: viewDirectiveCodec },
 		// Needs a live table, which this DOM-free module never has: delegates to juneau-views.js at call time, so
 		// either script load order works.
 		setDirective: function (tableEl, name, value) {

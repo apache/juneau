@@ -27,14 +27,14 @@ import org.junit.jupiter.api.*;
 class AnnotatedBinaryRenderer_Test extends TestBase {
 
 	@Test
-	void a01_html_escapes_values() throws Exception {
+	void a01_html_escapes_values() {
 		var html = Cbor.annotate("<b>&\"</b>").toHtml();
 		assertFalse(html.contains("<b>&"), html);
 		assertTrue(html.contains("&lt;b&gt;&amp;"), html);
 	}
 
 	@Test
-	void a02_json_escapes_values() throws Exception {
+	void a02_json_escapes_values() {
 		var json = Cbor.annotate("a\"b\\c\n").toJson();
 		assertTrue(json.contains("\\\""), json);
 		assertTrue(json.contains("\\\\"), json);
@@ -42,7 +42,7 @@ class AnnotatedBinaryRenderer_Test extends TestBase {
 	}
 
 	@Test
-	void a03_hexdump_rows_wrap_and_partial_row() throws Exception {
+	void a03_hexdump_rows_wrap_and_partial_row() {
 		var dump = Cbor.annotate(new byte[40]).toHexDump();
 		// 40 data bytes plus a 2-byte header gives 42 bytes: rows of 16, 16 and 10.
 		var lines = dump.split("\n");
@@ -54,20 +54,20 @@ class AnnotatedBinaryRenderer_Test extends TestBase {
 	}
 
 	@Test
-	void a04_custom_row_width() throws Exception {
+	void a04_custom_row_width() {
 		var dump = Cbor.annotate(new byte[40]).toHexDump(new BinaryRenderOptions(8, 2));
 		assertEquals(6, dump.split("\n").length);
 	}
 
 	@Test
-	void a05_text_long_payload_row_is_abbreviated() throws Exception {
+	void a05_text_long_payload_row_is_abbreviated() {
 		var text = Cbor.annotate("x".repeat(100)).toText();
 		assertTrue(text.contains("\u2026"), text);
 		assertEquals(1, text.split("\n").length);
 	}
 
 	@Test
-	void a06_empty_payload() throws Exception {
+	void a06_empty_payload() {
 		var ab = new AnnotatedBinary("test", new byte[0], List.of());
 		assertEquals("", ab.toText());
 		assertEquals("", ab.toHexDump());
@@ -87,7 +87,7 @@ class AnnotatedBinaryRenderer_Test extends TestBase {
 	}
 
 	@Test
-	void a08_bytes_are_defensively_copied() throws Exception {
+	void a08_bytes_are_defensively_copied() {
 		var ab = MsgPack.annotate(1);
 		var b = ab.bytes();
 		b[0] = 0;

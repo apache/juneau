@@ -3847,6 +3847,292 @@ input[type="checkbox"].jc-editable-field-input {
 	margin: 0 1em 0.75em auto;
 }
 
+
+/* ------------------------------------------------------------------------------------------------------------------
+ * Row detail in a modal dialog (JuneauViews.openRowDetail)
+ * ---------------------------------------------------------------------------------------------------------------- */
+dialog.juneau-detail-dialog {
+	box-sizing: border-box;
+	width: min(48rem, calc(100vw - 2rem));
+	max-height: calc(100vh - 4rem);
+	padding: 0;
+	overflow: auto;
+	color: inherit;
+	background-color: var(--jc-card-bg);
+	border: 1px solid var(--jc-card-border, currentColor);
+	border-radius: var(--jc-card-radius, 6px);
+}
+
+dialog.juneau-detail-dialog::backdrop {
+	background-color: rgba(0, 0, 0, 0.45);
+}
+
+.juneau-detail-dialog-close {
+	position: absolute;
+	top: var(--jc-space-1, 4px);
+	inset-inline-end: var(--jc-space-2, 8px);
+	z-index: 1;
+	padding: 0 var(--jc-space-1, 4px);
+	font-size: 1.5rem;
+	line-height: 1.5rem;
+	color: inherit;
+	cursor: pointer;
+	background: transparent;
+	border: 0;
+}
+
+.juneau-detail-dialog-host {
+	display: block;
+}
+
+/* ------------------------------------------------------------------------------------------------------------------
+ * Board view (Table | Board toggle, lanes, swimlanes, cards)
+ * ---------------------------------------------------------------------------------------------------------------- */
+.juneau-board-switch {
+	display: inline-flex;
+	margin-block-end: var(--jc-space-2, 8px);
+	border: 1px solid var(--jc-card-border, currentColor);
+	border-radius: var(--jc-card-radius, 6px);
+	overflow: hidden;
+}
+
+.juneau-board-switch-btn {
+	padding: var(--jc-space-1, 4px) var(--jc-space-3, 12px);
+	font: inherit;
+	color: inherit;
+	cursor: pointer;
+	background: transparent;
+	border: 0;
+}
+
+.juneau-board-switch-btn[aria-pressed="true"] {
+	font-weight: 600;
+	background-color: var(--jc-table-stripe-bg, #f3f3f3);
+}
+
+.juneau-board-switch-btn:focus-visible,
+.juneau-board-card:focus-visible,
+.juneau-board-card-title:focus-visible,
+.juneau-board-menu-button:focus-visible,
+.juneau-board-menu-item:focus-visible,
+.juneau-board-more:focus-visible,
+.juneau-board-row-toggle:focus-visible {
+	outline: 2px solid currentColor;
+	outline-offset: 2px;
+}
+
+.juneau-board[hidden] {
+	display: none;
+}
+
+.juneau-board-controls {
+	display: flex;
+	gap: var(--jc-space-3, 12px);
+	margin-block-end: var(--jc-space-2, 8px);
+}
+
+.juneau-board-control {
+	display: inline-flex;
+	gap: var(--jc-space-1, 4px);
+	align-items: center;
+}
+
+.juneau-board-notice,
+.juneau-board-loading {
+	margin: var(--jc-space-2, 8px) 0;
+}
+
+.juneau-board-grid {
+	display: grid;
+	gap: var(--jc-space-2, 8px);
+	overflow-x: auto;
+}
+
+.juneau-board-lane-head,
+.juneau-board-row-head {
+	display: flex;
+	flex-wrap: wrap;
+	gap: var(--jc-space-1, 4px);
+	align-items: baseline;
+	justify-content: space-between;
+	padding: var(--jc-space-1, 4px) var(--jc-space-2, 8px);
+	font-weight: 600;
+	border-block-end: 2px solid var(--jc-card-border, currentColor);
+}
+
+.juneau-board-row-head {
+	flex-direction: column;
+	align-items: flex-start;
+	border-block-end: 0;
+	border-inline-end: 2px solid var(--jc-card-border, currentColor);
+}
+
+.juneau-board-lane-lock {
+	font-weight: 400;
+	font-size: 0.85em;
+}
+
+.juneau-board-row-toggle {
+	padding: 0;
+	font: inherit;
+	font-weight: 600;
+	color: inherit;
+	text-align: start;
+	cursor: pointer;
+	background: transparent;
+	border: 0;
+}
+
+.juneau-board-cell {
+	display: flex;
+	flex-direction: column;
+	gap: var(--jc-space-2, 8px);
+	min-block-size: 3rem;
+	padding: var(--jc-space-1, 4px);
+	border: 1px dashed transparent;
+	border-radius: var(--jc-card-radius, 6px);
+}
+
+.juneau-board-cell.juneau-board-drop-ok {
+	outline: 2px dashed currentColor;
+	outline-offset: -2px;
+}
+
+.juneau-board-empty {
+	margin: 0;
+	opacity: 0.7;
+}
+
+.juneau-board-card {
+	position: relative;
+	display: flex;
+	flex-direction: column;
+	gap: var(--jc-space-1, 4px);
+	padding: var(--jc-space-2, 8px);
+	padding-inline-end: 2rem;
+	background-color: var(--jc-card-bg);
+	border: 1px solid var(--jc-card-border, currentColor);
+	border-radius: var(--jc-card-radius, 6px);
+	cursor: pointer;
+}
+
+.juneau-board-card[draggable="true"] {
+	cursor: grab;
+}
+
+.juneau-board-card.juneau-board-dragging {
+	opacity: 0.5;
+}
+
+.juneau-board-card-title {
+	padding: 0;
+	font: inherit;
+	font-weight: 600;
+	color: inherit;
+	text-align: start;
+	cursor: pointer;
+	background: transparent;
+	border: 0;
+}
+
+.juneau-board-card-sub,
+.juneau-board-card-label {
+	font-size: 0.85em;
+	opacity: 0.8;
+}
+
+.juneau-board-card-field {
+	display: flex;
+	gap: var(--jc-space-1, 4px);
+	justify-content: space-between;
+}
+
+.juneau-board-card-meta {
+	display: flex;
+	flex-wrap: wrap;
+	gap: var(--jc-space-1, 4px);
+}
+
+.juneau-board-chip,
+.juneau-board-badge {
+	padding: 0 var(--jc-space-2, 8px);
+	font-size: 0.85em;
+	border: 1px solid var(--jc-card-border, currentColor);
+	border-radius: 999px;
+}
+
+.juneau-board-menu-button {
+	position: absolute;
+	inset-block-start: var(--jc-space-1, 4px);
+	inset-inline-end: var(--jc-space-1, 4px);
+	padding: 0 var(--jc-space-1, 4px);
+	color: inherit;
+	cursor: pointer;
+	background: transparent;
+	border: 0;
+}
+
+.juneau-board-menu {
+	position: absolute;
+	inset-block-start: 2rem;
+	inset-inline-end: var(--jc-space-1, 4px);
+	z-index: 5;
+	display: flex;
+	flex-direction: column;
+	min-inline-size: 10rem;
+	background-color: var(--jc-card-bg);
+	border: 1px solid var(--jc-card-border, currentColor);
+	border-radius: var(--jc-card-radius, 6px);
+}
+
+.juneau-board-menu-item {
+	padding: var(--jc-space-1, 4px) var(--jc-space-2, 8px);
+	font: inherit;
+	color: inherit;
+	text-align: start;
+	cursor: pointer;
+	background: transparent;
+	border: 0;
+}
+
+.juneau-board-menu-item[aria-disabled="true"] {
+	cursor: not-allowed;
+	opacity: 0.7;
+}
+
+.juneau-board-more {
+	padding: var(--jc-space-1, 4px);
+	font: inherit;
+	color: inherit;
+	cursor: pointer;
+	background: transparent;
+	border: 1px dashed var(--jc-card-border, currentColor);
+	border-radius: var(--jc-card-radius, 6px);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+	.juneau-board-card {
+		transition: opacity 120ms ease;
+	}
+}
+
+@media (pointer: coarse) {
+	.juneau-board-card-title,
+	.juneau-board-menu-button,
+	.juneau-board-more,
+	.juneau-board-menu-item {
+		min-block-size: 44px;
+	}
+}
+
+.juneau-board-card.juneau-row-removed {
+	cursor: default;
+}
+
+.juneau-board-card.juneau-row-live {
+	animation: juneau-row-live-fade 2.5s ease-out;
+}
+
 /*
  * Terminal view (juneau-terminal-view.js).
  *

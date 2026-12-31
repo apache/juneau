@@ -68,7 +68,7 @@ let seq = 0;
 
 function paint(field) {
 	const dialog = env.el('div');
-	I.appendDialogForm(dialog, { fields: [Object.assign({ name: 'accountId', type: 'lookup', label: 'Account', lookupUrl: '/console/accounts/lookup' }, field || {})] }, table, tr, ctx, ++seq);
+	I.appendDialogForm(dialog, { fields: [{ name: 'accountId', type: 'lookup', label: 'Account', lookupUrl: '/console/accounts/lookup', ...field }] }, table, tr, ctx, ++seq);
 	return {
 		dialog: dialog,
 		text: dialog.querySelector('.juneau-view-lookup-input'),

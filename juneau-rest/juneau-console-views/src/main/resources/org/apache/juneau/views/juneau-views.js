@@ -220,7 +220,7 @@
 	const VIEW_KEYS = ["dataUrl", "rowType", "dataMode", "ribbon", "pollIntervalMs", "pausePollingWhileEditing",
 		"columnConfig", "cleanAddress", "primary", "copyLink", "savedFiltersInRibbon", "filterPresets", "defaultFilter", "rowActions", "rowClassRules", "urlState", "columnSearchHelpUrl",
 		"exportUrl", "exportAsyncAbove", "exportMaxRows", "exportFilename", "stickyHeader", "maxSortKeys", "copyMaxRows", "keyboardGrid",
-		"freezeColumns", "columnResize", "responsive", "footer", "group", "cache"];
+		"freezeColumns", "columnResize", "responsive", "footer", "group", "cache", "board", "defaultView"];
 
 	/**
 	 * Lift a datatables card's author catalog (`card.table`) into the SLOT_META envelope `paintSlotTable` consumes,
@@ -741,10 +741,14 @@
 	 * exactly `{action}` as before.  `action` is the one reserved key: an `extra.action` is ignored, so a caller's `extra` can
 	 * add fields but can never change which action the request invokes.  Other keys (`targetId`, `idempotencyKey`,
 	 * `fields`) are ordinary extras - callers set them deliberately and each call site decides its own precedence.
+	 * An action's `body` templates are resolved (plain text, no URL escaping; `{lane}`, `{swimlane}`, `{fromLane}` and
+	 * `{fromSwimlane}` read the optional `context` object, any other token reads the row) and merged at the top level
+	 * between `action` and `extra`, so a dialog's `fields` map rides alongside the flat members; a body token that
+	 * resolves blank refuses with `empty-substitution`.
 	 * `rowData` is optional (absent/`null` mirrors a Column-href row with no id: every
 	 * `{property}` token substitutes to `""`), so every earlier caller of this pure function keeps working.
 	 */
-	function buildActionRequest(action, token, headerName, extra, rowData) {
+	function buildActionRequest(action, token, headerName, extra, rowData, context) {
 		if (!action || isSafeMethod(action.method) || !action.method)
 			return { refuse: true, reason: "safe-method" };
 		if (isBlankToken(token))
@@ -753,6 +757,12 @@
 			return { refuse: true, reason: "no-endpoint" };
 		if (hasBlankSubstitution(action.endpoint, rowData))
 			return { refuse: true, reason: "empty-substitution" };
+		// The body templates read the caller's context (lane, swimlane, fromLane, fromSwimlane) first and the row second.
+		const bodyScope = action.body && typeof action.body === "object" ? Object.assign({}, rowData || {}, context || {}) : null;
+		if (bodyScope)
+			for (const k in action.body)
+				if (Object.hasOwn(action.body, k) && hasBlankSubstitution(action.body[k], bodyScope))
+					return { refuse: true, reason: "empty-substitution" };
 		const url = substituteRowActionEndpoint(action.endpoint, rowData);
 		if (hasResidualToken(url))
 			return { refuse: true, reason: "unresolved-endpoint" };
@@ -764,6 +774,10 @@
 		const headers = { "Content-Type": "application/json", "Accept": ACTION_ACCEPT };
 		headers[headerName || DEFAULT_CSRF_HEADER] = token;
 		const payload = { action: action.id };
+		if (bodyScope)
+			for (const k in action.body)
+				if (k !== "action" && Object.hasOwn(action.body, k))
+					payload[k] = String(action.body[k]).replace(new RegExp(ROW_ACTION_TOKEN_RE, "g"), (m, name) => String(bodyScope[name])); // NOSONAR javascript:S5852 -- linear token grammar over a developer-authored template
 		if (extra) for (const k in extra) if (k !== "action" && Object.hasOwn(extra, k) && extra[k] != null) payload[k] = extra[k];
 		return {
 			url: url,
@@ -2831,6 +2845,7 @@
 
 	/** The view {@code <table>} that owns {@code node}, or {@code null} when it sits outside every view table. */
 	function owningViewTable(node) {
+		if (node?._juneauOwnerTable) return node._juneauOwnerTable;   // a dialog detail host stands in for a row of this table
 		return typeof node?.closest === "function" ? node.closest("table[data-juneau-view]") : null;
 	}
 
@@ -4617,6 +4632,7 @@
 	/** This table's already-fetched data for `tr` via DataTables' own row API (the openCellPopover lookup pattern). */
 	function rowDataForTr(ctx, tr) {
 		if (!tr && ctx?._rowOverride) return ctx._rowOverride;   // a chart card's click: the clicked point stands in for the row
+		if (tr?._juneauRowData) return tr._juneauRowData;         // a dialog detail host carries its row itself
 		const dt = ctx?.dataTable;
 		if (!dt || !tr || typeof dt.row !== "function") return null;
 		const row = dt.row(tr);
@@ -5551,6 +5567,7 @@
 
 	// NOSONAR javascript:S3776 -- encodes a views/widgets state machine; complexity is inherent.
 	function expandDetailRow(table, ctx, viewDef, tpl, _dt, tr, row, initialTabId) { // NOSONAR javascript:S3776 - one expand sequence sharing the detail context, which also makes S107 inherent
+		const dlg = tr._juneauDialogHost === true;   // opened by openRowDetail: no DataTables row, layout, grid or table-model bookkeeping
 		const gen = (ctx._detailGeneration.get(tr) || 0) + 1;
 		ctx._detailGeneration.set(tr, gen);
 		const rowId = tr.getAttribute(ROW_ID_ATTR);
@@ -5589,19 +5606,19 @@
 		// DataTables wraps the panel in a plain <td colspan> that is a descendant of this .juneau-view-table, so the
 		// table's clip/ellipsis cell default would otherwise flatten the whole expanded panel into one nowrap line.
 		// The host cell takes the same `juneau-cell-wrap` opt-out an author would use, rather than a second rule.
-		if (panel.parentNode?.classList) panel.parentNode.classList.add(CELL_WRAP_CLASS);
+		if (!dlg && panel.parentNode?.classList) panel.parentNode.classList.add(CELL_WRAP_CLASS);
 		tr.classList.add("juneau-view-detail-open");
 		setDetailToggleExpanded(tr, true);
-		if (ctx._layout) {
+		if (!dlg && ctx._layout) {
 			layoutSyncFold(table, ctx, [tr]);
 		}
-		gridRefresh(table, ctx);
+		if (!dlg) gridRefresh(table, ctx);
 		// The panel is in the document now, so an opted-in view is already suspending its poll - say so on this
 		// click rather than up to a second later, when the pill would still be claiming to be live.
 		notifyPollPausedChange(ctx);
 		// Enhance-on-insert: only now is the clone in the document, so chrome can find and enhance its bar slot.
 		enhanceChromeInPanel(panel);
-		const expandedModel = modelTable(table);
+		const expandedModel = dlg ? null : modelTable(table);
 		if (expandedModel && !(expandedModel._reopenPending && expandedModel.reattachDetail(rowId, panel, rowDataForTr(ctx, tr))))
 			expandedModel._rowExpanded(tr, panel);
 
@@ -5668,7 +5685,7 @@
 				paintTabbedDetail(panel, ctx, table, tr, detailModel, body, rowData, rowId);
 				panel.dataset.juneauDetailState = "ok";
 				renderAsyncStatus(panel, "ok");
-				modelTable(table)?._rowDetailLoaded(tr);
+				if (!dlg) modelTable(table)?._rowDetailLoaded(tr);
 				settleMap();
 				return;
 			}
@@ -5683,7 +5700,7 @@
 			// waits for its tab to be activated via the onActivate callback above).  Each nested table runs its OWN
 			// independent GET, scoped to this parent row.
 			initNestedTablesInVisiblePanes(panel, rowId);
-			modelTable(table)?._rowDetailLoaded(tr);
+			if (!dlg) modelTable(table)?._rowDetailLoaded(tr);
 			settleMap();
 		}
 
@@ -5761,6 +5778,146 @@
 		// contributing regions that would never settle.
 		if (NS.regions) NS.regions.enrolIn(panel);
 		else reportRegionsWithoutRuntime(panel.querySelectorAll("[" + REGION_MARKER + "]"));
+	}
+
+	// ==================================================================================================================
+	// ROW DETAIL IN A MODAL DIALOG: the same detail panel, opened for a row that has no DataTables row to expand
+	// ==================================================================================================================
+
+	let detailDialogSeq = 0;
+
+	/** Rebuilds every detail dialog open on this card from fresh data, on the tab each one had showing. */
+	function reopenDetailDialogs(ctx) {
+		const hosts = Array.from(ctx._detailDialogs || []);
+		for (const host of hosts) {
+			const id = host.getAttribute(ROW_ID_ATTR);
+			const tab = host._juneauDetailPanel?._juneauStrip?.activeId?.();
+			const back = host._juneauReturnFocus;
+			host._juneauCloseDialog(true);
+			openRowDetail(ctx.table, id, { tab: tab, returnFocus: back, row: host._juneauRowData });
+		}
+	}
+
+	/** The view table a source element belongs to or sits beside: the owning table, else the first table in the nearest ancestor that holds one. */
+	function tableForSource(source) {
+		const own = owningViewTable(source);
+		if (own) return own;
+		for (let n = source; n && n !== document.body && n !== document.documentElement; n = n.parentNode)
+			if (typeof n.querySelector === "function") {
+				const found = n.querySelector("table[data-juneau-view]");
+				if (found) return found;
+			}
+		return null;
+	}
+
+	/** The row object with this id from the table's loaded data, or null. */
+	function loadedRowById(ctx, rowId) {
+		const dt = ctx?.dataTable;
+		if (!dt || typeof dt.rows !== "function") return null;
+		const rows = dt.rows().data();
+		const all = typeof rows?.toArray === "function" ? rows.toArray() : Array.from(rows || []);
+		const field = ctx.viewDef?.selection?.rowIdField;
+		for (const r of all) {
+			const id = rowIdOf(r, field) ?? r?.id ?? r?.name;
+			if (id != null && String(id) === String(rowId)) return r;
+		}
+		return null;
+	}
+
+	/**
+	 * Opens the row detail for {@code rowId} in a modal {@code <dialog>} instead of an expanded table row, and resolves
+	 * once the dialog is on screen.
+	 *
+	 * <p>{@code source} is any element inside the card that owns the detail template (the card's table, a board
+	 * card).  The same detail panel the expander paints is mounted into the dialog, so tabs, header actions, regions
+	 * and refresh behave as they do in a table.  An unknown card or a card with no detail rejects with a plain error
+	 * rather than doing nothing.  Escape or the close button removes the dialog and returns focus to
+	 * {@code opts.returnFocus} (default: the element that had focus when it opened).
+	 *
+	 * @param source An element inside the card.
+	 * @param rowId The row id.
+	 * @param opts {@code {tab?, row?, returnFocus?}}.
+	 */
+	function openRowDetail(source, rowId, opts) {
+		const o = opts || {};
+		const table = tableForSource(source);
+		const ctx = table?.__juneauCtx;
+		if (!table || !ctx)
+			return Promise.reject(new Error("openRowDetail: the source element is not inside a Juneau view card"));
+		const tpl = findRowDetailTemplate(table);
+		if (!tpl)
+			return Promise.reject(new Error("openRowDetail: this card declares no row detail"));
+		if (rowId == null || String(rowId) === "")
+			return Promise.reject(new Error("openRowDetail: a row id is required"));
+		if (!ctx._detailInflight) ctx._detailInflight = new Map();
+		if (!ctx._detailGeneration) ctx._detailGeneration = new WeakMap();
+		const rowData = o.row || loadedRowById(ctx, rowId) || {};
+		const prior = document.activeElement;
+		const dialog = document.createElement("dialog");
+		const dlgId = "juneau-detail-dialog-" + (++detailDialogSeq);
+		dialog.className = "juneau-detail-dialog";
+		dialog.id = dlgId;
+		dialog.dataset.testid = "detail-dialog";
+		const close = document.createElement("button");
+		close.type = "button";
+		close.className = "juneau-detail-dialog-close";
+		close.setAttribute("aria-label", t("juneau.views.close", "Close"));
+		close.textContent = "\u00d7";
+		dialog.appendChild(close);
+		const host = document.createElement("div");
+		host.className = "juneau-detail-dialog-host";
+		host.setAttribute(ROW_ID_ATTR, String(rowId));
+		host._juneauDialogHost = true;
+		host._juneauOwnerTable = table;
+		host._juneauRowData = rowData;
+		dialog.appendChild(host);
+		const shim = {
+			child: Object.assign(function (panel) {
+				return { show: function () { dialog.appendChild(panel); } };
+			}, { isShown: function () { return dialog.isConnected !== false && dialog._juneauClosed !== true; }, hide: function () {} })
+		};
+		function closeDialog(keepFocus) {
+			if (dialog._juneauClosed) return;
+			dialog._juneauClosed = true;
+			ctx._detailDialogs?.delete(host);
+			const panel = host._juneauDetailPanel;
+			if (panel) {
+				abortDetailTabs(panel);
+				NS.regions?.teardownRegionsIn(panel);
+				teardownNestedTables(panel);
+				teardownDetailBarSlot(panel);
+			}
+			if (typeof dialog.close === "function" && dialog.open) dialog.close();
+			if (dialog.parentNode) dialog.parentNode.removeChild(dialog);
+			publishDetail(ctx, String(rowId), false, ctx._detailGeneration.get(host) || 0);
+			notifyPollPausedChange(ctx);
+			const back = o.returnFocus || prior;
+			if (keepFocus !== true && back && typeof back.focus === "function") back.focus();
+		}
+		close.addEventListener("click", function () { closeDialog(); });
+		dialog.addEventListener("cancel", function (e) { e.preventDefault?.(); closeDialog(); });
+		dialog.addEventListener("keydown", function (e) { if (e.key === "Escape") { e.preventDefault?.(); closeDialog(); } });
+		dialog.addEventListener("click", function (e) { if (e.target === dialog) closeDialog(); });
+		host._juneauCloseDialog = closeDialog;
+		host._juneauReturnFocus = o.returnFocus || prior;
+		if (!ctx._detailDialogs) ctx._detailDialogs = new Set();
+		ctx._detailDialogs.add(host);
+		const home = table.closest?.(".jc-card") || table.parentNode || document.body;
+		home.appendChild(dialog);
+		if (typeof dialog.showModal === "function") dialog.showModal();
+		else dialog.setAttribute("open", "");
+		expandDetailRow(table, ctx, ctx.viewDef, tpl, ctx.dataTable, host, shim, o.tab);
+		const panel = host._juneauDetailPanel;
+		const heading = panel?.querySelector?.(".juneau-view-detail-title");
+		if (heading) {
+			heading.id = dlgId + "-title";
+			dialog.setAttribute("aria-labelledby", heading.id);
+		} else {
+			dialog.setAttribute("aria-label", o.label || String(rowId));
+		}
+		const first = panel?.querySelector?.("button, [href], input, select, textarea, [tabindex]") || close;
+		if (typeof first.focus === "function") first.focus();
+		return Promise.resolve();
 	}
 
 	/** An Error carrying the framework's `empty` kind, so a joined region renders the empty state, not a failure. */
@@ -6790,7 +6947,7 @@
 	 */
 	function submitRowAction(action, table, tr, ctx, extra) {
 		const req = buildActionRequest(
-			action, resolveCsrfToken(table), resolveCsrfHeaderName(table), extra, rowDataForTr(ctx, tr));
+			action, resolveCsrfToken(table), resolveCsrfHeaderName(table), extra, rowDataForTr(ctx, tr), tr?._juneauActionContext);
 		if (req.refuse) {
 			// Client refusal - the ONE terminal where nothing was even SENT: this guard returns before fetch is ever
 			// called, so
@@ -6831,7 +6988,7 @@
 		const rowId = tr?.getAttribute ? tr.getAttribute(ROW_ID_ATTR) : null;
 		const req = buildActionRequest(
 			action, resolveCsrfToken(table), resolveCsrfHeaderName(table),
-			{ ...(rowId == null ? {} : { targetId: rowId }), ...extra }, rowDataForTr(ctx, tr));
+			{ ...(rowId == null ? {} : { targetId: rowId }), ...extra }, rowDataForTr(ctx, tr), tr?._juneauActionContext);
 		if (req.refuse) return Promise.resolve({ outcome: "refusal", message: actionRefusalMessage(req.reason) });
 		setRowInFlight(tr, true);
 		return fetch(req.url, { method: req.method, headers: req.headers, body: req.body, credentials: "same-origin" })
@@ -7061,6 +7218,10 @@
 	 * redrawn.
 	 */
 	function refreshOwningDetail(ctx) {
+		if (ctx?._detailDialogs?.size) {
+			reopenDetailDialogs(ctx);
+			return true;
+		}
 		const panel = ctx?.table?.closest ? ctx.table.closest(".juneau-view-detail-panel") : null;
 		const parentTable = panel?._juneauParentTr ? owningViewTable(panel._juneauParentTr) : null;
 		const pctx = parentTable?.__juneauCtx;
@@ -7082,6 +7243,19 @@
 	 * just-updated row).
 	 */
 	function mergeRowFromResult(tr, ctx, rowData) {
+		if (tr?._juneauBoardCard) {
+			// A board card is not a table row: the board takes the row and moves or repaints the card.
+			tr._juneauRowData = rowData;
+			if (typeof ctx?._boardMergeRow === "function") ctx._boardMergeRow(rowData);
+			return;
+		}
+		if (tr?._juneauDialogHost) {
+			// The row lives in a dialog, not in the table: refresh the dialog's copy and let a board card repaint.
+			tr._juneauRowData = rowData;
+			if (typeof ctx?._boardMergeRow === "function") ctx._boardMergeRow(rowData);
+			reopenDetailDialogs(ctx);
+			return;
+		}
 		let mergedViaDt = false;
 		try {
 			if (typeof ctx?.dataTable?.row === "function") {
@@ -13181,13 +13355,17 @@
 			return;
 		}
 		const grouping = groupConfig(viewDef) != null;
-		if (!viewDef?.urlState && !grouping) {
+		const boarded = viewDef?.board != null;
+		if (!viewDef?.urlState && !grouping && !boarded) {
 			return;
 		}
 		ctx._urlDirectivesPrepared = true;
 		const wanted = { ...viewDef.urlState };
 		if (grouping && !wanted.group) {
 			wanted.group = {};
+		}
+		if (boarded && !wanted.view) {
+			wanted.view = { defaultView: viewDef.defaultView };
 		}
 		for (const name of Object.keys(wanted)) {
 			const factory = U.builtins?.[name];
@@ -13643,9 +13821,13 @@
 			// The footer totals a server-mode request asks for (or null when the last totals still stand), read at REQUEST time.
 			footerAggregates: function (d) { return footRequestAggregates(table.__juneauFoot, d, urlStateRequestParams(ctx)); },
 			// The row grouping a server-mode request asks for (or null when the last group totals still stand), read at REQUEST time.
-			groupRequest: function (d) { return groupRequest(table.__juneauGroup, d, urlStateRequestParams(ctx), footColumns(viewDef)); }
+			groupRequest: function (d) {
+				if (ctx._board?.active) return boardRequest(ctx, d);
+				return groupRequest(table.__juneauGroup, d, urlStateRequestParams(ctx), footColumns(viewDef));
+			}
 		};
 		prepareUrlStateDirectives(table, viewDef, ctx);
+		boardPrepare(viewDef, ctx);
 
 		const opts = buildOptions(viewDef, deps);
 		assembleFullColumnArray(opts, viewDef, ctx);
@@ -13681,6 +13863,7 @@
 		bindModelDrawHooks(table, ctx);
 		bindFooter(table, ctx);
 		bindGroup(table, ctx);
+		boardMount(table, ctx);
 		ctx.redraw = function () {
 			const d = ctx.dataTable;
 			if (!d) return;
@@ -16954,6 +17137,10 @@
 		st.deferred.clear();
 		const ops = Array.from(st.queue.values());
 		st.queue.clear();
+		if (ctx._board?.active && ctx._board.model) {
+			boardApplyFrames(table, ctx, ops);
+			return;
+		}
 		if (ctx.rowCache) {
 			// A cached table answers from its local copy: apply the ops there and redraw, so the page, sort and filters
 			// stay consistent without per-row patching.
@@ -17278,6 +17465,7 @@
 	// PUBLIC API + bootstrap
 	// ==================================================================================================================
 
+	NS.openRowDetail = openRowDetail;
 	NS.init = {
 		PAGE_SIZE_OPTIONS: PAGE_SIZE_OPTIONS,
 		columnIndexOf: columnIndexOf,
@@ -17513,6 +17701,17 @@
 		isBlankToken: isBlankToken,
 		substituteRowActionEndpoint: substituteRowActionEndpoint,
 		buildActionRequest: buildActionRequest,
+		boardModel: boardModel,
+		boardSetView: boardSetView,
+		boardMove: boardMove,
+		boardGroupRequest: boardGroupRequest,
+		boardCellFilter: boardCellFilter,
+		boardLocalGroups: boardLocalGroups,
+		dropPlan: dropPlan,
+		boardGate: boardGate,
+		boardCellOf: boardCellOf,
+		boardAdjust: boardAdjust,
+		boardCellKey: boardCellKey,
 		actionRefusalMessage: actionRefusalMessage,
 		resolveCsrfToken: resolveCsrfToken,
 		resolveCsrfHeaderName: resolveCsrfHeaderName,
@@ -18989,6 +19188,1373 @@
 		return { by: g.by.slice(), aggregates: footCols.map(function (c) { return { column: c.key, fn: c.fn }; }) };
 	}
 
+	// ==================================================================================================================
+	// BOARD MODEL: pure functions behind the board view (no DOM, no network)
+	// ==================================================================================================================
+	//
+	// A board is a second view of one table.  Its cards are the rows of the table's own data; its lanes (and optional
+	// swimlanes) are the values of one or two groupable columns.  Everything here works from the wire form of the
+	// board definition (TableSpec.toCardBody().board) and from groups in the shape juneau.groups returns, so the same
+	// model serves server, client and cached tables.
+
+	const BOARD_NO_KEY = "\u0001";
+	const BOARD_SWIM_NONE = "";
+
+	/** The key of one cell of the board: a lane id and a swimlane id (null means the empty value). */
+	function boardCellKey(laneId, swimId, hasSwimlanes) {
+		const l = laneId == null ? BOARD_NO_KEY : String(laneId);
+		const s = hasSwimlanes ? (swimId == null ? BOARD_NO_KEY : String(swimId)) : BOARD_SWIM_NONE;
+		return l + "\u0000" + s;
+	}
+
+	function boardKeyText(v) {
+		return v == null ? null : String(v);
+	}
+
+	/** Combines the totals of several groups: SUM and COUNT add, MIN and MAX compare, AVG is weighted by count. */
+	function boardCombine(fn, parts) {
+		const live = parts.filter(function (p) { return p.total != null && !Number.isNaN(Number(p.total)); });
+		if (!live.length) return fn === "sum" ? 0 : null;
+		if (fn === "min") return Math.min.apply(null, live.map(function (p) { return Number(p.total); }));
+		if (fn === "max") return Math.max.apply(null, live.map(function (p) { return Number(p.total); }));
+		if (fn === "avg") {
+			let n = 0, sum = 0;
+			live.forEach(function (p) { n += p.count; sum += Number(p.total) * p.count; });
+			return n ? sum / n : null;
+		}
+		return live.reduce(function (a, p) { return a + Number(p.total); }, 0);
+	}
+
+	function boardGroupTotal(def, g) {
+		const la = def?.laneAggregate;
+		if (!la || la.fn === "count" || !la.column) return g.count;
+		const v = g.aggregates ? g.aggregates[la.column] : null;
+		return v == null ? null : v;
+	}
+
+	/** What the board's request adds to the table's ajax request: the juneau.groups object. */
+	function boardGroupRequest(def, opts) {
+		const o = opts || {};
+		const by = [def.lane];
+		if (def.swimlanes) by.push(def.swimlanes);
+		const la = def.laneAggregate;
+		const aggregates = la && la.column && la.fn !== "count" ? [{ column: la.column, fn: la.fn }] : [];
+		const complete = {};
+		if (Array.isArray(def.lanes) && def.lanes.length) complete["0"] = def.lanes.slice();
+		if (def.swimlanes && Array.isArray(def.swimlaneValues) && def.swimlaneValues.length) complete["1"] = def.swimlaneValues.slice();
+		const req = { by: by, aggregates: aggregates, rows: { limit: def.laneLimit, offset: o.offset || 0 } };
+		if (Object.keys(complete).length) req.complete = complete;
+		return req;
+	}
+
+	/** The two column filters ("show more" for one cell) in the form the table's request carries in columns[].search.value. */
+	function boardCellFilter(def, laneId, swimId) {
+		function f(column, id) {
+			return { column: column, value: id == null ? "$blank()" : "$eq(" + id + ")" };
+		}
+		const out = [f(def.lane, laneId)];
+		if (def.swimlanes) out.push(f(def.swimlanes, swimId));
+		return out;
+	}
+
+	/** Groups an in-browser row set into the shape the server's juneau.groups returns (client and cached tables). */
+	function boardLocalGroups(def, rows) {
+		const la = def.laneAggregate;
+		const col = la && la.column && la.fn !== "count" ? la.column : null;
+		const byKey = new Map();
+		const order = [];
+		(rows || []).forEach(function (row) {
+			const lane = boardKeyText(row?.[def.lane]);
+			const swim = def.swimlanes ? boardKeyText(row?.[def.swimlanes]) : undefined;
+			const k = JSON.stringify([lane, swim === undefined ? 0 : swim]);
+			let g = byKey.get(k);
+			if (!g) {
+				g = { key: def.swimlanes ? [lane, swim] : [lane], count: 0, rows: [], rowsTruncated: false, _vals: [] };
+				byKey.set(k, g);
+				order.push(g);
+			}
+			g.count++;
+			if (g.rows.length < def.laneLimit) g.rows.push(row);
+			else g.rowsTruncated = true;
+			if (col) {
+				const v = row?.[col];
+				if (v != null && v !== "" && !Number.isNaN(Number(v))) g._vals.push(Number(v));
+			}
+		});
+		return order.map(function (g) {
+			const out = { key: g.key, count: g.count, rows: g.rows, rowsTruncated: g.rowsTruncated };
+			if (col) {
+				const v = g._vals;
+				let r = null;
+				if (v.length) {
+					if (la.fn === "min") r = Math.min.apply(null, v);
+					else if (la.fn === "max") r = Math.max.apply(null, v);
+					else {
+						const sum = v.reduce(function (a, b) { return a + b; }, 0);
+						r = la.fn === "avg" ? sum / v.length : sum;
+					}
+				}
+				out.aggregates = {};
+				out.aggregates[col] = r;
+			}
+			return out;
+		});
+	}
+
+	function boardSwimOrder(def, rows) {
+		const mode = def.swimlaneOrder || "countDesc";
+		const byCount = function (a, b) { return b.count - a.count || boardCompareText(a.label, b.label); };
+		const keyed = rows.filter(function (r) { return r.id != null; });
+		const unassigned = rows.filter(function (r) { return r.id == null; });
+		if (mode === "keyAsc") {
+			keyed.sort(function (a, b) { return boardCompareText(a.label, b.label); });
+			return keyed.concat(unassigned);
+		}
+		if (mode === "declared") {
+			const decl = Array.isArray(def.swimlaneValues) ? def.swimlaneValues : [];
+			const head = decl.map(function (v) { return keyed.find(function (r) { return r.id === v; }); }).filter(Boolean);
+			const rest = keyed.filter(function (r) { return !decl.includes(r.id); }).sort(byCount);
+			return head.concat(rest, unassigned);
+		}
+		keyed.sort(byCount);
+		return keyed.concat(unassigned);
+	}
+
+	function boardCompareText(a, b) {
+		const x = String(a ?? ""), y = String(b ?? "");
+		if (x < y) return -1;
+		return x > y ? 1 : 0;
+	}
+
+	/**
+	 * Turns a board definition and its groups into what the renderer draws: lanes in declared order (a trailing
+	 * read-only "Other" lane for any value not declared), swimlanes ordered and folded past the limit, and one cell per
+	 * lane and swimlane holding its cards.
+	 */
+	function boardModel(def, groups, meta) { // NOSONAR javascript:S3776 - one pass that builds lanes, swimlanes and cells together
+		const hasSwim = !!def.swimlanes;
+		const fn = def.laneAggregate ? def.laneAggregate.fn : null;
+		const declared = Array.isArray(def.lanes) ? def.lanes : [];
+		const locked = Array.isArray(def.lockedLanes) ? def.lockedLanes : [];
+		const labels = def.laneLabels || {};
+		const lanes = declared.map(function (id) {
+			return { id: id, label: Object.hasOwn(labels, id) ? labels[id] : String(id), count: 0, total: null, locked: locked.includes(id), other: false, _parts: [] };
+		});
+		const other = { id: null, label: t("juneau.views.board.rest", "Other"), count: 0, total: null, locked: true, other: true, _parts: [] };
+		const swimMap = new Map();
+		const decl = Array.isArray(def.swimlaneValues) ? def.swimlaneValues : [];
+		function swimRow(id) {
+			const k = id == null ? BOARD_NO_KEY : String(id);
+			let r = swimMap.get(k);
+			if (!r) {
+				r = { id: id, label: id == null ? t("juneau.views.board.unassigned", "Unassigned") : String(id), count: 0, total: null, collapsed: !!def.swimlaneCollapsed, other: false, unassigned: id == null, _parts: [] };
+				swimMap.set(k, r);
+			}
+			return r;
+		}
+		if (hasSwim) decl.forEach(swimRow);
+		const rawCells = new Map();
+		(groups || []).forEach(function (g) {
+			const laneId = boardKeyText(g.key?.[0]);
+			const swimId = hasSwim ? boardKeyText(g.key?.[1]) : null;
+			let lane = lanes.find(function (l) { return l.id === laneId; });
+			if (!lane) lane = other;
+			const part = { count: g.count, total: boardGroupTotal(def, g) };
+			lane.count += g.count;
+			lane._parts.push(part);
+			if (hasSwim) {
+				const sr = swimRow(swimId);
+				sr.count += g.count;
+				sr._parts.push(part);
+			}
+			const ck = boardCellKey(lane.other ? null : lane.id, swimId, hasSwim);
+			let cell = rawCells.get(ck);
+			if (!cell) {
+				cell = { lane: lane.other ? null : lane.id, swimlane: swimId, count: 0, total: null, truncated: false, cards: [], _parts: [] };
+				rawCells.set(ck, cell);
+			}
+			cell.count += g.count;
+			cell._parts.push(part);
+			(g.rows || []).forEach(function (r) { cell.cards.push(r); });
+			if (g.rowsTruncated) cell.truncated = true;
+		});
+		const total = function (parts, count) {
+			return !fn || fn === "count" || !def.laneAggregate.column ? count : boardCombine(fn, parts);
+		};
+		lanes.forEach(function (l) { l.total = total(l._parts, l.count); });
+		other.total = total(other._parts, other.count);
+		if (other.count) lanes.push(other);
+		rawCells.forEach(function (c) { c.total = total(c._parts, c.count); c.truncated = c.truncated || c.cards.length < c.count; });
+		let swimlanes = [];
+		const cells = new Map();
+		if (hasSwim) {
+			const rows = Array.from(swimMap.values());
+			rows.forEach(function (r) { r.total = total(r._parts, r.count); });
+			const ordered = boardSwimOrder(def, rows);
+			const limit = def.swimlaneLimit || 12;
+			swimlanes = ordered.slice(0, limit);
+			const rest = ordered.slice(limit);
+			if (rest.length) {
+				const parts = [];
+				rest.forEach(function (r) { parts.push.apply(parts, r._parts); });
+				const count = rest.reduce(function (a, r) { return a + r.count; }, 0);
+				swimlanes.push({ id: null, label: t("juneau.views.board.rest", "Other"), count: count, total: total(parts, count), collapsed: !!def.swimlaneCollapsed, other: true, unassigned: false });
+			}
+			const shown = new Set(swimlanes.filter(function (r) { return !r.other; }).map(function (r) { return r.id == null ? BOARD_NO_KEY : String(r.id); }));
+			rawCells.forEach(function (c, k) {
+				const sk = c.swimlane == null ? BOARD_NO_KEY : String(c.swimlane);
+				if (shown.has(sk)) cells.set(k, c);
+			});
+			swimlanes.forEach(function (r) { delete r._parts; });
+		} else {
+			rawCells.forEach(function (c, k) { cells.set(k, c); });
+		}
+		lanes.forEach(function (l) { delete l._parts; });
+		cells.forEach(function (c) { delete c._parts; });
+		const partial = !!(meta && (meta.truncated || meta.overflow || meta.partial));
+		return { lanes: lanes, swimlanes: swimlanes, cells: cells, partial: partial, hasSwimlanes: hasSwim };
+	}
+
+	/** Where a card sits in the model: its cell's lane and swimlane ids, or null when it is not on the board. */
+	function boardCellOf(model, rowIdField, id) {
+		const want = String(id);
+		for (const c of model.cells.values()) {
+			for (let i = 0; i < c.cards.length; i++) {
+				if (String(c.cards[i]?.[rowIdField]) === want) return { lane: c.lane, swimlane: c.swimlane, index: i };
+			}
+		}
+		return null;
+	}
+
+	/**
+	 * Moves one card's weight between two cells of the model: counts always, totals when they are sums or counts.  A
+	 * total that cannot be adjusted (an average, minimum or maximum) is flagged in model.totalsStale for a reload.
+	 */
+	function boardAdjust(model, def, fromCell, toCell, amount) { // NOSONAR javascript:S3776 - three levels (lane, swimlane, cell) adjusted the same way
+		const fn = def?.laneAggregate ? def.laneAggregate.fn : null;
+		const hasCol = !!(def?.laneAggregate?.column) && fn !== "count";
+		const amt = Number(amount) || 0;
+		function bump(o, d) {
+			if (!o) return;
+			o.count += d;
+			if (!hasCol) o.total = o.count;
+			else if (fn === "sum") o.total = (Number(o.total) || 0) + d * amt;
+			else model.totalsStale = true;
+		}
+		function laneOf(id) { return model.lanes.find(function (l) { return id == null ? l.other : l.id === id; }); }
+		function swimOf(id) { return model.swimlanes.find(function (r) { return !r.other && r.id === id; }) || model.swimlanes.find(function (r) { return r.other; }); }
+		const hasSwim = model.hasSwimlanes;
+		function cellOf(c) { return model.cells.get(boardCellKey(c.lane, c.swimlane, hasSwim)); }
+		if (fromCell.lane !== toCell.lane) {
+			bump(laneOf(fromCell.lane), -1);
+			bump(laneOf(toCell.lane), 1);
+		}
+		if (hasSwim && fromCell.swimlane !== toCell.swimlane) {
+			bump(swimOf(fromCell.swimlane), -1);
+			bump(swimOf(toCell.swimlane), 1);
+		}
+		bump(cellOf(fromCell), -1);
+		bump(cellOf(toCell), 1);
+	}
+
+	/**
+	 * Plans a drop of `card` from one cell to another: the ordered steps to run (a lane move, then a swimlane move), or
+	 * the reason it is refused.  `gate(action, row)` answers {ok, reason} from the action's own rules; nothing here
+	 * reads a role or a permission.
+	 */
+	function dropPlan(def, card, fromCell, toCell, gate) { // NOSONAR javascript:S3776 - the refusal ladder is one decision
+		const locked = Array.isArray(def.lockedLanes) ? def.lockedLanes : [];
+		const laneChanged = fromCell.lane !== toCell.lane;
+		const swimChanged = !!def.swimlanes && fromCell.swimlane !== toCell.swimlane;
+		if (!laneChanged && !swimChanged) return { ok: true, noop: true, steps: [] };
+		const steps = [];
+		if (laneChanged) {
+			if (fromCell.lane == null || toCell.lane == null || locked.includes(fromCell.lane) || locked.includes(toCell.lane))
+				return { ok: false, key: "juneau.views.board.locked", reason: t("juneau.views.board.locked", "Closed, no more moves") };
+			const confirm = def.moveConfirm && Object.hasOwn(def.moveConfirm, toCell.lane) ? def.moveConfirm[toCell.lane] : null;
+			const action = confirm || def.move;
+			if (!action) return { ok: false, key: "juneau.views.board.refused", reason: null };
+			const g = gate(action, card);
+			if (!g.ok) return { ok: false, key: "juneau.views.board.refused", reason: g.reason || null };
+			steps.push({ kind: "lane", action: action, confirm: !!confirm, context: { lane: toCell.lane, fromLane: fromCell.lane } });
+		}
+		if (swimChanged) {
+			if (!def.swimlaneMove)
+				return { ok: false, key: "juneau.views.board.refused", reason: null };
+			if (toCell.swimlane == null || toCell.other)
+				return { ok: false, key: "juneau.views.board.refused", reason: null };
+			const g = gate(def.swimlaneMove, card);
+			if (!g.ok) return { ok: false, key: "juneau.views.board.refused", reason: g.reason || null };
+			steps.push({ kind: "swimlane", action: def.swimlaneMove, confirm: false, context: { swimlane: toCell.swimlane, fromSwimlane: fromCell.swimlane, lane: laneChanged ? toCell.lane : fromCell.lane } });
+		}
+		return { ok: true, steps: steps };
+	}
+
+	/** The gate dropPlan reads in the browser: visibility and the action's own enabledWhen rules, with the rule's reason. */
+	function boardGate(action, row) {
+		if (!isRowActionVisible(action, row)) return { ok: false, reason: null };
+		const failed = firstFailingRowActionRule(action, row);
+		return failed ? { ok: false, reason: failed.reason || null } : { ok: true };
+	}
+
+	// ==================================================================================================================
+	// BOARD VIEW: the Table | Board toggle, the board's data, painting, moves, menu and keyboard
+	// ==================================================================================================================
+	//
+	// The board is a sibling of the DataTables wrapper inside one card.  It reads the table's own request (filters,
+	// search, order), so a server table asks for groups instead of a page, a client table groups its filtered rows and
+	// a cached table answers the same request from its cache.  Cards are the table's rows; a move is the board's own
+	// RowAction run against the card.  The server stays the authority: every gate the board reads comes from the
+	// action's own rules, and a refused move rolls back.
+
+	/** A tiny element builder: tag, class and optional text. */
+	function boardMake(tag, cls, text) {
+		const el = document.createElement(tag);
+		if (cls) el.className = cls;
+		if (text != null) el.textContent = text;
+		return el;
+	}
+
+	/** The board definition the renderer reads: the declared one, without swimlanes while they are switched off. */
+	function boardDef(ctx) {
+		const b = ctx._board;
+		if (b.swimlanesOn !== false || !b.def.swimlanes) return b.def;
+		const d = { ...b.def };
+		delete d.swimlanes;
+		delete d.swimlaneMove;
+		return d;
+	}
+
+	function boardIdField(ctx) {
+		const b = ctx._board;
+		return b.table?.getAttribute?.(ROW_ID_FIELD_ATTR) || ctx.selectionState?.rowIdField || ctx.viewDef?.selection?.rowIdField || null;
+	}
+
+	/** Creates the board's state before the DataTable exists, so the very first request already knows the view. */
+	function boardPrepare(viewDef, ctx) {
+		const prev = ctx._board;
+		if (prev) {
+			prev.switchEl?.remove?.();
+			prev.host?.remove?.();
+		}
+		if (!viewDef?.board) {
+			ctx._board = null;
+			return;
+		}
+		const fromUrl = ctx.urlExt?.view;
+		let view = viewDef.defaultView === "board" ? "board" : "table";
+		if (fromUrl === "board" || fromUrl === "table") view = fromUrl;
+		if (prev) view = prev.active ? "board" : "table";
+		ctx._board = {
+			def: viewDef.board, table: null, wrapper: null, active: view === "board", model: null, localRows: null,
+			picked: null, chain: new Map(), more: null, moreSent: null, sentDraw: null, menu: null, drag: null,
+			override: new Map(), inflight: new Set(), ghosts: new Set(), live: new Map(), swimlanesOn: true, switchEl: null, host: null, loaded: false
+		};
+	}
+
+	/** Builds the toggle and the board host next to the table and wires the table's events. */
+	function boardMount(table, ctx) {
+		const b = ctx._board;
+		const dt = ctx.dataTable;
+		const wrapper = findViewWrapper(table);
+		if (!b || !dt || !wrapper?.parentNode) return;
+		b.table = table;
+		b.wrapper = wrapper;
+		b.switchEl = boardBuildSwitch(ctx);
+		b.host = boardMake("div", "juneau-board");
+		b.host.setAttribute("data-testid", "board");
+		b.host.setAttribute("role", "region");
+		b.host.setAttribute("aria-label", t("juneau.views.board.region", "{table} board", { table: String(ctx.viewDef?.title || ctx.viewDef?.id || "") }).trim());
+		b.host.hidden = true;
+		wrapper.parentNode.insertBefore(b.switchEl, wrapper);
+		wrapper.parentNode.insertBefore(b.host, wrapper.nextSibling);
+		ctx._boardMergeRow = function (row) { boardMergeRow(ctx, row); };
+		const own = function (e) { return !e || e.target === table; };
+		if (typeof dt.on === "function") {
+			dt.on("xhr.dt", function (e, _settings, json) {
+				if (!own(e) || !b.active || ctx.clientFiltered !== false) return;
+				if (answersOlderRequest(b.sentDraw, json)) return;
+				if (json?.groups) boardReceive(ctx, json.groups, json.groupsMeta);
+				else boardUnavailable(ctx);
+			});
+			dt.on("draw.dt", function (e) {
+				if (own(e) && b.active && ctx.clientFiltered === true) boardPaintLocal(ctx);
+			});
+		}
+		boardSyncChrome(ctx);
+		if (b.active) boardLoad(ctx);
+	}
+
+	function boardBuildSwitch(ctx) {
+		const wrap = boardMake("div", "juneau-board-switch");
+		wrap.setAttribute("role", "group");
+		wrap.setAttribute("aria-label", t("juneau.views.view.label", "View"));
+		wrap.setAttribute("data-testid", "view-toggle");
+		["table", "board"].forEach(function (v) {
+			const btn = boardMake("button", "juneau-board-switch-btn", v === "table" ? t("juneau.views.view.table", "Table") : t("juneau.views.view.board", "Board"));
+			btn.type = "button";
+			btn.setAttribute("data-view", v);
+			btn.setAttribute("data-testid", "view-" + v);
+			btn.addEventListener("click", function () { boardSetView(ctx, v, true); });
+			wrap.appendChild(btn);
+		});
+		return wrap;
+	}
+
+	/** Shows the active view, hides the other, and keeps the toggle's pressed state and the grouped-table control right. */
+	function boardSyncChrome(ctx) {
+		const b = ctx._board;
+		if (!b?.host) return;
+		b.wrapper.style.display = b.active ? "none" : "";
+		b.wrapper.hidden = b.active;
+		b.host.hidden = !b.active;
+		const bar = ctx._group?.bar;
+		if (bar) bar.hidden = b.active;
+		Array.from(b.switchEl.children).forEach(function (btn) {
+			btn.setAttribute("aria-pressed", String(btn.getAttribute("data-view") === (b.active ? "board" : "table")));
+		});
+	}
+
+	/** Switches view.  A user switch is written to the address bar; returning to the table forces a fresh table request. */
+	function boardSetView(ctx, view, fromUser) {
+		const b = ctx._board;
+		if (!b?.host) return;
+		const on = view === "board";
+		if (b.active === on) return;
+		b.active = on;
+		boardCloseMenu(b);
+		b.picked = null;
+		boardSyncChrome(ctx);
+		if (fromUser) {
+			ctx.urlExt = { ...ctx.urlExt };
+			ctx.urlExt.view = view;
+			syncShareableUrlState(b.table, ctx);
+		}
+		if (on) {
+			boardLoad(ctx);
+			return;
+		}
+		if (ctx.clientFiltered === false) ctx.redraw?.();
+		else if (typeof ctx.dataTable?.columns === "function") ctx.dataTable.columns.adjust?.();
+	}
+
+	/** Gets the board its groups: a client table groups what it holds, a server or cached table asks. */
+	function boardLoad(ctx) {
+		const b = ctx._board;
+		if (ctx.clientFiltered === true) {
+			boardPaintLocal(ctx);
+			return;
+		}
+		if (!b.model) boardPaintMessage(ctx, t("juneau.views.board.loading", "Loading board"));
+		ctx.redraw?.();
+	}
+
+	/** What the board adds to a server request: the groups, one table row, the table's own order and filters. */
+	function boardRequest(ctx, d) {
+		const b = ctx._board;
+		const def = boardDef(ctx);
+		d.start = 0;
+		d.length = 1;
+		b.sentDraw = d.draw ?? null;
+		b.moreSent = b.more;
+		b.more = null;
+		const req = boardGroupRequest(def, { offset: b.moreSent ? b.moreSent.offset : 0 });
+		if (b.moreSent) {
+			delete req.complete;
+			const filters = boardCellFilter(def, b.moreSent.lane, b.moreSent.swimlane);
+			filters.forEach(function (f) {
+				const col = (d.columns || []).find(function (c) { return c && c.data === f.column; });
+				if (!col) return;
+				col.search = { value: f.value, regex: false };
+				col.searchable = true;
+			});
+		}
+		return req;
+	}
+
+	function boardPaintLocal(ctx) {
+		const b = ctx._board;
+		const dt = ctx.dataTable;
+		if (!b?.host || typeof dt?.rows !== "function") return;
+		const rows = dt.rows({ search: "applied", order: "applied" }).data().toArray();
+		b.localRows = rows;
+		b.ghosts.clear();
+		const def = boardDef(ctx);
+		boardSetModel(ctx, boardModel(def, boardLocalGroups(def, rows), null));
+	}
+
+	/** Takes the groups of a server answer: a fresh board, or more cards for one cell. */
+	function boardReceive(ctx, groups, meta) {
+		const b = ctx._board;
+		const def = boardDef(ctx);
+		if (b.moreSent && b.model) {
+			const hasSwim = !!def.swimlanes;
+			(groups || []).forEach(function (g) {
+				const cell = b.model.cells.get(boardCellKey(boardKeyText(g.key?.[0]), hasSwim ? boardKeyText(g.key?.[1]) : null, hasSwim));
+				if (!cell) return;
+				(g.rows || []).forEach(function (r) { cell.cards.push(r); });
+				cell.truncated = cell.cards.length < cell.count;
+			});
+			b.moreSent = null;
+			boardPaint(ctx);
+			return;
+		}
+		b.moreSent = null;
+		b.ghosts.clear();
+		boardSetModel(ctx, boardModel(def, groups, meta));
+	}
+
+	function boardUnavailable(ctx) {
+		announce(ctx._board.table, t("juneau.views.announce.groupUnavailable", "The server did not return group totals."));
+	}
+
+	function boardSetModel(ctx, model) {
+		const b = ctx._board;
+		b.model = model;
+		b.loaded = true;
+		boardPaint(ctx);
+	}
+
+	function boardPaintMessage(ctx, text) {
+		const b = ctx._board;
+		if (!b?.host) return;
+		while (b.host.firstChild) b.host.firstChild.remove();
+		const p = boardMake("p", "juneau-board-loading", text);
+		p.setAttribute("role", "status");
+		b.host.appendChild(p);
+	}
+
+	// ---- painting ----
+
+	function boardColumnDef(ctx, key) {
+		return (ctx.optsColumns || []).find(function (c) { return c && c.data === key; }) || null;
+	}
+
+	function boardColumnLabel(ctx, key) {
+		const c = (ctx.effectiveColumns || []).find(function (x) { return x && x.key === key; });
+		return String(c?.label ?? key);
+	}
+
+	/** Fills an element with a column's own display of a value (its render, else plain text). */
+	function boardShowValue(ctx, el, key, value, row) {
+		const col = boardColumnDef(ctx, key);
+		if (col && typeof col.render === "function") {
+			try {
+				const html = col.render(value, "display", row || {}, { row: 0, col: 0, settings: null });
+				if (html != null) {
+					el.innerHTML = String(html); // NOSONAR javascript:S5247 - the column's own renderer output, as the table cell shows it
+					return;
+				}
+			} catch (e) { /* the plain value below is the fallback */ } // NOSONAR javascript:S2486 - a throwing renderer falls back to plain text
+		}
+		el.textContent = value == null ? "" : String(value);
+	}
+
+	function boardTemplate(tpl, row) {
+		return String(tpl ?? "").replaceAll(/\{([\w.]+)\}/g, function (m, k) { return row?.[k] == null ? "" : String(row[k]); });
+	}
+
+	function boardTotalText(ctx, def, x) {
+		const la = def.laneAggregate;
+		if (!la || la.fn === "count" || !la.column || x.total == null) return String(x.count);
+		const span = boardMake("span");
+		boardShowValue(ctx, span, la.column, x.total, null);
+		return x.count + " / " + span.textContent;
+	}
+
+	function boardSwimKey(r) { return r.other ? "\u0000other" : (r.id == null ? BOARD_NO_KEY : String(r.id)); }
+
+	function boardCollapsed(b, r) {
+		const k = boardSwimKey(r);
+		return b.override.has(k) ? b.override.get(k) : !!r.collapsed;
+	}
+
+	/** The card currently focused, as its row id, so a repaint can put focus back. */
+	function boardFocusId(b) {
+		const a = document.activeElement;
+		const c = a?.closest?.(".juneau-board-card");
+		return c && b.host.contains(c) ? c.getAttribute("data-card-id") : null;
+	}
+
+	let boardSeq = 0;
+
+	function boardPaint(ctx) { // NOSONAR javascript:S3776 - one pass over lanes, swimlanes and cells
+		const b = ctx._board;
+		const model = b?.model;
+		if (!b?.host || !model) return;
+		const def = boardDef(ctx);
+		const focusId = boardFocusId(b);
+		boardCloseMenu(b);
+		while (b.host.firstChild) b.host.firstChild.remove();
+		const hasSwim = model.hasSwimlanes;
+		const uid = "juneau-board-" + (++boardSeq);
+		b.host.appendChild(boardControls(ctx, def));
+		if (model.partial) {
+			const note = boardMake("p", "juneau-board-notice", t("juneau.views.board.partial", "Showing part of the results; narrow the filter to see every card."));
+			note.setAttribute("data-testid", "board-partial");
+			b.host.appendChild(note);
+		}
+		const grid = boardMake("div", "juneau-board-grid");
+		grid.style.gridTemplateColumns = (hasSwim ? "minmax(8rem, 12rem) " : "") + "repeat(" + model.lanes.length + ", minmax(14rem, 1fr))";
+		const col0 = hasSwim ? 2 : 1;
+		model.lanes.forEach(function (lane, li) {
+			const group = boardMake("div", "juneau-board-lane");
+			group.setAttribute("role", "group");
+			group.setAttribute("data-lane", lane.other ? "" : String(lane.id));
+			const head = boardMake("div", "juneau-board-lane-head");
+			head.id = uid + "-lane-" + li;
+			head.style.gridRow = "1";
+			head.style.gridColumn = String(col0 + li);
+			head.appendChild(boardMake("span", "juneau-board-lane-title", lane.label));
+			head.appendChild(boardMake("span", "juneau-board-lane-total", boardTotalText(ctx, def, lane)));
+			if (lane.locked) head.appendChild(boardMake("span", "juneau-board-lane-lock", "\u2022 " + t("juneau.views.board.locked", "Closed, no more moves")));
+			group.setAttribute("aria-label", t("juneau.views.board.lane", "{lane}: {count} items, {total}", { lane: lane.label, count: lane.count, total: boardTotalText(ctx, def, lane) }));
+			group.style.display = "contents";
+			group.appendChild(head);
+			if (!hasSwim) group.appendChild(boardCellEl(ctx, def, uid, lane, li, null, 0, col0));
+			model.swimlanes.forEach(function (row, si) {
+				if (row.other || boardCollapsed(b, row)) return;
+				group.appendChild(boardCellEl(ctx, def, uid, lane, li, row, si, col0));
+			});
+			grid.appendChild(group);
+		});
+		model.swimlanes.forEach(function (row, si) { grid.appendChild(boardRowHead(ctx, def, uid, row, si, model)); });
+		b.host.appendChild(grid);
+		boardRestoreFocus(b, focusId);
+	}
+
+	function boardControls(ctx, def) {
+		const b = ctx._board;
+		const bar = boardMake("div", "juneau-board-controls");
+		if (b.def.swimlanes) {
+			const label = boardMake("label", "juneau-board-control");
+			label.appendChild(boardMake("span", null, t("juneau.views.board.swimlanes", "Rows")));
+			const sel = boardMake("select");
+			sel.setAttribute("data-testid", "board-swimlanes");
+			[[true, boardColumnLabel(ctx, b.def.swimlanes)], [false, t("juneau.views.board.swimlanes.none", "None")]].forEach(function (o) {
+				const op = boardMake("option", null, o[1]);
+				op.value = String(o[0]);
+				op.selected = (b.swimlanesOn !== false) === o[0];
+				sel.appendChild(op);
+			});
+			sel.addEventListener("change", function () { boardSetSwimlanes(ctx, sel.value === "true"); });
+			label.appendChild(sel);
+			bar.appendChild(label);
+		}
+		return bar;
+	}
+
+	/** Turns swimlanes on or off and asks for the groups again. */
+	function boardSetSwimlanes(ctx, on) {
+		const b = ctx._board;
+		if (!b?.def.swimlanes || (b.swimlanesOn !== false) === !!on) return;
+		b.swimlanesOn = !!on;
+		b.model = null;
+		boardLoad(ctx);
+	}
+
+	function boardRowHead(ctx, def, uid, row, si, model) {
+		const b = ctx._board;
+		const head = boardMake("div", "juneau-board-row-head");
+		head.style.gridRow = String(si + 2);
+		head.style.gridColumn = "1";
+		head.setAttribute("role", "rowheader");
+		head.setAttribute("data-swimlane", row.other ? "" : (row.id == null ? "" : String(row.id)));
+		if (row.other) {
+			head.appendChild(boardMake("span", "juneau-board-row-title", row.label));
+			head.appendChild(boardMake("span", "juneau-board-row-total", boardTotalText(ctx, def, row)));
+			const more = boardMake("button", "juneau-board-more", t("juneau.views.board.moreInTable", "{n} more in the table", { n: row.count }));
+			more.type = "button";
+			more.addEventListener("click", function () { boardSetView(ctx, "table", true); });
+			head.appendChild(more);
+			return head;
+		}
+		const collapsed = boardCollapsed(b, row);
+		const btn = boardMake("button", "juneau-board-row-toggle", (collapsed ? "\u25B8 " : "\u25BE ") + row.label);
+		btn.type = "button";
+		btn.setAttribute("aria-expanded", String(!collapsed));
+		btn.setAttribute("aria-label", (collapsed ? t("juneau.views.board.expand", "Expand {name}", { name: row.label }) : t("juneau.views.board.collapse", "Collapse {name}", { name: row.label })));
+		const ids = [];
+		model.lanes.forEach(function (_l, li) { ids.push(uid + "-cell-" + li + "-" + si); });
+		btn.setAttribute("aria-controls", ids.join(" "));
+		btn.addEventListener("click", function () {
+			b.override.set(boardSwimKey(row), !collapsed);
+			boardPaint(ctx);
+		});
+		head.appendChild(btn);
+		head.appendChild(boardMake("span", "juneau-board-row-total", boardTotalText(ctx, def, row)));
+		return head;
+	}
+
+	function boardCellEl(ctx, def, uid, lane, li, row, si, col0) { // NOSONAR javascript:S3776 - one cell: cards, notice, more, drop wiring
+		const b = ctx._board;
+		const model = b.model;
+		const hasSwim = model.hasSwimlanes;
+		const key = boardCellKey(lane.other ? null : lane.id, row ? (row.unassigned ? null : row.id) : null, hasSwim);
+		const cell = model.cells.get(key) || { lane: lane.other ? null : lane.id, swimlane: row ? (row.unassigned ? null : row.id) : null, count: 0, cards: [], truncated: false };
+		const el = boardMake("div", "juneau-board-cell");
+		el.id = uid + "-cell-" + li + "-" + si;
+		el.setAttribute("role", "list");
+		el.setAttribute("data-lane", lane.other ? "" : String(lane.id));
+		if (row) el.setAttribute("data-swimlane", row.unassigned ? "" : String(row.id));
+		el.style.gridRow = String(si + 2);
+		el.style.gridColumn = String(col0 + li);
+		el.setAttribute("aria-label", t("juneau.views.board.cell", "{lane}, {swimlane}: {count} items", { lane: lane.label, swimlane: row ? row.label : "", count: cell.count }));
+		el._boardCell = { lane: cell.lane, swimlane: cell.swimlane, other: !!lane.other };
+		if (!cell.cards.length) el.appendChild(boardMake("p", "juneau-board-empty", t("juneau.views.board.empty", "Nothing here")));
+		cell.cards.forEach(function (r) { el.appendChild(boardCardEl(ctx, def, lane, el._boardCell, r)); });
+		if (cell.truncated || cell.cards.length < cell.count) {
+			const rest = cell.count - cell.cards.length;
+			const inTable = lane.other || (row && row.other);
+			const btn = boardMake("button", "juneau-board-more", inTable ? t("juneau.views.board.moreInTable", "{n} more in the table", { n: rest }) : t("juneau.views.board.more", "Show {n} more", { n: rest }));
+			btn.type = "button";
+			btn.setAttribute("data-testid", "board-more");
+			btn.addEventListener("click", function () { boardShowMore(ctx, cell, inTable); });
+			el.appendChild(btn);
+		}
+		el.addEventListener("dragover", function (ev) { boardDragOver(ctx, ev, el); });
+		el.addEventListener("dragleave", function () { el.classList.remove("juneau-board-drop-ok"); });
+		el.addEventListener("drop", function (ev) { boardDrop(ctx, ev, el); });
+		return el;
+	}
+
+	function boardPlaceText(ctx, cellRef) {
+		const model = ctx._board.model;
+		const lane = model.lanes.find(function (l) { return cellRef.other ? l.other : l.id === cellRef.lane; });
+		const swim = model.hasSwimlanes ? model.swimlanes.find(function (r) { return r.unassigned ? cellRef.swimlane == null : (!r.other && r.id === cellRef.swimlane); }) : null;
+		return (lane ? lane.label : "") + (swim ? ", " + swim.label : "");
+	}
+
+	function boardCardEl(ctx, def, lane, cellRef, row) { // NOSONAR javascript:S3776 - one card face and its listeners
+		const b = ctx._board;
+		const idField = boardIdField(ctx);
+		const id = String(row?.[idField] ?? "");
+		const card = def.card || {};
+		const el = boardMake("div", "juneau-board-card");
+		el.setAttribute("role", "listitem");
+		el.setAttribute("data-card-id", id);
+		el.setAttribute(ROW_ID_ATTR, id);
+		el.tabIndex = -1;
+		el._juneauRowData = row;
+		el._juneauOwnerTable = b.table;
+		el._juneauBoardCard = true;
+		const title = boardTemplate(card.title, row);
+		const movable = boardMovable(ctx, def, row, cellRef);
+		if (movable) {
+			el.draggable = true;
+			el.addEventListener("dragstart", function (ev) {
+				b.drag = { row: row, from: cellRef };
+				el.classList.add("juneau-board-dragging");
+				if (ev.dataTransfer) {
+					ev.dataTransfer.effectAllowed = "move";
+					ev.dataTransfer.setData("text/plain", id);
+				}
+			});
+			el.addEventListener("dragend", function () {
+				b.drag = null;
+				el.classList.remove("juneau-board-dragging");
+				boardClearDropMarks(b);
+			});
+		}
+		if (lane.locked) el.setAttribute("aria-description", t("juneau.views.board.locked", "Closed, no more moves"));
+		const head = boardMake("button", "juneau-board-card-title", title);
+		head.type = "button";
+		head.setAttribute("data-testid", "board-card-title");
+		head.addEventListener("click", function (ev) { ev.stopPropagation(); boardOpenDetail(ctx, el, row); });
+		el.appendChild(head);
+		if (card.subtitle) el.appendChild(boardMake("div", "juneau-board-card-sub", boardTemplate(card.subtitle, row)));
+		(card.fields || []).forEach(function (k) {
+			const line = boardMake("div", "juneau-board-card-field");
+			line.appendChild(boardMake("span", "juneau-board-card-label", boardColumnLabel(ctx, k)));
+			const v = boardMake("span", "juneau-board-card-value");
+			boardShowValue(ctx, v, k, row?.[k], row);
+			line.appendChild(v);
+			el.appendChild(line);
+		});
+		const meta = boardMake("div", "juneau-board-card-meta");
+		(card.chips || []).forEach(function (k) {
+			if (row?.[k] == null || row[k] === "") return;
+			const chip = boardMake("span", "juneau-board-chip");
+			boardShowValue(ctx, chip, k, row[k], row);
+			meta.appendChild(chip);
+		});
+		if (card.badge && Number(row?.[card.badge]) > 0) {
+			const badge = boardMake("span", "juneau-board-badge", String(row[card.badge]));
+			badge.setAttribute("aria-label", boardColumnLabel(ctx, card.badge) + ": " + row[card.badge]);
+			badge.title = boardColumnLabel(ctx, card.badge) + ": " + row[card.badge];
+			meta.appendChild(badge);
+		}
+		el.appendChild(meta);
+		el.appendChild(boardMenuButton(ctx, def, el, row, cellRef, title));
+		el.addEventListener("click", function (ev) {
+			if (ev.target?.closest?.("button, a, input, select, textarea")) return;
+			boardOpenDetail(ctx, el, row);
+		});
+		el.addEventListener("keydown", function (ev) { boardKeydown(ctx, def, ev, el, row, cellRef, movable); });
+		if (b.live.has(id)) el.classList.add(ROW_LIVE_CLASS);
+		if (b.ghosts.has(id)) boardGhostCard(el, title);
+		return el;
+	}
+
+	/** Whether the card has any move at all, by the move actions' own gates (never a role name). */
+	function boardMovable(ctx, def, row, cellRef) {
+		const model = ctx._board.model;
+		const laneRow = model.lanes.find(function (l) { return cellRef.other ? l.other : l.id === cellRef.lane; });
+		if (laneRow?.locked) return false;
+		return (!!def.move && boardGate(def.move, row).ok) || (!!def.swimlaneMove && boardGate(def.swimlaneMove, row).ok);
+	}
+
+	function boardOpenDetail(ctx, el, row) {
+		const id = row?.[boardIdField(ctx)];
+		if (id == null || typeof NS.openRowDetail !== "function") return;
+		NS.openRowDetail(el, String(id), { row: row, returnFocus: el }).catch(function (e) { // NOSONAR javascript:S2486 - a card without row detail has nothing to open
+			console.warn("[juneau-views] " + (e?.message || e)); // NOSONAR javascript:S2228 - a visible diagnostic for an author error
+		});
+	}
+
+	// ---- show more ----
+
+	function boardShowMore(ctx, cell, inTable) {
+		const b = ctx._board;
+		const def = boardDef(ctx);
+		if (inTable || cell.lane == null) {
+			boardSetView(ctx, "table", true);
+			return;
+		}
+		if (ctx.clientFiltered === true) {
+			const rows = (b.localRows || []).filter(function (r) {
+				return boardKeyText(r?.[def.lane]) === cell.lane && (!def.swimlanes || boardKeyText(r?.[def.swimlanes]) === cell.swimlane);
+			});
+			rows.slice(cell.cards.length, cell.cards.length + def.laneLimit).forEach(function (r) { cell.cards.push(r); });
+			cell.truncated = cell.cards.length < cell.count;
+			boardPaint(ctx);
+			return;
+		}
+		b.more = { lane: cell.lane, swimlane: cell.swimlane, offset: cell.cards.length };
+		reloadTableData(ctx.dataTable, true);
+	}
+
+	// ---- the card's menu ----
+
+	function boardMenuButton(ctx, def, cardEl, row, cellRef, title) {
+		const btn = boardMake("button", "juneau-board-menu-button", "\u22EF");
+		btn.type = "button";
+		btn.setAttribute("aria-haspopup", "menu");
+		btn.setAttribute("data-testid", "board-card-menu");
+		btn.setAttribute("aria-label", t("juneau.views.board.moveTo", "Move to") + ": " + title);
+		btn.addEventListener("click", function (ev) { ev.stopPropagation(); boardOpenMenu(ctx, def, btn, cardEl, row, cellRef); });
+		btn.addEventListener("keydown", function (ev) { ev.stopPropagation(); });
+		return btn;
+	}
+
+	function boardMenuItem(menu, text, disabledReason, onPick) {
+		const mi = boardMake("button", "juneau-board-menu-item", text);
+		mi.type = "button";
+		mi.setAttribute("role", "menuitem");
+		if (disabledReason !== undefined) {
+			mi.setAttribute("aria-disabled", "true");
+			mi.disabled = true;
+			mi.title = disabledReason || "";
+			if (disabledReason) mi.appendChild(boardMake("span", "juneau-board-menu-reason", " (" + disabledReason + ")"));
+		} else {
+			mi.addEventListener("click", onPick);
+		}
+		menu.appendChild(mi);
+	}
+
+	function boardOpenMenu(ctx, def, anchor, cardEl, row, cellRef) { // NOSONAR javascript:S3776 - the menu lists open, lane moves, swimlane moves and the author's actions
+		const b = ctx._board;
+		const model = b.model;
+		boardCloseMenu(b);
+		const menu = boardMake("div", "juneau-board-menu");
+		menu.setAttribute("role", "menu");
+		boardMenuItem(menu, t("juneau.views.board.open", "Open details"), undefined, function () { boardCloseMenu(b); boardOpenDetail(ctx, cardEl, row); });
+		const moveTo = t("juneau.views.board.moveTo", "Move to");
+		model.lanes.forEach(function (l) {
+			const to = { lane: l.other ? null : l.id, swimlane: cellRef.swimlane, other: !!l.other };
+			if (to.lane === cellRef.lane && !!l.other === !!cellRef.other) return;
+			const plan = dropPlan(def, row, cellRef, to, boardGate);
+			if (!plan.ok) {
+				if (plan.reason && plan.key !== "juneau.views.board.locked") boardMenuItem(menu, moveTo + " " + l.label, plan.reason);
+				return;
+			}
+			boardMenuItem(menu, moveTo + " " + l.label, undefined, function () { boardCloseMenu(b); boardMove(ctx, row, cellRef, to); });
+		});
+		if (model.hasSwimlanes) {
+			model.swimlanes.forEach(function (s) {
+				if (s.other || (!s.unassigned && s.id === cellRef.swimlane) || (s.unassigned && cellRef.swimlane == null)) return;
+				const to = { lane: cellRef.lane, swimlane: s.unassigned ? null : s.id, other: cellRef.other };
+				const plan = dropPlan(def, row, cellRef, to, boardGate);
+				if (!plan.ok) {
+					if (plan.reason) boardMenuItem(menu, moveTo + " " + s.label, plan.reason);
+					return;
+				}
+				boardMenuItem(menu, moveTo + " " + s.label, undefined, function () { boardCloseMenu(b); boardMove(ctx, row, cellRef, to); });
+			});
+		}
+		((def.card && def.card.menu) || []).forEach(function (a) {
+			if (!isRowActionVisible(a, row)) return;
+			const failed = firstFailingRowActionRule(a, row);
+			const label = String(a.label || a.id || "");
+			if (failed) boardMenuItem(menu, label, failed.reason || "");
+			else boardMenuItem(menu, label, undefined, function () { boardCloseMenu(b); dispatchRowAction(a, b.table, cardEl, ctx); });
+		});
+		menu.addEventListener("keydown", function (ev) {
+			const items = Array.from(menu.querySelectorAll("[role=menuitem]")).filter(function (x) { return !x.disabled; });
+			const i = items.indexOf(document.activeElement);
+			if (ev.key === "Escape") { ev.preventDefault(); boardCloseMenu(b); anchor.focus(); }
+			else if (ev.key === "ArrowDown" && items.length) { ev.preventDefault(); items[(i + 1) % items.length].focus(); }
+			else if (ev.key === "ArrowUp" && items.length) { ev.preventDefault(); items[(i - 1 + items.length) % items.length].focus(); }
+		});
+		anchor.parentNode.appendChild(menu);
+		b.menu = menu;
+		const first = menu.querySelector("[role=menuitem]");
+		if (first) first.focus();
+		b.outside = function (ev) { if (!menu.contains(ev.target) && ev.target !== anchor) boardCloseMenu(b); };
+		document.addEventListener("click", b.outside, true);
+	}
+
+	function boardCloseMenu(b) {
+		if (b.menu?.parentNode) b.menu.remove();
+		b.menu = null;
+		if (b.outside) document.removeEventListener("click", b.outside, true);
+		b.outside = null;
+	}
+
+	// ---- drag and drop ----
+
+	function boardClearDropMarks(b) {
+		Array.from(b.host.querySelectorAll(".juneau-board-drop-ok")).forEach(function (x) { x.classList.remove("juneau-board-drop-ok"); });
+	}
+
+	function boardDragOver(ctx, ev, el) {
+		const b = ctx._board;
+		if (!b.drag) return;
+		const plan = dropPlan(boardDef(ctx), b.drag.row, b.drag.from, el._boardCell, boardGate);
+		ev.preventDefault();
+		if (ev.dataTransfer) ev.dataTransfer.dropEffect = plan.ok ? "move" : "none";
+		el.classList.toggle("juneau-board-drop-ok", plan.ok && !plan.noop);
+	}
+
+	function boardDrop(ctx, ev, el) {
+		const b = ctx._board;
+		el.classList.remove("juneau-board-drop-ok");
+		if (!b.drag) return;
+		const d = b.drag;
+		ev.preventDefault();
+		b.drag = null;
+		boardMove(ctx, d.row, d.from, el._boardCell);
+	}
+
+	// ---- keyboard ----
+
+	function boardIsRtl(b) {
+		try { return window.getComputedStyle(b.host).direction === "rtl"; } catch (e) { return false; } // NOSONAR javascript:S2486 - no computed style: left to right
+	}
+
+	function boardFocusCard(b, el) {
+		Array.from(b.host.querySelectorAll(".juneau-board-card")).forEach(function (x) { x.tabIndex = -1; });
+		el.tabIndex = 0;
+		el.focus();
+	}
+
+	function boardRestoreFocus(b, id) {
+		const cards = Array.from(b.host.querySelectorAll(".juneau-board-card"));
+		let target = id == null ? null : cards.find(function (c) { return c.getAttribute("data-card-id") === id; });
+		const had = !!target;
+		if (!target) target = cards[0];
+		if (target) target.tabIndex = 0;
+		if (had && target) target.focus({ preventScroll: true });
+	}
+
+	function boardKeydown(ctx, def, ev, el, row, cellRef, movable) { // NOSONAR javascript:S3776 - the keyboard state machine: pick up, step, drop, cancel, walk
+		const b = ctx._board;
+		const pick = b.picked;
+		const name = boardTemplate(def.card?.title, row);
+		if (pick && pick.id === String(row?.[boardIdField(ctx)])) {
+			if (ev.key === "Escape") {
+				ev.preventDefault();
+				b.picked = null;
+				announce(b.table, t("juneau.views.board.cancelled", "Move cancelled."));
+				return;
+			}
+			if (ev.key === "Enter" || ev.key === " ") {
+				ev.preventDefault();
+				b.picked = null;
+				if (boardSameCell(pick.to, pick.from)) {
+					announce(b.table, t("juneau.views.board.cancelled", "Move cancelled."));
+					return;
+				}
+				boardMove(ctx, row, pick.from, pick.to);
+				return;
+			}
+			const rtl = boardIsRtl(b) ? -1 : 1;
+			const dir = { ArrowRight: [rtl, 0], ArrowLeft: [-rtl, 0], ArrowDown: [0, 1], ArrowUp: [0, -1] }[ev.key];
+			if (dir) {
+				ev.preventDefault();
+				boardPickStep(ctx, def, pick, row, dir);
+			}
+			return;
+		}
+		if (ev.target !== el) return;
+		if (ev.key === "Enter") {
+			ev.preventDefault();
+			boardOpenDetail(ctx, el, row);
+			return;
+		}
+		if (ev.key === " " && movable) {
+			ev.preventDefault();
+			b.picked = { id: String(row?.[boardIdField(ctx)]), from: cellRef, to: cellRef };
+			announce(b.table, t("juneau.views.board.pickedUp", "{name} picked up. Use the arrow keys to move, Space to drop, Escape to cancel.", { name: name }));
+			return;
+		}
+		boardWalk(b, ev, el);
+	}
+
+	function boardSameCell(a, c) { return a.lane === c.lane && a.swimlane === c.swimlane && !!a.other === !!c.other; }
+
+	/** Arrow keys on a card that is not picked up move focus to the neighbouring card or the next lane's card. */
+	function boardWalk(b, ev, el) {
+		const cell = el.parentNode;
+		const list = Array.from(cell.querySelectorAll(".juneau-board-card"));
+		const i = list.indexOf(el);
+		if (ev.key === "ArrowDown" && list[i + 1]) { ev.preventDefault(); boardFocusCard(b, list[i + 1]); return; }
+		if (ev.key === "ArrowUp" && list[i - 1]) { ev.preventDefault(); boardFocusCard(b, list[i - 1]); return; }
+		if (ev.key !== "ArrowRight" && ev.key !== "ArrowLeft") return;
+		ev.preventDefault();
+		const forward = (ev.key === "ArrowRight") !== boardIsRtl(b);
+		const cells = Array.from(b.host.querySelectorAll(".juneau-board-cell"));
+		const sameRow = cells.filter(function (c) { return c.getAttribute("data-swimlane") === cell.getAttribute("data-swimlane"); });
+		let at = sameRow.indexOf(cell);
+		for (;;) {
+			at += forward ? 1 : -1;
+			if (at < 0 || at >= sameRow.length) return;
+			const cs = Array.from(sameRow[at].querySelectorAll(".juneau-board-card"));
+			if (cs.length) { boardFocusCard(b, cs[Math.min(i, cs.length - 1)]); return; }
+		}
+	}
+
+	/** Moves the pick-up target one step to the next place the card may be dropped, and says where it is. */
+	function boardPickStep(ctx, def, pick, row, dir) { // NOSONAR javascript:S3776 - walk lanes and swimlanes, skipping places the card cannot go
+		const b = ctx._board;
+		const model = b.model;
+		const lanes = model.lanes;
+		const swims = model.hasSwimlanes ? model.swimlanes.filter(function (s) { return !s.other; }) : [null];
+		let li = lanes.findIndex(function (l) { return (pick.to.other ? l.other : l.id === pick.to.lane); });
+		let si = model.hasSwimlanes ? swims.findIndex(function (s) { return s.unassigned ? pick.to.swimlane == null : s.id === pick.to.swimlane; }) : 0;
+		for (let n = 0; n < Math.max(lanes.length, swims.length); n++) {
+			li += dir[0];
+			si += dir[1];
+			if (li < 0 || si < 0 || li >= lanes.length || si >= swims.length) return;
+			const l = lanes[li];
+			const s = swims[si];
+			const to = { lane: l.other ? null : l.id, swimlane: s ? (s.unassigned ? null : s.id) : null, other: !!l.other };
+			if (boardSameCell(to, pick.from) || dropPlan(def, row, pick.from, to, boardGate).ok) {
+				pick.to = to;
+				announce(b.table, t("juneau.views.board.over", "Over {place}.", { place: boardPlaceText(ctx, to) }));
+				return;
+			}
+			if (l.locked && dir[0] !== 0) {
+				announce(b.table, t("juneau.views.board.locked", "Closed, no more moves"));
+				return;
+			}
+		}
+	}
+
+	// ---- moves ----
+
+	function boardSnapshot(model) {
+		const cells = new Map();
+		model.cells.forEach(function (c, k) { cells.set(k, { ...c, cards: c.cards.slice() }); });
+		return { ...model, lanes: model.lanes.map(function (o) { return { ...o }; }), swimlanes: model.swimlanes.map(function (o) { return { ...o }; }), cells: cells };
+	}
+
+	function boardRefuse(ctx, row, to, plan) {
+		const b = ctx._board;
+		if (plan.key === "juneau.views.board.locked") {
+			announce(b.table, t("juneau.views.board.locked", "Closed, no more moves"));
+			return;
+		}
+		announce(b.table, t("juneau.views.board.refused", "{name} cannot move to {place}: {reason}", {
+			name: boardTemplate(boardDef(ctx).card?.title, row), place: boardPlaceText(ctx, to), reason: plan.reason || "" }).replace(/:\s*$/, "."));
+	}
+
+	/** Moves a card.  The grid changes at once and goes back if the server refuses; each card's moves run one at a time. */
+	function boardMove(ctx, row, from, to) {
+		const b = ctx._board;
+		const def = boardDef(ctx);
+		const plan = dropPlan(def, row, from, to, boardGate);
+		if (!plan.ok) {
+			boardRefuse(ctx, row, to, plan);
+			return Promise.resolve(false);
+		}
+		if (plan.noop) return Promise.resolve(true);
+		const id = String(row?.[boardIdField(ctx)]);
+		const prev = b.chain.get(id) || Promise.resolve();
+		b.inflight.add(id);
+		const run = prev.then(function () { return boardRunPlan(ctx, row, from, to, plan); });
+		const settled = run.catch(function () { return false; }).then(function () {
+			if (b.chain.get(id) !== settled) return;
+			b.chain.delete(id);
+			b.inflight.delete(id);
+			scheduleRowFlush(b.table, ctx);
+		});
+		b.chain.set(id, settled);
+		return run;
+	}
+
+	/** Puts a card into another cell of the model and keeps every count and total right. */
+	function boardApplyLocal(ctx, row, from, to) {
+		const b = ctx._board;
+		const def = boardDef(ctx);
+		const model = b.model;
+		const hasSwim = model.hasSwimlanes;
+		const src = model.cells.get(boardCellKey(from.lane, from.swimlane, hasSwim));
+		let dst = model.cells.get(boardCellKey(to.lane, to.swimlane, hasSwim));
+		if (!src) return;
+		const id = String(row?.[boardIdField(ctx)]);
+		src.cards = src.cards.filter(function (x) { return String(x?.[boardIdField(ctx)]) !== id; });
+		const moved = { ...row };
+		if (to.lane !== from.lane || !!to.other !== !!from.other) moved[def.lane] = to.lane;
+		if (def.swimlanes && to.swimlane !== from.swimlane) moved[def.swimlanes] = to.swimlane;
+		if (!dst) {
+			dst = { lane: to.lane, swimlane: to.swimlane, count: 0, total: 0, truncated: false, cards: [] };
+			model.cells.set(boardCellKey(to.lane, to.swimlane, hasSwim), dst);
+		}
+		dst.cards.push(moved);
+		const col = def.laneAggregate && def.laneAggregate.fn !== "count" ? def.laneAggregate.column : null;
+		boardAdjust(model, def, from, to, col ? row?.[col] : 0);
+		boardPaint(ctx);
+	}
+
+	/** Runs one step: a plain action sends its request; a confirming one goes through the action dialog. */
+	function boardRunStep(ctx, row, step) {
+		const b = ctx._board;
+		const id = String(row?.[boardIdField(ctx)]);
+		const card = Array.from(b.host.querySelectorAll(".juneau-board-card")).find(function (c) { return c.getAttribute("data-card-id") === id; }) || boardMake("div");
+		card._juneauRowData = row;
+		card._juneauOwnerTable = b.table;
+		card._juneauBoardCard = true;
+		card.setAttribute(ROW_ID_ATTR, id);
+		card._juneauActionContext = step.context;
+		const a = step.action;
+		if (isDialogAction(a) || needsConfirmPrompt(a)) {
+			const rctx = Object.create(ctx);
+			rctx._dialogStack = [];
+			rctx._jobSources = new Set();
+			rctx._runTracker = true;
+			rctx._running = false;
+			rctx._settled = true;
+			return startRun(rctx, function () { dispatchRowAction(a, b.table, card, rctx, undefined); });
+		}
+		return submitRowActionForOutcome(a, b.table, card, ctx, undefined);
+	}
+
+	function boardRunPlan(ctx, row, from, to, plan) { // NOSONAR javascript:S3776 - snapshot, optimistic move, two steps, rollback
+		const b = ctx._board;
+		const def = boardDef(ctx);
+		const snap = boardSnapshot(b.model);
+		const name = boardTemplate(def.card?.title, row);
+		boardApplyLocal(ctx, row, from, to);
+		function rollback(toPlace, message) {
+			b.model = snap;
+			if (toPlace) boardApplyLocal(ctx, row, from, toPlace);
+			else boardPaint(ctx);
+			announce(b.table, t("juneau.views.board.failed", "The move failed: {message}", { message: message || "" }));
+			return false;
+		}
+		function ok(res, step) {
+			if (res?.outcome === "success") {
+				if (res.result) applySuccessBehavior(step.action, b.table, null, ctx, res.result, true);
+				if (res.result?.row != null) boardMergeRow(ctx, res.result.row);
+				return true;
+			}
+			return false;
+		}
+		const first = plan.steps[0];
+		return boardRunStep(ctx, row, first).then(function (res1) {
+			if (!ok(res1, first)) return rollback(null, res1?.message);
+			const second = plan.steps[1];
+			if (!second) return true;
+			return boardRunStep(ctx, row, second).then(function (res2) {
+				if (ok(res2, second)) return true;
+				const keep = { lane: to.lane, swimlane: from.swimlane, other: to.other };
+				b.model = snap;
+				if (first.kind === "lane") boardApplyLocal(ctx, row, from, keep);
+				announce(b.table, t("juneau.views.board.failed", "The move failed: {message}", { message: res2?.message || "" }));
+				return false;
+			});
+		}).then(function (done) {
+			if (done) announce(b.table, t("juneau.views.board.droppedOn", "{name} moved to {place}.", { name: name, place: boardPlaceText(ctx, to) }));
+			const cards = b.host.querySelectorAll(".juneau-board-card");
+			const el = Array.from(cards).find(function (c) { return c.getAttribute("data-card-id") === String(row?.[boardIdField(ctx)]); });
+			if (el) boardFocusCard(b, el);
+			return done;
+		});
+	}
+
+	// ---- merging ----
+
+	/** Where a row belongs in the model: the cell's lane and swimlane ids, or null when no cell shows it. */
+	function boardCellFor(ctx, row) {
+		const b = ctx._board;
+		const def = boardDef(ctx);
+		const model = b.model;
+		const laneId = boardKeyText(row?.[def.lane]);
+		const lane = model.lanes.find(function (l) { return !l.other && l.id === laneId; }) || model.lanes.find(function (l) { return l.other; });
+		const hasSwim = model.hasSwimlanes;
+		let swim = null;
+		if (hasSwim) {
+			const sid = boardKeyText(row?.[def.swimlanes]);
+			const sr = model.swimlanes.find(function (r) { return !r.other && (sid == null ? r.unassigned : r.id === sid); });
+			if (!sr) return null;
+			swim = sid;
+		}
+		const laneKey = lane ? (lane.other ? null : lane.id) : laneId;
+		return { lane: laneKey, swimlane: swim, other: !lane || !!lane.other };
+	}
+
+	/** Takes a row the server answered (a move, a detail action, a live frame): the card moves to its cell and the numbers follow. */
+	function boardMergeRow(ctx, row, noPaint) {
+		const b = ctx?._board;
+		if (!b?.model || row == null) return;
+		const idField = boardIdField(ctx);
+		const def = boardDef(ctx);
+		const id = row[idField];
+		const at = boardCellOf(b.model, idField, id);
+		if (!at) return;
+		const to = boardCellFor(ctx, row);
+		const from = { lane: at.lane, swimlane: at.swimlane, other: at.lane == null };
+		const hasSwim = b.model.hasSwimlanes;
+		const srcCell = b.model.cells.get(boardCellKey(at.lane, at.swimlane, hasSwim));
+		if (!to || boardSameCell(to, from)) {
+			if (srcCell) srcCell.cards[at.index] = row;
+		} else {
+			const col = def.laneAggregate && def.laneAggregate.fn !== "count" ? def.laneAggregate.column : null;
+			srcCell.cards.splice(at.index, 1);
+			let dst = b.model.cells.get(boardCellKey(to.lane, to.swimlane, hasSwim));
+			if (!dst) {
+				dst = { lane: to.lane, swimlane: to.swimlane, count: 0, total: 0, truncated: false, cards: [] };
+				b.model.cells.set(boardCellKey(to.lane, to.swimlane, hasSwim), dst);
+			}
+			dst.cards.push(row);
+			boardAdjust(b.model, def, from, to, col ? row[col] : 0);
+		}
+		if (ctx.clientFiltered === true && typeof ctx.dataTable?.rows === "function") {
+			ctx.dataTable.rows(function (_i, data) { return String(data?.[idField]) === String(id); }).every(function () { this.data(row).invalidate(); }); // NOSONAR javascript:S7740 - DataTables binds `this` to the row API
+		}
+		if (b.active && !noPaint) boardPaint(ctx);
+	}
+
+	// ---- live frames ----
+
+	/** Strikes a card whose row was removed: its buttons and menu are disabled and a hidden label says why. */
+	function boardGhostCard(el, name) {
+		el.classList.add(ROW_GHOST_CLASS);
+		el.draggable = false;
+		el.querySelectorAll("button").forEach(function (c) {
+			c.setAttribute("disabled", "");
+			c.setAttribute("aria-disabled", "true");
+		});
+		if (!el.querySelector("." + ROW_GHOST_LABEL_CLASS)) {
+			const sr = boardMake("span", "juneau-sr-only " + ROW_GHOST_LABEL_CLASS, t("juneau.views.board.removed", "{name} removed.", { name: name }));
+			el.appendChild(sr);
+		}
+	}
+
+	/** Marks a card for ROW_HIGHLIGHT_MS after a live change. */
+	function boardHighlight(ctx, id) {
+		const b = ctx._board;
+		clearTimeout(b.live.get(id));
+		b.live.set(id, setTimeout(function () {
+			b.live.delete(id);
+			const el = Array.from(b.host.querySelectorAll(".juneau-board-card")).find(function (c) { return c.getAttribute("data-card-id") === id; });
+			if (el) el.classList.remove(ROW_LIVE_CLASS);
+		}, ROW_HIGHLIGHT_MS));
+	}
+
+	/** Counts a row that is not on the board into the cell it belongs to; the card itself is not inserted. */
+	function boardCountIn(ctx, row) {
+		const b = ctx._board;
+		const def = boardDef(ctx);
+		const model = b.model;
+		const to = boardCellFor(ctx, row);
+		if (!to) return false;
+		const fn = def.laneAggregate ? def.laneAggregate.fn : null;
+		const col = def.laneAggregate && fn !== "count" ? def.laneAggregate.column : null;
+		const amt = col ? Number(row[col]) || 0 : 0;
+		function bump(o) {
+			if (!o) return;
+			o.count += 1;
+			if (!col) o.total = o.count;
+			else if (fn === "sum") o.total = (Number(o.total) || 0) + amt;
+			else model.totalsStale = true;
+		}
+		bump(model.lanes.find(function (l) { return to.other ? l.other : l.id === to.lane; }));
+		if (model.hasSwimlanes) bump(model.swimlanes.find(function (r) { return !r.other && (r.unassigned ? to.swimlane == null : r.id === to.swimlane); }));
+		const key = boardCellKey(to.lane, to.swimlane, model.hasSwimlanes);
+		let cell = model.cells.get(key);
+		if (!cell) {
+			cell = { lane: to.lane, swimlane: to.swimlane, count: 0, total: 0, truncated: false, cards: [] };
+			model.cells.set(key, cell);
+		}
+		bump(cell);
+		cell.truncated = cell.cards.length < cell.count;
+		return true;
+	}
+
+	/** Applies one batch of live `rows` frames to the board; a card with a move in flight waits until the move settles. */
+	function boardApplyFrames(table, ctx, ops) { // NOSONAR javascript:S3776 - upsert, remove, held, off-board: one pass
+		const b = ctx._board;
+		const st = rowFrameState(ctx);
+		const idField = boardIdField(ctx);
+		if (ctx.rowCache) {
+			ops.forEach(function (f) {
+				if (f.op === "remove") dropSelectedKey(table, ctx, f.key);
+			});
+			ctx.rowCache.applyOps(ops.map(function (f) { return { remove: f.op === "remove", key: f.key, row: f.row }; }), true);
+		}
+		let updated = 0, removed = 0, lastName = "";
+		ops.forEach(function (f) {
+			if (b.inflight.has(f.key)) {
+				st.deferred.set(f.key, f);
+				return;
+			}
+			const at = boardCellOf(b.model, idField, f.key);
+			if (!at) {
+				if (f.op === "remove") dropSelectedKey(table, ctx, f.key);
+				else if (f.row && ctx.selectionState?.selected.has(f.key)) captureRowSnapshot(ctx.selectionState, f.key, f.row);
+				if (f.op === "upsert" && boardCountIn(ctx, f.row)) updated++;
+				notePending(table, ctx, f);
+				return;
+			}
+			const def = boardDef(ctx);
+			const cell = b.model.cells.get(boardCellKey(at.lane, at.swimlane, b.model.hasSwimlanes));
+			const current = cell?.cards[at.index];
+			if (f.op === "remove") {
+				b.ghosts.add(f.key);
+				dropSelectedKey(table, ctx, f.key);
+				lastName = boardTemplate(def.card?.title, current);
+				removed++;
+				return;
+			}
+			b.ghosts.delete(f.key);
+			if (ctx.selectionState?.selected.has(f.key)) captureRowSnapshot(ctx.selectionState, f.key, f.row);
+			const merged = { ...current, ...f.row };
+			boardMergeRow(ctx, merged, true);
+			boardHighlight(ctx, f.key);
+			lastName = boardTemplate(def.card?.title, merged);
+			updated++;
+		});
+		boardPaint(ctx);
+		const n = updated + removed;
+		if (n === 1) {
+			announce(table, removed ? t("juneau.views.board.removed", "{name} removed.", { name: lastName }) : t("juneau.views.board.updated", "{name} updated.", { name: lastName }));
+		} else if (n > 1) {
+			announce(table, ANNOUNCE.rowsUpdated(n));
+		}
+	}
+
 	/** Wires the grouping's controls and events (the state came from groupPrepare). */
 	function bindGroup(table, ctx) {
 		const g = ctx._group;
@@ -19002,7 +20568,7 @@
 		table.addEventListener("click", g.onClick);
 		if (ctx.clientFiltered === false) {
 			dt.on("xhr.dt", function (e, _settings, json) {
-				if (!own(e) || ctx._group !== g || g.by.length === 0) {
+				if (!own(e) || ctx._group !== g || g.by.length === 0 || ctx._board?.active) {
 					return;
 				}
 				if (answersOlderRequest(g.sentDraw, json)) {

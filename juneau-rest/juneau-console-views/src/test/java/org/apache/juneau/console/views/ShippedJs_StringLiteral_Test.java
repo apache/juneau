@@ -63,8 +63,8 @@ class ShippedJs_StringLiteral_Test extends TestBase {
 		allow("juneau-data.js", Group.SINK, 13, "developer diagnostics: the MSG table of data-source error messages and the internal chunk label \"all\", surfaced only through console diagnostics");
 		allow("juneau-data.js", Group.DEVELOPER, 68, DEV);
 		allow("juneau-data.js", Group.PROSE, 25, "developer diagnostics: registration and contract-violation reasons thrown to the page author, and IndexedDB failure reasons");
-		allow("juneau-views.js", Group.SINK, 81, "protocol and data tokens (typeof results, outcome and state names, sort direction, attribute and header names, CSS class and id prefixes, icon names, query-language example filters), plus the shell-contract diagnostics reported to the developer log");
-		allow("juneau-views.js", Group.DEVELOPER, 144, DEV);
+		allow("juneau-views.js", Group.SINK, 101, "protocol and data tokens (board view element names, CSS classes and count keys, typeof results, outcome and state names, sort direction, attribute and header names, CSS class and id prefixes, icon names, query-language example filters), plus the shell-contract diagnostics reported to the developer log");
+		allow("juneau-views.js", Group.DEVELOPER, 152, DEV);
 		allow("juneau-views.js", Group.PROSE, 89, "developer diagnostics: sidecar, contract-version, set-filter, registration, url-state and navigate-refusal messages sent to the developer log, plus CSS selectors, DataTables event names and HTML attribute markup fragments");
 		allow("juneau-renders.js", Group.PROSE, 1, "HTML markup fragment around the spark last-value label, not user-facing text");
 		allow("juneau-stat.js", Group.DEVELOPER, 1, DEV);

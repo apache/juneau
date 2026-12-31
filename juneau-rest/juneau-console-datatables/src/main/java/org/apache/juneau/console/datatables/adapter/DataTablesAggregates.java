@@ -78,6 +78,7 @@ public final class DataTablesAggregates {
 	public static final int DEFAULT_MAX_GROUPS = 500;
 
 	private static final int PAGE_SIZE = 1000;
+	private static final int MAX_GROUP_ROWS = 500;
 	private static final int CACHE_LIMIT = 256;
 
 	/** One requested total. */
@@ -434,59 +435,87 @@ public final class DataTablesAggregates {
 		var specs = specs(g.get("aggregates"));
 		if (groupProvider != null)
 			return attachProvided(request, results);
+		var rowsReq = g.get("rows") instanceof Map<?,?> rm ? rm : null;
+		var rowLimit = 0;
+		var rowOffset = 0;
+		if (rowsReq != null) {
+			rowLimit = intArg(rowsReq.get("limit"), "rows.limit", MAX_GROUP_ROWS);
+			rowOffset = intArg(rowsReq.get("offset"), "rows.offset", Integer.MAX_VALUE);
+		}
+		var spec = GroupBy.by(by.toArray(String[]::new))
+			.maxGroups(maxGroups)
+			.maxRows(maxRows)
+			.reduce(() -> new Group(specs, types), Group::add);
+		if (rowsReq != null)
+			spec = spec.rows(rowLimit).rowsOffset(rowOffset);
+		if (g.get("complete") instanceof Map<?,?> cm)
+			for (var e : cm.entrySet()) {
+				int idx;
+				try {
+					idx = Integer.parseInt(String.valueOf(e.getKey()));
+				} catch (NumberFormatException x) {
+					throw new BeanQuerySyntaxException(BeanQuerySyntaxException.Code.UNKNOWN_COLUMN, "A complete key '%s' is not a column index.", e.getKey());
+				}
+				if (idx < 0 || idx >= by.size() || ! (e.getValue() instanceof List<?> vals))
+					throw new BeanQuerySyntaxException(BeanQuerySyntaxException.Code.UNKNOWN_COLUMN, "A complete key '%s' does not name a grouped column.", e.getKey());
+				spec = spec.complete(idx, vals);
+			}
 		var query = DataTablesQuery.toBeanQuery(request, session.getContext());
-		query.setSort(rowIdField);
+		if (rowsReq == null) {
+			query.setSort(rowIdField);
+		} else {
+			// Member rows follow the request's own order; the row id breaks ties so the offset paging is stable.
+			var sort = query.getSort();
+			if (sort == null || sort.isBlank())
+				query.setSort(rowIdField);
+			else if (sort.contains(rowIdField))
+				query.setSort(sort);
+			else
+				query.setSort(sort + "," + rowIdField);
+		}
 		var builder = tenantGuard.apply(query.copy());
 		builder.counts(CountRequest.NONE);
-		var names = new LinkedHashSet<>(by);
-		for (var s : specs)
-			names.add(s.column());
-		builder.view(names.toArray(String[]::new));
-		var built = builder.position(0).build();
-		var matched = session.count(built).matched();
-		var limit = Math.min(matched, maxRows);
-		var table = new LinkedHashMap<List<String>,Group>();
-		var overflow = new boolean[1];
-		var read = session.scanValues(built, PAGE_SIZE, limit, rows -> {
-			for (var row : rows) {
-				var key = new ArrayList<String>(by.size());
-				for (var c : by) {
-					var v = row.get(c);
-					key.add(v == null || v.toString().isBlank() ? null : v.toString());
-				}
-				var grp = table.get(key);
-				if (grp == null) {
-					if (table.size() >= maxGroups) {
-						overflow[0] = true;
-						return false;
-					}
-					grp = new Group(specs, types);
-					table.put(key, grp);
-				}
-				grp.add(row);
-			}
-			return true;
-		});
+		if (rowsReq == null) {
+			var names = new LinkedHashSet<>(by);
+			for (var s : specs)
+				names.add(s.column());
+			builder.view(names.toArray(String[]::new));
+		}
+		var grouped = session.group(builder.position(0).build(), spec);
 		var meta = new LinkedHashMap<String,Object>();
-		var truncated = matched > maxRows;
-		meta.put("rows", read);
-		meta.put("truncated", truncated);
-		meta.put("overflow", overflow[0]);
+		meta.put("rows", grouped.rowsScanned());
+		meta.put("truncated", grouped.truncated());
+		meta.put("overflow", grouped.overflow());
 		// A capped scan sees only some of the rows, so its groups and counts are incomplete; the client must not show them as whole.
-		meta.put("partial", truncated || overflow[0]);
+		meta.put("partial", grouped.truncated() || grouped.overflow());
 		var out = new ArrayList<Map<String,Object>>();
-		if (! overflow[0])
-			for (var e : table.entrySet()) {
+		if (! grouped.overflow())
+			for (var gr : grouped.groups()) {
+				var key = new ArrayList<String>(gr.key().size());
+				for (var k : gr.key())
+					key.add(k == null ? null : k.toString());
 				var item = new LinkedHashMap<String,Object>();
-				item.put("key", e.getKey());
-				item.put("count", e.getValue().rows);
-				item.put("aggregates", e.getValue().values());
-				var fns = e.getValue().functions();
+				item.put("key", key);
+				item.put("count", gr.count());
+				var acc = gr.reduced();
+				item.put("aggregates", acc.values());
+				var fns = acc.functions();
 				if (fns != null)
 					item.put("functions", fns);
+				if (rowsReq != null) {
+					item.put("rows", gr.rows());
+					item.put("rowsTruncated", gr.rowsTruncated());
+				}
 				out.add(item);
 			}
 		return results.setGroups(out).setGroupsMeta(meta);
+	}
+
+	private static int intArg(Object o, String name, int max) {
+		var v = o instanceof Number n ? n.intValue() : -1;
+		if (v < 0 || v > max)
+			throw new BeanQuerySyntaxException(BeanQuerySyntaxException.Code.UNKNOWN_COLUMN, "'%s' must be between 0 and %s.", name, max);
+		return v;
 	}
 
 	private <T> DataTablesResults<T> attachProvided(DataTablesRequest request, DataTablesResults<T> results) {

@@ -211,6 +211,8 @@ public final class TableSpec implements Handled<TableSpec> {
 	private Boolean groupCollapsedByDefault;
 	private Boolean groupHeaderCount;
 	private Integer groupMaxGroups;
+	private BoardDef board;
+	private View defaultView = View.TABLE;
 	private Boolean savedFiltersInRibbon;
 	private final List<FilterPreset> filterPresets = new ArrayList<>();
 	private String defaultFilter;
@@ -391,6 +393,8 @@ public final class TableSpec implements Handled<TableSpec> {
 		filterPresets.forEach(this::resolveLabel);
 		rowActions.forEach(this::resolveLabel);
 		resolveBulkLabels();
+		if (board != null)
+			board.actions().forEach(this::resolveLabel);
 		return this;
 	}
 
@@ -452,6 +456,9 @@ public final class TableSpec implements Handled<TableSpec> {
 			checkLabelKey("RowAction", a.id, a.labelKey(), a.labelIsExplicit());
 		if (bulk != null && bulk.actions != null)
 			for (var a : bulk.actions)
+				checkLabelKey("RowAction", a.id, a.labelKey(), a.labelIsExplicit());
+		if (board != null)
+			for (var a : board.actions())
 				checkLabelKey("RowAction", a.id, a.labelKey(), a.labelIsExplicit());
 	}
 
@@ -1470,6 +1477,10 @@ public final class TableSpec implements Handled<TableSpec> {
 		validateExport();
 		validateAggregates();
 		validateGrouping();
+		if (defaultView == View.BOARD && board == null)
+			throw isex("TableSpec '%s' defaultView BOARD requires a board.", id);
+		if (board != null)
+			board.validate(this);
 		warnIfSearchWithoutTypes();
 	}
 
@@ -1569,7 +1580,7 @@ public final class TableSpec implements Handled<TableSpec> {
 	}
 
 	/** Whether the server answers this table's queries (as the fallback, for a cached table). */
-	private boolean serverQueried() {
+	boolean serverQueried() {
 		return dataMode == DataMode.SERVER || dataMode == DataMode.CACHED;
 	}
 
@@ -1730,6 +1741,10 @@ public final class TableSpec implements Handled<TableSpec> {
 			g.put("maxGroups", groupMaxGroups());
 			t.put("group", g);
 		}
+		if (board != null)
+			t.put("board", board.toCardBody());
+		if (defaultView == View.BOARD)
+			t.put("defaultView", "board");
 		if (ine(filterPresets))
 			t.put("filterPresets", filterPresets.stream().map(FilterPreset::toMap).toList());
 		if (defaultFilter != null)
@@ -1791,6 +1806,45 @@ public final class TableSpec implements Handled<TableSpec> {
 			t.put("quickStats", q);
 		}
 		return t;
+	}
+
+	/** The two ways a table with a {@link BoardDef board} can be viewed. */
+	public enum View {
+
+		/** Rows in a grid. */
+		TABLE,
+
+		/** Rows as cards in lanes. */
+		BOARD
+	}
+
+	/**
+	 * Adds a board view of this table.
+	 *
+	 * <p>
+	 * The board reads the table's own data, filters, presets and search, and a toggle in the ribbon switches between it
+	 * and the grid.  The board is copied; later changes to the argument do not affect this table.  See
+	 * {@link BoardDef}.
+	 *
+	 * @param value The board, or <jk>null</jk> to remove it.
+	 * @return This object.
+	 */
+	public TableSpec board(BoardDef value) {
+		board = value == null ? null : value.copy();
+		if (board != null && labelSource != null)
+			board.actions().forEach(this::resolveLabel);
+		return this;
+	}
+
+	/**
+	 * Sets the view shown when the page opens with no {@code view} in its address.
+	 *
+	 * @param value The view.  {@link View#BOARD} needs a {@link #board(BoardDef) board}; checked by {@link #validate()}.
+	 * @return This object.
+	 */
+	public TableSpec defaultView(View value) {
+		defaultView = rnn(value);
+		return this;
 	}
 
 	/** Converts a bean (or list of beans) to the plain maps, lists and scalars a parsed JSON body would hold. */

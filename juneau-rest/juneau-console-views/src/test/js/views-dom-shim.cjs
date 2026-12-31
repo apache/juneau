@@ -444,6 +444,13 @@ function loadScripts(scriptPaths, env) {
 	return { env: env, NS: env.window.JuneauViews };
 }
 
+/** The sandbox timer: the test's own clock if it installed one, else the real timer if asked, else the default stub. */
+function pickTimer(env, name, real, stub) {
+	if (env.timers) { return env.timers[name]; }
+	if (env.realTimers) { return real; }
+	return stub;
+}
+
 /**
  * Loads juneau-renders.js then juneau-views.js into a fresh env, returns { env, NS, I }.  When `searchJsPath` is
  * given, juneau-search.js is loaded into the SAME sandbox afterwards so `window.JuneauViews.search` is present -
@@ -455,11 +462,11 @@ function loadViews(rendersJsPath, viewsJsPath, env, searchJsPath) {
 		window: env.window, document: env.document, console: console,
 		// A test that needs real timing (a bounded wait) installs env.realTimers = true; the default fires at once.
 		// A test that must drive the clock itself (a debounce) installs env.timers = { setTimeout, clearTimeout }.
-		setTimeout: env.timers ? env.timers.setTimeout : env.realTimers ? setTimeout : function (fn) {
+		setTimeout: pickTimer(env, 'setTimeout', setTimeout, function (fn) {
 			if (typeof fn === 'function') { fn(); }
 			return 0;
-		},
-		clearTimeout: env.timers ? env.timers.clearTimeout : env.realTimers ? clearTimeout : function () { /* no-op */ },
+		}),
+		clearTimeout: pickTimer(env, 'clearTimeout', clearTimeout, function () { /* no-op */ }),
 		setInterval: function () { return 0; },
 		clearInterval: function () { /* no-op */ },
 		Promise: Promise,

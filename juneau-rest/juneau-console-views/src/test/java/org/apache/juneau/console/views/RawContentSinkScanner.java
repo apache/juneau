@@ -119,6 +119,8 @@ final class RawContentSinkScanner {
 		new AllowedJsSink(VIEWS_JS_DIR + "/juneau-views.js", "icon.innerHTML = markup;", 3),
 		// The command palette's search glyph: the same first-party icon-registry SVG.
 		new AllowedJsSink(VIEWS_JS_DIR + "/juneau-views.js", "glyph.innerHTML = markup;"),
+		// A board card shows a column's own display exactly as the table cell does: the column's renderer output, painted only when the column declares a renderer.
+		new AllowedJsSink(VIEWS_JS_DIR + "/juneau-views.js", "el.innerHTML = String(html);"),
 		new AllowedJsSink(VIEWS_JS_DIR + "/juneau-views.js", "orderSpan.insertAdjacentHTML(\"afterbegin\", markup);"),
 		new AllowedJsSink(CONSOLE_JS_DIR + "/juneau-console.js", "iconSpan.innerHTML = glyph;"),
 		// Author-trusted markup, NOT inert: a template element keeps scripts from running, but on* handlers fire

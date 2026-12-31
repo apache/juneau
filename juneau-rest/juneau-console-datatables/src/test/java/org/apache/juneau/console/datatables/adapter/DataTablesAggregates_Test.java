@@ -441,4 +441,111 @@ class DataTablesAggregates_Test extends TestBase {
 		var over = groups(groupEngine().maxGroups(3).build(), "", "{\"by\":[\"name\"],\"aggregates\":[]}");
 		assertEquals(true, over.getGroupsMeta().get("partial"));
 	}
+
+	@Test void g00_golden_singleFieldEnvelopeUnchanged() throws Exception {
+		var r = groups(groupEngine().build(), "", "{\"by\":[\"tenant\"],\"aggregates\":[{\"column\":\"qty\",\"fn\":\"sum\"}]}");
+		assertEquals("[{\"key\":[\"t1\"],\"count\":2,\"aggregates\":{\"qty\":12.25}},{\"key\":[\"t2\"],\"count\":3,\"aggregates\":{\"qty\":null}}]"
+			+ "|{\"rows\":5,\"truncated\":false,\"overflow\":false,\"partial\":false}", Json.of(r.getGroups()) + "|" + Json.of(r.getGroupsMeta()));
+	}
+
+	private static DataTablesRequest rowsRequest(String length, String order, String qtySearch, String groups) throws Exception {
+		var json = "{\"draw\":1,\"length\":" + length + ",\"search\":{\"value\":\"\"},"
+			+ "\"order\":[" + order + "],"
+			+ "\"columns\":[{\"data\":\"id\"},{\"data\":\"name\"},{\"data\":\"qty\",\"search\":{\"value\":\"" + qtySearch + "\"}},{\"data\":\"when\"},{\"data\":\"tenant\"}],"
+			+ "\"juneau\":{\"groups\":" + groups + "}}";
+		return Json5.to(json, DataTablesRequest.class);
+	}
+
+	private static DataTablesResults<?> rowsGroups(DataTablesAggregates e, String length, String order, String qtySearch, String groups) throws Exception {
+		try (var s = session()) {
+			var req = rowsRequest(length, order, qtySearch, groups);
+			return e.attachGroups(req, s, DataTablesQuery.run(req, s));
+		}
+	}
+
+	private static final String BY_TENANT_ROWS2 = "{\"by\":[\"tenant\"],\"aggregates\":[],\"rows\":{\"limit\":2,\"offset\":0}}";
+
+	@SuppressWarnings({
+		"unchecked" // Group entries are JSON-shaped maps.
+	})
+	private static List<Map<String,Object>> rowsOf(Map<String,Object> group) {
+		return (List<Map<String,Object>>)group.get("rows");
+	}
+
+	@Test void g01_twoFieldsWithRows() throws Exception {
+		var r = rowsGroups(groupEngine().build(), "10", "", "", "{\"by\":[\"tenant\",\"name\"],\"aggregates\":[{\"column\":\"qty\",\"fn\":\"sum\"}],\"rows\":{\"limit\":2,\"offset\":0}}");
+		assertEquals(5, r.getGroups().size());
+		var first = r.getGroups().get(0);
+		assertEquals(List.of("t1", "Ann"), first.get("key"));
+		assertEquals(1, rowsOf(first).size());
+		assertEquals(false, first.get("rowsTruncated"));
+		assertNotNull(first.get("aggregates"));
+		// Member rows carry every column, not only the grouped and totalled ones.
+		assertEquals("2026-12-01T10:00:00Z", rowsOf(first).get(0).get("when"));
+		var byTenant = rowsGroups(groupEngine().build(), "10", "", "", BY_TENANT_ROWS2);
+		var t2 = byTenant.getGroups().get(1);
+		assertEquals(2, rowsOf(t2).size());
+		assertEquals(true, t2.get("rowsTruncated"));
+		assertEquals(3L, ((Number)t2.get("count")).longValue());
+	}
+
+	@Test void g02_completeAddsEmptyGroups() throws Exception {
+		var r = rowsGroups(groupEngine().build(), "10", "", "", "{\"by\":[\"tenant\"],\"aggregates\":[],\"complete\":{\"0\":[\"t0\",\"t1\"]}}");
+		assertEquals(3, r.getGroups().size());
+		assertEquals(List.of("t0"), r.getGroups().get(0).get("key"));
+		assertEquals(0L, ((Number)r.getGroups().get(0).get("count")).longValue());
+		assertEquals(2L, ((Number)r.getGroups().get(1).get("count")).longValue());
+		assertFalse(r.getGroups().get(0).containsKey("rows"));
+	}
+
+	@Test void g03_lengthZeroReturnsNoPageRows() throws Exception {
+		var r = rowsGroups(groupEngine().build(), "0", "", "", BY_TENANT_ROWS2);
+		assertTrue(r.getData().isEmpty());
+		assertEquals(2, r.getGroups().size());
+	}
+
+	@Test void g04_rowsRespectRequestSortWithRowIdTiebreak() throws Exception {
+		// Sort tenant descending: all of one tenant tie on the sort key, so the row id decides.
+		var r = rowsGroups(groupEngine().build(), "10", "{\"column\":4,\"dir\":\"desc\"}", "", "{\"by\":[\"tenant\"],\"aggregates\":[],\"rows\":{\"limit\":5,\"offset\":0}}");
+		var t2 = r.getGroups().get(0);
+		assertEquals(List.of("t2"), t2.get("key"));
+		assertEquals(List.of(3, 4, 5), rowsOf(t2).stream().map(x -> x.get("id")).toList());
+		var named = rowsGroups(groupEngine().build(), "10", "{\"column\":1,\"dir\":\"desc\"}", "", "{\"by\":[\"tenant\"],\"aggregates\":[],\"rows\":{\"limit\":5,\"offset\":0}}");
+		var byName = named.getGroups().stream().filter(g -> g.get("key").equals(List.of("t2"))).findFirst().orElseThrow();
+		assertEquals(List.of(5, 4, 3), rowsOf(byName).stream().map(x -> x.get("id")).toList());
+	}
+
+	@Test void g05_showMoreFilterOnNullKey() throws Exception {
+		// A column filter of $blank() keeps only the rows whose qty is null or blank; that is the null-key filter the board sends.
+		var r = rowsGroups(groupEngine().build(), "10", "", "$blank()", "{\"by\":[\"tenant\"],\"aggregates\":[],\"rows\":{\"limit\":5,\"offset\":0}}");
+		assertEquals(1, r.getGroups().size());
+		assertEquals(List.of("t2"), r.getGroups().get(0).get("key"));
+		assertEquals(List.of(3, 4), rowsOf(r.getGroups().get(0)).stream().map(x -> x.get("id")).toList());
+		var offset = rowsGroups(groupEngine().build(), "10", "", "$blank()", "{\"by\":[\"tenant\"],\"aggregates\":[],\"rows\":{\"limit\":5,\"offset\":1}}");
+		assertEquals(List.of(4), rowsOf(offset.getGroups().get(0)).stream().map(x -> x.get("id")).toList());
+	}
+
+	@Test void g06_threeFieldsRejectedWithRows() {
+		var e = groupEngine().build();
+		assertThrows(BeanQuerySyntaxException.class, () -> rowsGroups(e, "10", "", "", "{\"by\":[\"tenant\",\"name\",\"tenant\"],\"rows\":{\"limit\":1,\"offset\":0}}"));
+	}
+
+	@Test void g07_nonGroupableRejectedWithRows() {
+		var e = groupEngine().build();
+		assertThrows(BeanQuerySyntaxException.class, () -> rowsGroups(e, "10", "", "", "{\"by\":[\"qty\"],\"rows\":{\"limit\":1,\"offset\":0}}"));
+	}
+
+	@Test void g08_groupProviderMayReturnRows() throws Exception {
+		var e = groupEngine().groupProvider(req -> new DataTablesAggregates.GroupResult(
+			List.of(Map.of("key", List.of("t9"), "count", 1L, "rows", List.of(Map.of("id", 9)), "rowsTruncated", false)), 1L, false, false)).build();
+		var r = rowsGroups(e, "10", "", "", BY_TENANT_ROWS2);
+		assertEquals(List.of(Map.of("id", 9)), r.getGroups().get(0).get("rows"));
+	}
+
+	@Test void g09_badRowsAndCompleteRejected() {
+		var e = groupEngine().build();
+		assertThrows(BeanQuerySyntaxException.class, () -> rowsGroups(e, "10", "", "", "{\"by\":[\"tenant\"],\"rows\":{\"limit\":501,\"offset\":0}}"));
+		assertThrows(BeanQuerySyntaxException.class, () -> rowsGroups(e, "10", "", "", "{\"by\":[\"tenant\"],\"rows\":{\"limit\":1,\"offset\":-1}}"));
+		assertThrows(BeanQuerySyntaxException.class, () -> rowsGroups(e, "10", "", "", "{\"by\":[\"tenant\"],\"complete\":{\"1\":[\"x\"]}}"));
+	}
 }

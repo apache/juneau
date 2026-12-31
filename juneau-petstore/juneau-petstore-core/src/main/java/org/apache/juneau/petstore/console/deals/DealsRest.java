@@ -16,7 +16,6 @@
  */
 package org.apache.juneau.petstore.console.deals;
 
-import static java.nio.charset.StandardCharsets.*;
 import static org.apache.juneau.commons.utils.Shorts.*;
 import static org.apache.juneau.console.views.ConsoleDsl.*;
 
@@ -138,88 +137,6 @@ public class DealsRest extends PetstoreConsolePage implements RowDetailMixin, Bu
 	@RestGet(path="/")
 	public View page(RestRequest req) {
 		return twin(req, DealsPageBuilders.deals(ConsoleWrites.roles(req), ConsoleWrites.currentUser(req), labels(req)));
-	}
-
-	// ------------------------------------------------------------------------------------------------------------
-	// Board
-	// ------------------------------------------------------------------------------------------------------------
-
-	/**
-	 * The Deals board: the same deals as the table, one card per deal in a column per stage and a row per owner.
-	 *
-	 * @param req The request.
-	 * @return The page.
-	 */
-	@RestGet(path="/board")
-	public View board(RestRequest req) {
-		return twin(req, DealsPageBuilders.board(ConsoleWrites.roles(req), ConsoleWrites.currentUser(req), labels(req)));
-	}
-
-	/**
-	 * The grid the board draws: columns, swimlanes and cells with counts and totals, every card as the caller may see it.
-	 *
-	 * @param req The request (viewer roles).
-	 * @param swimlane {@code owner} (the default) or {@code none}.
-	 * @param preset One of {@link BoardData#PRESETS}; the default is {@code all}.
-	 * @param laneLimit The most cards one cell returns; the default is {@link BoardCardType#DEFAULT_LANE_LIMIT}.
-	 * @param swimlaneLimit The most owners drawn before the rest fold into one row; the default is {@link BoardCardType#DEFAULT_SWIMLANE_LIMIT}.
-	 * @return {@code {lanes, swimlanes, cells}}.
-	 * @throws BadRequest If the swimlane, preset or a limit is not recognized, or {@code mine} is asked for with nobody signed in.
-	 * @throws Forbidden If {@code needs-approval} is asked for by someone who is not a manager.
-	 */
-	@RestGet(path="/board/data")
-	public JsonMap boardData(RestRequest req, @Query("swimlane") @Schema(aev=true) String swimlane, @Query("preset") @Schema(aev=true) String preset,
-			@Query("laneLimit") @Schema(aev=true) String laneLimit, @Query("swimlaneLimit") @Schema(aev=true) String swimlaneLimit) {
-		var roles = ConsoleWrites.roles(req);
-		var user = ConsoleWrites.currentUser(req);
-		var manager = PetstoreRoles.isManager(roles);
-		var keep = BoardData.preset(preset, manager, user);
-		var options = BoardData.Options.of(swimlane, limit(laneLimit, BoardCardType.DEFAULT_LANE_LIMIT), limit(swimlaneLimit, BoardCardType.DEFAULT_SWIMLANE_LIMIT),
-			manager, manager || roles.contains(PetstoreRoles.REP), user);
-		var rows = views(req, null, null, null).stream().filter(keep).toList();
-		return BoardData.build(rows, options, labels(req));
-	}
-
-	private static int limit(String value, int dflt) {
-		if (ib(value))
-			return dflt;
-		try {
-			return Integer.parseInt(value.trim());
-		} catch (@SuppressWarnings("unused") NumberFormatException e) {
-			throw new BadRequest("A limit must be a whole number, not '%s'", value);
-		}
-	}
-
-	/**
-	 * The board's script: the {@code board} card class.
-	 *
-	 * @param res The response.
-	 * @throws IOException If the bundled script can't be read.
-	 */
-	@RestGet(path="/board/petstore-board.js")
-	public void boardScript(RestResponse res) throws IOException {
-		asset(res, "petstore-board.js", "text/javascript;charset=utf-8");
-	}
-
-	/**
-	 * The board's style sheet.
-	 *
-	 * @param res The response.
-	 * @throws IOException If the bundled style sheet can't be read.
-	 */
-	@RestGet(path="/board/petstore-board.css")
-	public void boardStyle(RestResponse res) throws IOException {
-		asset(res, "petstore-board.css", "text/css;charset=utf-8");
-	}
-
-	@SuppressWarnings("resource") // The response writer is owned by the servlet container.
-	private static void asset(RestResponse res, String name, String contentType) throws IOException {
-		try (var in = DealsRest.class.getResourceAsStream(name)) {
-			if (in == null)
-				throw new IllegalStateException("Missing classpath resource '" + name + "' beside " + DealsRest.class.getName());
-			res.setContentType(contentType);
-			res.getWriter().write(new String(in.readAllBytes(), UTF_8));
-		}
 	}
 
 	// ------------------------------------------------------------------------------------------------------------
@@ -448,6 +365,26 @@ public class DealsRest extends PetstoreConsolePage implements RowDetailMixin, Bu
 	}
 
 	/**
+	 * The dialog a move to Lost asks: the reason the deal was lost.
+	 *
+	 * @param req The request.
+	 * @param id The deal id.
+	 * @return The modal.
+	 * @throws NotFound If the deal does not exist.
+	 * @throws Forbidden If the caller may not edit the deal.
+	 * @throws Conflict If the deal is won (a won deal's stage no longer changes).
+	 */
+	@RestGet(path="/{id}/lost-form")
+	public ModalDef lostForm(RestRequest req, @Path("id") long id) {
+		var d = require(id);
+		ConsoleWrites.requireEdit(req, d.getOwner());
+		if (d.getStage() == DealStage.WON)
+			throw new Conflict("Deal '%s' is won; its stage no longer changes", d.getName());
+		return modalDef(f(labels(req).text("petstore.deals.dialog.lost"), d.getName()))
+			.form(formDef().field(formInput("lostReason", labels(req).text("petstore.deals.board.lostReason"), "text")));
+	}
+
+	/**
 	 * The bulk reassign dialog.
 	 *
 	 * @param req The request.
@@ -486,7 +423,7 @@ public class DealsRest extends PetstoreConsolePage implements RowDetailMixin, Bu
 	 * Creates a deal, with its first line when a pet is given.  A rep or a manager may; the caller owns the new deal.
 	 *
 	 * @param req The request (role check, audit actor).
-	 * @param body The new deal, either as the plain fields or as the dialog envelope {@code {fields:{...}}}.
+	 * @param body The new deal: the flat fields, a {@code {fields:{...}}} map, or both (the map wins).
 	 * @return The result toast, carrying the stored row.
 	 * @throws Unauthorized If the gate is on and the request has no bearer token.
 	 * @throws Forbidden If the caller may not add deals.
@@ -537,7 +474,7 @@ public class DealsRest extends PetstoreConsolePage implements RowDetailMixin, Bu
 	 *
 	 * @param req The request.
 	 * @param id The deal id.
-	 * @param body The new state, either as the plain fields or as the dialog envelope {@code {fields:{...}}}.
+	 * @param body The new state: the flat fields, a {@code {fields:{...}}} map, or both (the map wins).
 	 * @return The result toast, carrying the stored row.
 	 * @throws Forbidden If the caller may not edit the deal.
 	 * @throws NotFound If the deal or the new contact does not exist.
@@ -576,7 +513,7 @@ public class DealsRest extends PetstoreConsolePage implements RowDetailMixin, Bu
 	 *
 	 * @param req The request.
 	 * @param id The deal id.
-	 * @param body {@code {fields:{stage, lostReason}}} or the plain fields.
+	 * @param body The flat {@code stage} and {@code lostReason}, a {@code {fields:{...}}} map, or both (the map wins).
 	 * @return The result toast, carrying the stored row.
 	 * @throws Forbidden If the caller may not edit the deal.
 	 * @throws NotFound If the deal does not exist.
@@ -606,7 +543,7 @@ public class DealsRest extends PetstoreConsolePage implements RowDetailMixin, Bu
 	 *
 	 * @param req The request.
 	 * @param id The deal id.
-	 * @param body {@code {fields:{owner}}} or the plain fields.
+	 * @param body The flat {@code owner}, a {@code {fields:{owner}}} map, or both (the map wins).
 	 * @return The result toast, carrying the stored row.
 	 * @throws Forbidden If the caller is not a manager.
 	 * @throws NotFound If the deal does not exist.
@@ -1069,7 +1006,10 @@ public class DealsRest extends PetstoreConsolePage implements RowDetailMixin, Bu
 		return eq("true", value) || eq("on", value);
 	}
 
-	/** Unwraps the dialog envelope ({@code fields}) if present; otherwise the body is the deal itself. */
+	/**
+	 * The deal fields of a request body: its top-level members (without the framework's own {@code action},
+	 * {@code targetId} and {@code idempotencyKey}) with the {@code fields} map laid over them; a member of the map wins.
+	 */
 	private static JsonMap fields(JsonMap body) {
 		if (body == null)
 			throw new BadRequest("Missing deal body");
@@ -1081,7 +1021,15 @@ public class DealsRest extends PetstoreConsolePage implements RowDetailMixin, Bu
 		}
 		if (fields == null && body.get("fields") != null)
 			throw new BadRequest("Invalid deal fields: '%s'", body.get("fields"));
-		return fields != null ? fields : body;
+		var merged = new JsonMap();
+		for (var e : body.entrySet()) {
+			var k = e.getKey();
+			if (! (eq(k, "action") || eq(k, "targetId") || eq(k, "idempotencyKey") || eq(k, "fields")))
+				merged.put(k, e.getValue());
+		}
+		if (fields != null)
+			merged.putAll(fields);
+		return merged;
 	}
 
 	private static String text(JsonMap f, String name) {

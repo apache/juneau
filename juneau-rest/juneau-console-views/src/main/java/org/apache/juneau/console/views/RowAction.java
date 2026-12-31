@@ -114,7 +114,7 @@ import org.apache.juneau.console.widgets.Op;
  * 	<li class='jc'>{@link Render}
  * </ul>
  */
-@BeanType(properties="id,label,icon,endpoint,method,confirm,confirmTitle,bulkMode,form,present,onSuccess,enabledWhen,visibleWhen,tone,confirmLabel,confirmRenderer,href")
+@BeanType(properties="id,label,icon,endpoint,method,confirm,confirmTitle,bulkMode,form,present,onSuccess,enabledWhen,visibleWhen,tone,confirmLabel,confirmRenderer,href,body")
 @SuppressWarnings({
 	"java:S1845" // Fluent-builder setters intentionally mirror field names (Juneau DSL convention).
 })
@@ -379,6 +379,12 @@ public class RowAction {
 
 	/** Optional name of a confirm renderer registered with the client runtime; <jk>null</jk> means the built-in modal. */
 	public String confirmRenderer;
+
+	/**
+	 * Optional members merged into the top level of the submitted JSON payload, in declaration order; each value is a
+	 * template (see {@link #body(String,String)}).  <jk>null</jk> when unset.
+	 */
+	public Map<String,String> body;
 
 	/**
 	 * Starts a new {@link RowAction} with the specified stable action id.
@@ -771,4 +777,65 @@ public class RowAction {
 		confirmRenderer = value;
 		return this;
 	}
+
+	/**
+	 * Returns an independent copy of this action, including its label state.
+	 *
+	 * @return The copy.
+	 */
+	RowAction copy() {
+		var c = new RowAction();
+		c.id = id;
+		c.label = label;
+		c.labelKey = labelKey;
+		c.derivedLabel = derivedLabel;
+		c.icon = icon;
+		c.endpoint = endpoint;
+		c.href = href;
+		c.method = method;
+		c.confirm = confirm;
+		c.confirmTitle = confirmTitle;
+		c.bulkMode = bulkMode;
+		c.form = form;
+		c.present = present;
+		c.onSuccess = onSuccess;
+		c.enabledWhen = enabledWhen == null ? null : new ArrayList<>(enabledWhen);
+		c.visibleWhen = visibleWhen == null ? null : new ArrayList<>(visibleWhen);
+		c.tone = tone;
+		c.confirmLabel = confirmLabel;
+		c.confirmRenderer = confirmRenderer;
+		c.body = body == null ? null : new LinkedHashMap<>(body);
+		return c;
+	}
+
+	/**
+	 * Adds a member to the JSON payload this action submits.  Repeatable.
+	 *
+	 * <p>
+	 * The value is a template.  {@code {lane}}, {@code {swimlane}}, {@code {fromLane}} and {@code {fromSwimlane}} read
+	 * the context the caller supplies (a board move supplies them); any other {@code {property}} token reads the row.
+	 * The substituted value is placed in the payload as plain JSON text, not URL-escaped.  As with {@link #endpoint(String)},
+	 * a token whose value is absent or blank refuses the submission.
+	 *
+	 * <p>
+	 * The members sit at the top level of the payload next to the framework's own; the names {@code action},
+	 * {@code targetId}, {@code idempotencyKey} and {@code fields} belong to the framework and are rejected here.
+	 *
+	 * @param name The payload member name.  Must not be blank or reserved.
+	 * @param template The value template.  A <jk>null</jk> template is stored as blank.
+	 * @return This object.
+	 * @throws IllegalArgumentException If the name is blank or reserved.
+	 */
+	public RowAction body(String name, String template) {
+		if (ib(name))
+			throw iaex("RowAction '%s' body member name must not be null or blank.", id);
+		if (RESERVED_BODY.contains(name))
+			throw iaex("RowAction '%s' body member '%s' is reserved by the framework.", id, name);
+		if (body == null)
+			body = new LinkedHashMap<>();
+		body.put(name, template == null ? "" : template);
+		return this;
+	}
+
+	private static final Set<String> RESERVED_BODY = Set.of("action", "targetId", "idempotencyKey", "fields");
 }
