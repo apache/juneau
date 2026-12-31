@@ -663,4 +663,39 @@ class Toml_Test {
 		JsonMap parsed = Toml.to(toml, JsonMap.class);
 		assertTrue(Double.isNaN((Double) parsed.get("x")));
 	}
+
+	public static class NonFiniteBean {
+		public double pos = Double.POSITIVE_INFINITY;
+		public double neg = Double.NEGATIVE_INFINITY;
+		public double nan = Double.NaN;
+		public float fpos = Float.POSITIVE_INFINITY;
+		public float fnan = Float.NaN;
+	}
+
+	@Test
+	void p04_nonFiniteBeanRoundTrip() throws Exception {
+		var toml = Toml.of(new NonFiniteBean());
+		assertTrue(toml.contains("pos = inf"), toml);
+		assertTrue(toml.contains("neg = -inf"), toml);
+		assertTrue(toml.contains("nan = nan"), toml);
+		var b = Toml.to(toml, NonFiniteBean.class);
+		assertEquals(Double.POSITIVE_INFINITY, b.pos);
+		assertEquals(Double.NEGATIVE_INFINITY, b.neg);
+		assertTrue(Double.isNaN(b.nan));
+		assertEquals(Float.POSITIVE_INFINITY, b.fpos);
+		assertTrue(Float.isNaN(b.fnan));
+	}
+
+	@Test
+	void p05_nonFiniteMapRoundTrip() throws Exception {
+		JsonMap parsed = Toml.to(Toml.of(m("a", Double.POSITIVE_INFINITY, "b", Double.NaN)), JsonMap.class);
+		assertEquals(Double.POSITIVE_INFINITY, (Double) parsed.get("a"));
+		assertTrue(Double.isNaN((Double) parsed.get("b")));
+	}
+
+	@Test
+	void p06_exponentBeyondBigDecimalRangeParsesAsInfinity() {
+		JsonMap parsed = Toml.to("x = 1e99999999999\n", JsonMap.class);
+		assertEquals(Double.POSITIVE_INFINITY, ((Number) parsed.get("x")).doubleValue());
+	}
 }
