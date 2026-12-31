@@ -35,6 +35,17 @@ class JavaHttpTransport_HostOverride_Test {
 
 	private String saved;
 
+	@BeforeAll static void initJdkRestrictedHeaders() {
+		// The JDK reads this property once, when its internal header utilities first load, and caches the result for the
+		// whole JVM.  Load them now, before any test here clears the property, so a later class that relies on the
+		// JVM-level flag does not inherit an empty allow-list.
+		try {
+			HttpRequest.newBuilder(URI.create("http://127.0.0.1/")).header("Host", "example.com");
+		} catch (IllegalArgumentException e) {
+			// Restricted when the flag is absent; either outcome has initialized the cache.
+		}
+	}
+
 	@BeforeEach void save() {
 		saved = System.getProperty(PROP);
 		System.clearProperty(PROP);
