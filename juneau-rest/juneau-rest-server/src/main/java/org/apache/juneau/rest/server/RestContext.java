@@ -304,8 +304,11 @@ public class RestContext extends Context {
 	 *
 	 * @param type The mixin class.
 	 * @param overrides The host-declared override annotation, or {@link MixinAnnotation#DEFAULT} for a bare class.
+	 * @param builder The programmatic per-mixin configuration supplied through the host builder's {@code mixin(...)}
+	 * 	methods, or {@code null} when the mixin was declared by annotation only.  When present it is handed to the
+	 * 	mixin sub-context, which prepends its synthetic {@code @Rest} at the most-derived slot of the mixin's own chain.
 	 */
-	public static record ResolvedMixin(Class<?> type, Mixin overrides) {
+	public static record ResolvedMixin(Class<?> type, Mixin overrides, MixinBuilder<?> builder) {
 
 		/**
 		 * Compact canonical constructor — validates required components and null-coalesces {@code overrides}.
@@ -323,7 +326,7 @@ public class RestContext extends Context {
 		 * @return A {@link ResolvedMixin} carrying {@link MixinAnnotation#DEFAULT} overrides.
 		 */
 		static ResolvedMixin ofBare(Class<?> type) {
-			return new ResolvedMixin(type, MixinAnnotation.DEFAULT);
+			return new ResolvedMixin(type, MixinAnnotation.DEFAULT, null);
 		}
 
 		/**
@@ -333,7 +336,26 @@ public class RestContext extends Context {
 		 * @return A {@link ResolvedMixin} carrying {@code m} as its override payload.
 		 */
 		static ResolvedMixin ofDef(Mixin m) {
-			return new ResolvedMixin(m.type(), m);
+			return new ResolvedMixin(m.type(), m, null);
+		}
+
+		/**
+		 * Normalizes a programmatic per-mixin configuration to a {@link ResolvedMixin}.
+		 *
+		 * @param b The configuration.
+		 * @return A {@link ResolvedMixin} carrying the configuration's mount settings and the configuration itself.
+		 */
+		static ResolvedMixin ofBuilder(MixinBuilder<?> b) {
+			return new ResolvedMixin(b.getResourceType(), b.toMixinDef(), b);
+		}
+
+		/**
+		 * Returns {@code true} when this mixin carries neither host-declared overrides nor a programmatic configuration.
+		 *
+		 * @return {@code true} if this is equivalent to a bare class.
+		 */
+		boolean isBare() {
+			return hasNoOverrides() && builder == null;
 		}
 
 		/**
@@ -920,6 +942,8 @@ public class RestContext extends Context {
 	private Supplier<?> resource() { return resource; }
 	private Class<?> resourceClass() { return resourceClass; }
 	private boolean isMixinContextField() { return isMixinContext; }
+
+	private RestBuilder<?> restBuilderField() { return restBuilder; }
 
 	/**
 	 * Field accessor for {@link #resolvedMixin}, callable from memoizer field-initializer lambdas (which run
@@ -1583,7 +1607,10 @@ public class RestContext extends Context {
 	private final Memoizer<EncoderSet.Builder> encodersBuilder = memoizer(() -> {
 		var bs = beanStore();
 		var v = Holder.of(EncoderSet.create(bs));
-		getRestAnnotationsForProperty("encoders").forEach(ai -> v.get().add(ai.inner().encoders()));
+		getRestAnnotationsForProperty("encoders").forEach(ai -> {
+			v.get().add(ai.inner().encoders());
+			this.<Encoder>builderValuesFor(ai.inner(), ab -> ab.getEncoderInstances()).forEach(x -> v.get().add(x));
+		});
 		bs.createBeanFromMethod(EncoderSet.class, resource().get(), RestContext::isBeanMethod, v.get()).ifPresent(x -> v.get().impl(x));
 		return v.get();
 	});
@@ -1694,7 +1721,10 @@ public class RestContext extends Context {
 	private final Memoizer<ParserSet.Builder> parsersBuilder = memoizer(() -> {
 		var bs = beanStore();
 		var v = Holder.of(ParserSet.create(bs));
-		getRestAnnotationsForProperty("parsers").forEach(ai -> v.get().add(ai.inner().parsers()));
+		getRestAnnotationsForProperty("parsers").forEach(ai -> {
+			v.get().add(ai.inner().parsers());
+			this.<Parser>builderValuesFor(ai.inner(), ab -> ab.getParserInstances()).forEach(x -> v.get().add(x));
+		});
 		bs.createBeanFromMethod(ParserSet.class, resource().get(), RestContext::isBeanMethod, v.get()).ifPresent(x -> v.get().impl(x));
 		return v.get();
 	});
@@ -1990,7 +2020,10 @@ public class RestContext extends Context {
 	private final Memoizer<SerializerSet.Builder> serializersBuilder = memoizer(() -> {
 		var bs = beanStore();
 		var v = Holder.of(SerializerSet.create(bs));
-		getRestAnnotationsForProperty("serializers").forEach(ai -> v.get().add(ai.inner().serializers()));
+		getRestAnnotationsForProperty("serializers").forEach(ai -> {
+			v.get().add(ai.inner().serializers());
+			this.<Serializer>builderValuesFor(ai.inner(), ab -> ab.getSerializerInstances()).forEach(x -> v.get().add(x));
+		});
 		bs.createBeanFromMethod(SerializerSet.class, resource().get(), RestContext::isBeanMethod, v.get()).ifPresent(x -> v.get().impl(x));
 		return v.get();
 	});
@@ -2163,9 +2196,11 @@ public class RestContext extends Context {
 	 */
 	private RestContext buildMixinContext(ResolvedMixin rm) throws Exception {
 		var mixinClass = rm.type();
+		if (nn(rm.builder()) && ! rm.builder().getChildDefs().isEmpty())
+			throw isex("Mixin %s cannot declare children; children are host-only.", mixinClass.getName());
 		Object preBuilt = beanStore.getBean(mixinClass).orElse(null);
 		final var mixinResource = preBuilt != null ? preBuilt : beanStore.instantiate(mixinClass);
-		var args = new Args(mixinClass, this, builder.inner, () -> mixinResource, "", null, null, null, new ContextKind.Mixin(rm));
+		var args = new Args(mixinClass, this, builder.inner, () -> mixinResource, "", null, null, null, new ContextKind.Mixin(rm), rm.builder());
 		var mixinCtx = new RestContext(args);
 		var setCtx = ClassInfo.of(mixinResource).getMethod(x -> x.hasName("setContext") && x.hasParameterTypes(RestContext.class)).orElse(null);
 		if (setCtx != null)
@@ -2311,6 +2346,9 @@ public class RestContext extends Context {
 			for (var def : ai.inner().mixinDefs())
 				collectResolvedMixin(ResolvedMixin.ofDef(def), out);
 		});
+		if (restBuilderField() instanceof AbstractRestBuilder<?,?> pb)
+			for (var cfg : pb.getMixinConfigs())
+				collectResolvedMixin(ResolvedMixin.ofBuilder(cfg), out);
 		return out.values();
 	}
 
@@ -2325,7 +2363,9 @@ public class RestContext extends Context {
 		if (existing != null) {
 			// Already discovered.  A rich @Mixin upgrades a bare entry (in place, preserving position); otherwise
 			// the first occurrence wins and we do not recurse again.
-			if (existing.hasNoOverrides() && ! rm.hasNoOverrides())
+			if (! existing.isBare() && ! rm.isBare() && (nn(existing.builder()) || nn(rm.builder())))
+				throw isex("Mixin %s is configured both by builder and by @Mixin; configure it in one place.", type.getName());
+			if (existing.isBare() && ! rm.isBare())
 				out.put(type, rm);
 			return;
 		}
@@ -2411,6 +2451,33 @@ public class RestContext extends Context {
 			} else {
 				// Eager (default): build the full child RestContext immediately, seed included.
 				b.add(RestChildren.buildChildContext(this, bs, servletConfig, rc2, null, ""));
+			}
+		}
+
+		if (restBuilderField() instanceof AbstractRestBuilder<?,?> pb && ! pb.getChildDefs().isEmpty()) {
+			if (isMixinContextField())
+				throw new IllegalStateException("Mixin " + getResourceClass().getName() + " cannot declare children; children are host-only.");
+			for (var def : pb.getChildDefs()) {
+				var type = def.type();
+				var origin = "builder child " + type.getName();
+				var explicit = def.path() == null ? "" : def.path();
+				if (def.isInstance()) {
+					var rc2 = RestChildren.buildChildContext(this, bs, servletConfig, ResolvedChild.ofBare(type), def.value(), explicit);
+					var childPath = rc2.getPath();
+					if (isEmpty(childPath))
+						throw new IllegalStateException("Builder child " + type.getName() + " has no path; supply @Rest(path), child(path, ...) or builder.path(...).");
+					b.claimPath(childPath, origin);
+					b.add(rc2);
+				} else {
+					var childPath = RestChildren.resolveChildPath(type, explicit);
+					if (isEmpty(childPath))
+						throw new IllegalStateException("Builder child " + type.getName() + " has no path; supply @Rest(path) or child(path, ...).");
+					b.claimPath(childPath, origin);
+					if (lazy)
+						b.addLazy(ResolvedChild.ofBare(type), childPath);
+					else
+						b.add(RestChildren.buildChildContext(this, bs, servletConfig, ResolvedChild.ofBare(type), null, childPath));
+				}
 			}
 		}
 
@@ -2509,7 +2576,15 @@ public class RestContext extends Context {
 			// any @Bean factory result registered as a local entry below.
 			// @formatter:off
 			var argsOverlay = builder.args.overridingParent();
-			WritableBeanStore bs = createBeanStore(parentBs, rs, parentBs == null ? null : argsOverlay)
+			var builderStore = restBuilder instanceof AbstractRestBuilder<?,?> arb ? arb.getBeanStore() : null;
+			if (nn(builderStore) && nn(parentContext))
+				throw new IllegalStateException("builder.beanStore(...) is only supported on a root resource, but "
+					+ resourceClass.getName() + " is mounted as a " + (isMixinContext ? "mixin" : "child")
+					+ " of " + parentContext.getResourceClass().getName() + ".");
+			var createOverlay = parentBs == null ? null : argsOverlay;
+			WritableBeanStore bs = (nn(builderStore)
+					? new BasicBeanStore(builderStore, null)
+					: createBeanStore(parentBs, rs, createOverlay))
 				.addBean(ResourceSupplier.class, rs)
 				.addBean(ServletConfig.class, nn(builder.inner) ? builder.inner : builder)
 				.addBean(ServletContext.class, (nn(builder.inner) ? builder.inner : builder).getServletContext());
@@ -2895,11 +2970,8 @@ public class RestContext extends Context {
 	 * {@code noInherit} itself is never inherited; it only applies to the {@code @Rest} that declares it.
 	 */
 	private final Memoizer<SortedSet<String>> noInherit = memoizer(() -> {
-		var out = treeSet(String.CASE_INSENSITIVE_ORDER,
-			getRestAnnotation()
-				.map(x -> x.getStringArray("noInherit").orElse(StringUtils.EMPTY_STRING_ARRAY))
-				.map(x -> resolveCdl(x).toList())
-				.orElseGet(Collections::emptyList));
+		var out = new TreeSet<String>(String.CASE_INSENSITIVE_ORDER);
+		ownNoInheritAnnotations().forEach(x -> resolveCdl(x.getStringArray("noInherit").orElse(StringUtils.EMPTY_STRING_ARRAY)).forEach(out::add));
 		// Dual noInherit source: when this is a mixin sub-context built from a host @Mixin(noInherit=...),
 		// the host-declared cutoff tokens union with the mixin class's own @Rest(noInherit=...).  A token from
 		// EITHER source cuts the host→mixin inheritance walk for that property.
@@ -3568,6 +3640,32 @@ public class RestContext extends Context {
 	);
 
 	/**
+	 * Returns the programmatic-builder values contributed by the builder behind the given annotation.
+	 *
+	 * <p>
+	 * The synthetic {@code @Rest} built from a {@link RestBuilder} is wrapped in the annotation chain, so the builder
+	 * that produced a given chain entry is recovered by identity.  A mixin context also checks its host, because
+	 * {@link #getRestAnnotationsForProperty(String)} prepends the host's chain to a mixin's.  Regular children are
+	 * isolated, so their parent is never consulted.
+	 *
+	 * @param <T> The element type.
+	 * @param annotation The annotation instance from a chain entry ({@code AnnotationInfo.inner()}).  May be <jk>null</jk>.
+	 * @param getter Extracts the list from the matching builder.
+	 * @return The builder's values, or an empty list if the annotation did not come from a builder.
+	 */
+	<T> List<T> builderValuesFor(Object annotation, Function<AbstractRestBuilder<?,?>,List<T>> getter) {
+		if (annotation == null)
+			return List.of();
+		var c = this;
+		while (c != null) {
+			if (c.builderRestAnnotation == annotation && c.restBuilder instanceof AbstractRestBuilder<?,?> arb)
+				return getter.apply(arb);
+			c = c.isMixinContextField() ? c.parentContext : null;
+		}
+		return List.of();
+	}
+
+	/**
 	 * Returns the {@link Rest} annotations on the resource class hierarchy for the specified property,
 	 * in <b>parent-to-child</b> order, with {@code noInherit} cutoff applied.
 	 *
@@ -3749,6 +3847,22 @@ public class RestContext extends Context {
 	}
 
 	/**
+	 * Returns the {@link Rest} annotations whose {@code noInherit} applies to this context itself: the nearest
+	 * entry and, when that entry is the synthetic builder annotation, also the resource class's own nearest
+	 * {@link Rest @Rest} (which the builder entry would otherwise shadow).
+	 *
+	 * @return The annotations, nearest first.  Never <jk>null</jk>.
+	 */
+	private List<AnnotationInfo<Rest>> ownNoInheritAnnotations() {
+		var all = getRestAnnotations();
+		if (all.isEmpty())
+			return List.of();
+		if (builderRestAnnotation != null && all.size() > 1)
+			return List.of(all.get(0), all.get(1));
+		return List.of(all.get(0));
+	}
+
+	/**
 	 * Returns the nearest {@link Rest} annotation on this resource.
 	 *
 	 * @return An {@link Optional} containing the first (most-derived) {@link Rest} {@link AnnotationInfo}.
@@ -3798,9 +3912,8 @@ public class RestContext extends Context {
 	 * @return {@code true} if {@code property} is named as a literal token in the local {@code @Rest(noInherit=...)}.
 	 */
 	private boolean isNoInheritLiteral(String property) {
-		var fromRest = getRestAnnotation()
+		var fromRest = ownNoInheritAnnotations().stream()
 			.map(x -> x.getStringArray("noInherit").orElse(StringUtils.EMPTY_STRING_ARRAY))
-			.stream()
 			.flatMap(Arrays::stream)
 			.filter(Objects::nonNull)
 			.flatMap(s -> split(s, ',').stream())

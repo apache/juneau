@@ -309,7 +309,10 @@ public class RestOpContext extends Context implements Comparable<RestOpContext> 
 		var b = RestConverterList.create(bs);
 		if (isInherited("converters"))
 			restContext().getRestAnnotationsForProperty("converters")
-				.forEach(ai -> b.append(ai.inner().converters()));
+				.forEach(ai -> {
+					b.append(ai.inner().converters());
+					restContext().<RestConverter>builderValuesFor(ai.inner(), ab -> ab.getConverterInstances()).forEach(b::append);
+				});
 		getRestOpAnnotationsForProperty("converters")
 			.forEach(ai -> ai.getClassArray("converters", RestConverter.class).ifPresent(classes -> {
 				for (var c : classes)
@@ -536,6 +539,7 @@ public class RestOpContext extends Context implements Comparable<RestOpContext> 
 				for (var c : classes)
 					b.append(classArray(c));
 			});
+			restContext().<RestGuard>builderValuesFor(ai.inner(), ab -> ab.getGuardInstances()).forEach(b::append);
 			// rolesDeclared is a single CDL string (not an array) on every annotation in the chain.
 			ai.getString("rolesDeclared").filter(StringUtils::isNotBlank)
 				.ifPresent(s -> resolveCdl(s).forEach(rolesDeclaredSet::add));

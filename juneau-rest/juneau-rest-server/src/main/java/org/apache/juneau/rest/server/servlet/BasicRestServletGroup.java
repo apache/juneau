@@ -48,7 +48,8 @@ import jakarta.servlet.*;
  *
  * <p>
  * Additional child resources can be registered or unregistered at runtime via {@link #addChild(Class)} /
- * {@link #removeChild(String)} (and overloads). This is particularly useful in test fixtures where a single
+ * {@link #removeChild(String)} (and overloads). Adding a child before the servlet is initialized queues it until
+ * the context exists; {@link #getChildResources()} and the {@code removeChild} methods require a live context. This is particularly useful in test fixtures where a single
  * group servlet is mounted once and individual tests plug in their own {@code @Rest} resources without restarting
  * the servlet container.
  *
@@ -76,46 +77,49 @@ public abstract class BasicRestServletGroup extends BasicRestServlet {
 	}
 
 	/**
-	 * Dynamically registers a child REST resource by class.
-	 *
-	 * <p>
-	 * Convenience pass-through to {@link RestChildren#addChild(Class)} on {@link #getChildResources()}.
+	 * Dynamically registers a child REST resource by class; queued when this servlet has no context yet.
 	 *
 	 * @param resourceClass The {@code @Rest}-annotated resource class.
-	 * @return The newly-built child {@link RestContext}.
+	 * @return The newly-built child {@link RestContext}, or <jk>null</jk> if the child was queued until init.
 	 * @throws ServletException If construction or lifecycle initialization of the child fails.
 	 */
 	public RestContext addChild(Class<?> resourceClass) throws ServletException {
-		return getChildResources().addChild(resourceClass);
+		return addChildOrQueue(null, resourceClass);
 	}
 
 	/**
-	 * Dynamically registers a pre-instantiated child REST resource.
+	 * Dynamically registers a pre-instantiated child REST resource; queued when this servlet has no context yet.
 	 *
-	 * <p>
-	 * Convenience pass-through to {@link RestChildren#addChild(Object)} on {@link #getChildResources()}.
-	 *
-	 * @param resource The {@code @Rest}-annotated resource instance.
-	 * @return The newly-built child {@link RestContext}.
+	 * @param resource The {@code @Rest}-annotated resource instance. A {@link Class} is treated as a class child.
+	 * @return The newly-built child {@link RestContext}, or <jk>null</jk> if the child was queued until init.
 	 * @throws ServletException If construction or lifecycle initialization of the child fails.
 	 */
 	public RestContext addChild(Object resource) throws ServletException {
-		return getChildResources().addChild(resource);
+		return addChildOrQueue(null, resource);
 	}
 
 	/**
-	 * Dynamically registers a pre-instantiated child REST resource at an explicit path.
+	 * Dynamically registers a child REST resource class at an explicit path; queued when this servlet has no context yet.
 	 *
-	 * <p>
-	 * Convenience pass-through to {@link RestChildren#addChild(String, Object)} on {@link #getChildResources()}.
+	 * @param path The path segment under this group at which to mount the child.
+	 * @param resourceClass The {@code @Rest}-annotated resource class.
+	 * @return The newly-built child {@link RestContext}, or <jk>null</jk> if the child was queued until init.
+	 * @throws ServletException If construction or lifecycle initialization of the child fails.
+	 */
+	public RestContext addChild(String path, Class<?> resourceClass) throws ServletException {
+		return addChildOrQueue(path, resourceClass);
+	}
+
+	/**
+	 * Dynamically registers a pre-instantiated child REST resource at an explicit path; queued when this servlet has no context yet.
 	 *
 	 * @param path The path segment under this group at which to mount the child.
 	 * @param resource The {@code @Rest}-annotated resource instance.
-	 * @return The newly-built child {@link RestContext}.
+	 * @return The newly-built child {@link RestContext}, or <jk>null</jk> if the child was queued until init.
 	 * @throws ServletException If construction or lifecycle initialization of the child fails.
 	 */
 	public RestContext addChild(String path, Object resource) throws ServletException {
-		return getChildResources().addChild(path, resource);
+		return addChildOrQueue(path, resource);
 	}
 
 	/**

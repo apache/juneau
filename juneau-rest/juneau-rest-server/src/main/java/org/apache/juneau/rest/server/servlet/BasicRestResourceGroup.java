@@ -117,6 +117,21 @@ public abstract class BasicRestResourceGroup extends BasicRestResource {
 	}
 
 	/**
+	 * Dynamically registers a child REST resource class at an explicit path.
+	 *
+	 * <p>
+	 * Convenience pass-through to {@link RestChildren#addChild(String, Class)} on {@link #getChildResources()}.
+	 *
+	 * @param path The path segment under this group at which to mount the child.
+	 * @param resourceClass The {@code @Rest}-annotated resource class.
+	 * @return The newly-built child {@link RestContext}.
+	 * @throws ServletException If construction or lifecycle initialization of the child fails.
+	 */
+	public RestContext addChild(String path, Class<?> resourceClass) throws ServletException {
+		return getChildResources().addChild(path, resourceClass);
+	}
+
+	/**
 	 * Removes the child registered at the given composed path.
 	 *
 	 * <p>

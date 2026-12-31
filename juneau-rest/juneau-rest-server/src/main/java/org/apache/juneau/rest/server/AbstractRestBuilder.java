@@ -19,12 +19,16 @@ package org.apache.juneau.rest.server;
 import static org.apache.juneau.commons.utils.Shorts.*;
 
 import java.util.*;
+import java.util.function.*;
 
+import org.apache.juneau.commons.inject.*;
 import org.apache.juneau.commons.reflect.*;
 import org.apache.juneau.marshall.encoders.*;
 import org.apache.juneau.marshall.httppart.*;
+import org.apache.juneau.marshall.parser.*;
 import org.apache.juneau.marshall.serializer.*;
 import org.apache.juneau.rest.server.arg.*;
+import org.apache.juneau.rest.server.auth.*;
 import org.apache.juneau.rest.server.converter.*;
 import org.apache.juneau.rest.server.guard.*;
 import org.apache.juneau.rest.server.openapi.*;
@@ -62,6 +66,12 @@ public abstract class AbstractRestBuilder<R,SELF extends AbstractRestBuilder<R,S
 	private final Class<R> resourceType;
 	private final RestAnnotation.Builder anno = RestAnnotation.create();
 	private final Map<String,Object> extras = m();
+	private final List<RestGuard> guardInstances = new ArrayList<>();
+	private final List<RestConverter> converterInstances = new ArrayList<>();
+	private final List<Serializer> serializerInstances = new ArrayList<>();
+	private final List<Parser> parserInstances = new ArrayList<>();
+	private final List<Encoder> encoderInstances = new ArrayList<>();
+	private final List<MixinBuilder<?>> mixinConfigs = new ArrayList<>();
 	private Boolean mdcAsyncPropagation;
 
 	/**
@@ -132,6 +142,51 @@ public abstract class AbstractRestBuilder<R,SELF extends AbstractRestBuilder<R,S
 	}
 
 	/**
+	 * Returns the guard instances supplied to this builder, in call order.
+	 *
+	 * @return An unmodifiable list.  Never <jk>null</jk>.
+	 */
+	public List<RestGuard> getGuardInstances() {
+		return u(new ArrayList<>(guardInstances));
+	}
+
+	/**
+	 * Returns the converter instances supplied to this builder, in call order.
+	 *
+	 * @return An unmodifiable list.  Never <jk>null</jk>.
+	 */
+	public List<RestConverter> getConverterInstances() {
+		return u(new ArrayList<>(converterInstances));
+	}
+
+	/**
+	 * Returns the serializer instances supplied to this builder, in call order.
+	 *
+	 * @return An unmodifiable list.  Never <jk>null</jk>.
+	 */
+	public List<Serializer> getSerializerInstances() {
+		return u(new ArrayList<>(serializerInstances));
+	}
+
+	/**
+	 * Returns the parser instances supplied to this builder, in call order.
+	 *
+	 * @return An unmodifiable list.  Never <jk>null</jk>.
+	 */
+	public List<Parser> getParserInstances() {
+		return u(new ArrayList<>(parserInstances));
+	}
+
+	/**
+	 * Returns the encoder instances supplied to this builder, in call order.
+	 *
+	 * @return An unmodifiable list.  Never <jk>null</jk>.
+	 */
+	public List<Encoder> getEncoderInstances() {
+		return u(new ArrayList<>(encoderInstances));
+	}
+
+	/**
 	 * Returns the programmatic MDC async-propagation override, or <jk>null</jk> if not set.
 	 *
 	 * @return The override, or <jk>null</jk> if not set.
@@ -159,14 +214,120 @@ public abstract class AbstractRestBuilder<R,SELF extends AbstractRestBuilder<R,S
 	@Override /* RestBuilder<?> */
 	public SELF paths(String... value) { anno.paths(value); return self(); }
 
+	/**
+	 * One builder-supplied child: a class or an instance, with an optional explicit path.
+	 *
+	 * @param path The explicit mount path, or <jk>null</jk> to resolve it from the child.
+	 * @param value The child class or instance.
+	 */
+	public record ChildDef(String path, Object value) {
+		/**
+		 * Returns whether the child is a prebuilt instance.
+		 *
+		 * @return <jk>true</jk> if {@code value} is a prebuilt instance.
+		 */
+		public boolean isInstance() { return ! (value instanceof Class); }
+
+		/**
+		 * Returns the child's class.
+		 *
+		 * @return The child's class.
+		 */
+		public Class<?> type() { return isInstance() ? value.getClass() : (Class<?>)value; }
+	}
+
+	private final List<ChildDef> childDefs = new ArrayList<>();
+
+	private BeanStore beanStore;
+
 	@Override /* RestBuilder<?> */
-	public SELF children(Class<?>... value) { anno.children(value); return self(); }
+	public SELF beanStore(BeanStore value) { beanStore = value; return self(); }
+
+	/**
+	 * Returns the builder-supplied bean store.
+	 *
+	 * @return The bean store, or <jk>null</jk> if none was set.
+	 */
+	public BeanStore getBeanStore() { return beanStore; }
+
+	private SELF addChildDef(String path, Object value) {
+		if (value == null)
+			throw new IllegalArgumentException("A child must not be null.");
+		childDefs.add(new ChildDef(path, value));
+		return self();
+	}
+
+	@Override /* RestBuilder<?> */
+	public SELF children(Class<?>... value) {
+		for (var c : value)
+			addChildDef(null, c);
+		return self();
+	}
+
+	@Override /* RestBuilder<?> */
+	public SELF children(Object... value) {
+		for (var c : value)
+			addChildDef(null, c);
+		return self();
+	}
+
+	@Override /* RestBuilder<?> */
+	public SELF children(Iterable<?> value) {
+		for (var c : value)
+			addChildDef(null, c);
+		return self();
+	}
+
+	@Override /* RestBuilder<?> */
+	public SELF child(Object value) { return addChildDef(null, value); }
+
+	@Override /* RestBuilder<?> */
+	public SELF child(String path, Object value) { return addChildDef(path, value); }
+
+	/**
+	 * Returns the builder-supplied children in call order.
+	 *
+	 * <p>
+	 * Includes every {@code child}/{@code children} form, including {@link #children(Class[])}.
+	 *
+	 * @return An unmodifiable list. Never <jk>null</jk>.
+	 */
+	public List<ChildDef> getChildDefs() { return Collections.unmodifiableList(childDefs); }
 
 	@Override /* RestBuilder<?> */
 	public SELF mixins(Class<?>... value) { anno.mixins(value); return self(); }
 
 	@Override /* RestBuilder<?> */
 	public SELF mixinDefs(Mixin... value) { anno.mixinDefs(value); return self(); }
+
+	@Override /* RestBuilder<?> */
+	public <M> SELF mixin(Class<M> type, Consumer<MixinBuilder<M>> config) {
+		reqnn("type", type);
+		reqnn("config", config);
+		var mb = MixinBuilder.create(type);
+		config.accept(mb);
+		return mixin(type, mb);
+	}
+
+	@Override /* RestBuilder<?> */
+	public <M> SELF mixin(Class<M> type, MixinBuilder<M> config) {
+		reqnn("type", type);
+		reqnn("config", config);
+		if (config.getResourceType() != type)
+			throw iaex("Mixin configuration is for %s but was supplied for %s.", config.getResourceType().getName(), type.getName());
+		for (var existing : mixinConfigs)
+			if (existing.getResourceType() == type)
+				throw iaex("Mixin %s is already configured on this builder.", type.getName());
+		mixinConfigs.add(config);
+		return self();
+	}
+
+	/**
+	 * Returns the per-mixin configurations supplied through {@code mixin(...)}, in call order.
+	 *
+	 * @return An unmodifiable list.  Never <jk>null</jk>.
+	 */
+	public List<MixinBuilder<?>> getMixinConfigs() { return Collections.unmodifiableList(mixinConfigs); }
 
 	@Override /* RestBuilder<?> */
 	public SELF uriAuthority(String value) { anno.uriAuthority(value); return self(); }
@@ -188,10 +349,19 @@ public abstract class AbstractRestBuilder<R,SELF extends AbstractRestBuilder<R,S
 	public SELF serializers(Class<? extends Serializer>... value) { anno.serializers(value); return self(); }
 
 	@Override /* RestBuilder<?> */
+	public SELF serializers(Serializer... value) { serializerInstances.addAll(Arrays.asList(value)); return self(); }
+
+	@Override /* RestBuilder<?> */
 	public SELF parsers(Class<?>... value) { anno.parsers(value); return self(); }
 
 	@Override /* RestBuilder<?> */
+	public SELF parsers(Parser... value) { parserInstances.addAll(Arrays.asList(value)); return self(); }
+
+	@Override /* RestBuilder<?> */
 	public SELF encoders(Class<? extends Encoder>... value) { anno.encoders(value); return self(); }
+
+	@Override /* RestBuilder<?> */
+	public SELF encoders(Encoder... value) { encoderInstances.addAll(Arrays.asList(value)); return self(); }
 
 	@Override /* RestBuilder<?> */
 	public SELF partSerializer(Class<? extends HttpPartSerializer> value) { anno.partSerializer(value); return self(); }
@@ -283,6 +453,9 @@ public abstract class AbstractRestBuilder<R,SELF extends AbstractRestBuilder<R,S
 	public SELF guards(Class<? extends RestGuard>... value) { anno.guards(value); return self(); }
 
 	@Override /* RestBuilder<?> */
+	public SELF guards(RestGuard... value) { guardInstances.addAll(Arrays.asList(value)); return self(); }
+
+	@Override /* RestBuilder<?> */
 	public SELF roleGuard(String value) { anno.roleGuard(value); return self(); }
 
 	@Override /* RestBuilder<?> */
@@ -290,6 +463,9 @@ public abstract class AbstractRestBuilder<R,SELF extends AbstractRestBuilder<R,S
 
 	@Override /* RestBuilder<?> */
 	public SELF converters(Class<? extends RestConverter>... value) { anno.converters(value); return self(); }
+
+	@Override /* RestBuilder<?> */
+	public SELF converters(RestConverter... value) { converterInstances.addAll(Arrays.asList(value)); return self(); }
 
 	//-----------------------------------------------------------------------------------------------------------------
 	// Lifecycle / perf
@@ -341,6 +517,18 @@ public abstract class AbstractRestBuilder<R,SELF extends AbstractRestBuilder<R,S
 
 	@Override /* RestBuilder<?> */
 	public SELF siteName(String value) { anno.siteName(value); return self(); }
+
+	@Override /* RestBuilder<?> */
+	public SELF authenticator(Class<? extends RestAuthenticator> value) { anno.authenticator(value); return self(); }
+
+	@Override /* RestBuilder<?> */
+	public SELF childrenDefs(Child... value) { anno.childrenDefs(value); return self(); }
+
+	@Override /* RestBuilder<?> */
+	public SELF mergeResponseProcessorsIntoHost(boolean value) { anno.mergeResponseProcessorsIntoHost(value); return self(); }
+
+	@Override /* RestBuilder<?> */
+	public SELF swagger(Swagger value) { anno.swagger(value); return self(); }
 
 	@Override /* RestBuilder<?> */
 	public SELF swaggerProvider(Class<? extends SwaggerProvider> value) { anno.swaggerProvider(value); return self(); }

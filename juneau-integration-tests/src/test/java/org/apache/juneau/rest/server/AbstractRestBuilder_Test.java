@@ -24,6 +24,8 @@ import org.apache.juneau.*;
 import org.apache.juneau.marshall.encoders.*;
 import org.apache.juneau.marshall.httppart.*;
 import org.apache.juneau.marshall.json.*;
+import org.apache.juneau.rest.server.converter.*;
+import org.apache.juneau.rest.server.guard.*;
 import org.apache.juneau.rest.server.servlet.*;
 import org.junit.jupiter.api.*;
 
@@ -60,7 +62,8 @@ class AbstractRestBuilder_Test extends TestBase {
 
 	@Test void a03_children() {
 		var b = b().children(R.class);
-		assertArrayEquals(new Class<?>[]{R.class}, b.toRestAnnotation().children());
+		assertEquals(1, b.getChildDefs().size());
+		assertEquals(R.class, b.getChildDefs().get(0).type());
 	}
 
 	@Test void a04_mixins() {
@@ -214,7 +217,7 @@ class AbstractRestBuilder_Test extends TestBase {
 
 	@Test
 	void d01_guards() {
-		var b = b().guards();
+		var b = b().guards(new RestGuard[0]);
 		assertEquals(0, b.toRestAnnotation().guards().length);
 	}
 
@@ -228,7 +231,7 @@ class AbstractRestBuilder_Test extends TestBase {
 
 	@Test
 	void d04_converters() {
-		var b = b().converters();
+		var b = b().converters(new RestConverter[0]);
 		assertEquals(0, b.toRestAnnotation().converters().length);
 	}
 
