@@ -261,6 +261,10 @@ public class HoconSerializerSession extends WriterSerializerSession implements R
 		out.arrayEnd();
 	}
 
+	private static boolean isNonFinite(Object o) {
+		return (o instanceof Double d && (d.isNaN() || d.isInfinite())) || (o instanceof Float f && (f.isNaN() || f.isInfinite()));
+	}
+
 	private void writeString(HoconWriter out, String s) throws SerializeException {
 		if (s == null) {
 			out.w("null");
@@ -320,6 +324,9 @@ public class HoconSerializerSession extends WriterSerializerSession implements R
 			writeCollection(hw, (Collection) o, eType);
 		} else if (sType.isArray()) {
 			writeCollection(hw, toList(sType.inner(), o), eType);
+		} else if (isNonFinite(o)) {
+			// No native literal exists for these values: write the quoted text, which numeric targets read back.
+			hw.quotedString(o.toString());
 		} else if (sType.isNumber() || sType.isBoolean()) {
 			hw.append(o);
 		} else if (sType.isUri() || (nn(pMeta) && pMeta.isUri())) {

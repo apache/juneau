@@ -52,6 +52,7 @@ public class MsgPackOutputStream extends OutputStream {
 	private final BinaryTracer tracer;
 
 	private static final long L2X31 = ((long)(1 << 30)) * 2;
+	private static final long L2X32 = L2X31 * 2;
 
 	/**
 	 * Constructor.
@@ -376,7 +377,9 @@ public class MsgPackOutputStream extends OutputStream {
 		if (i >= 0) {
 			if (i < (1 << 7))
 				return "fixint";
-			return i < (1 << 15) ? "int16" : "int32";
+			if (i < (1 << 8))
+				return "uint8";
+			return i < (1 << 16) ? "uint16" : "uint32";
 		}
 		if (i >= -32)
 			return "fixint";
@@ -409,9 +412,11 @@ public class MsgPackOutputStream extends OutputStream {
 		if (i >= 0) {
 			if (i < (1 << 7))
 				return append1(i);
-			if (i < (1 << 15))
-				return append1(INT16).append2(i);
-			return append1(INT32).append4(i);
+			if (i < (1 << 8))
+				return append1(UINT8).append1(i);
+			if (i < (1 << 16))
+				return append1(UINT16).append2(i);
+			return append1(UINT32).append4(i);
 		}
 		if (i >= -32)
 			return append((byte)i);
@@ -426,9 +431,18 @@ public class MsgPackOutputStream extends OutputStream {
 	 * Appends a long to the stream.
 	 */
 	MsgPackOutputStream appendLong(long l) {
+		if (l >= L2X31 && l < L2X32) {
+			var t = begin();
+			append1(UINT32).append4((int)l);
+			return end(t, BinaryKind.INTEGER, "uint32", String.valueOf(l));
+		}
 		if (l < L2X31 && l >= -L2X31)
 			return appendInt((int)l);
 		var t = begin();
+		if (l >= 0) {
+			append1(UINT64).append8(l);
+			return end(t, BinaryKind.INTEGER, "uint64", String.valueOf(l));
+		}
 		append1(INT64).append8(l);
 		return end(t, BinaryKind.INTEGER, "int64", String.valueOf(l));
 	}

@@ -85,9 +85,9 @@ class MsgPackAnnotate_Test extends TestBase {
 	@Test
 	void a05_integer_widths() throws Exception {
 		assertEquals(1, MsgPack.annotate(127).segments().get(0).length());
-		// The encoder uses a 16-bit signed form for 128..32767 and 32-bit above that.
-		assertEquals(3, MsgPack.annotate(200).segments().get(0).length());
-		assertEquals(5, MsgPack.annotate(40000).segments().get(0).length());
+		// The encoder uses the shortest unsigned form for positive values.
+		assertEquals(2, MsgPack.annotate(200).segments().get(0).length());
+		assertEquals(3, MsgPack.annotate(40000).segments().get(0).length());
 		assertEquals(5, MsgPack.annotate(Integer.MAX_VALUE).segments().get(0).length());
 		assertEquals(9, MsgPack.annotate(Long.MAX_VALUE).segments().get(0).length());
 	}

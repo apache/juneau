@@ -79,16 +79,16 @@ class MsgPackSerializerTest extends TestBase {
 		test(0, "00");
 		test(0x7F, "7F");
 
-		test(0x80, "D1 00 80");
-		test(0x0100, "D1 01 00");
-		test(0x7FFF, "D1 7F FF");
-		test(0x8000, "D2 00 00 80 00");
-		test(0xFFFF, "D2 00 00 FF FF");
-		test(0x00010000, "D2 00 01 00 00");
-		test(Long.decode("0x000000007FFFFFFF"), "D2 7F FF FF FF");
-		test(Long.decode("0x0000000080000000"), "D3 00 00 00 00 80 00 00 00");
-		test(Long.decode("0x0000000100000000"), "D3 00 00 00 01 00 00 00 00");
-		test(Long.decode("0x7FFFFFFFFFFFFFFF"), "D3 7F FF FF FF FF FF FF FF");
+		test(0x80, "CC 80");
+		test(0x0100, "CD 01 00");
+		test(0x7FFF, "CD 7F FF");
+		test(0x8000, "CD 80 00");
+		test(0xFFFF, "CD FF FF");
+		test(0x00010000, "CE 00 01 00 00");
+		test(Long.decode("0x000000007FFFFFFF"), "CE 7F FF FF FF");
+		test(Long.decode("0x0000000080000000"), "CE 80 00 00 00");
+		test(Long.decode("0x0000000100000000"), "CF 00 00 00 01 00 00 00 00");
+		test(Long.decode("0x7FFFFFFFFFFFFFFF"), "CF 7F FF FF FF FF FF FF FF");
 		test(-Long.decode("0x7FFFFFFFFFFFFFFF").longValue(), "D3 80 00 00 00 00 00 00 01");
 		test(-1, "FF");
 		test(-32, "E0");
@@ -267,7 +267,7 @@ class MsgPackSerializerTest extends TestBase {
 		test(-128, "D0 80");
 		test(-129, "D1 FF 7F");
 		test(127, "7F");
-		test(128, "D1 00 80");
+		test(128, "CC 80");
 		for (var v : new int[]{-128, -129, 127, 128}) {
 			var parsed = MsgPackParser.DEFAULT.read(msgPack(v), Integer.class);
 			assertEquals(v, parsed.intValue());

@@ -120,8 +120,8 @@ class MsgPackConformance_Test extends TestBase {
 	// G4 - BigInteger exact serialization (no silent longValue() truncation).
 	//====================================================================================================
 
-	@Test void c01_bigInteger_longRangeEmitsInt64() {
-		assertEquals("D3 7F FF FF FF FF FF FF FF", toSpacedHex(mp(new BigInteger("9223372036854775807"))));
+	@Test void c01_bigInteger_longRangeEmitsUint64() {
+		assertEquals("CF 7F FF FF FF FF FF FF FF", toSpacedHex(mp(new BigInteger("9223372036854775807"))));
 	}
 
 	@Test void c02_bigInteger_2pow63EmitsUint64() {

@@ -174,4 +174,45 @@ class HoconRoundTrip_Test extends TestBase {
 			"a^b,a\\b,a?b,a!b,a@b,a*b,a&b"
 		);
 	}
+
+	public static class HoconNonFiniteBean {
+		public double pos = Double.POSITIVE_INFINITY;
+		public double neg = Double.NEGATIVE_INFINITY;
+		public double nan = Double.NaN;
+		public float fpos = Float.POSITIVE_INFINITY;
+		public float fnan = Float.NaN;
+	}
+
+	@Test
+	void c90_nonFiniteSerializedAsQuotedText() throws Exception {
+		var s = HoconSerializer.DEFAULT.write(map("a", Double.POSITIVE_INFINITY, "b", Double.NEGATIVE_INFINITY, "c", Double.NaN));
+		assertTrue(s.contains("\"Infinity\""), s);
+		assertTrue(s.contains("\"-Infinity\""), s);
+		assertTrue(s.contains("\"NaN\""), s);
+	}
+
+	@Test
+	void c91_nonFiniteBeanRoundTrip() throws Exception {
+		var s = HoconSerializer.DEFAULT.write(new HoconNonFiniteBean());
+		var b = HoconParser.DEFAULT.read(s, HoconNonFiniteBean.class);
+		assertEquals(Double.POSITIVE_INFINITY, b.pos);
+		assertEquals(Double.NEGATIVE_INFINITY, b.neg);
+		assertTrue(Double.isNaN(b.nan));
+		assertEquals(Float.POSITIVE_INFINITY, b.fpos);
+		assertTrue(Float.isNaN(b.fnan));
+	}
+
+	@Test
+	void c92_nonFiniteMapRoundTripToDouble() throws Exception {
+		var s = HoconSerializer.DEFAULT.write(map("a", Double.POSITIVE_INFINITY, "b", Double.NaN));
+		var b = (Map<String,Double>) HoconParser.DEFAULT.read(s, Map.class, String.class, Double.class);
+		assertEquals(Double.POSITIVE_INFINITY, b.get("a"));
+		assertTrue(Double.isNaN(b.get("b")));
+	}
+
+	@Test
+	void c93_exponentBeyondBigDecimalRangeParsesAsInfinity() throws Exception {
+		var b = (Map<String,Object>) HoconParser.DEFAULT.read("{a: 1e99999999999}", Map.class, String.class, Object.class);
+		assertEquals(Double.POSITIVE_INFINITY, ((Number)b.get("a")).doubleValue());
+	}
 }

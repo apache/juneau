@@ -142,13 +142,13 @@ class MsgPackOutputStream_Test extends TestBase {
 
 	@Test
 	void b06_positiveBoundaries() throws Exception {
-		// Positive values are written as fixint, then int16, then int32 (all valid MessagePack).
+		// Positive values are written as fixint, then the shortest of uint8, uint16 and uint32.
 		assertEquals("7F", encInt(127));
-		assertEquals("D1 00 80", encInt(128));
-		assertEquals("D1 00 FF", encInt(255));
-		assertEquals("D1 01 00", encInt(256));
-		assertEquals("D2 00 00 FF FF", encInt(65535));
-		assertEquals("D2 00 01 00 00", encInt(65536));
+		assertEquals("CC 80", encInt(128));
+		assertEquals("CC FF", encInt(255));
+		assertEquals("CD 01 00", encInt(256));
+		assertEquals("CD FF FF", encInt(65535));
+		assertEquals("CE 00 01 00 00", encInt(65536));
 	}
 
 	@Test
