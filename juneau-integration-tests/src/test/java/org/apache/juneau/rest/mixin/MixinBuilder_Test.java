@@ -194,7 +194,8 @@ class MixinBuilder_Test extends TestBase {
 	}
 
 	@Test void a07_builderIsNotBuildable() {
-		assertThrows(UnsupportedOperationException.class, () -> MixinBuilder.create(PlainMixin.class).build());
+		var b = MixinBuilder.create(PlainMixin.class);
+		assertThrows(UnsupportedOperationException.class, () -> b.build());
 	}
 
 	//------------------------------------------------------------------------------------------------------------------

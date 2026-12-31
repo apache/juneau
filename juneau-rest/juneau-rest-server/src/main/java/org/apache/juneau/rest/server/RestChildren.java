@@ -489,13 +489,15 @@ public class RestChildren {
 	 * Dynamically registers a pre-instantiated child REST resource, optionally replacing any existing child at the
 	 * same resolved path.
 	 *
-	 * @param resource The {@code @Rest}-annotated resource instance. Must not be <jk>null</jk>.
+	 * @param resource The {@code @Rest}-annotated resource instance, or a {@link Class} to be instantiated via the bean store. Must not be <jk>null</jk>.
 	 * @param replace If {@code true}, an existing child at the same path is destroyed and removed before the new
 	 * 	child is added. If {@code false}, an existing child causes an {@link IllegalStateException}.
 	 * @return The newly-built child {@link RestContext}.
 	 * @throws ServletException If construction or lifecycle initialization of the child fails.
 	 */
 	public RestContext addChild(Object resource, boolean replace) throws ServletException {
+		if (resource instanceof Class<?> k)
+			return addChildInternal(k, null, "", replace);
 		return addChildInternal(resource.getClass(), resource, "", replace);
 	}
 
@@ -550,13 +552,15 @@ public class RestChildren {
 	 * existing child at the same path.
 	 *
 	 * @param path The path segment under the parent at which to mount this child. Leading slashes are trimmed.
-	 * @param resource The {@code @Rest}-annotated resource instance. Must not be <jk>null</jk>.
+	 * @param resource The {@code @Rest}-annotated resource instance, or a {@link Class} to be instantiated via the bean store. Must not be <jk>null</jk>.
 	 * @param replace If {@code true}, an existing child at the same path is destroyed and removed before the new
 	 * 	child is added. If {@code false}, an existing child causes an {@link IllegalStateException}.
 	 * @return The newly-built child {@link RestContext}.
 	 * @throws ServletException If construction or lifecycle initialization of the child fails.
 	 */
 	public RestContext addChild(String path, Object resource, boolean replace) throws ServletException {
+		if (resource instanceof Class<?> k)
+			return addChildInternal(k, null, path, replace);
 		return addChildInternal(resource.getClass(), resource, path, replace);
 	}
 

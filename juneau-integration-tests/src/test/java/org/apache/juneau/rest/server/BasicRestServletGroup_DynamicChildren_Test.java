@@ -239,6 +239,44 @@ class BasicRestServletGroup_DynamicChildren_Test extends TestBase {
 	}
 
 	//------------------------------------------------------------------------------------------------------------------
+	// c03: addChild(Object, replace) with a Class argument registers that class, not java.lang.Class.
+	//------------------------------------------------------------------------------------------------------------------
+
+	@Rest(path = "/root")
+	public static class C03_Parent extends BasicRestServletGroup {
+		private static final long serialVersionUID = 1L;
+	}
+
+	@Test
+	void c03_addChild_replace_classArgument() throws Exception {
+		var parent = new C03_Parent();
+		var client = MockRestClient.build(parent);
+		var ctx = parent.getChildResources().addChild((Object)AlphaChild.class, true);
+
+		assertEquals(AlphaChild.class, ctx.getResourceClass());
+		client.get("/alpha/ping").run().assertContent("alpha-pong");
+	}
+
+	//------------------------------------------------------------------------------------------------------------------
+	// c04: addChild(String, Object, replace) with a Class argument registers that class, not java.lang.Class.
+	//------------------------------------------------------------------------------------------------------------------
+
+	@Rest(path = "/root")
+	public static class C04_Parent extends BasicRestServletGroup {
+		private static final long serialVersionUID = 1L;
+	}
+
+	@Test
+	void c04_addChild_pathReplace_classArgument() throws Exception {
+		var parent = new C04_Parent();
+		var client = MockRestClient.build(parent);
+		var ctx = parent.getChildResources().addChild("/gamma", (Object)AlphaChild.class, true);
+
+		assertEquals(AlphaChild.class, ctx.getResourceClass());
+		client.get("/gamma/ping").run().assertContent("alpha-pong");
+	}
+
+	//------------------------------------------------------------------------------------------------------------------
 	// d01: Insertion order preserved in asMap() snapshot.
 	//------------------------------------------------------------------------------------------------------------------
 
