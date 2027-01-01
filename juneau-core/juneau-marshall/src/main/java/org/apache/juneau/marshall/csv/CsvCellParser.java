@@ -45,6 +45,9 @@ public final class CsvCellParser {
 	private final String nullMarker;
 	private int pos;
 	private final int length;
+	private static final String DEPTH_EXCEEDED_PREFIX = "Maximum cell nesting depth";
+	private static final String DEPTH_EXCEEDED_MSG = DEPTH_EXCEEDED_PREFIX + " exceeded ({0}).";
+
 	private final int maxDepth;
 	private int depth;
 
@@ -91,6 +94,19 @@ public final class CsvCellParser {
 		}
 	}
 
+	/**
+	 * Returns <jk>true</jk> if the specified exception (or one of its causes) reports a nesting depth violation.
+	 *
+	 * @param e The exception thrown by {@link #read(String, String, int)}.
+	 * @return <jk>true</jk> if the nesting limit was exceeded.
+	 */
+	static boolean isDepthViolation(Throwable e) {
+		for (var t = e; t != null; t = t.getCause())
+			if (t.getMessage() != null && t.getMessage().startsWith(DEPTH_EXCEEDED_PREFIX))
+				return true;
+		return false;
+	}
+
 	private void skipWhitespace() {
 		while (pos < length && Character.isWhitespace(input.charAt(pos)))
 			pos++;
@@ -116,7 +132,7 @@ public final class CsvCellParser {
 		var c = peek();
 		if (c == '{' || c == '[') {
 			if (++depth > maxDepth)
-				throw new ParseException("Maximum cell nesting depth exceeded ({0}).", maxDepth);
+				throw new ParseException(DEPTH_EXCEEDED_MSG, maxDepth);
 			try {
 				return c == '{' ? readObject() : readArray();
 			} finally {
@@ -210,11 +226,15 @@ public final class CsvCellParser {
 		var start = pos;
 		while (pos < length) {
 			var c = input.charAt(pos);
-			if (c == ';' || c == ':' || c == '{' || c == '}' || c == '[' || c == ']' || c == '"' || Character.isWhitespace(c))
+			if (c == ';' || c == ':' || c == '{' || c == '}' || c == '[' || c == ']' || c == '"')
 				break;
 			pos++;
 		}
-		return input.substring(start, pos);
+		// Interior whitespace belongs to the identifier; whitespace before the next delimiter does not.
+		var end = pos;
+		while (end > start && Character.isWhitespace(input.charAt(end - 1)))
+			end--;
+		return input.substring(start, end);
 	}
 
 	private Object readSimpleValue() throws ParseException {

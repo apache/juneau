@@ -26,7 +26,7 @@ import java.util.*;
  * {@code {key:val;key2:val2}} and {@code [val1;val2;val3]}.
  *
  * <p>
- * Used when {@code allowNestedStructures()} is enabled on the serializer.
+ * Used by the CSV serializer for every nested bean, map, collection and object array; {@link CsvCellParser} reads it back.
  */
 public final class CsvCellSerializer {
 
@@ -229,6 +229,9 @@ public final class CsvCellSerializer {
 	private static String escapeIfNeeded(String s) {
 		if (s == null)
 			return "";
+		// Leading or trailing whitespace would be trimmed by the cell parser, so it must be quoted.
+		if (!s.isEmpty() && (Character.isWhitespace(s.charAt(0)) || Character.isWhitespace(s.charAt(s.length() - 1))))
+			return quoted(s);
 		for (var i = 0; i < s.length(); i++) {
 			var c = s.charAt(i);
 			if (c == ';' || c == ':' || c == '{' || c == '}' || c == '[' || c == ']' || c == '"' || c == '\\')

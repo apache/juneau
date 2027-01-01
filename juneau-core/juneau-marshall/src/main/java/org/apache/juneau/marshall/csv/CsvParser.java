@@ -41,8 +41,10 @@ import org.apache.juneau.marshall.stream.*;
  *       beanDictionary()} for polymorphic types.
  *   <li><b>Byte arrays</b> — {@link CsvParser.Builder#byteArrayFormat(CsvByteArrayCellFormat) byteArrayFormat(BASE64)} or
  *       {@code SEMICOLON_DELIMITED}; primitive arrays from {@code [1;2;3]}.
- *   <li><b>Nested structures</b> — {@link CsvParser.Builder#allowNestedStructures(boolean) allowNestedStructures(true)}
- *       parses inline {@code {key:val}} and {@code [val;val]} in cells.
+ *   <li><b>Nested structures</b> — inline {@code {key:val}} and {@code [val;val]} cells are parsed by default for bean,
+ *       map, collection, array and {@code Object} targets; {@link CsvParser.Builder#allowNestedStructures(boolean)
+ *       allowNestedStructures(false)} reads every cell as plain text.  Text cells that are not valid notation are kept
+ *       as-is when the target is {@code Object}.
  *   <li><b>Null marker</b> — {@link CsvParser.Builder#nullValue(String) nullValue("&lt;NULL&gt;")} (default); cells
  *       matching this are parsed as null.
  * </ul>
@@ -100,6 +102,7 @@ public class CsvParser extends ReaderParser implements CsvMetaProvider, RecordRe
 		protected Builder() {
 			consumes("text/csv");
 			byteArrayFormat = CsvByteArrayCellFormat.BASE64;
+			allowNestedStructures = true;
 			nullValue = "<NULL>";
 		}
 
@@ -185,7 +188,12 @@ public class CsvParser extends ReaderParser implements CsvMetaProvider, RecordRe
 		}
 
 		/**
-		 * Enables parsing of inline {@code {key:val}} and {@code [val;val]} notation in cells.
+		 * Enables parsing of inline {@code {key:val}} and {@code [val;val]} notation in cells (default <jk>true</jk>).
+		 *
+		 * <p>
+		 * The notation is read only for bean, map, collection, array and {@code Object} target types, never for
+		 * {@link CharSequence} targets.  For an {@code Object} target, a cell that is not valid notation (for example
+		 * {@code [draft} ) is kept as a string.
 		 *
 		 * @param value Whether to allow nested structures.
 		 * @return This object.

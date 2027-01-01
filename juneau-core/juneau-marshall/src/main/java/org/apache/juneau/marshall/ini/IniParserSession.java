@@ -33,6 +33,7 @@ import org.apache.juneau.marshall.json.*;
 import org.apache.juneau.marshall.json5.*;
 import org.apache.juneau.marshall.parser.*;
 import org.apache.juneau.marshall.stream.*;
+import org.apache.juneau.marshall.swap.spi.*;
 
 /**
  * Session for parsing INI format into POJOs.
@@ -52,6 +53,8 @@ public class IniParserSession extends ReaderParserSession implements RecordReada
 
 	/** Maximum accepted length of a section name (the text between {@code [} and {@code ]}, after trimming). */
 	public static final int MAX_SECTION_NAME_LENGTH = 4096;
+
+	private static final Pattern NUMBER_LITERAL = Pattern.compile("[+-]?(\\d+(\\.\\d+)?([eE][+-]?\\d+)?)");
 
 	private final Memoizer<JsonParser> json5Parser = memoizer(
 		() -> Json5Parser.create().marshallingContext((MarshallingContext) getContext()).build()
@@ -109,6 +112,9 @@ public class IniParserSession extends ReaderParserSession implements RecordReada
 			if (r == null)
 				return null;
 			var sections = readIniContent(r);
+			// A type property in the root section selects the concrete bean class (e.g. an interface or base class target).
+			if (! type.isMap())
+				type = (ClassMeta<T>) resolveSectionType(type, sections.get(""), null, true);
 			if (!type.isBean() && !type.isMap())
 				throw new ParseException(this, "INI format requires bean or Map<String,?> target. Got: %s", type.inner().getName());
 			if (type.isMap()) {
@@ -121,9 +127,13 @@ public class IniParserSession extends ReaderParserSession implements RecordReada
 				}
 				return (T) convertMapToTarget(result, type);
 			}
-			var bm = toBeanMap(type.newInstance(getOuter()));
+			// A bean that is created through a builder is populated on the builder, which then creates the bean.
+			var builder = (BuilderSwap<T,Object>) type.getBuilderSwap(this);
+			var sType = nn(builder) ? builder.getBuilderClassMeta(this) : type;
+			var bm = toBeanMap(sType.newInstance(getOuter()));
 			populateBean(bm, sections, indexDescendants(sections), "");
-			return type.cast(checkRequired(bm).getBean());
+			var bean = checkRequired(bm).getBean();
+			return nn(builder) ? builder.build(this, bean, type) : type.cast(bean);
 		}
 	}
 
@@ -166,6 +176,67 @@ public class IniParserSession extends ReaderParserSession implements RecordReada
 			}
 		}
 		return sections;
+	}
+
+	/**
+	 * Resolves the concrete bean type named by the type property of a section, if any.
+	 *
+	 * @param type The declared type.
+	 * @param section The section's key/value pairs.  Can be <jk>null</jk>.
+	 * @param pMeta The property the section belongs to, used for its type dictionary.  Can be <jk>null</jk>.
+	 * @return The named type when it is assignable to the declared type, otherwise the declared type.
+	 * 	When the named type is used, its type entry is removed from the section.
+	 */
+	private ClassMeta<?> resolveSectionType(ClassMeta<?> type, Map<String,String> section, BeanPropertyMeta pMeta, boolean root) {
+		if (section == null)
+			return type;
+		var typePropName = getBeanTypePropertyName(type);
+		var typeName = unquote(section.get(typePropName));
+		if (typeName != null) {
+			var resolved = getClassMeta(typeName, pMeta, type);
+			if (nn(resolved) && type.inner().isAssignableFrom(resolved.inner())) {
+				// The entry is metadata named by the declared type; the resolved bean may use a different type property name.
+				section.remove(typePropName);
+				return resolved;
+			}
+		}
+		if (! root)
+			return type;
+		var fallback = resolveRootByOwnTypeName(type, section);
+		// A declared-name entry that did not resolve is superseded by the runtime-name entry, so it is not a bean property.
+		if (fallback != type && typeName != null)
+			section.remove(typePropName);
+		return fallback;
+	}
+
+	/**
+	 * Resolves the root type when the type entry is keyed by the concrete bean's own type property name.
+	 *
+	 * <p>
+	 * The serializer does not know the type the caller will parse into, so the root entry is written under the
+	 * runtime class's type property name, which can differ from the declared target type's name.
+	 */
+	private ClassMeta<?> resolveRootByOwnTypeName(ClassMeta<?> type, Map<String,String> section) {
+		for (var e : section.entrySet()) {
+			var name = unquote(e.getValue());
+			if (name == null)
+				continue;
+			var resolved = getClassMeta(name, null, type);
+			if (nn(resolved) && type.inner().isAssignableFrom(resolved.inner()) && eq(e.getKey(), getBeanTypePropertyName(resolved))) {
+				section.remove(e.getKey());
+				return resolved;
+			}
+		}
+		return type;
+	}
+
+	private static String unquote(String s) {
+		if (s == null)
+			return null;
+		var t = s.trim();
+		if (t.length() > 1 && (t.charAt(0) == '\'' || t.charAt(0) == '"') && t.charAt(t.length() - 1) == t.charAt(0))
+			t = t.substring(1, t.length() - 1);
+		return t.isEmpty() ? null : t;
 	}
 
 	private static int countOccurrences(String s, char c) {
@@ -225,12 +296,15 @@ public class IniParserSession extends ReaderParserSession implements RecordReada
 			for (Entry<String,String> e : defaultSection.entrySet()) {
 				var key = e.getKey();
 				var rawValue = e.getValue();
-				var pMeta = bm.getMeta().getProperties().get(key);
+				var pMeta = bm.getPropertyMeta(key);
+				// The bean type property is metadata, not a bean property.
+				if ((pMeta == null || pMeta.isDyna()) && eq(key, getBeanTypePropertyName((ClassMeta<?>) bm.getBeanInfo())))
+					continue;
 				if (pMeta == null && isIgnoreUnknownBeanProperties())
 					continue;
 				if (pMeta == null)
 					throw new ParseException(this, "Unknown property '%s'", key);
-				var value = readValue(rawValue, (ClassMeta<?>) pMeta.getBeanInfo());
+				var value = readValue(rawValue, (ClassMeta<?>) pMeta.getBeanInfo(), pMeta);
 				bm.put(key, value);
 			}
 		}
@@ -258,6 +332,7 @@ public class IniParserSession extends ReaderParserSession implements RecordReada
 				// Each nested bean is populated once per level, regardless of how many sections share its prefix.
 				if (! populatedChildren.add(childName))
 					continue;
+				cMeta = resolveSectionType(cMeta, sections.get(childPath), pMeta, false);
 				var child = toBeanMap(cMeta.newInstance(getOuter()));
 				populateBean(child, sections, descendants, childPath);
 				bm.put(childName, checkRequired(child).getBean());
@@ -362,7 +437,15 @@ public class IniParserSession extends ReaderParserSession implements RecordReada
 		return result;
 	}
 
+	private static boolean isNumberLiteral(String s) {
+		return NUMBER_LITERAL.matcher(s).matches();
+	}
+
 	private Object readValue(String raw, ClassMeta<?> targetType) throws ParseException, ExecutableException {
+		return readValue(raw, targetType, null);
+	}
+
+	private Object readValue(String raw, ClassMeta<?> targetType, BeanPropertyMeta pMeta) throws ParseException, ExecutableException {
 		if (raw == null)
 			return null;
 		var trimmed = raw.trim();
@@ -382,8 +465,8 @@ public class IniParserSession extends ReaderParserSession implements RecordReada
 			return convertToMemberType(null, text, targetType);
 		}
 		if (trimmed.startsWith("[") || trimmed.startsWith("{"))
-			return getJson5Parser().read(trimmed, targetType);
-		if (targetType.isNumber()) {
+			return resolveNestedTypes(getJson5Parser().read(trimmed, targetType), pMeta, targetType);
+		if (targetType.isNumber() || (targetType.isObject() && isNumberLiteral(trimmed))) {
 			try {
 				if (trimmed.contains(".") || trimmed.toLowerCase(Locale.ROOT).contains("e"))
 					return Double.parseDouble(trimmed);

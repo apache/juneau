@@ -158,6 +158,17 @@ public class TomlSerializerSession extends WriterSerializerSession implements Re
 	}
 
 	private void writeBean(TomlWriter w, BeanMap<?> m, String tablePath) throws SerializeException {
+		// Track the bean so that a cycle is detected (or ignored, per the recursion settings) instead of overflowing the stack.
+		var entered = push2(tablePath, m.getBean(), getClassMetaForObject(m.getBean()));
+		try {
+			if (nn(entered))
+				writeBean0(w, m, tablePath);
+		} finally {
+			pop();
+		}
+	}
+
+	private void writeBean0(TomlWriter w, BeanMap<?> m, String tablePath) throws SerializeException {
 		Predicate<Object> checkNull = x -> isKeepNullProperties() || nn(x);
 		List<Map.Entry<BeanPropertyMeta,Object>> simple = l();
 		List<Map.Entry<BeanPropertyMeta,Object>> complex = l();
@@ -368,7 +379,7 @@ public class TomlSerializerSession extends WriterSerializerSession implements Re
 				if (el == null)
 					w.stringValue(ctx.getNullValue());
 				else
-					writeValue(w, el, getClassMetaForObject(el), null);
+					writeValue(w, el, getClassMeta(value.getClass().getComponentType()), null);
 			}
 			w.arrayEnd();
 		} else if (aType.isCollection() || aType.isArray()) {
@@ -396,25 +407,60 @@ public class TomlSerializerSession extends WriterSerializerSession implements Re
 	}
 
 	private void writeInlineTable(TomlWriter w, BeanMap<?> bm, String typeName, ClassMeta<?> declaredType) throws SerializeException {
+		var entered = push2(null, bm.getBean(), getClassMetaForObject(bm.getBean()));
+		try {
+			if (nn(entered)) {
+				writeInlineTable0(w, bm, typeName, declaredType);
+			} else {
+				// Ignored recursion or depth exceeded: still emit a valid (empty) inline table.
+				w.inlineTableStart();
+				w.inlineTableEnd();
+			}
+		} finally {
+			pop();
+		}
+	}
+
+	private void writeInlineTable0(TomlWriter w, BeanMap<?> bm, String typeName, ClassMeta<?> declaredType) throws SerializeException {
 		w.inlineTableStart();
 		boolean[] first = {true};
 		if (nn(typeName)) {
 			first[0] = false;
-			writeKey(w, getBeanTypePropertyName(declaredType));
+			writeKey(w, getBeanTypePropertyName(getClassMetaForObject(bm.getBean())));
 			w.w(" = ");
 			w.stringValue(typeName);
 		}
 		Predicate<Object> checkNull = x -> isKeepNullProperties() || nn(x);
+		// Collect first: exceptions thrown inside the forEachValue action are swallowed and retried as a null value.
+		List<Map.Entry<BeanPropertyMeta,Object>> entries = l();
 		bm.forEachValue(checkNull, (pm, k, v, th) -> {
 			if (getOptionalValue(v) == null && !isKeepNullProperties())
 				return;
+			entries.add(new AbstractMap.SimpleEntry<>(pm, v));
+		});
+		for (var e : entries) {
+			var pm = e.getKey();
+			var v = e.getValue();
+			// A recursive or too-deep value writes nothing, so omit the whole key to keep the inline table valid.
+			if (isOmittedByTraversal(pm.getName(), v))
+				continue;
 			if (!first[0]) w.w(", ");
 			first[0] = false;
-			writeKey(w, k);
+			writeKey(w, pm.getName());
 			w.w(" = ");
 			writeValue(w, v, (ClassMeta<?>) pm.getBeanInfo(), pm);
-		});
+		}
 		w.inlineTableEnd();
+	}
+
+	private boolean isOmittedByTraversal(String key, Object value) throws SerializeException {
+		if (value == null)
+			return false;
+		try {
+			return willRecurse(key, value, getClassMetaForObject(value)) || willExceedDepth();
+		} catch (MarshallingRecursionException e) {
+			throw new SerializeException(e);
+		}
 	}
 
 	private void writeInlineTable(TomlWriter w, Map<?,?> map) throws SerializeException {

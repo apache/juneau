@@ -302,12 +302,22 @@ public class HjsonWriter extends SerializerWriter<HjsonWriter> {
 			return this;
 		}
 		// Multiline text has no escapes, so a closing delimiter or a carriage return cannot be represented.
-		// Those values use the escaped form instead.
-		if (value.contains("'''") || value.indexOf('\r') >= 0)
+		// The parser also strips the opening-quote indentation from every continuation line, so a line that starts
+		// with whitespace would come back changed.  Those values use the escaped form instead.
+		if (value.contains("'''") || value.indexOf('\r') >= 0 || hasIndentedContinuationLine(value))
 			return quotedString(value);
 		w("'''");
 		w(value);
 		w("'''");
 		return this;
+	}
+
+	private static boolean hasIndentedContinuationLine(String value) {
+		for (var i = value.indexOf('\n'); i >= 0 && i + 1 < value.length(); i = value.indexOf('\n', i + 1)) {
+			var c = value.charAt(i + 1);
+			if (c == ' ' || c == '\t')
+				return true;
+		}
+		return false;
 	}
 }

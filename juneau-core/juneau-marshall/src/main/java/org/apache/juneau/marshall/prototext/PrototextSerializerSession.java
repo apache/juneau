@@ -251,7 +251,7 @@ public class PrototextSerializerSession extends WriterSerializerSession implemen
 	private void writeBeanMap(PrototextWriter out, BeanMap<?> m, String typeName) throws SerializeException {
 		if (isAddBeanTypes() && nn(typeName)) {
 			out.cr(indent);
-			out.scalarField("_type");
+			out.scalarField(getBeanTypePropertyName(getClassMetaForObject(m.getBean())));
 			out.stringValue(typeName);
 			out.w('\n');
 		}
@@ -315,7 +315,7 @@ public class PrototextSerializerSession extends WriterSerializerSession implemen
 				var elType = cMeta.isCollectionOrArray() ? cMeta.getElementType() : aType.getElementType();
 				var nested = isNestedCollection(elType);
 				if (!nested && elType.isObject() && !c.isEmpty())
-					nested = isNestedCollection(getClassMetaForObject(c.iterator().next()));
+					nested = nn(c.iterator().next()) && isNestedCollection(getClassMetaForObject(c.iterator().next()));
 				if (nested) {
 					writeCollection(out, c, cMeta.isCollectionOrArray() ? cMeta : aType, key);
 				} else if (elType.isBean() || elType.isMap()) {
@@ -382,7 +382,7 @@ public class PrototextSerializerSession extends WriterSerializerSession implemen
 				out.messageStart(k, ctx.useColonForMessages);
 				indent++;
 				if (aType.isBean())
-					writeBeanMap(out, toBeanMap(v), null);
+					writeBeanMap(out, toBeanMap(v), getBeanTypeName(this, valueType, aType, null));
 				else
 					writeMap(out, (Map) v, aType);
 				indent--;
@@ -400,6 +400,7 @@ public class PrototextSerializerSession extends WriterSerializerSession implemen
 	}
 
 	private void writeCollectionItem(PrototextWriter out, Object item, ClassMeta<?> elType) throws SerializeException {
+		checkElementNotNull(item);
 		var aType = getClassMetaForObject(item);
 		if (aType.isBean() || aType.isMap()) {
 			if (enterNested("<iterator>", item, aType)) {
@@ -428,6 +429,7 @@ public class PrototextSerializerSession extends WriterSerializerSession implemen
 	}
 
 	private void writeBeanOrMapItem(PrototextWriter out, Object item, ClassMeta<?> elType) throws SerializeException {
+		checkElementNotNull(item);
 		var aType = getClassMetaForObject(item);
 		if (enterNested("<iterator>", item, aType)) {
 			if (aType.isMap())
