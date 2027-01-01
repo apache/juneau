@@ -98,7 +98,14 @@ class PetstoreSortSticky_BrowserTest extends TestBase {
 			"queries", Map.of("fits", "[...document.querySelectorAll('#deals thead th .juneau-view-sort-pos')].every(n => { const h = n.closest('th').getBoundingClientRect(), r = n.getBoundingClientRect(); return r.right <= h.right + 1 && r.left >= h.left - 1; })",
 				"count", "document.querySelectorAll('#deals thead th .juneau-view-sort-pos').length"));
 
-		report = run("sort-sticky", base, List.of(preset, link, dropdown, sticky, audit, zoom));
+		// Two keys by shift-click: numerals 1 and 2 are visible and each sits inside its own header cell.
+		var pair = Map.<String,Object>of("name", "pair", "path", "/console/deals?state=sort(stage=asc)", "waitUntil", "load",
+			"actions", List.of(rows, Map.of("shiftClick", AMOUNT_SORT), wait(NUMERALS + ".replace(/-/g, '').length === 2")),
+			"queries", Map.of("texts", "[...document.querySelectorAll('#deals thead th .juneau-view-sort-pos')].map(n => n.textContent).sort().join(',')",
+				"visible", "[...document.querySelectorAll('#deals thead th .juneau-view-sort-pos')].every(n => { const r = n.getBoundingClientRect(); return r.width > 0 && r.height > 0 && getComputedStyle(n).visibility !== 'hidden'; })",
+				"inside", "[...document.querySelectorAll('#deals thead th .juneau-view-sort-pos')].every(n => { const h = n.closest('th').getBoundingClientRect(), r = n.getBoundingClientRect(); return r.left >= h.left - 1 && r.right <= h.right + 1 && r.top >= h.top - 1 && r.bottom <= h.bottom + 1; })"));
+
+		report = run("sort-sticky", base, List.of(preset, link, dropdown, sticky, audit, zoom, pair));
 	}
 
 	@SuppressWarnings({
@@ -152,5 +159,11 @@ class PetstoreSortSticky_BrowserTest extends TestBase {
 	@Test void f01_numeralsFitAtTwiceThePixelDensityInANarrowWindow() {
 		assertEquals("3", q("zoom", "count"));
 		assertEquals("true", q("zoom", "fits"));
+	}
+
+	@Test void a08_shiftClickedNumeralsOneAndTwoStayInsideTheirHeaderCells() {
+		assertEquals("1,2", q("pair", "texts"));
+		assertEquals("true", q("pair", "visible"));
+		assertEquals("true", q("pair", "inside"));
 	}
 }
