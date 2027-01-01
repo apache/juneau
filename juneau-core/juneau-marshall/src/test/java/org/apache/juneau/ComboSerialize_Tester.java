@@ -171,7 +171,7 @@ public class ComboSerialize_Tester<T> {
 		serializers.put("urlEncR", create(b, UrlEncodingSerializer.DEFAULT_READABLE.copy().addBeanTypes().addRootType()));
 		serializers.put("msgPack", create(b, MsgPackSerializer.create().addBeanTypes().addRootType()));
 		serializers.put("msgPackT", create(b, MsgPackSerializer.create().typePropertyName("t").addBeanTypes().addRootType()));
-		serializers.put("csv", create(b, CsvSerializer.create()));
+		serializers.put("csv", create(b, CsvSerializer.create().addBeanTypes().addRootType()));
 		serializers.put("yaml", create(b, YamlSerializer.DEFAULT.copy().addBeanTypes().addRootType()));
 		serializers.put("yamlT", create(b, YamlSerializer.create().typePropertyName("t").addBeanTypes().addRootType()));
 		serializers.put("yamlR", create(b, YamlSerializer.DEFAULT_READABLE.copy().addBeanTypes().addRootType()));

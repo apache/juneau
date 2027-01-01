@@ -298,6 +298,71 @@ class PrototextRoundTrip_Test {
 		assertEquals("z", b.many.get(1).name);
 	}
 
+	public static class Item {
+		public String name;
+		public Item() { /* bean */ }
+		public Item(String name) { this.name = name; }
+	}
+
+	public static class ItemLists {
+		public List<Item> items;
+		public Item[] array;
+		public List<List<Item>> grid;
+	}
+
+	@Test
+	void a31_emptyNestedArrayRowRoundTrips() {
+		var in = new Item[][]{{new Item("a")}, {}, {new Item("b")}};
+		var proto = toPrototext(in);
+		assertTrue(proto.contains("_value {_value: []\n}"), proto);
+		var out = org.apache.juneau.marshall.marshaller.Prototext.to(proto, Item[][].class);
+		assertEquals(3, out.length);
+		assertEquals(0, out[1].length);
+		assertEquals("b", out[2][0].name);
+	}
+
+	@Test
+	void a32_emptyNestedListOfBeansRoundTrips() {
+		var in = new ItemLists();
+		in.grid = List.of(List.of(new Item("a")), List.of());
+		var out = fromPrototext(toPrototext(in), ItemLists.class);
+		assertEquals(2, out.grid.size());
+		assertEquals(0, out.grid.get(1).size());
+	}
+
+	@Test
+	void a33_emptyBeanCollectionPropertiesAreWrittenAsEmptyLists() {
+		var in = new ItemLists();
+		in.items = new ArrayList<>();
+		in.array = new Item[0];
+		var proto = toPrototext(in);
+		assertTrue(proto.contains("items: []"), proto);
+		assertTrue(proto.contains("array: []"), proto);
+		var out = fromPrototext(proto, ItemLists.class);
+		assertNotNull(out.items);
+		assertEquals(0, out.items.size());
+		assertEquals(0, out.array.length);
+	}
+
+	@Test
+	void a34_emptyStreamOfBeansIsWrittenAsEmptyList() {
+		var proto = toPrototext(java.util.stream.Stream.<Item>empty());
+		assertTrue(proto.contains("_value: []"), proto);
+	}
+
+	public static class ItemIterable implements Iterable<Item> {
+		private final List<Item> items;
+		public ItemIterable(Item...items) { this.items = List.of(items); }
+		@Override public Iterator<Item> iterator() { return items.iterator(); }
+	}
+
+	@Test
+	void a35_iterableOfBeansIsWrittenAsRepeatedMessages() {
+		var proto = toPrototext(new ItemIterable(new Item("a"), new Item("b")));
+		assertTrue(proto.contains("name: \"a\"") && proto.contains("name: \"b\""), proto);
+		assertTrue(toPrototext(new ItemIterable()).contains("_value: []"));
+	}
+
 	private static <T> T fromPrototext(String input, Class<T> type) {
 		return org.apache.juneau.marshall.marshaller.Prototext.to(input, type);
 	}

@@ -326,7 +326,7 @@ public class CsvSerializerSession extends WriterSerializerSession implements Rec
 								var value = y.get(bean, y.getName());
 								value = formatIfDateOrDuration(value);
 								value = applyPropertySwap(value);
-								value = formatForCsvCell(value);
+								value = formatForCsvCell(value, (ClassMeta<?>)y.getBeanInfo(), y);
 								// Use toString() to respect trimStrings setting on String values
 								if (value instanceof String value2) value = toString(value2);
 								w.writeEntry(or(value, nullValue));
@@ -360,6 +360,7 @@ public class CsvSerializerSession extends WriterSerializerSession implements Rec
 						w.writeEntry(typeColName);
 					}
 					w.append('\n');
+					var mapValueType = entryType.getValueType();
 					l.forEach(x -> {
 						var addComma2 = Flag.create();
 						var swapped = applySwap(x, getClassMetaForObject(x));
@@ -368,7 +369,7 @@ public class CsvSerializerSession extends WriterSerializerSession implements Rec
 						map.values().forEach(y -> {
 							addComma2.ifSet(() -> w.w(',')).set();
 							var value = applySwap(y, getClassMetaForObject(y));
-							value = formatForCsvCell(value);
+							value = formatForCsvCell(value, mapValueType, null);
 							// Apply trimStrings to map values
 							if (value instanceof String value2) value = toString(value2);
 							w.writeEntry(or(value, nullValue));
@@ -390,7 +391,8 @@ public class CsvSerializerSession extends WriterSerializerSession implements Rec
 					w.append('\n');
 					l.forEach(x -> {
 						var value = applySwap(x, getClassMetaForObject(x));
-						value = formatForCsvCell(value);
+						// The root is known only by its runtime classes, so a container cell declares nothing about its elements (same as JSON).
+						value = formatForCsvCell(value, value instanceof String ? eType : object(), null);
 						// Use toString() to respect trimStrings setting
 						w.writeEntry(value != null ? toString(value) : nullValue);
 						if (addTypeColumn && ine(typeColName)) {
@@ -442,18 +444,21 @@ public class CsvSerializerSession extends WriterSerializerSession implements Rec
 	/**
 	 * Formats a value for a CSV cell, handling byte[], primitive arrays, and nested structures.
 	 */
-	private Object formatForCsvCell(Object value) {
+	private Object formatForCsvCell(Object value, ClassMeta<?> declared, BeanPropertyMeta pMeta) {
 		if (value == null)
 			return null;
 		// An Optional is written as its content; an empty one is written as null.
 		if (value instanceof Optional<?> opt)
-			return formatForCsvCell(opt.orElse(null));
+			return formatForCsvCell(opt.orElse(null), getOptionalType(declared), pMeta);
+		// A string in an untyped slot that the reader would take for nested notation or a quoted string is quoted.
+		if (value instanceof String s && CsvParserSession.readsNotation(declared))
+			return CsvCellSerializer.escapeAmbiguous(s);
 		// Nested values always use the inline cell notation; Object.toString() text is never written.
 		// The parser reads that notation back by default (see CsvParser.Builder.allowNestedStructures).
 		var type = getClassMetaForObject(value);
 		if (value instanceof Map || value instanceof Collection || value instanceof Object[]
 				|| (type.isBean() && !(value instanceof Map)))
-			return new CsvCellSerializer(byteArrayFormat, nullValue).write(value, this);
+			return new CsvCellSerializer(byteArrayFormat, nullValue).write(value, declared, pMeta, this);
 		if (value instanceof byte[] value2) {
 			return byteArrayFormat == CsvByteArrayCellFormat.SEMICOLON_DELIMITED
 				? formatByteArraySemicolon(value2)
@@ -561,6 +566,32 @@ public class CsvSerializerSession extends WriterSerializerSession implements Rec
 		if (swapped instanceof Duration)
 			return swapped.toString();
 		return swapped;
+	}
+
+	/**
+	 * Resolves the dictionary name written as the type marker of a nested bean or map.
+	 *
+	 * @param declared The declared type of the slot.  <br>Can be <jk>null</jk> (an untyped slot).
+	 * @param actual The runtime type of the value.
+	 * @param pMeta The bean property the value belongs to.  <br>Can be <jk>null</jk>.
+	 * @return The dictionary name, or <jk>null</jk> if bean types are not written or the types are the same.
+	 */
+	String nestedTypeName(ClassMeta<?> declared, ClassMeta<?> actual, BeanPropertyMeta pMeta) {
+		return isAddBeanTypes() ? getBeanTypeName(this, declared == null ? object() : declared, actual, pMeta) : null;
+	}
+
+	/**
+	 * Returns the name of the property that holds the type marker of a nested value.
+	 *
+	 * @param actual The runtime type of the value.
+	 * @return The property name.
+	 */
+	String nestedTypePropertyName(ClassMeta<?> actual) {
+		return getBeanTypePropertyName(actual);
+	}
+
+	ClassMeta<?> optionalType(ClassMeta<?> declared) {
+		return getOptionalType(declared);
 	}
 
 	/**

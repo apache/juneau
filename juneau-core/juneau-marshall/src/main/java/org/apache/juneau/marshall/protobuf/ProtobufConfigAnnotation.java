@@ -55,6 +55,7 @@ public class ProtobufConfigAnnotation {
 
 			bool(a.nativeTypes()).ifPresent(b::nativeTypes);
 			integer(a.maxLength(), "maxLength").ifPresent(b::maxLength);
+			integer(a.typeFieldNumber(), "typeFieldNumber").ifPresent(b::typeFieldNumber);
 		}
 	}
 
@@ -79,6 +80,7 @@ public class ProtobufConfigAnnotation {
 
 			bool(a.addBeanTypes()).ifPresent(b::addBeanTypesProtobuf);
 			bool(a.nativeTypes()).ifPresent(b::nativeTypes);
+			integer(a.typeFieldNumber(), "typeFieldNumber").ifPresent(b::typeFieldNumber);
 		}
 	}
 }

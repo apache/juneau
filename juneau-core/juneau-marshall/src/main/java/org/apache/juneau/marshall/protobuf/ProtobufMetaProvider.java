@@ -43,4 +43,14 @@ public interface ProtobufMetaProvider {
 	 * @return The metadata.
 	 */
 	ProtobufClassMeta getProtobufClassMeta(ClassMeta<?> cm);
+
+	/**
+	 * Returns the field number that carries the bean type name of a message.
+	 *
+	 * <p>
+	 * No bean property may use this number.
+	 *
+	 * @return The reserved field number.
+	 */
+	int getTypeFieldNumber();
 }

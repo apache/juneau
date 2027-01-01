@@ -45,6 +45,9 @@ import org.apache.juneau.marshall.stream.*;
  *       map, collection, array and {@code Object} targets; {@link CsvParser.Builder#allowNestedStructures(boolean)
  *       allowNestedStructures(false)} reads every cell as plain text.  Text cells that are not valid notation are kept
  *       as-is when the target is {@code Object}.
+ *       A type name inside a nested {@code {_type:name;...}} cell is resolved through the bean dictionary and creates the
+ *       named bean; a name that does not resolve leaves the entry in a map.  A complete double-quoted string read into an
+ *       {@code Object} target is the text between the quotes.
  *   <li><b>Null marker</b> — {@link CsvParser.Builder#nullValue(String) nullValue("&lt;NULL&gt;")} (default); cells
  *       matching this are parsed as null.
  * </ul>

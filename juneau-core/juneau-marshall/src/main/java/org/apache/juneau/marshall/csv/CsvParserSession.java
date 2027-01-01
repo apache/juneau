@@ -173,7 +173,14 @@ public class CsvParserSession extends ReaderParserSession implements RecordReada
 
 		Object o = null;
 
-		if (sType.isArray()) {
+		if (sType.isByteArray()) {
+			// A byte[] is written as one cell (see the serializer), not as one row per byte.
+			var valueColIdx = Math.max(headers.indexOf("value"), 0);
+			var row = r.readRow();
+			if (row != null && valueColIdx < row.size())
+				o = readCellValue(row.get(valueColIdx), sType);
+
+		} else if (sType.isArray()) {
 			var elementType = sType.getElementType();
 			var list = list();
 			for (var row = r.readRow(); row != null; row = r.readRow())
@@ -200,11 +207,15 @@ public class CsvParserSession extends ReaderParserSession implements RecordReada
 		} else if (sType.isObject()) {
 			// For Object target type: return a list of maps (or a single map if one row)
 			var results = newGenericList();
+			var typeColName = getBeanTypePropertyName(sType);
 			for (var row = r.readRow(); row != null; row = r.readRow()) {
 				countPadding(headers, row);
 				var m = newGenericMap();
 				for (var i = 0; i < headers.size(); i++) {
 					var val = i < row.size() ? row.get(i) : null;
+					// The serializer writes an empty type column for rows that have no type name; it is not an entry.
+					if (eq(headers.get(i), typeColName) && ie(val))
+						continue;
 					m.put(headers.get(i), readCellValue(val, object()));
 				}
 				results.add(m);
@@ -256,8 +267,12 @@ public class CsvParserSession extends ReaderParserSession implements RecordReada
 		countPadding(headers, row);
 		if (eType == null || eType.isObject()) {
 			var m = newGenericMap();
+			var objectTypeColName = getBeanTypePropertyName(object());
 			for (var i = 0; i < headers.size(); i++) {
 				var val = i < row.size() ? row.get(i) : null;
+				// The serializer writes an empty type column for rows that have no type name; it is not an entry.
+				if (eq(headers.get(i), objectTypeColName) && ie(val))
+					continue;
 				m.put(headers.get(i), readCellValue(val, object()));
 			}
 			return m;
@@ -270,13 +285,15 @@ public class CsvParserSession extends ReaderParserSession implements RecordReada
 				var val = i < row.size() ? row.get(i) : null;
 				m.put(headers.get(i), readCellValue(val, object()));
 			}
-			if (m.containsKey(typeColName)) {
+			// An empty type column means the row is of the expected type itself (the serializer writes no name in that case).
+			if (nn(m.get(typeColName)) && ! m.get(typeColName).toString().trim().isEmpty()) {
 				var casted = cast(m, null, eType);
 				if (nn(casted) && ! eType.inner().isInstance(casted))
 					throw new ParseException(this, "Row type is not assignable to '%s'", eType);
 				return casted;
 			}
-			throw new ParseException(this, "Polymorphic type '%s' requires _type column for resolution", eType);
+			if (! eType.canCreateNewInstance(outer))
+				throw new ParseException(this, "Polymorphic type '%s' requires _type column for resolution", eType);
 		}
 		if (eType.isBean()) {
 			return readRowIntoBean(headers, row, eType, outer);
@@ -321,7 +338,7 @@ public class CsvParserSession extends ReaderParserSession implements RecordReada
 			var pm = m.getPropertyMeta(header);
 			if (pm != null) {
 				setCurrentProperty(pm);
-				var converted = readCellValue(val, (ClassMeta<?>) pm.getBeanInfo());
+				var converted = readCellValue(val, (ClassMeta<?>) pm.getBeanInfo(), pm);
 				pm.set(m, header, converted);
 				setCurrentProperty(null);
 			} else {
@@ -369,6 +386,16 @@ public class CsvParserSession extends ReaderParserSession implements RecordReada
 	 * All other values are converted via {@link #convertToType(Object, ClassMeta)}.
 	 */
 	private <T> T readCellValue(String val, ClassMeta<T> eType) throws ParseException {
+		return readCellValue(val, eType, null);
+	}
+
+	/**
+	 * Same as {@link #readCellValue(String, ClassMeta)}, for a value of a bean property.
+	 *
+	 * <p>
+	 * The property is consulted when a type name inside the cell is resolved through the bean dictionary.
+	 */
+	private <T> T readCellValue(String val, ClassMeta<T> eType, BeanPropertyMeta pMeta) throws ParseException {
 		if (val == null)
 			return null;
 		// Apply trimStrings at the cell level (before type conversion)
@@ -381,10 +408,16 @@ public class CsvParserSession extends ReaderParserSession implements RecordReada
 		try {
 			if (allowNestedStructures && !val.isEmpty() && readsNotation(eType)) {
 				var trimmed = isTrimStrings() ? val.trim() : val;
+				// A complete quoted string in an untyped cell is the text itself (the serializer quotes text that looks like notation).
+				if (eType.isObject() && trimmed.startsWith("\"")) {
+					var text = unquote(trimmed);
+					if (text != null)
+						return (T) text;
+				}
 				if (trimmed.startsWith("{") || trimmed.startsWith("[")) {
 					var parsed = readNestedCell(trimmed, eType);
 					if (parsed != null)
-						return convertToType(parsed, eType);
+						return convertToType(resolveNested(parsed, eType, pMeta), eType);
 				}
 			}
 			var csvParsed = readCsvCellValue(val, eType);
@@ -413,13 +446,80 @@ public class CsvParserSession extends ReaderParserSession implements RecordReada
 	}
 
 	/**
+	 * Returns the text of a string that is exactly one quoted string, or <jk>null</jk> if it is anything else.
+	 */
+	private static String unquote(String s) {
+		var sb = new StringBuilder();
+		for (var i = 1; i < s.length(); i++) {
+			var c = s.charAt(i);
+			if (c == '"')
+				return i == s.length() - 1 ? sb.toString() : null;
+			if (c == '\\' && i + 1 < s.length())
+				c = s.charAt(++i);
+			sb.append(c);
+		}
+		return null;
+	}
+
+	/**
+	 * Prepares a parsed cell for conversion to the target type.
+	 *
+	 * <p>
+	 * The inline cell notation yields plain strings, numbers, maps and lists.  The walk follows the target type through
+	 * collections, arrays, maps and bean properties, bottom-up, and does two things:
+	 * <ul>
+	 * 	<li>Replaces the text of each nested <c>byte[]</c> value with its decoded bytes.  A generic string-to-<c>byte[]</c>
+	 * 		conversion would encode the text itself instead of decoding it.
+	 * 	<li>Replaces each object carrying a type marker with the bean or map of the type it names, when the name resolves
+	 * 		through the bean dictionary.  The marker entry is not a property.  An object whose marker does not resolve is left as is.
+	 * </ul>
+	 *
+	 * @param parsed The value produced by the cell notation reader.
+	 * @param type The type the value is converted to.
+	 * @param pMeta The bean property the value belongs to, or <jk>null</jk>.
+	 * @return The value with its nested byte arrays decoded and its typed objects created.
+	 * @throws ParseException If a nested byte array cannot be decoded or a typed object cannot be created.
+	 */
+	private Object resolveNested(Object parsed, ClassMeta<?> type, BeanPropertyMeta pMeta) throws ParseException {
+		if (type.isByteArray())
+			return parsed instanceof String s ? or(readCsvCellValue(s, type), s) : parsed;
+		if (parsed instanceof List<?> list) {
+			var elementType = type.isArray() || type.isCollection() ? type.getElementType() : null;
+			var items = (List<Object>) list;
+			for (var i = 0; i < items.size(); i++)
+				items.set(i, resolveNested(items.get(i), or(elementType, object()), pMeta));
+		} else if (parsed instanceof Map<?,?> map) {
+			var entries = (Map<Object,Object>) map;
+			var target = type;
+			var typed = false;
+			var marker = getBeanTypePropertyName(type);
+			if (entries.get(marker) instanceof String name) {
+				var resolved = getClassMeta(name.trim(), pMeta, type);
+				if (resolved != null && (type.isObject() || type.inner().isAssignableFrom(resolved.inner()))) {
+					entries.remove(marker);
+					target = resolved;
+					typed = true;
+				}
+			}
+			for (var e : entries.entrySet()) {
+				var property = target.isMap() || ! target.isBean() ? null : target.getBeanMeta().getPropertyMeta(String.valueOf(e.getKey()));
+				var valueType = target.isMap() ? target.getValueType() : property == null ? null : (ClassMeta<?>)property.getBeanInfo();
+				e.setValue(resolveNested(e.getValue(), or(valueType, object()), property == null ? pMeta : property));
+			}
+			if (typed)
+				return convertToType(entries, target);
+		}
+		return parsed;
+	}
+
+	/**
 	 * Returns <jk>true</jk> if a cell of the specified target type may hold the inline <c>{k:v}</c> / <c>[v;v]</c> notation.
 	 *
 	 * <p>
 	 * Only beans, maps, collections, arrays (other than <c>byte[]</c> and primitive arrays, which have their own cell formats)
 	 * and <c>Object</c> targets qualify.  Text targets such as {@link CharSequence} always receive the raw cell.
 	 */
-	private static boolean readsNotation(ClassMeta<?> eType) {
+	static boolean readsNotation(ClassMeta<?> eType) {
 		if (eType.isCharSequence())
 			return false;
 		if (eType.isArray())

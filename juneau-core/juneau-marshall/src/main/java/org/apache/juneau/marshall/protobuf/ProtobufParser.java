@@ -84,6 +84,7 @@ public class ProtobufParser extends InputStreamParser implements ProtobufMetaPro
 
 		private boolean nativeTypes;
 		private int maxLength = DEFAULT_MAX_LENGTH;
+		private int typeFieldNumber = ProtobufClassMeta.MAX_FIELD_NUMBER;
 
 		/**
 		 * Constructor, default settings.
@@ -92,6 +93,7 @@ public class ProtobufParser extends InputStreamParser implements ProtobufMetaPro
 			consumes("application/protobuf,application/x-protobuf");
 			nativeTypes = env("ProtobufParser.nativeTypes", false);
 			maxLength = env("ProtobufParser.maxLength", DEFAULT_MAX_LENGTH);
+			typeFieldNumber = env("ProtobufParser.typeFieldNumber", ProtobufClassMeta.MAX_FIELD_NUMBER);
 		}
 
 		/**
@@ -104,6 +106,7 @@ public class ProtobufParser extends InputStreamParser implements ProtobufMetaPro
 			super(reqnn("copyFrom", copyFrom));
 			nativeTypes = copyFrom.nativeTypes;
 			maxLength = copyFrom.maxLength;
+			typeFieldNumber = copyFrom.typeFieldNumber;
 		}
 
 		/**
@@ -116,6 +119,7 @@ public class ProtobufParser extends InputStreamParser implements ProtobufMetaPro
 			super(reqnn("copyFrom", copyFrom));
 			nativeTypes = copyFrom.nativeTypes;
 			maxLength = copyFrom.maxLength;
+			typeFieldNumber = copyFrom.typeFieldNumber;
 		}
 
 		/**
@@ -157,6 +161,27 @@ public class ProtobufParser extends InputStreamParser implements ProtobufMetaPro
 			return this;
 		}
 
+		/**
+		 * The field number of the string field that carries the bean type name.
+		 *
+		 * <p>
+		 * When a message has this field, its value names the bean class that the message is read as.
+		 * The serializer must use the same number.
+		 *
+		 * <p>
+		 * No bean property may use this number.  The default is <c>536870911</c>, the largest legal protobuf field number.
+		 *
+		 * @param value The field number.
+		 * 	<br>Must be a legal protobuf field number outside the reserved <c>19000-19999</c> band.
+		 * @return This object.
+		 */
+		public Builder typeFieldNumber(int value) {
+			if (! ProtobufClassMeta.isValidTypeFieldNumber(value))
+				throw iaex("Invalid protobuf type field number: {0}", value);
+			typeFieldNumber = value;
+			return this;
+		}
+
 		@Override /* Overridden from Context.Builder<?> */
 		public ProtobufParser build() {
 			return cache(CACHE).build(ProtobufParser.class);
@@ -169,7 +194,7 @@ public class ProtobufParser extends InputStreamParser implements ProtobufMetaPro
 
 		@Override /* Overridden from Context.Builder<?> */
 		public HashKey hashKey() {
-			return HashKey.of(super.hashKey(), nativeTypes, maxLength);
+			return HashKey.of(super.hashKey(), nativeTypes, maxLength, typeFieldNumber);
 		}
 	}
 
@@ -188,6 +213,7 @@ public class ProtobufParser extends InputStreamParser implements ProtobufMetaPro
 	final boolean nativeTypes;
 
 	private final int maxLength;
+	private final int typeFieldNumber;
 
 	private final Map<ClassMeta<?>,ProtobufClassMeta> protobufClassMetas = new ConcurrentHashMap<>();
 	private final Map<BeanPropertyMeta,ProtobufBeanPropertyMeta> protobufBeanPropertyMetas = new ConcurrentHashMap<>();
@@ -201,6 +227,12 @@ public class ProtobufParser extends InputStreamParser implements ProtobufMetaPro
 		super(builder);
 		this.nativeTypes = builder.nativeTypes;
 		this.maxLength = builder.maxLength;
+		this.typeFieldNumber = builder.typeFieldNumber;
+	}
+
+	@Override /* Overridden from ProtobufMetaProvider */
+	public int getTypeFieldNumber() {
+		return typeFieldNumber;
 	}
 
 	/**
@@ -242,6 +274,7 @@ public class ProtobufParser extends InputStreamParser implements ProtobufMetaPro
 	@Override /* Overridden from InputStreamParser */
 	protected FluentMap<String,Object> properties() {
 		return super.properties()
-			.a("nativeTypes", nativeTypes);
+			.a("nativeTypes", nativeTypes)
+			.a("typeFieldNumber", typeFieldNumber);
 	}
 }

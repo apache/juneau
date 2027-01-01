@@ -97,6 +97,12 @@ public class IniSerializerSession extends WriterSerializerSession implements Rec
 		if (o == null)
 			return;
 		var aType = getClassMetaForObject(o);
+		// A root that is swapped to a bean or map is written in its swapped form.
+		var swap = aType.getSwap(this);
+		if (nn(swap) && (swap.getSwapClassMeta(this).isBean() || swap.getSwapClassMeta(this).isMap())) {
+			o = swap(swap, o);
+			aType = getClassMetaForObject(o);
+		}
 		if (!aType.isBean() && !aType.isMap())
 			throw new SerializeException(this, "INI format requires a bean or Map<String,?> at root. Got: %s", aType.inner().getName());
 		var w = getIniWriter(out);

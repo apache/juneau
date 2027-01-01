@@ -131,7 +131,7 @@ public class HjsonParserSession extends ReaderParserSession implements RecordRea
 	private Object readRootBraceless(HjsonTokenizer t, ClassMeta<?> type, String firstKey) throws IOException, ParseException, ExecutableException {
 		var result = newGenericMap();
 		// Same per-property type threading as readObject so braceless-root beans get typed-map keys.
-		var beanMeta = (type != null && type.isBean()) ? type.getBeanMeta() : null;
+		var beanMeta = getParseBeanMeta(type);
 		if (t.read().type() != HjsonTokenizer.TokenType.COLON)
 			throw new ParseException(this, "Expected : after key at line %s", t.getLine());
 		t.skipWhitespaceAndComments();
@@ -189,7 +189,7 @@ public class HjsonParserSession extends ReaderParserSession implements RecordRea
 		// When parsing a typed Bean, look up per-property ClassMetas so that nested Map<K,V> properties
 		// see their declared key/value types and the key coercion in the inner readObject can fire
 		// (matches JsonParserSession.readIntoBeanMap2 / readIntoMap2 pattern).
-		var beanMeta = (type != null && type.isBean()) ? type.getBeanMeta() : null;
+		var beanMeta = getParseBeanMeta(type);
 		t.skipWhitespaceAndComments();
 		var next = t.peek();
 		if (next.type() == HjsonTokenizer.TokenType.RBRACE) {

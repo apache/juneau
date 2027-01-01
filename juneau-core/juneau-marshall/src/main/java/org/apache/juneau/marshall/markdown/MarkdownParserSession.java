@@ -746,6 +746,12 @@ public class MarkdownParserSession extends ReaderParserSession implements Record
 			return (T) readPeriod(val);
 
 		try {
+			// A byte[] cell holds text in the configured binary format; decode it rather than taking its characters.
+			if (eType.isByteArray()) {
+				var swap = (ObjectSwap<T,Object>) eType.getSwap(this);
+				if (nn(swap))
+					return (T) unswap(swap, val, eType);
+			}
 			return convertToType(val, eType);
 		} catch (@SuppressWarnings("unused") Exception e) {
 			throw new ParseException(this, "Could not convert Markdown cell value '%s' to type '%s'.", val, eType);

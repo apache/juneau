@@ -104,6 +104,7 @@ public class ProtobufSerializer extends OutputStreamSerializer implements Protob
 
 		private boolean addBeanTypesProtobuf;
 		private boolean nativeTypes;
+		private int typeFieldNumber = ProtobufClassMeta.MAX_FIELD_NUMBER;
 
 		/**
 		 * Constructor, default settings.
@@ -112,6 +113,7 @@ public class ProtobufSerializer extends OutputStreamSerializer implements Protob
 			produces("application/protobuf");
 			addBeanTypesProtobuf = env("ProtobufSerializer.addBeanTypesProtobuf", false);
 			nativeTypes = env("ProtobufSerializer.nativeTypes", false);
+			typeFieldNumber = env("ProtobufSerializer.typeFieldNumber", ProtobufClassMeta.MAX_FIELD_NUMBER);
 		}
 
 		/**
@@ -124,6 +126,7 @@ public class ProtobufSerializer extends OutputStreamSerializer implements Protob
 			super(reqnn("copyFrom", copyFrom));
 			addBeanTypesProtobuf = copyFrom.addBeanTypesProtobuf;
 			nativeTypes = copyFrom.nativeTypes;
+			typeFieldNumber = copyFrom.typeFieldNumber;
 		}
 
 		/**
@@ -136,6 +139,7 @@ public class ProtobufSerializer extends OutputStreamSerializer implements Protob
 			super(reqnn("copyFrom", copyFrom));
 			addBeanTypesProtobuf = copyFrom.addBeanTypesProtobuf;
 			nativeTypes = copyFrom.nativeTypes;
+			typeFieldNumber = copyFrom.typeFieldNumber;
 		}
 
 		/**
@@ -181,6 +185,27 @@ public class ProtobufSerializer extends OutputStreamSerializer implements Protob
 			return this;
 		}
 
+		/**
+		 * The field number of the string field that carries the bean type name.
+		 *
+		 * <p>
+		 * The field is written first in a message when a bean type name is added (see {@link #addBeanTypes()} and
+		 * {@link #addRootType()}).  The parser must use the same number.
+		 *
+		 * <p>
+		 * No bean property may use this number.  The default is <c>536870911</c>, the largest legal protobuf field number.
+		 *
+		 * @param value The field number.
+		 * 	<br>Must be a legal protobuf field number outside the reserved <c>19000-19999</c> band.
+		 * @return This object.
+		 */
+		public Builder typeFieldNumber(int value) {
+			if (! ProtobufClassMeta.isValidTypeFieldNumber(value))
+				throw iaex("Invalid protobuf type field number: {0}", value);
+			typeFieldNumber = value;
+			return this;
+		}
+
 		@Override /* Overridden from Context.Builder<?> */
 		public Builder copy() {
 			return new Builder(this);
@@ -193,7 +218,7 @@ public class ProtobufSerializer extends OutputStreamSerializer implements Protob
 
 		@Override /* Overridden from Context.Builder<?> */
 		public HashKey hashKey() {
-			return HashKey.of(super.hashKey(), addBeanTypesProtobuf, nativeTypes);
+			return HashKey.of(super.hashKey(), addBeanTypesProtobuf, nativeTypes, typeFieldNumber);
 		}
 	}
 
@@ -211,6 +236,7 @@ public class ProtobufSerializer extends OutputStreamSerializer implements Protob
 
 	final boolean addBeanTypesProtobuf;
 	final boolean nativeTypes;
+	private final int typeFieldNumber;
 
 	private final Map<BeanPropertyMeta,ProtobufBeanPropertyMeta> protobufBeanPropertyMetas = new ConcurrentHashMap<>();
 	private final Map<ClassMeta<?>,ProtobufClassMeta> protobufClassMetas = new ConcurrentHashMap<>();
@@ -224,6 +250,12 @@ public class ProtobufSerializer extends OutputStreamSerializer implements Protob
 		super(builder);
 		this.addBeanTypesProtobuf = builder.addBeanTypesProtobuf;
 		this.nativeTypes = builder.nativeTypes;
+		this.typeFieldNumber = builder.typeFieldNumber;
+	}
+
+	@Override /* Overridden from ProtobufMetaProvider */
+	public int getTypeFieldNumber() {
+		return typeFieldNumber;
 	}
 
 	@Override /* Overridden from Context */
@@ -277,6 +309,7 @@ public class ProtobufSerializer extends OutputStreamSerializer implements Protob
 	protected FluentMap<String,Object> properties() {
 		return super.properties()
 			.a("addBeanTypesProtobuf", addBeanTypesProtobuf)
-			.a("nativeTypes", nativeTypes);
+			.a("nativeTypes", nativeTypes)
+			.a("typeFieldNumber", typeFieldNumber);
 	}
 }

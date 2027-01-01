@@ -285,6 +285,25 @@ public class ProtobufReader {
 	}
 
 	/**
+	 * Reads every byte that remains in the stream.
+	 *
+	 * @return The remaining bytes.  Never <jk>null</jk>.
+	 * @throws IOException If the underlying stream fails.
+	 */
+	public byte[] readRemaining() throws IOException {
+		return is.readAllBytes();
+	}
+
+	/**
+	 * Returns the maximum allowed wire-declared length of a length-delimited block.
+	 *
+	 * @return The maximum length, in bytes.
+	 */
+	int getMaxLength() {
+		return maxLength;
+	}
+
+	/**
 	 * Reads a length-delimited UTF-8 string.
 	 *
 	 * @return The decoded string.

@@ -132,7 +132,7 @@ public final class ShapeMatrix_Expectations {
 		broken("HtmlStrippedDoc", Outcome.MISMATCH, "value reads back differently (null or extra null entries)", "rootEmptyIntArray");
 		unsupported("MsgPack", "outside the precision supported by MessagePack", "propBigDecimal");
 		unsupported("MsgPack", "outside the range supported by MessagePack", "propBigIntegerBeyondLong");
-		unsupported("Parquet", "Parquet rows must all be of the same bean type", "rootListMixedSubclasses", "rootListMixedSubclassesNoTypes");
+		unsupported("Parquet", "Parquet rows must all be of the same bean type", "rootListMixedSubclassesNoTypes");
 		unsupported("Protobuf", "requires a bean root type", "rootMapStringBean", "rootMapIntBean", "rootListOfBeans", "rootListMixedSubclasses", "rootListMixedSubclassesNoTypes", "rootListOfMaps", "rootListOfLists", "rootByteArray", "rootIntArray", "rootStringArray", "rootObjectArray", "rootIntArray2d", "rootEmptyIntArray", "swapStringListElement", "swapStringMapValue", "rootOptionalBean", "rootOptionalString", "rootOptionalEmpty", "rootListWithNullElement");
 		unsupported("Prototext", "cannot represent a null element in a repeated field", "rootListWithNullElement");
 		unsupportedAll("Sse", "SseSerializer");

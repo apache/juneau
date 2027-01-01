@@ -27,12 +27,14 @@ import java.util.function.*;
  *
  * <p>
  * Names create {@link LinkedHashMap} nodes (document order is kept) and list positions create {@link ArrayList}
- * nodes.  Positions must be exactly <c>0..n-1</c> with no gaps.  A path cannot be both a value and a container, and a
+ * nodes.  A list position that no entry mentions is an empty container (such as an empty inner list, which writes no
+ * entries), and is built as an empty map placeholder.  A path cannot be both a value and a container, and a
  * repeated leaf path takes the last value.  Leaves are {@link String} or <jk>null</jk>.
  *
  * <p>
  * The tree is bounded by the number of entries times the path depth, which the parser's input and depth limits
- * already bound.  Gaps are rejected, so a large position such as <c>a[999999999]</c> never allocates a large list.
+ * already bound.  The number of unmentioned positions in the whole tree cannot exceed the number of entries, so a
+ * large position such as <c>a[999999999]</c> never allocates a large list.
  */
 @SuppressWarnings({
 	"java:S3776" // Branching is inherent to tree construction from flat keys
@@ -47,6 +49,8 @@ final class JavaPropsTree {
 	}
 
 	private final Node root = new Node();
+	private int entries;
+	private int gapBudget;
 	private final Supplier<Map<String,Object>> mapFactory;
 
 	/**
@@ -104,17 +108,19 @@ final class JavaPropsTree {
 			throw ioex("Key '%s' is both a value and a container", JavaPropsPath.join(path));
 		n.hasLeaf = true;
 		n.leaf = value;
+		entries++;
 	}
 
 	/**
 	 * Builds the structure.
 	 *
 	 * @return A {@link Map}, {@link List} or {@link String} (or <jk>null</jk>); an empty map if there were no entries.
-	 * @throws IOException If list positions are not contiguous from 0.
+	 * @throws IOException If the unmentioned list positions outnumber the entries.
 	 */
 	Object build() throws IOException {
 		if (isEmpty())
 			return mapFactory.get();
+		gapBudget = entries;
 		return build(root);
 	}
 
@@ -123,12 +129,14 @@ final class JavaPropsTree {
 			return n.leaf;
 		if (n.items != null) {
 			List<Object> l = los(n.items.size());
-			var expect = 0;
 			for (var e : n.items.entrySet()) {
-				if (e.getKey() != expect)
-					throw ioex("List indices must be contiguous from 0: expected [%s] but found [%s]", expect, e.getKey());
+				var gap = e.getKey() - l.size();
+				if (gap > gapBudget)
+					throw ioex("List index [%s] leaves too many unmentioned positions", e.getKey());
+				gapBudget -= gap;
+				for (var i = 0; i < gap; i++)
+					l.add(mapFactory.get());
 				l.add(build(e.getValue()));
-				expect++;
 			}
 			return l;
 		}

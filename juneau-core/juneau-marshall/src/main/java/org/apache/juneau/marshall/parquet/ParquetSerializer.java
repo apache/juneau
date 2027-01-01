@@ -304,6 +304,11 @@ public class ParquetSerializer extends OutputStreamSerializer implements Parquet
 	final int maxRecursionDepth;
 	final String nullKeyString;
 
+	@Override
+	protected final boolean isAddBeanTypes() {
+		return addBeanTypesParquet || super.isAddBeanTypes();
+	}
+
 	private final Map<BeanPropertyMeta,ParquetBeanPropertyMeta> parquetBeanPropertyMetas = new ConcurrentHashMap<>();
 	private final Map<ClassMeta<?>,ParquetClassMeta> parquetClassMetas = new ConcurrentHashMap<>();
 

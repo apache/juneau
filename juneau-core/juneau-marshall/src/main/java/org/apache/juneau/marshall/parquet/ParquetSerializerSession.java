@@ -173,6 +173,9 @@ public class ParquetSerializerSession extends OutputStreamSerializerSession impl
 	@Override
 	protected void doWrite(SerializerPipe pipe, Object o) throws IOException, SerializeException {
 		var out = nn(tracer) ? tracer.wrap(pipe.getOutputStream()) : pipe.getOutputStream();
+		rowTypes.clear();
+		typeColumn = null;
+		nullRows = false;
 		var rows = collectBeans(o);
 		if (rows.isEmpty()) {
 			writeEmptyFile(out);
@@ -191,11 +194,28 @@ public class ParquetSerializerSession extends OutputStreamSerializerSession impl
 		// collectBeans() always returns rows whose first element is a BeanMap (bean / collection / array /
 		// single-value roots, all BeanMap-wrapped) or a Map (string-keyed and non-string-keyed map roots),
 		// so those are the only two cases.
-		if (first instanceof BeanMap<?> first2) {
+		if (! rowTypes.isEmpty()) {
+			// Rows that carry a bean type name share one schema: the type column plus the union of the columns of every row type.
+			var types = new ArrayList<ClassMeta<?>>();
+			var samples = new ArrayList<Object>();
+			var seen = new HashSet<Class<?>>();
+			for (var r : rows) {
+				var bean = ((BeanMap<?>)r).getBean();
+				if (seen.add(bean.getClass())) {
+					types.add(getClassMetaForObject(bean));
+					samples.add(r);
+				}
+			}
+			schema = new ParquetSchemaBuilder(ctx.getMarshallingContext(), ctx.writeDatesAsTimestamp, ctx.cycleHandling, ctx.maxRecursionDepth, ctx.nativeLogicalTypes).session(this).buildUnionSchema(typeColumn, types, samples);
+		} else if (first instanceof BeanMap<?> first2) {
 			var elementType = getClassMetaForObject(first2.getBean());
 			// For collection root: use element type for flat row schema (root.name, root.age).
 			// Each collection element becomes one Parquet row. Avoids list column format issues.
 			schema = new ParquetSchemaBuilder(ctx.getMarshallingContext(), ctx.writeDatesAsTimestamp, ctx.cycleHandling, ctx.maxRecursionDepth, ctx.nativeLogicalTypes).session(this).buildSchema(elementType, first);
+			// A null element leaves every bean column null, so a marker column tells it apart from a bean whose properties are all null.
+			nullRows = ! (first2.getBean() instanceof ValueHolder) && rows.stream().anyMatch(ParquetSerializerSession::isNullPlaceholder);
+			if (nullRows)
+				schema = ParquetSchemaBuilder.withNullRowColumn(schema);
 		} else {
 			var mapFirst = (Map<?,?>) first;
 			if (!(((Map<?,?>) o).keySet().iterator().next() instanceof String)) {
@@ -376,7 +396,7 @@ public class ParquetSerializerSession extends OutputStreamSerializerSession impl
 				return List.of();
 			return collectBeans(inner);
 		}
-		// Parquet has no type-name column, so addRootType must not hide the root's real shape (map, collection or array).
+		// addRootType must not hide the root's real shape (map, collection or array).
 		var sType = getClassMetaForObject(o);
 		if (sType.isMap()) {
 			var m = (Map<?,?>) o;
@@ -427,15 +447,20 @@ public class ParquetSerializerSession extends OutputStreamSerializerSession impl
 				else
 					toUse = swapped;
 				var useType = getClassMetaForObject(toUse);
+				var rowTypeName = useType.isBean() && ! (toUse instanceof ValueHolder) ? getBeanTypeName(this, sType.getElementType(), useType, null) : null;
 				if (useType.isBean() && ! (toUse instanceof ValueHolder)) {
-					// Every row shares the first row's schema, so rows of another bean class would silently lose their own columns.
-					if (rowClass != null && rowClass != useType.inner())
+					// Every row shares the first row's schema, so rows of another bean class would silently lose their own columns,
+					// unless each row names its own type.
+					if (rowTypeName == null && rowClass != null && rowClass != useType.inner())
 						throw new SerializeException("Parquet rows must all be of the same bean type, but found %s and %s", rowClass.getName(), useType.inner().getName());
 					rowClass = useType.inner();
 				}
-				if (useType.isBean())
-					result.add(toBeanMap(toUse));
-				else
+				if (useType.isBean()) {
+					var row = toBeanMap(toUse);
+					if (nn(rowTypeName))
+						nameRowType(row, rowTypeName, useType);
+					result.add(row);
+				} else
 					result.add(toBeanMap(createWrapperBean(toUse)));
 			}
 			return result;
@@ -445,9 +470,23 @@ public class ParquetSerializerSession extends OutputStreamSerializerSession impl
 		}
 		var swapped = applySwap(o, sType);
 		var aType = getClassMetaForObject(swapped);
-		if (aType.isBean())
-			return List.of(toBeanMap(swapped));
+		if (aType.isBean()) {
+			var row = toBeanMap(swapped);
+			var rowTypeName = getBeanTypeName(this, getExpectedRootType(o), aType, null);
+			if (nn(rowTypeName))
+				nameRowType(row, rowTypeName, aType);
+			return List.of(row);
+		}
 		return List.of(toBeanMap(createWrapperBean(swapped)));
+	}
+
+	/** Records the bean type name to write in the type column of a row.  The column is named as the row's own type names it. */
+	private void nameRowType(BeanMap<?> row, String typeName, ClassMeta<?> rowType) throws SerializeException {
+		var column = getBeanTypePropertyName(rowType);
+		if (nn(typeColumn) && ! eq(typeColumn, column))
+			throw new SerializeException("Parquet rows must name their bean type in one column, but '%s' uses '%s' and the other rows use '%s'", rowType.inner().getName(), column, typeColumn);
+		typeColumn = column;
+		rowTypes.put(row, typeName);
 	}
 
 	/** Simple bean for wrapping non-bean values (Map is not convertible to BeanMap). */
@@ -754,6 +793,9 @@ public class ParquetSerializerSession extends OutputStreamSerializerSession impl
 
 	/** Names of the map properties (row-relative) whose values are lists; see {@link #writeMapListColumnChunk}. */
 	private Set<String> mapListProps = Set.of();
+	private String typeColumn;
+	private boolean nullRows;
+	private final Map<Object,String> rowTypes = new IdentityHashMap<>();
 
 	private static boolean isMapListValuePath(String path) {
 		return path.endsWith(".key_value.value.list.element");
@@ -1040,6 +1082,10 @@ public class ParquetSerializerSession extends OutputStreamSerializerSession impl
 	}
 
 	private Object getValueByPath(Object row, String path) throws SerializeException {
+		if (nn(typeColumn) && eq(path, typeColumn))
+			return rowTypes.get(row);
+		if (nullRows && eq(path, ParquetSchemaBuilder.NULL_ROW_COLUMN))
+			return isNullPlaceholder(row) ? Boolean.TRUE : null;
 		var parts = path.split("\\.");
 		var seen = Collections.newSetFromMap(new IdentityHashMap<Object,Boolean>());
 		seen.add(row);
