@@ -555,6 +555,8 @@ public class ParquetSerializerSession extends OutputStreamSerializerSession impl
 			return writeMapListColumnChunk(out, rows, col, path, true, chunkStart);
 		if (path.endsWith(".key_value.key") && mapListProps.contains(mapPropertyPath(path)))
 			return writeMapListColumnChunk(out, rows, col, path, false, chunkStart);
+		if (isListMapColumnPath(path))
+			return writeListMapColumnChunk(out, rows, col, path, chunkStart);
 		if (path.contains(".list.element"))
 			return writeListColumnChunk(out, rows, col, path, chunkStart);
 		if (isMapKeyValueColumnPath(path) || isMapValueSubColumn(path))
@@ -815,6 +817,91 @@ public class ParquetSerializerSession extends OutputStreamSerializerSession impl
 				result.add(mapPropertyPath(path));
 		}
 		return result;
+	}
+
+	// A map held by a list element (a list of maps, or a list of beans with a map property) uses two repetition levels:
+	// 1 for the list elements and 2 for the map entries.  Definition levels: 0=list null, 1=list empty, 2=element null,
+	// 3=map null, 4=map empty, 5=entry present (key column) or entry with a null value, 6=entry with a value.
+	private static final int LIST_MAP_KEY_MAX_DEF = 5;
+	private static final int LIST_MAP_VALUE_MAX_DEF = 6;
+	private static final int LIST_MAP_MAX_REP = 2;
+
+	/**
+	 * Returns true if the row-relative path is a key or value column of a map held by a list element.
+	 *
+	 * <p>
+	 * Only one list level and one map level are supported, and the map must come after the list
+	 * (for example <c>items.list.element.tags.key_value.key</c> or <c>maps.list.element.key_value.value</c>).
+	 *
+	 * @param path The row-relative column path.
+	 * @return <jk>true</jk> if the column belongs to a map inside a list element.
+	 */
+	static boolean isListMapColumnPath(String path) {
+		if (! (path.endsWith(".key_value.key") || path.endsWith(".key_value.value")))
+			return false;
+		var listIdx = path.indexOf(".list.element");
+		var mapIdx = path.indexOf(".key_value.");
+		return listIdx >= 0 && listDepth(path) == 1 && mapIdx == path.lastIndexOf(".key_value.");
+	}
+
+	private ColumnChunkMeta writeListMapColumnChunk(OutputStream out, List<?> rows, ParquetSchemaElement col, String path, long chunkStart) throws IOException, SerializeException {
+		var valueColumn = path.endsWith(".key_value.value");
+		var listIdx = path.indexOf(".list.element");
+		var listProp = path.substring(0, listIdx).split("\\.");
+		var mapIdx = path.indexOf(".key_value.");
+		var elementProps = path.substring(listIdx + ".list.element".length(), mapIdx);
+		var elementPath = elementProps.isEmpty() ? new String[0] : elementProps.substring(1).split("\\.");
+		var flattened = new ArrayList<FlattenedEntry>();
+		for (var row : rows) {
+			var list = stepPath(row, listProp);
+			if (list == null) {
+				flattened.add(new FlattenedEntry(null, 0, 0));
+				continue;
+			}
+			var elements = toList(list);
+			if (elements.isEmpty()) {
+				flattened.add(new FlattenedEntry(null, 1, 0));
+				continue;
+			}
+			var elementIdx = 0;
+			for (var element : elements) {
+				var elementRep = elementIdx++ == 0 ? 0 : 1;
+				var unwrapped = unwrapOptional(element);
+				if (unwrapped == null) {
+					flattened.add(new FlattenedEntry(null, 2, elementRep));
+					continue;
+				}
+				var map = (Map<?,?>)stepPath(unwrapped, elementPath);
+				if (map == null) {
+					flattened.add(new FlattenedEntry(null, 3, elementRep));
+				} else if (map.isEmpty()) {
+					flattened.add(new FlattenedEntry(null, 4, elementRep));
+				} else {
+					var entryIdx = 0;
+					for (var e : map.entrySet()) {
+						var entryRep = entryIdx++ == 0 ? elementRep : 2;
+						if (! valueColumn) {
+							flattened.add(new FlattenedEntry(mapKeyToStoredString(e.getKey()), LIST_MAP_KEY_MAX_DEF, entryRep));
+						} else {
+							var v = unwrapOptional(e.getValue());
+							flattened.add(new FlattenedEntry(v, v == null ? LIST_MAP_KEY_MAX_DEF : LIST_MAP_VALUE_MAX_DEF, entryRep));
+						}
+					}
+				}
+			}
+		}
+		return writeLeveledColumnChunk(out, col, flattened, valueColumn ? LIST_MAP_VALUE_MAX_DEF : LIST_MAP_KEY_MAX_DEF, LIST_MAP_MAX_REP, chunkStart);
+	}
+
+	/** Follows the property names in {@code parts} from {@code start}, returning null as soon as a value on the way is null. */
+	private Object stepPath(Object start, String[] parts) throws SerializeException {
+		Object current = start;
+		for (var i = 0; i < parts.length; i++) {
+			if (current == null)
+				return null;
+			current = toBeanMap(current).get(parts[i]);
+		}
+		return unwrapOptional(current);
 	}
 
 	private ColumnChunkMeta writeMapListColumnChunk(OutputStream out, List<?> rows, ParquetSchemaElement col, String path, boolean valueColumn, long chunkStart) throws IOException, SerializeException {

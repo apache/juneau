@@ -340,12 +340,24 @@ public final class ParquetSchemaBuilder {
 	}
 
 	/** Optional&lt;X&gt; → optional group with "value" child of type X (2.2). */
+	/** The number of Optional layers currently being expanded below a list element. */
+	private int optionalsInListElements;
+
 	private void addOptionalSchema(List<ParquetSchemaElement> elements, ClassMeta<?> cm, String name, String parentPath, boolean isRoot, Object sampleBean, Map<Class<?>,Integer> typesInProgress) {
 		var et = cm.getElementType();
 		Object innerSample = sampleBean instanceof Optional<?> sampleBean2 ? sampleBean2.orElse(null) : sampleBean;
 		var optPath = parentPath != null ? parentPath + "." + name : name;
 		elements.add(new ParquetSchemaElement(name, null, null, isRoot ? null : OPTIONAL, 1, null, null, null, null, optPath));
-		addSchemaElements(elements, et, "value", optPath, false, innerSample, typesInProgress);
+		// A map below an Optional held by a list element would read back wrapped in its own value group, so it is rejected.
+		var inListElement = optPath.contains(".list.element");
+		if (inListElement)
+			optionalsInListElements++;
+		try {
+			addSchemaElements(elements, et, "value", optPath, false, innerSample, typesInProgress);
+		} finally {
+			if (inListElement)
+				optionalsInListElements--;
+		}
 	}
 
 	private void addBeanSchema(List<ParquetSchemaElement> elements, ClassMeta<?> cm, String name, String parentPath, boolean isRoot, Object sampleBean, Map<Class<?>,Integer> typesInProgress) {
@@ -478,7 +490,9 @@ public final class ParquetSchemaBuilder {
 		// Resolve element type from sample when generics are erased (et is Object) for proper list-of-bean
 		// expansion into leaf columns (e.g. members.list.element.name, members.list.element.age)
 		var sampleCollection = extractSampleCollection(sampleBean);
-		if (ine(sampleCollection)) {
+		// A declared map element type with a known value type keeps its generics; the runtime class would erase them.
+		var declaredTypedMap = et.isMap() && neq(et.getValueType(), marshallingContext.getClassMeta(Object.class));
+		if (ine(sampleCollection) && ! declaredTypedMap) {
 			var first = sampleCollection.iterator().next();
 			if (first != null)
 				et = marshallingContext.getClassMeta(first.getClass());
@@ -514,10 +528,22 @@ public final class ParquetSchemaBuilder {
 			inner = inner.getElementType();
 		if ((inner.isCollection() || (inner.isArray() && !inner.isByteArray())) && !isSupportedMapListValue(vt, parentPath))
 			throw new SerializeException("Parquet does not support map values of collection or array type at '%s' unless the property is a map of lists of simple values. Wrap the values in a bean or use another format.", mapPath);
+		// A map held by a list element needs two repetition levels.  That layout is supported only for one list level,
+		// a single map level and a scalar value; anything else fails clearly instead of writing nulls.
+		if (mapPath.contains(".list.element") && (optionalsInListElements > 0 || ! isSupportedListMap(mapPath, vt)))
+			throw new SerializeException("Parquet does not support a map inside a list element at '%s' unless it is a single list of maps (or of beans with map properties) with simple values. Wrap the values in a bean or use another format.", mapPath);
 		elements.add(new ParquetSchemaElement(name, null, null, isRoot ? null : OPTIONAL, 1, CONVERTED_MAP, null, null, null, null));
 		elements.add(new ParquetSchemaElement("key_value", null, null, REPEATED, 2, null, null, null, null, null));
 		elements.add(new ParquetSchemaElement("key", TYPE_BYTE_ARRAY, null, REQUIRED, null, CONVERTED_UTF8, LOGICAL_TYPE_STRING, null, null, mapPath + ".key_value.key"));
 		addSchemaElements(elements, vt, "value", mapPath + ".key_value", false, null, typesInProgress);
+	}
+
+	/** A map held by a list element is supported with one list level, no enclosing map, and a scalar, byte array or untyped (stored as text) value. */
+	private static boolean isSupportedListMap(String mapPath, ClassMeta<?> valueType) {
+		var depth = 0;
+		for (var idx = 0; (idx = mapPath.indexOf(".list.element", idx)) >= 0; idx += 13)
+			depth++;
+		return depth == 1 && ! mapPath.contains(".key_value.") && (isScalarForm(valueType) || valueType.isObject() || valueType.isByteArray());
 	}
 
 	/** A map value list is supported when it is a plain list of scalars (no Optional) under a direct property of the root bean. */

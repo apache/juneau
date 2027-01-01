@@ -228,9 +228,9 @@ class ParquetNestedListRoundTrip_Test extends TestBase {
 		cols.put("list.element.a", new ArrayList<>(Arrays.asList(1, 2)));
 		cols.put("list.element.b", new ArrayList<>(Arrays.asList(1)));
 		var session = ParquetParser.DEFAULT.createSession().build();
-		var m = ParquetParserSession.class.getDeclaredMethod("assembleListNode", Map.class, int.class);
+		var m = ParquetParserSession.class.getDeclaredMethod("assembleListNode", Map.class, int.class, int.class);
 		m.setAccessible(true);
-		var e = assertThrows(java.lang.reflect.InvocationTargetException.class, () -> m.invoke(session, cols, 0));
+		var e = assertThrows(java.lang.reflect.InvocationTargetException.class, () -> m.invoke(session, cols, 0, 2));
 		assertTrue(e.getCause() instanceof ParseException);
 	}
 

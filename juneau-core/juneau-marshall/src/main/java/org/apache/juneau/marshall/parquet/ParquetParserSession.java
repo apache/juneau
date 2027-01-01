@@ -978,7 +978,9 @@ public class ParquetParserSession extends InputStreamParserSession implements Re
 			var path = String.join(".", cc.pathInSchema());
 			List<Object> values;
 			var trim = isTrimStrings();
-			if (isMapListValueColumnPath(path))
+			if (ParquetSerializerSession.isListMapColumnPath(rowRelativePath(path)))
+				values = readListMapColumnChunk(fileBytes, cc, path.endsWith(".key_value.value"), numRows, trim, maxLength, maxCount, budget);
+			else if (isMapListValueColumnPath(path))
 				values = readMapListColumnChunk(fileBytes, cc, true, numRows, trim, maxLength, maxCount, budget);
 			else if (path.endsWith(".key_value.key") && mapListProps.contains(mapPropertyPath(rowRelativePath(path))))
 				values = readMapListColumnChunk(fileBytes, cc, false, numRows, trim, maxLength, maxCount, budget);
@@ -1253,6 +1255,52 @@ public class ParquetParserSession extends InputStreamParserSession implements Re
 					}
 				}
 			}
+		}
+		while (result.size() < numRows)
+			result.add(null);
+		return result;
+	}
+
+	/**
+	 * Reads one column of a map held by a list element.
+	 *
+	 * <p>
+	 * Each row is <jk>null</jk> (null list) or a list with one slot per list element.  A slot is <jk>null</jk> for a null
+	 * element or a null map, and otherwise the list of the keys (or values) of the map.
+	 */
+	private static List<Object> readListMapColumnChunk(byte[] fileBytes, ColumnChunkMeta cc, boolean valueColumn, int numRows, boolean trimStrings, int maxLength, long maxCount, DecompressionBudget budget) throws ParseException {
+		var entries = readLeveledEntries(fileBytes, cc, valueColumn ? 6 : 5, 2, trimStrings, maxLength, maxCount, budget);
+		return foldListMapEntries(entries, numRows, maxCount, String.join(".", cc.pathInSchema()));
+	}
+
+	/**
+	 * Folds the (value, repetition level, definition level) entries of a list-map column into one list per row.
+	 *
+	 * <p>
+	 * Each row is null (no list) or holds one slot per element, and a slot is null (no element or no map) or the list of keys or values.
+	 */
+	static List<Object> foldListMapEntries(List<Object[]> entries, int numRows, long maxCount, String column) throws ParseException {
+		var result = new ArrayList<>(clampCapacity(numRows, maxCount));
+		List<Object> row = null;
+		List<Object> inner = null;
+		for (var e : entries) {
+			var val = e[0];
+			int rep = (Integer)e[1];
+			int def = (Integer)e[2];
+			if (rep == 0) {
+				row = def == 0 ? null : new ArrayList<>();
+				result.add(row);
+			}
+			if (def < 2)
+				continue;
+			if (row == null || (rep == 2 && inner == null))
+				throw new ParseException("Invalid repetition levels in column '%s'", column);
+			if (rep < 2) {
+				inner = def == 2 || def == 3 ? null : new ArrayList<>();
+				row.add(inner);
+			}
+			if (def >= 5)
+				inner.add(val);
 		}
 		while (result.size() < numRows)
 			result.add(null);
@@ -1710,11 +1758,19 @@ public class ParquetParserSession extends InputStreamParserSession implements Re
 		if (!elementType.isBean())
 			return groups;
 		var bm = elementType.getBeanMeta();
+		// A list whose elements hold a map is rebuilt by the nested-list assembly, which knows about the map columns.
+		var listMapProps = new HashSet<String>();
+		for (var fullPath : columnPaths) {
+			if (ParquetSerializerSession.isListMapColumnPath(rowRelativePath(fullPath)))
+				listMapProps.add(listPropertyPath(rowRelativePath(fullPath)));
+		}
 		for (var fullPath : columnPaths) {
 			if (!isListColumnPath(fullPath))
 				continue;
 			var rowRelPath = rowRelativePath(fullPath);
 			var listProp = listPropertyPath(rowRelPath);
+			if (listMapProps.contains(listProp))
+				continue;
 			var suffix = ".list.element.";
 			var suffixStart = listProp.length() + suffix.length();
 			var pMeta = rowRelPath.length() > suffixStart ? bm.getPropertyMeta(listProp) : null;
@@ -1741,7 +1797,8 @@ public class ParquetParserSession extends InputStreamParserSession implements Re
 	private static Map<String,List<String>> groupNestedListColumns(Set<String> columnPaths, ClassMeta<?> elementType, Set<String> legacyProps) {
 		var byProp = new LinkedHashMap<String,List<String>>();
 		for (var fullPath : columnPaths) {
-			if (! isListColumnPath(fullPath) || isMapKeyValueColumnPath(fullPath))
+			var isListMap = ParquetSerializerSession.isListMapColumnPath(rowRelativePath(fullPath));
+			if (! isListColumnPath(fullPath) || (isMapKeyValueColumnPath(fullPath) && ! isListMap))
 				continue;
 			var prop = listPropertyPath(rowRelativePath(fullPath));
 			if (! legacyProps.contains(prop))
@@ -1830,12 +1887,16 @@ public class ParquetParserSession extends InputStreamParserSession implements Re
 			var prop = listPropertyPath(rel);
 			cols.put(rel.substring(prop.length() + 1), columnData.get(fullPath).get(rowIndex));
 		}
-		return assembleListNode(cols, 0);
+		// When the elements hold maps, a struct of null leaves is a null element even in a list that is not nested in another list.
+		var hasListMap = columnPaths.stream().anyMatch(p -> ParquetSerializerSession.isListMapColumnPath(rowRelativePath(p)));
+		return assembleListNode(cols, 0, hasListMap ? 1 : 2);
 	}
 
-	private Object assembleListNode(Map<String,Object> cols, int listLevels) throws ParseException {
+	private Object assembleListNode(Map<String,Object> cols, int listLevels, int nullStructLevels) throws ParseException {
 		if (cols.size() == 1 && cols.containsKey(""))
 			return cols.get("");
+		if (cols.containsKey("key_value.key"))
+			return assembleListMap((List<?>)cols.get("key_value.key"), (List<?>)cols.get("key_value.value"));
 		var first = cols.keySet().iterator().next();
 		if (first.startsWith(LIST_ELEMENT)) {
 			var lists = new LinkedHashMap<String,List<?>>();
@@ -1855,7 +1916,7 @@ public class ParquetParserSession extends InputStreamParserSession implements Re
 					var rest = e.getKey().substring(LIST_ELEMENT.length());
 					sub.put(rest.startsWith(".") ? rest.substring(1) : rest, e.getValue().get(j));
 				}
-				result.add(assembleListNode(sub, listLevels + 1));
+				result.add(assembleListNode(sub, listLevels + 1, nullStructLevels));
 			}
 			return result;
 		}
@@ -1867,8 +1928,29 @@ public class ParquetParserSession extends InputStreamParserSession implements Re
 		}
 		var struct = new JsonMap();
 		for (var e : groups.entrySet())
-			struct.put(e.getKey(), assembleListNode(e.getValue(), listLevels));
-		return listLevels >= 2 && allNullLeaves(struct) ? null : struct;
+			struct.put(e.getKey(), assembleListNode(e.getValue(), listLevels, nullStructLevels));
+		return listLevels >= nullStructLevels && allNullStructLeaves(struct) ? null : struct;
+	}
+
+	/** Builds the map of one list element from the lists of its keys and values, or null when the element has no map. */
+	private Map<Object,Object> assembleListMap(List<?> keys, List<?> values) throws ParseException {
+		if (keys == null)
+			return null;
+		if (values == null || values.size() != keys.size())
+			throw new ParseException("Map key and value columns have different entry counts");
+		var result = new LinkedHashMap<Object,Object>();
+		for (var i = 0; i < keys.size(); i++) {
+			var k = keys.get(i);
+			result.put(ctx.nullKeyString.equals(String.valueOf(k)) ? null : k, values.get(i));
+		}
+		return result;
+	}
+
+	/** Returns true if every leaf of the struct is null; a map read from a list element (even an empty one) is a value, not a struct. */
+	private static boolean allNullStructLeaves(Object obj) {
+		if (obj == null)
+			return true;
+		return obj instanceof JsonMap obj2 && obj2.values().stream().allMatch(ParquetParserSession::allNullStructLeaves);
 	}
 
 	private record ListColumnInfo(String fullPath, String elementProp, ClassMeta<?> elementType) {}
@@ -1891,7 +1973,7 @@ public class ParquetParserSession extends InputStreamParserSession implements Re
 		var groups = new LinkedHashMap<String,MapColumnInfo>();
 		for (var fullPath : columnPaths) {
 			var rowRelPath = rowRelativePath(fullPath);
-			if (!isMapKeyValueColumnPath(rowRelPath))
+			if (!isMapKeyValueColumnPath(rowRelPath) || ParquetSerializerSession.isListMapColumnPath(rowRelPath))
 				continue;
 			var prop = mapPropertyPath(rowRelPath);
 			var info = groups.computeIfAbsent(prop, k -> new MapColumnInfo());
