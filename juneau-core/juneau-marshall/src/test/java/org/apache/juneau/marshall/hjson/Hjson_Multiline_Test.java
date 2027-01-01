@@ -28,7 +28,7 @@ import org.junit.jupiter.api.*;
  */
 class Hjson_Multiline_Test extends TestBase {
 
-	private static void rt(String v) throws Exception {
+	private static void rt(String v) {
 		var m = Map.of("k", v);
 		var out = HjsonSerializer.DEFAULT.write(m);
 		var back = HjsonParser.DEFAULT.read(out, Map.class, String.class, String.class);

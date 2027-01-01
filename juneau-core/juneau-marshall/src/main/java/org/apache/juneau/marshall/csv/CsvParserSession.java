@@ -382,16 +382,9 @@ public class CsvParserSession extends ReaderParserSession implements RecordReada
 			if (allowNestedStructures && !val.isEmpty() && readsNotation(eType)) {
 				var trimmed = isTrimStrings() ? val.trim() : val;
 				if (trimmed.startsWith("{") || trimmed.startsWith("[")) {
-					try {
-						var parsed = CsvCellParser.read(trimmed, nullValue, DEFAULT_MAX_PARSE_DEPTH);
-						if (parsed != null)
-							return convertToType(parsed, eType);
-					} catch (ParseException e) {
-						// An Object target may legitimately hold literal text such as "[draft]"; keep the raw string.
-						// Depth-limit violations are never swallowed.
-						if (!eType.isObject() || CsvCellParser.isDepthViolation(e))
-							throw e;
-					}
+					var parsed = readNestedCell(trimmed, eType);
+					if (parsed != null)
+						return convertToType(parsed, eType);
 				}
 			}
 			var csvParsed = readCsvCellValue(val, eType);
@@ -400,6 +393,22 @@ public class CsvParserSession extends ReaderParserSession implements RecordReada
 			return convertToType(val, eType);
 		} catch (InvalidDataConversionException | NumberFormatException e) {
 			throw new ParseException(e, "Could not convert CSV cell value '%s' to type '%s'.", val, eType);
+		}
+	}
+
+	/**
+	 * Parses inline nested notation, returning <jk>null</jk> if the cell should be read as plain text instead.
+	 */
+	private Object readNestedCell(String trimmed, ClassMeta<?> eType) throws ParseException {
+		try {
+			return CsvCellParser.read(trimmed, nullValue, DEFAULT_MAX_PARSE_DEPTH);
+		} catch (ParseException e) {
+			// An Object target may legitimately hold literal text that is not valid notation, such as an
+			// unterminated form like "[draft"; keep the raw string.
+			// Depth-limit violations are never swallowed.
+			if (!eType.isObject() || CsvCellParser.isDepthViolation(e))
+				throw e;
+			return null;
 		}
 	}
 

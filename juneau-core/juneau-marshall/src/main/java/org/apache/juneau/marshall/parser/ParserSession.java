@@ -990,8 +990,7 @@ public class ParserSession extends MarshallingSession {
 	protected final Object resolveNestedTypes(Object o, BeanPropertyMeta pMeta, ClassMeta<?> eType) {
 		if (o instanceof List<?> l) {
 			var list = (List<Object>)l;
-			for (var i = 0; i < list.size(); i++)
-				list.set(i, resolveNestedTypes(list.get(i), pMeta, eType));
+			list.replaceAll(x -> resolveNestedTypes(x, pMeta, eType));
 			return o;
 		}
 		if (o instanceof MarshalledMap m) {

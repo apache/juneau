@@ -114,7 +114,7 @@ public class HoconParserSession extends ReaderParserSession implements RecordRea
 			resolver.resolve();
 		}
 		var map = hoconToMap(root, type, null);
-		return (T) convertToBean(map, type);
+		return (T) convertToBean(map, type, null);
 	}
 
 	/*
@@ -545,7 +545,7 @@ public class HoconParserSession extends ReaderParserSession implements RecordRea
 					yield cast(map, pMeta0, type == null ? object() : type);
 				// A bean-typed element (e.g. inside a nested list) is bound here since only the root is bound afterwards.
 				if (type != null && type.isBean() && ! map.isEmpty())
-					yield convertToBean(map, type);
+					yield convertToBean(map, type, pMeta0);
 				yield map;
 			}
 			case ARRAY -> {
@@ -568,13 +568,13 @@ public class HoconParserSession extends ReaderParserSession implements RecordRea
 		return result;
 	}
 
-	private Object convertToBean(Object map, ClassMeta<?> type) throws ExecutableException, ParseException {
+	private Object convertToBean(Object map, ClassMeta<?> type, BeanPropertyMeta pMeta) throws ExecutableException, ParseException {
 		if (map == null)
 			return null;
 		if (type == null)
 			type = object();
 		if (map instanceof MarshalledMap mm) {
-			var casted = cast(mm, null, type);
+			var casted = cast(mm, pMeta, type);
 			if (casted != map && type.inner().isInstance(casted))
 				return casted;
 		} else if (map instanceof Map) {

@@ -409,8 +409,13 @@ public class TomlSerializerSession extends WriterSerializerSession implements Re
 	private void writeInlineTable(TomlWriter w, BeanMap<?> bm, String typeName, ClassMeta<?> declaredType) throws SerializeException {
 		var entered = push2(null, bm.getBean(), getClassMetaForObject(bm.getBean()));
 		try {
-			if (nn(entered))
+			if (nn(entered)) {
 				writeInlineTable0(w, bm, typeName, declaredType);
+			} else {
+				// Ignored recursion or depth exceeded: still emit a valid (empty) inline table.
+				w.inlineTableStart();
+				w.inlineTableEnd();
+			}
 		} finally {
 			pop();
 		}

@@ -128,7 +128,7 @@ public class IniSerializerSession extends WriterSerializerSession implements Rec
 			return;
 		var typeName = getBeanTypeName(this, declaredType, runtimeType, pMeta);
 		if (nn(typeName))
-			w.keyValue(getBeanTypePropertyName(runtimeType), typeName);
+			w.keyValue(getBeanTypePropertyName(declaredType), typeName);
 	}
 
 	private void writeBean(IniWriter w, BeanMap<?> m, String sectionPath) throws IOException, SerializeException {

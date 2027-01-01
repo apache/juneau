@@ -185,15 +185,22 @@ public class IniParserSession extends ReaderParserSession implements RecordReada
 	 * @param section The section's key/value pairs.  Can be <jk>null</jk>.
 	 * @param pMeta The property the section belongs to, used for its type dictionary.  Can be <jk>null</jk>.
 	 * @return The named type when it is assignable to the declared type, otherwise the declared type.
+	 * 	When the named type is used, its type entry is removed from the section.
 	 */
 	private ClassMeta<?> resolveSectionType(ClassMeta<?> type, Map<String,String> section, BeanPropertyMeta pMeta) {
 		if (section == null)
 			return type;
-		var typeName = unquote(section.get(getBeanTypePropertyName(type)));
+		var typePropName = getBeanTypePropertyName(type);
+		var typeName = unquote(section.get(typePropName));
 		if (typeName == null)
 			return type;
 		var resolved = getClassMeta(typeName, pMeta, type);
-		return nn(resolved) && type.inner().isAssignableFrom(resolved.inner()) ? resolved : type;
+		if (nn(resolved) && type.inner().isAssignableFrom(resolved.inner())) {
+			// The entry is metadata named by the declared type; the resolved bean may use a different type property name.
+			section.remove(typePropName);
+			return resolved;
+		}
+		return type;
 	}
 
 	private static String unquote(String s) {

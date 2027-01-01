@@ -418,7 +418,7 @@ public class PrototextParserSession extends ReaderParserSession implements Recor
 			}
 			var builder = (BuilderSwap<Object,Object>) targetType.getBuilderSwap(this);
 			if (nn(builder))
-				return builder.build(this, convertValue(val2, builder.getBuilderClassMeta(this)), (ClassMeta<Object>) targetType);
+				return builder.build(this, convertValue(val2, builder.getBuilderClassMeta(this)), targetType);
 			if (targetType.isBean()) {
 				var typeName = (String) val2.get(getBeanTypePropertyName(targetType));
 				var beanType = targetType;
