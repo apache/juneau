@@ -28,6 +28,7 @@ import java.util.function.*;
 
 import org.apache.jena.rdf.model.*;
 import org.apache.jena.riot.*;
+import org.apache.jena.vocabulary.*;
 import org.apache.juneau.commons.bean.*;
 import org.apache.juneau.commons.utils.*;
 import org.apache.juneau.marshall.*;
@@ -117,6 +118,7 @@ public class RdfSerializerSession extends WriterSerializerSession {
 	}
 
 	private final Model model;
+	private int anonCount;
 	private final Property pRoot;
 	private final Property pValue;
 	private final Lang lang;
@@ -274,7 +276,7 @@ public class RdfSerializerSession extends WriterSerializerSession {
 			if (rbm.hasBeanUri())
 				uri = rbm.getBeanUriProperty().get(bm, null);
 			String uri2 = getUri(uri);
-			n = m.createResource(uri2);
+			n = nn(uri2) ? m.createResource(uri2) : anon();
 			writeBeanMap(bm, (Resource)n, typeName);
 
 		} else if (sType.isMap() || (nn(wType) && wType.isMap())) { // HTT: 1 residual branch -- the "wType.isMap()" right-hand sub-check is evaluated only when sType.isMap()==false AND nn(wType)==true, but the only concrete Delegate wrapper reaching this far, DelegateMap (internal.DelegateMap#getBeanInfo()), always returns a MAP-category ClassMeta, so sType.isMap() is already true before wType is even consulted; the sub-check's own "true" outcome is therefore never separately exercised (short-circuited away every time). Same root cause as the isCollectionOrArray() check below.
@@ -288,7 +290,7 @@ public class RdfSerializerSession extends WriterSerializerSession {
 				writeBeanMap(o2, (Resource)n, typeName); // HTT: unreachable -- see guard above.
 			} else { // HTT: the residual "goto" jump instruction that would exit the if-block above is unreachable -- see guard above; every actual invocation takes this else branch directly.
 				var m2 = (Map)o;
-				n = m.createResource();
+				n = anon();
 				writeMap(m2, (Resource)n, sType);
 			}
 
@@ -308,9 +310,9 @@ public class RdfSerializerSession extends WriterSerializerSession {
 				writeToMultiProperties(c, eType, bpm, attrName, parentResource);
 			} else {
 				n = switch (f) {
-					case BAG -> writeToContainer(c, eType, m.createBag());
+					case BAG -> writeToContainer(c, eType, anonContainer(RDF.Bag));
 					case LIST -> writeToList(c, eType);
-					default -> writeToContainer(c, eType, m.createSeq());
+					default -> writeToContainer(c, eType, anonContainer(RDF.Seq));
 				};
 			}
 
@@ -402,6 +404,33 @@ public class RdfSerializerSession extends WriterSerializerSession {
 		});
 	}
 
+	/**
+	 * Creates a blank node with a label that is unique within this session and repeatable between runs, so the order
+	 * in which the statements are emitted does not vary from run to run.
+	 */
+	private Resource anon() {
+		return model.createResource(new AnonId("b" + anonCount++));
+	}
+
+	private Container anonContainer(Resource type) {
+		var r = anon();
+		r.addProperty(RDF.type, type);
+		return type.equals(RDF.Bag) ? model.getBag(r) : model.getSeq(r);
+	}
+
+	private RDFList anonList(List<RDFNode> l) {
+		if (l.isEmpty())
+			return model.createList();
+		RDFNode rest = RDF.nil.inModel(model);
+		for (var i = l.size() - 1; i >= 0; i--) {
+			var cell = anon();
+			cell.addProperty(RDF.first, l.get(i));
+			cell.addProperty(RDF.rest, rest);
+			rest = cell;
+		}
+		return rest.as(RDFList.class);
+	}
+
 	private Container writeToContainer(Collection c, ClassMeta<?> type, Container list) throws SerializeException {
 		var elementType = type.getElementType();
 		c.forEach(x -> list.add(writeAnything(x, false, elementType, null, null, null)));
@@ -412,7 +441,7 @@ public class RdfSerializerSession extends WriterSerializerSession {
 		var elementType = type.getElementType();
 		List<RDFNode> l = listOfSize(c.size());
 		c.forEach(x -> l.add(writeAnything(x, false, elementType, null, null, null)));
-		return model.createList(l.iterator());
+		return anonList(l);
 	}
 
 	private void writeToMultiProperties(Collection c, ClassMeta<?> sType, BeanPropertyMeta bpm, String attrName, Resource parentResource) throws SerializeException {
@@ -452,7 +481,7 @@ public class RdfSerializerSession extends WriterSerializerSession {
 			if (nn(n)) {
 				Resource r;
 				if (n.isLiteral()) {
-					r = model.createResource();
+					r = anon();
 					r.addProperty(pValue, n);
 				} else {
 					r = n.asResource();

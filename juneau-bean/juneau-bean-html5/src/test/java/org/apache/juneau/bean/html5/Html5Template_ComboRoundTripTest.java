@@ -68,10 +68,9 @@ class Html5Template_ComboRoundTripTest extends ComboRoundTripTest_Base {
 			.jsonl("{\"a\":{\"action\":\"http://myaction\"},\"c\":[{\"_type\":\"input\",\"a\":{\"type\":\"text\",\"name\":\"v1\",\"value\":123}},{\"_type\":\"input\",\"a\":{\"type\":\"text\",\"name\":\"v2\",\"value\":true}}]}\n")
 			.json5l("{\"a\":{\"action\":\"http://myaction\"},\"c\":[{\"_type\":\"input\",\"a\":{\"type\":\"text\",\"name\":\"v1\",\"value\":123}},{\"_type\":\"input\",\"a\":{\"type\":\"text\",\"name\":\"v2\",\"value\":true}}]}\n")
 			.protobuf("FAFFFFFF0F04666F726D0A190A06616374696F6E120F687474703A2F2F6D79616374696F6E1233FAFFFFFF0F05696E7075740A0C0A04747970651204746578740A0A0A046E616D65120276310A0C0A0576616C756512033132331234FAFFFFFF0F05696E7075740A0C0A04747970651204746578740A0A0A046E616D65120276320A0D0A0576616C7565120474727565")
-			.skipParse("protobuf") // round trip: elements of mixed type cannot share one repeated field
 			.ini("_type = form\nc = [{_type:'input',a:{type:'text',name:'v1',value:123}},{_type:'input',a:{type:'text',name:'v2',value:true}}]\n\n[a]\naction = http://myaction\n")
 			.prototext("_type: \"form\"\na {action: \"http://myaction\"\n}\nc: [\"<input type=\\'text\\' name=\\'v1\\' value=\\'123\\'/>\", \"<input type=\\'text\\' name=\\'v2\\' value=\\'true\\'/>\"]\n")
-			.skipParse("prototext") // round trip: elements of mixed type cannot share one repeated field
+			.skipParse("prototext") // round trip: prototext writes mixed-type list elements as their HTML text, which cannot be read back as elements
 			.yaml("a: \n  action: \"http://myaction\"\nc: \n  - _type: input\n    a: \n      type: text\n      name: v1\n      value: 123\n  - _type: input\n    a: \n      type: text\n      name: v2\n      value: true")
 			.yamlT("a: \n  action: \"http://myaction\"\nc: \n  - t: input\n    a: \n      type: text\n      name: v1\n      value: 123\n  - t: input\n    a: \n      type: text\n      name: v2\n      value: true")
 			.yamlR("a: \n  action: \"http://myaction\"\nc: \n  - _type: input\n    a: \n      type: text\n      name: v1\n      value: 123\n  - _type: input\n    a: \n      type: text\n      name: v2\n      value: true")

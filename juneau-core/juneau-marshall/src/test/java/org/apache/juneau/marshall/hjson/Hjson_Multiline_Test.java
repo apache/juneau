@@ -35,38 +35,38 @@ class Hjson_Multiline_Test extends TestBase {
 		assertEquals(m, back, out);
 	}
 
-	@Test void a01_plainMultiline() throws Exception {
+	@Test void a01_plainMultiline() {
 		rt("line1\nline2");
 	}
 
-	@Test void a02_indentedContinuationLine() throws Exception {
+	@Test void a02_indentedContinuationLine() {
 		rt("line1\n  indented\nline3");
 	}
 
-	@Test void a03_leadingSpacesOnFirstLine() throws Exception {
+	@Test void a03_leadingSpacesOnFirstLine() {
 		rt("  lead\nsecond");
 	}
 
 
-	@Test void a05_tabIndentedContinuationLine() throws Exception {
+	@Test void a05_tabIndentedContinuationLine() {
 		rt("a\n\tb");
 	}
 
-	@Test void a06_tripleQuoteInsideValue() throws Exception {
+	@Test void a06_tripleQuoteInsideValue() {
 		rt("a\n\'\'\'b");
 	}
 
-	@Test void a07_carriageReturn() throws Exception {
+	@Test void a07_carriageReturn() {
 		rt("a\r\nb");
 	}
 
-	@Test void a08_parseTabIndentedMultiline() throws Exception {
+	@Test void a08_parseTabIndentedMultiline() {
 		var m = (Map<?,?>)HjsonParser.DEFAULT.read("{\n  k:\n    \'\'\'\n    a\n\tb\n    \'\'\'\n}", Map.class, String.class, String.class);
 		assertNotNull(m.get("k"));
 	}
 
 
-	@Test void b01_valueEndingWithNewlineIsWritten() throws Exception {
+	@Test void b01_valueEndingWithNewlineIsWritten() {
 		assertFalse(HjsonSerializer.DEFAULT.write(Map.of("k", "a\nb\n")).isEmpty());
 	}
 }

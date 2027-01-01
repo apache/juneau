@@ -1759,12 +1759,10 @@ public class ParquetParserSession extends InputStreamParserSession implements Re
 					structSegments.add(tail.contains(".") ? tail.substring(0, tail.indexOf('.')) : tail);
 				}
 			}
-			if (! hasStruct || isOptionalElement(elementType, prop, e.getValue().get(0)))
-				continue;
 			// With no type information, a lone "value" segment is an Optional wrapper, which the plain path already handles.
-			if (! resolvesToBean(elementType, prop) && structSegments.size() == 1 && structSegments.contains("value"))
-				continue;
-			result.put(prop, e.getValue());
+			var loneValueWrapper = ! resolvesToBean(elementType, prop) && structSegments.size() == 1 && structSegments.contains("value");
+			if (hasStruct && ! isOptionalElement(elementType, prop, e.getValue().get(0)) && ! loneValueWrapper)
+				result.put(prop, e.getValue());
 		}
 		return result;
 	}
@@ -2173,11 +2171,19 @@ public class ParquetParserSession extends InputStreamParserSession implements Re
 	 */
 	@SuppressWarnings("unchecked")
 	private Object decodeBinary(Object value, ClassMeta<?> type) throws ParseException {
-		if (value == null || type == null)
+		if (value == null)
 			return value;
 		if (type.isByteArray()) {
 			var swap = type.getSwap(this);
 			return value instanceof String && nn(swap) ? unswap(swap, value, type) : value;
+		}
+		if (type.isOptional()) {
+			var elementType = type.getElementType();
+			// The column of an Optional<byte[]> holds the text form as raw bytes, so the text is read back from them first.
+			var swap = elementType.isByteArray() ? elementType.getSwap(this) : null;
+			if (value instanceof byte[] raw && nn(swap))
+				return decodeBinary(new String(raw, StandardCharsets.UTF_8), elementType);
+			return decodeBinary(value, elementType);
 		}
 		if (type.isBean() && value instanceof Map<?,?> map) {
 			var bm = type.getBeanMeta();
@@ -2199,6 +2205,7 @@ public class ParquetParserSession extends InputStreamParserSession implements Re
 	}
 
 	/** Unwraps ValueHolder map {value: X} to X when target is scalar; else converts via MarshallingSession. */
+	@SuppressWarnings("java:S3358") // The shape test reads clearest as one chained conditional.
 	private Object unwrapValueHolder(Object row, ClassMeta<?> targetType) throws ParseException {
 		if (!(row instanceof Map<?,?> row2))
 			return convertToType(row, targetType);

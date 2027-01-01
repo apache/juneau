@@ -117,12 +117,9 @@ public final class ShapeMatrix_Expectations {
 	}
 
 	static {
-		unsupported("Json", "cannot be represented in JSON", "propSpecialDoubles");
-		unsupported("Jsonl", "cannot be represented in JSON", "propSpecialDoubles");
-		unsupported("Json5l", "cannot be represented in JSON", "propSpecialDoubles");
 		unsupported("Jcs", "BigDecimal value exceeds", "propBigDecimal");
 		unsupported("Jcs", "BigInteger value exceeds", "propBigIntegerBeyondLong");
-		unsupported("Jcs", "NaN is not permitted", "propSpecialDoubles");
+		broken("Jcs", Outcome.MISMATCH, "negative zero is written as 0 (RFC 8785), so it reads back as positive zero", "propSpecialDoubles");
 		unsupported("Ini", "INI format requires a bean or Map", "rootListOfBeans", "rootListMixedSubclasses", "rootListMixedSubclassesNoTypes", "rootListOfMaps", "rootListOfLists", "rootByteArray", "rootIntArray", "rootStringArray", "rootObjectArray", "rootIntArray2d", "rootEmptyIntArray", "swapStringListElement", "rootOptionalBean", "rootOptionalString", "rootOptionalEmpty", "rootListWithNullElement");
 		unsupported("Csv", "CSV rows must all be of the same bean type", "rootListMixedSubclasses", "rootListMixedSubclassesNoTypes");
 		broken("Html", Outcome.MISMATCH, "value reads back differently (null or extra null entries)", "rootListOfMaps");
@@ -130,8 +127,6 @@ public final class ShapeMatrix_Expectations {
 		broken("HtmlDoc", Outcome.PARSE_ERROR, "output cannot be parsed back", "rootEmptyIntArray");
 		broken("HtmlStrippedDoc", Outcome.MISMATCH, "value reads back differently (null or extra null entries)", "rootListOfMaps");
 		broken("HtmlStrippedDoc", Outcome.MISMATCH, "value reads back differently (null or extra null entries)", "rootEmptyIntArray");
-		unsupported("MsgPack", "outside the precision supported by MessagePack", "propBigDecimal");
-		unsupported("MsgPack", "outside the range supported by MessagePack", "propBigIntegerBeyondLong");
 		unsupported("Parquet", "Parquet rows must all be of the same bean type", "rootListMixedSubclassesNoTypes");
 		unsupported("Protobuf", "requires a bean root type", "rootMapStringBean", "rootMapIntBean", "rootListOfBeans", "rootListMixedSubclasses", "rootListMixedSubclassesNoTypes", "rootListOfMaps", "rootListOfLists", "rootByteArray", "rootIntArray", "rootStringArray", "rootObjectArray", "rootIntArray2d", "rootEmptyIntArray", "swapStringListElement", "swapStringMapValue", "rootOptionalBean", "rootOptionalString", "rootOptionalEmpty", "rootListWithNullElement");
 		unsupported("Prototext", "cannot represent a null element in a repeated field", "rootListWithNullElement");

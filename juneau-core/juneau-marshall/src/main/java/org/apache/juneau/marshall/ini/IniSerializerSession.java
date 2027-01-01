@@ -83,7 +83,7 @@ public class IniSerializerSession extends WriterSerializerSession implements Rec
 	}
 
 	@Override /* RecordWritable */
-	public RecordWriter writeRecords(Object output) throws IOException {
+	public RecordWriter writeRecords(Object output) {
 		return RecordAdapter.writer(this, output);
 	}
 

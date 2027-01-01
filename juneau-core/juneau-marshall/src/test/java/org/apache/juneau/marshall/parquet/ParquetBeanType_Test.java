@@ -72,6 +72,7 @@ class ParquetBeanType_Test extends TestBase {
 
 	@Marshalled(typeName="tagged")
 	public static class Tagged implements Shape {
+		@SuppressWarnings("java:S116") // The field name is the name of the type column.
 		public String _type;
 		public Tagged() { /* Public no-arg constructor required for Juneau bean recognition. */ }
 	}
@@ -179,5 +180,24 @@ class ParquetBeanType_Test extends TestBase {
 	void a13_typeNameUnknownToTheTargetTypeIsNotResolved() throws Exception {
 		var bytes = TYPED.write(l(new Circle(1)));
 		assertThrows(ParseException.class, () -> ParquetParser.DEFAULT.read(bytes, List.class, Other.class));
+	}
+
+	@Test
+	void a14_nullElementOfPolymorphicListKeepsNullAndAddsNoValueColumn() throws Exception {
+		var bytes = TYPED.write(l(new Circle(1), null, new Square(2)));
+		var out = roundTrip(TYPED, l(new Circle(1), null, new Square(2)));
+		assertEquals(3, out.size());
+		assertEquals(1, ((Circle)out.get(0)).radius);
+		assertNull(out.get(1));
+		assertEquals(2, ((Square)out.get(2)).side);
+		var text = new String(bytes, java.nio.charset.StandardCharsets.ISO_8859_1);
+		assertFalse(text.contains("value"), "spurious value column");
+		assertTrue(text.contains("_null"));
+	}
+
+	@Test
+	void a15_listWithoutNullIsUnchanged() throws Exception {
+		var bytes = TYPED.write(l(new Circle(1), new Square(2)));
+		assertFalse(new String(bytes, java.nio.charset.StandardCharsets.ISO_8859_1).contains("_null"));
 	}
 }

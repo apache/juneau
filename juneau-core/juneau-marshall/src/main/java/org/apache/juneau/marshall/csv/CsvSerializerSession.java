@@ -286,9 +286,19 @@ public class CsvSerializerSession extends WriterSerializerSession implements Rec
 					var headerClass = entryType.inner();
 					// Bean or DynaBean path: header row = property names + optional _type
 					var addComma = Flag.create();
-					bm.getProperties().values().stream().filter(BeanPropertyMeta::canRead).forEach(x -> {
+					var readableProps = bm.getProperties().values().stream().filter(BeanPropertyMeta::canRead).toList();
+					// A dynamic ("*") property has no fixed column: it contributes one column per key found in the rows.
+					var dynaKeys = readableProps.stream().anyMatch(BeanPropertyMeta::isDyna) ? collectDynaKeys(l, headerClass, bm) : List.<String>of();
+					var columns = new ArrayList<Map.Entry<BeanPropertyMeta,String>>();
+					readableProps.forEach(x -> {
+						if (x.isDyna())
+							dynaKeys.forEach(k -> columns.add(Map.entry(x, k)));
+						else
+							columns.add(Map.entry(x, x.getName()));
+					});
+					columns.forEach(x -> {
 						addComma.ifSet(() -> w.w(',')).set();
-						w.writeEntry(x.getName());
+						w.writeEntry(x.getValue());
 					});
 					// Always append _type when addBeanTypes or addRootType to support polymorphic parsing
 					if (addTypeColumn && ine(typeColName)) {
@@ -296,12 +306,11 @@ public class CsvSerializerSession extends WriterSerializerSession implements Rec
 						w.writeEntry(typeColName);
 					}
 					w.append('\n');
-					var readableProps = bm.getProperties().values().stream().filter(BeanPropertyMeta::canRead).toList();
 					l.forEach(x -> {
 						var addComma2 = Flag.create();
 						if (x == null) {
 							// Null entry: write null marker for each column
-							readableProps.forEach(y -> {
+							columns.forEach(y -> {
 								addComma2.ifSet(() -> w.w(',')).set();
 								w.writeEntry(nullValue);
 							});
@@ -321,12 +330,13 @@ public class CsvSerializerSession extends WriterSerializerSession implements Rec
 									"CSV rows must all be of the same bean type because the header row comes from the first row. First row is %s but found %s with different columns. Serialize each type separately or use a format that supports mixed types.",
 									headerClass.getName(), objForBean.getClass().getName()));
 							BeanMap<?> bean = toBeanMap(objForBean);
-							readableProps.forEach(y -> {
+							columns.forEach(y -> {
 								addComma2.ifSet(() -> w.w(',')).set();
-								var value = y.get(bean, y.getName());
+								var pm = y.getKey();
+								var value = pm.get(bean, y.getValue());
 								value = formatIfDateOrDuration(value);
 								value = applyPropertySwap(value);
-								value = formatForCsvCell(value, (ClassMeta<?>)y.getBeanInfo(), y);
+								value = formatForCsvCell(value, (ClassMeta<?>)pm.getBeanInfo(), pm);
 								// Use toString() to respect trimStrings setting on String values
 								if (value instanceof String value2) value = toString(value2);
 								w.writeEntry(or(value, nullValue));
@@ -577,7 +587,10 @@ public class CsvSerializerSession extends WriterSerializerSession implements Rec
 	 * @return The dictionary name, or <jk>null</jk> if bean types are not written or the types are the same.
 	 */
 	String nestedTypeName(ClassMeta<?> declared, ClassMeta<?> actual, BeanPropertyMeta pMeta) {
-		return isAddBeanTypes() ? getBeanTypeName(this, declared == null ? object() : declared, actual, pMeta) : null;
+		if (! isAddBeanTypes())
+			return null;
+		var slotType = declared == null ? object() : declared;
+		return getBeanTypeName(this, slotType, actual, pMeta);
 	}
 
 	/**
@@ -590,6 +603,7 @@ public class CsvSerializerSession extends WriterSerializerSession implements Rec
 		return getBeanTypePropertyName(actual);
 	}
 
+	@SuppressWarnings("java:S1452") // The wildcard is the type the framework's getOptionalType returns.
 	ClassMeta<?> optionalType(ClassMeta<?> declared) {
 		return getOptionalType(declared);
 	}
@@ -615,6 +629,21 @@ public class CsvSerializerSession extends WriterSerializerSession implements Rec
 
 	void exitInline() {
 		pop();
+	}
+
+	/**
+	 * Collects the dynamic property keys of all rows, in order of first appearance.
+	 */
+	private List<String> collectDynaKeys(Collection<?> rows, Class<?> headerClass, BeanMeta<?> bm) {
+		var keys = new LinkedHashSet<String>();
+		rows.stream().filter(x -> x != null).forEach(x -> {
+			var swapped = applySwap(x, getClassMetaForObject(x));
+			var objForBean = getClassMetaForObject(swapped).isBean() ? swapped : x;
+			if (headerClass.isInstance(objForBean)) {
+				toBeanMap(objForBean).keySet().stream().filter(k -> ! bm.getProperties().containsKey(k)).forEach(keys::add);
+			}
+		});
+		return new ArrayList<>(keys);
 	}
 
 	CsvWriter getCsvWriter(SerializerPipe out) {

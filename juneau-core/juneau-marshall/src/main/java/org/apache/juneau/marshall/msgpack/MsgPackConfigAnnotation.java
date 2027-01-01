@@ -77,6 +77,7 @@ public class MsgPackConfigAnnotation {
 			MsgPackConfig a = ai.inner();
 
 			bool(a.addBeanTypes()).ifPresent(b::addBeanTypesMsgPack);
+			bool(a.numberStringFallback()).ifPresent(b::numberStringFallback);
 		}
 	}
 }

@@ -200,6 +200,8 @@ public class ParquetSerializerSession extends OutputStreamSerializerSession impl
 			var samples = new ArrayList<Object>();
 			var seen = new HashSet<Class<?>>();
 			for (var r : rows) {
+				if (isNullPlaceholder(r))
+					continue;
 				var bean = ((BeanMap<?>)r).getBean();
 				if (seen.add(bean.getClass())) {
 					types.add(getClassMetaForObject(bean));
@@ -207,6 +209,10 @@ public class ParquetSerializerSession extends OutputStreamSerializerSession impl
 				}
 			}
 			schema = new ParquetSchemaBuilder(ctx.getMarshallingContext(), ctx.writeDatesAsTimestamp, ctx.cycleHandling, ctx.maxRecursionDepth, ctx.nativeLogicalTypes).session(this).buildUnionSchema(typeColumn, types, samples);
+			// A null element has no bean type, so a marker column tells it apart from a row whose columns are all null.
+			nullRows = rows.stream().anyMatch(ParquetSerializerSession::isNullPlaceholder);
+			if (nullRows)
+				schema = ParquetSchemaBuilder.withNullRowColumn(schema);
 		} else if (first instanceof BeanMap<?> first2) {
 			var elementType = getClassMetaForObject(first2.getBean());
 			// For collection root: use element type for flat row schema (root.name, root.age).

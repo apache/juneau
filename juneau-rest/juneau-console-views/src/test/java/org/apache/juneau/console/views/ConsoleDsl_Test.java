@@ -118,7 +118,7 @@ class ConsoleDsl_Test extends TestBase {
 		assertEquals("L", ConsoleDsl.timelineSource("L", "/h").label);
 	}
 
-	@Test void a01d_busFactories() throws Exception {
+	@Test void a01d_busFactories() {
 		var policy = ConsoleDsl.busPolicy().downstream("app.rows", false).build();
 		try (var bus = ConsoleDsl.serverBus(policy)) {
 			assertInstanceOf(RowFrames.class, ConsoleDsl.rowFrames(bus, "app.rows"));

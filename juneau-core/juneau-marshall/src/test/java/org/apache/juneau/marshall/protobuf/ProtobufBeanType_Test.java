@@ -19,6 +19,7 @@ package org.apache.juneau.marshall.protobuf;
 import static org.apache.juneau.commons.utils.Shorts.*;
 import static org.junit.jupiter.api.Assertions.*;
 
+import java.io.*;
 import java.util.*;
 
 import org.apache.juneau.*;
@@ -83,7 +84,7 @@ class ProtobufBeanType_Test extends TestBase {
 	private static final ProtobufParser PARSER = ProtobufParser.DEFAULT;
 
 	@Test
-	void a01_interfaceRoot() throws Exception {
+	void a01_interfaceRoot() throws IOException {
 		var bytes = TYPED.write(new Circle(3));
 		var o = PARSER.read(bytes, Shape.class);
 		assertInstanceOf(Circle.class, o);
@@ -91,7 +92,7 @@ class ProtobufBeanType_Test extends TestBase {
 	}
 
 	@Test
-	void a02_interfacePropertyListAndMap() throws Exception {
+	void a02_interfacePropertyListAndMap() throws IOException {
 		var h = new Holder();
 		h.shape = new Square(4);
 		h.shapes = l(new Circle(1), new Square(2));
@@ -106,7 +107,7 @@ class ProtobufBeanType_Test extends TestBase {
 	}
 
 	@Test
-	void a03_concreteDeclaredTypeWithSubclassValue() throws Exception {
+	void a03_concreteDeclaredTypeWithSubclassValue() throws IOException {
 		var d = new Derived();
 		d.x = 1;
 		d.y = 2;
@@ -119,7 +120,7 @@ class ProtobufBeanType_Test extends TestBase {
 	}
 
 	@Test
-	void a04_flagOffIsUnchanged() throws Exception {
+	void a04_flagOffIsUnchanged() {
 		var h = new Holder();
 		h.shape = new Square(4);
 		var typed = TYPED.write(h);
@@ -130,7 +131,7 @@ class ProtobufBeanType_Test extends TestBase {
 	}
 
 	@Test
-	void a05_customTypeFieldNumber() throws Exception {
+	void a05_customTypeFieldNumber() throws IOException {
 		var s = ProtobufSerializer.create().addBeanTypes().addRootType().typeFieldNumber(99).build();
 		var p = ProtobufParser.create().typeFieldNumber(99).build();
 		var bytes = s.write(new Circle(7));
@@ -142,7 +143,7 @@ class ProtobufBeanType_Test extends TestBase {
 	}
 
 	@Test
-	void a06_typeFieldAfterNumberedFields() throws Exception {
+	void a06_typeFieldAfterNumberedFields() throws IOException {
 		// Message with radius (field 1) first, then the type field.
 		var w = new java.io.ByteArrayOutputStream();
 		var pw = new ProtobufWriter(w);
@@ -156,7 +157,7 @@ class ProtobufBeanType_Test extends TestBase {
 	}
 
 	@Test
-	void a07_unknownTypeNameFails() throws Exception {
+	void a07_unknownTypeNameFails() {
 		var w = new java.io.ByteArrayOutputStream();
 		var pw = new ProtobufWriter(w);
 		pw.writeTag(ProtobufClassMeta.MAX_FIELD_NUMBER, WireType.LEN);
@@ -168,7 +169,7 @@ class ProtobufBeanType_Test extends TestBase {
 	}
 
 	@Test
-	void a08_missingTypeNameForInterfaceFails() throws Exception {
+	void a08_missingTypeNameForInterfaceFails() {
 		var bytes = ProtobufSerializer.DEFAULT.write(new Circle(3));
 		var e = assertThrows(ParseException.class, () -> PARSER.read(bytes, Shape.class));
 		assertTrue(e.getMessage().contains("has no bean type name"), e.getMessage());
@@ -176,28 +177,31 @@ class ProtobufBeanType_Test extends TestBase {
 
 	@Test
 	void a09_reservedFieldNumberIsRejected() {
-		var e = assertThrows(SerializeException.class, () -> ProtobufSerializer.DEFAULT.write(new Reserved()));
+		var reserved = new Reserved();
+		var e = assertThrows(SerializeException.class, () -> ProtobufSerializer.DEFAULT.write(reserved));
 		assertTrue(e.getMessage().contains("reserved for the bean type name"), e.getMessage());
 	}
 
 	@Test
 	void a10_invalidTypeFieldNumberIsRejected() {
-		assertThrows(IllegalArgumentException.class, () -> ProtobufSerializer.create().typeFieldNumber(0));
-		assertThrows(IllegalArgumentException.class, () -> ProtobufSerializer.create().typeFieldNumber(19500));
-		assertThrows(IllegalArgumentException.class, () -> ProtobufParser.create().typeFieldNumber(536870912));
+		var serializerBuilder = ProtobufSerializer.create();
+		var parserBuilder = ProtobufParser.create();
+		assertThrows(IllegalArgumentException.class, () -> serializerBuilder.typeFieldNumber(0));
+		assertThrows(IllegalArgumentException.class, () -> serializerBuilder.typeFieldNumber(19500));
+		assertThrows(IllegalArgumentException.class, () -> parserBuilder.typeFieldNumber(536870912));
 		assertTrue(ProtobufClassMeta.isValidTypeFieldNumber(1));
 		assertTrue(ProtobufClassMeta.isValidTypeFieldNumber(536870911));
 	}
 
 	@Test
-	void a11_sameTypeIsNotTagged() throws Exception {
+	void a11_sameTypeIsNotTagged() {
 		// A declared type identical to the runtime type never carries a type name.
 		var plain = ProtobufSerializer.create().addBeanTypes().build();
 		assertArrayEquals(ProtobufSerializer.DEFAULT.write(new Circle(3)), plain.write(new Circle(3)));
 	}
 
 	@Test
-	void a12_configAnnotation() throws Exception {
+	void a12_configAnnotation() {
 		@ProtobufConfig(typeFieldNumber="77")
 		class C {}
 		var s = ProtobufSerializer.create().applyAnnotations(C.class).build();

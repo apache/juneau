@@ -81,6 +81,26 @@ public @interface MsgPackConfig {
 	String maxLength() default "";
 
 	/**
+	 * Write numbers that MessagePack cannot hold as strings.
+	 *
+	 * <p>
+	 * If <js>"true"</js>, a {@link java.math.BigDecimal} that a 64-bit float cannot hold exactly and a
+	 * {@link java.math.BigInteger} outside the 64-bit integer range are written as strings instead of throwing an exception.
+	 *
+	 * <ul class='values'>
+	 * 	<li><js>"true"</js>
+	 * 	<li><js>"false"</js> (default)
+	 * </ul>
+	 *
+	 * <h4 class='section'>See Also:</h4><ul>
+	 * 	<li class='jm'>{@link MsgPackSerializer.Builder#numberStringFallback()}
+	 * </ul>
+	 *
+	 * @return The annotation value.
+	 */
+	String numberStringFallback() default "";
+
+	/**
 	 * Optional rank for this config.
 	 *
 	 * <p>

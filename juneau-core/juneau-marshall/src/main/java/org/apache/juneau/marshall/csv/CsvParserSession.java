@@ -450,12 +450,13 @@ public class CsvParserSession extends ReaderParserSession implements RecordReada
 	 */
 	private static String unquote(String s) {
 		var sb = new StringBuilder();
-		for (var i = 1; i < s.length(); i++) {
-			var c = s.charAt(i);
+		var i = 1;
+		while (i < s.length()) {
+			var c = s.charAt(i++);
 			if (c == '"')
-				return i == s.length() - 1 ? sb.toString() : null;
-			if (c == '\\' && i + 1 < s.length())
-				c = s.charAt(++i);
+				return i == s.length() ? sb.toString() : null;
+			if (c == '\\' && i < s.length())
+				c = s.charAt(i++);
 			sb.append(c);
 		}
 		return null;
@@ -481,13 +482,16 @@ public class CsvParserSession extends ReaderParserSession implements RecordReada
 	 * @throws ParseException If a nested byte array cannot be decoded or a typed object cannot be created.
 	 */
 	private Object resolveNested(Object parsed, ClassMeta<?> type, BeanPropertyMeta pMeta) throws ParseException {
+		if (type.isOptional())
+			return resolveNested(parsed, type.getElementType(), pMeta);
 		if (type.isByteArray())
 			return parsed instanceof String s ? or(readCsvCellValue(s, type), s) : parsed;
 		if (parsed instanceof List<?> list) {
 			var elementType = type.isArray() || type.isCollection() ? type.getElementType() : null;
 			var items = (List<Object>) list;
-			for (var i = 0; i < items.size(); i++)
-				items.set(i, resolveNested(items.get(i), or(elementType, object()), pMeta));
+			// A ListIterator rather than List.replaceAll, because resolving an element throws a checked exception.
+			for (var it = items.listIterator(); it.hasNext();)
+				it.set(resolveNested(it.next(), or(elementType, object()), pMeta));
 		} else if (parsed instanceof Map<?,?> map) {
 			var entries = (Map<Object,Object>) map;
 			var target = type;
@@ -503,7 +507,11 @@ public class CsvParserSession extends ReaderParserSession implements RecordReada
 			}
 			for (var e : entries.entrySet()) {
 				var property = target.isMap() || ! target.isBean() ? null : target.getBeanMeta().getPropertyMeta(String.valueOf(e.getKey()));
-				var valueType = target.isMap() ? target.getValueType() : property == null ? null : (ClassMeta<?>)property.getBeanInfo();
+				ClassMeta<?> valueType = null;
+				if (target.isMap())
+					valueType = target.getValueType();
+				else if (nn(property))
+					valueType = (ClassMeta<?>)property.getBeanInfo();
 				e.setValue(resolveNested(e.getValue(), or(valueType, object()), property == null ? pMeta : property));
 			}
 			if (typed)

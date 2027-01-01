@@ -539,7 +539,6 @@ class Html5_ComboRoundTripTest extends ComboRoundTripTest_Base {
 			.jsonl("{\"_type\":\"a\",\"a\":{\"href\":\"http://foo\"},\"c\":[\"bar\",{\"_type\":\"b\",\"a\":null,\"c\":[\"bbb\"]},\"baz\"]}\n")
 			.json5l("{\"_type\":\"a\",\"a\":{\"href\":\"http://foo\"},\"c\":[\"bar\",{\"_type\":\"b\",\"a\":null,\"c\":[\"bbb\"]},\"baz\"]}\n")
 			.protobuf("FAFFFFFF0F01610A120A0468726566120A687474703A2F2F666F6F1203626172120CFAFFFFFF0F01621203626262120362617A")
-			.skipParse("protobuf") // round trip: a bean inside an Object-typed element is read back as a string
 			.ini("_type = a\nc = ['bar',{_type:'b',c:['bbb']},'baz']\n\n[a]\nhref = http://foo\n")
 			.prototext("_type: \"a\"\na {href: \"http://foo\"\n}\nc: [\"bar\", \"<b>bbb</b>\", \"baz\"]\n")
 			.yaml("_type: a\na: \n  href: \"http://foo\"\nc: \n  - bar\n  - _type: b\n    c: \n      - bbb\n  - baz")
@@ -811,7 +810,6 @@ class Html5_ComboRoundTripTest extends ComboRoundTripTest_Base {
 			.jsonl("{\"_type\":\"abbr\",\"a\":{\"title\":\"foo\"},\"c\":[\"bar\",{\"_type\":\"b\",\"a\":null,\"c\":[\"bbb\"]},\"baz\"]}\n")
 			.json5l("{\"_type\":\"abbr\",\"a\":{\"title\":\"foo\"},\"c\":[\"bar\",{\"_type\":\"b\",\"a\":null,\"c\":[\"bbb\"]},\"baz\"]}\n")
 			.protobuf("FAFFFFFF0F04616262720A0C0A057469746C651203666F6F1203626172120CFAFFFFFF0F01621203626262120362617A")
-			.skipParse("protobuf") // round trip: a bean inside an Object-typed element is read back as a string
 			.ini("_type = abbr\nc = ['bar',{_type:'b',c:['bbb']},'baz']\n\n[a]\ntitle = foo\n")
 			.prototext("_type: \"abbr\"\na {title: \"foo\"\n}\nc: [\"bar\", \"<b>bbb</b>\", \"baz\"]\n")
 			.yaml("_type: abbr\na: \n  title: foo\nc: \n  - bar\n  - _type: b\n    c: \n      - bbb\n  - baz")
@@ -947,10 +945,9 @@ class Html5_ComboRoundTripTest extends ComboRoundTripTest_Base {
 			.jsonl("{\"_type\":\"address\",\"a\":null,\"c\":[\"foo\",{\"_type\":\"a\",\"a\":{\"href\":\"bar\"},\"c\":[\"baz\"]},{\"_type\":\"a\",\"a\":{\"href\":\"qux\"},\"c\":[\"quux\"]}]}\n")
 			.json5l("{\"_type\":\"address\",\"a\":null,\"c\":[\"foo\",{\"_type\":\"a\",\"a\":{\"href\":\"bar\"},\"c\":[\"baz\"]},{\"_type\":\"a\",\"a\":{\"href\":\"qux\"},\"c\":[\"quux\"]}]}\n")
 			.protobuf("FAFFFFFF0F07616464726573731203666F6F1219FAFFFFFF0F01610A0B0A04687265661203626172120362617A121AFAFFFFFF0F01610A0B0A04687265661203717578120471757578")
-			.skipParse("protobuf") // round trip: elements of mixed type cannot share one repeated field
 			.ini("_type = address\nc = ['foo',{_type:'a',a:{href:'bar'},c:['baz']},{_type:'a',a:{href:'qux'},c:['quux']}]\n")
 			.prototext("_type: \"address\"\nc: [\"foo\", \"<a href=\\'bar\\'>baz</a>\", \"<a href=\\'qux\\'>quux</a>\"]\n")
-			.skipParse("prototext") // round trip: elements of mixed type cannot share one repeated field
+			.skipParse("prototext") // round trip: mixed-type list elements are written as text, which cannot be read back as elements
 			.yaml("_type: address\nc: \n  - foo\n  - _type: a\n    a: \n      href: bar\n    c: \n      - baz\n  - _type: a\n    a: \n      href: qux\n    c: \n      - quux")
 			.yamlT("t: address\nc: \n  - foo\n  - t: a\n    a: \n      href: bar\n    c: \n      - baz\n  - t: a\n    a: \n      href: qux\n    c: \n      - quux")
 			.yamlR("_type: address\nc: \n  - foo\n  - _type: a\n    a: \n      href: bar\n    c: \n      - baz\n  - _type: a\n    a: \n      href: qux\n    c: \n      - quux")
@@ -997,10 +994,9 @@ class Html5_ComboRoundTripTest extends ComboRoundTripTest_Base {
 			.jsonl("{\"_type\":\"aside\",\"a\":null,\"c\":[{\"_type\":\"h1\",\"a\":null,\"c\":[\"header1\"]},{\"_type\":\"p\",\"a\":null,\"c\":[\"foo\"]}]}\n")
 			.json5l("{\"_type\":\"aside\",\"a\":null,\"c\":[{\"_type\":\"h1\",\"a\":null,\"c\":[\"header1\"]},{\"_type\":\"p\",\"a\":null,\"c\":[\"foo\"]}]}\n")
 			.protobuf("FAFFFFFF0F0561736964651211FAFFFFFF0F026831120768656164657231120CFAFFFFFF0F01701203666F6F")
-			.skipParse("protobuf") // round trip: elements of mixed type cannot share one repeated field
 			.ini("_type = aside\nc = [{_type:'h1',c:['header1']},{_type:'p',c:['foo']}]\n")
 			.prototext("_type: \"aside\"\nc: [\"<h1>header1</h1>\", \"<p>foo</p>\"]\n")
-			.skipParse("prototext") // round trip: elements of mixed type cannot share one repeated field
+			.skipParse("prototext") // round trip: mixed-type list elements are written as text, which cannot be read back as elements
 			.yaml("_type: aside\nc: \n  - _type: h1\n    c: \n      - header1\n  - _type: p\n    c: \n      - foo")
 			.yamlT("t: aside\nc: \n  - t: h1\n    c: \n      - header1\n  - t: p\n    c: \n      - foo")
 			.yamlR("_type: aside\nc: \n  - _type: h1\n    c: \n      - header1\n  - _type: p\n    c: \n      - foo")
@@ -1053,10 +1049,9 @@ class Html5_ComboRoundTripTest extends ComboRoundTripTest_Base {
 			.jsonl("{\"_type\":\"audio\",\"a\":{\"controls\":\"controls\"},\"c\":[{\"_type\":\"source\",\"a\":{\"src\":\"foo.ogg\",\"type\":\"audio/ogg\"}},{\"_type\":\"source\",\"a\":{\"src\":\"foo.mp3\",\"type\":\"audio/mpeg\"}}]}\n")
 			.json5l("{\"_type\":\"audio\",\"a\":{\"controls\":\"controls\"},\"c\":[{\"_type\":\"source\",\"a\":{\"src\":\"foo.ogg\",\"type\":\"audio/ogg\"}},{\"_type\":\"source\",\"a\":{\"src\":\"foo.mp3\",\"type\":\"audio/mpeg\"}}]}\n")
 			.protobuf("FAFFFFFF0F05617564696F0A140A08636F6E74726F6C731208636F6E74726F6C73122FFAFFFFFF0F06736F757263650A0E0A037372631207666F6F2E6F67670A110A04747970651209617564696F2F6F67671230FAFFFFFF0F06736F757263650A0E0A037372631207666F6F2E6D70330A120A0474797065120A617564696F2F6D706567")
-			.skipParse("protobuf") // round trip: elements of mixed type cannot share one repeated field
 			.ini("_type = audio\nc = [{_type:'source',a:{src:'foo.ogg',type:'audio/ogg'}},{_type:'source',a:{src:'foo.mp3',type:'audio/mpeg'}}]\n\n[a]\ncontrols = controls\n")
 			.prototext("_type: \"audio\"\na {controls: \"controls\"\n}\nc: [\"<source src=\\'foo.ogg\\' type=\\'audio/ogg\\'/>\", \"<source src=\\'foo.mp3\\' type=\\'audio/mpeg\\'/>\"]\n")
-			.skipParse("prototext") // round trip: elements of mixed type cannot share one repeated field
+			.skipParse("prototext") // round trip: mixed-type list elements are written as text, which cannot be read back as elements
 			.yaml("_type: audio\na: \n  controls: controls\nc: \n  - _type: source\n    a: \n      src: foo.ogg\n      type: audio/ogg\n  - _type: source\n    a: \n      src: foo.mp3\n      type: audio/mpeg")
 			.yamlT("t: audio\na: \n  controls: controls\nc: \n  - t: source\n    a: \n      src: foo.ogg\n      type: audio/ogg\n  - t: source\n    a: \n      src: foo.mp3\n      type: audio/mpeg")
 			.yamlR("_type: audio\na: \n  controls: controls\nc: \n  - _type: source\n    a: \n      src: foo.ogg\n      type: audio/ogg\n  - _type: source\n    a: \n      src: foo.mp3\n      type: audio/mpeg")
@@ -1103,10 +1098,9 @@ class Html5_ComboRoundTripTest extends ComboRoundTripTest_Base {
 			.jsonl("{\"_type\":\"p\",\"a\":null,\"c\":[\"foo\",{\"_type\":\"bdi\",\"a\":null,\"c\":\"\u0625\u064a\u0627\u0646\"},\"bar\"]}\n")
 			.json5l("{\"_type\":\"p\",\"a\":null,\"c\":[\"foo\",{\"_type\":\"bdi\",\"a\":null,\"c\":\"\u0625\u064a\u0627\u0646\"},\"bar\"]}\n")
 			.protobuf("FAFFFFFF0F01701203666F6F1213FAFFFFFF0F036264691208D8A5D98AD8A7D9861203626172")
-			.skipParse("protobuf") // round trip: elements of mixed type cannot share one repeated field
 			.ini("_type = p\nc = ['foo',{_type:'bdi',c:'\u0625\u064a\u0627\u0646'},'bar']\n")
 			.prototext("_type: \"p\"\nc: [\"foo\", \"<bdi>\u0625\u064a\u0627\u0646</bdi>\", \"bar\"]\n")
-			.skipParse("prototext") // round trip: elements of mixed type cannot share one repeated field
+			.skipParse("prototext") // round trip: mixed-type list elements are written as text, which cannot be read back as elements
 			.yaml("_type: p\nc: \n  - foo\n  - _type: bdi\n    c: \u0625\u064a\u0627\u0646\n  - bar")
 			.yamlT("t: p\nc: \n  - foo\n  - t: bdi\n    c: \u0625\u064a\u0627\u0646\n  - bar")
 			.yamlR("_type: p\nc: \n  - foo\n  - _type: bdi\n    c: \u0625\u064a\u0627\u0646\n  - bar")
@@ -1152,10 +1146,9 @@ class Html5_ComboRoundTripTest extends ComboRoundTripTest_Base {
 			.jsonl("{\"_type\":\"p\",\"a\":null,\"c\":[\"foo\",{\"_type\":\"bdo\",\"a\":{\"dir\":\"rtl\"},\"c\":[\"baz\"]},\"bar\"]}\n")
 			.json5l("{\"_type\":\"p\",\"a\":null,\"c\":[\"foo\",{\"_type\":\"bdo\",\"a\":{\"dir\":\"rtl\"},\"c\":[\"baz\"]},\"bar\"]}\n")
 			.protobuf("FAFFFFFF0F01701203666F6F121AFAFFFFFF0F0362646F0A0A0A03646972120372746C120362617A1203626172")
-			.skipParse("protobuf") // round trip: elements of mixed type cannot share one repeated field
 			.ini("_type = p\nc = ['foo',{_type:'bdo',a:{dir:'rtl'},c:['baz']},'bar']\n")
 			.prototext("_type: \"p\"\nc: [\"foo\", \"<bdo dir=\\'rtl\\'>baz</bdo>\", \"bar\"]\n")
-			.skipParse("prototext") // round trip: elements of mixed type cannot share one repeated field
+			.skipParse("prototext") // round trip: mixed-type list elements are written as text, which cannot be read back as elements
 			.yaml("_type: p\nc: \n  - foo\n  - _type: bdo\n    a: \n      dir: rtl\n    c: \n      - baz\n  - bar")
 			.yamlT("t: p\nc: \n  - foo\n  - t: bdo\n    a: \n      dir: rtl\n    c: \n      - baz\n  - bar")
 			.yamlR("_type: p\nc: \n  - foo\n  - _type: bdo\n    a: \n      dir: rtl\n    c: \n      - baz\n  - bar")
@@ -1291,10 +1284,9 @@ class Html5_ComboRoundTripTest extends ComboRoundTripTest_Base {
 			.jsonl("{\"_type\":\"p\",\"a\":null,\"c\":[{\"_type\":\"br\",\"a\":null}]}\n")
 			.json5l("{\"_type\":\"p\",\"a\":null,\"c\":[{\"_type\":\"br\",\"a\":null}]}\n")
 			.protobuf("FAFFFFFF0F01701208FAFFFFFF0F026272")
-			.skipParse("protobuf") // round trip: elements of mixed type cannot share one repeated field
 			.ini("_type = p\nc = [{_type:'br'}]\n")
 			.prototext("_type: \"p\"\nc: [\"<br/>\"]\n")
-			.skipParse("prototext") // round trip: elements of mixed type cannot share one repeated field
+			.skipParse("prototext") // round trip: mixed-type list elements are written as text, which cannot be read back as elements
 			.yaml("_type: p\nc: \n  - _type: br")
 			.yamlT("t: p\nc: \n  - t: br")
 			.yamlR("_type: p\nc: \n  - _type: br")
@@ -1430,10 +1422,9 @@ class Html5_ComboRoundTripTest extends ComboRoundTripTest_Base {
 			.jsonl("{\"_type\":\"p\",\"a\":null,\"c\":[{\"_type\":\"cite\",\"a\":null,\"c\":[\"foo\"]}]}\n")
 			.json5l("{\"_type\":\"p\",\"a\":null,\"c\":[{\"_type\":\"cite\",\"a\":null,\"c\":[\"foo\"]}]}\n")
 			.protobuf("FAFFFFFF0F0170120FFAFFFFFF0F04636974651203666F6F")
-			.skipParse("protobuf") // round trip: elements of mixed type cannot share one repeated field
 			.ini("_type = p\nc = [{_type:'cite',c:['foo']}]\n")
 			.prototext("_type: \"p\"\nc: [\"<cite>foo</cite>\"]\n")
-			.skipParse("prototext") // round trip: elements of mixed type cannot share one repeated field
+			.skipParse("prototext") // round trip: mixed-type list elements are written as text, which cannot be read back as elements
 			.yaml("_type: p\nc: \n  - _type: cite\n    c: \n      - foo")
 			.yamlT("t: p\nc: \n  - t: cite\n    c: \n      - foo")
 			.yamlR("_type: p\nc: \n  - _type: cite\n    c: \n      - foo")
@@ -1524,10 +1515,9 @@ class Html5_ComboRoundTripTest extends ComboRoundTripTest_Base {
 			.jsonl("{\"_type\":\"datalist\",\"a\":{\"id\":\"foo\"},\"c\":[{\"_type\":\"option\",\"a\":null,\"c\":\"One\"},{\"_type\":\"option\",\"a\":null,\"c\":\"Two\"}]}\n")
 			.json5l("{\"_type\":\"datalist\",\"a\":{\"id\":\"foo\"},\"c\":[{\"_type\":\"option\",\"a\":null,\"c\":\"One\"},{\"_type\":\"option\",\"a\":null,\"c\":\"Two\"}]}\n")
 			.protobuf("FAFFFFFF0F08646174616C6973740A090A0269641203666F6F1211FAFFFFFF0F066F7074696F6E12034F6E651211FAFFFFFF0F066F7074696F6E120354776F")
-			.skipParse("protobuf") // round trip: elements of mixed type cannot share one repeated field
 			.ini("_type = datalist\nc = [{_type:'option',c:'One'},{_type:'option',c:'Two'}]\n\n[a]\nid = foo\n")
 			.prototext("_type: \"datalist\"\na {id: \"foo\"\n}\nc: [\"<option>One</option>\", \"<option>Two</option>\"]\n")
-			.skipParse("prototext") // round trip: elements of mixed type cannot share one repeated field
+			.skipParse("prototext") // round trip: mixed-type list elements are written as text, which cannot be read back as elements
 			.yaml("_type: datalist\na: \n  id: foo\nc: \n  - _type: option\n    c: One\n  - _type: option\n    c: Two")
 			.yamlT("t: datalist\na: \n  id: foo\nc: \n  - t: option\n    c: One\n  - t: option\n    c: Two")
 			.yamlR("_type: datalist\na: \n  id: foo\nc: \n  - _type: option\n    c: One\n  - _type: option\n    c: Two")
@@ -1574,10 +1564,9 @@ class Html5_ComboRoundTripTest extends ComboRoundTripTest_Base {
 			.jsonl("{\"_type\":\"dl\",\"a\":null,\"c\":[{\"_type\":\"dt\",\"a\":null,\"c\":[\"foo\"]},{\"_type\":\"dd\",\"a\":null,\"c\":[\"bar\"]}]}\n")
 			.json5l("{\"_type\":\"dl\",\"a\":null,\"c\":[{\"_type\":\"dt\",\"a\":null,\"c\":[\"foo\"]},{\"_type\":\"dd\",\"a\":null,\"c\":[\"bar\"]}]}\n")
 			.protobuf("FAFFFFFF0F02646C120DFAFFFFFF0F0264741203666F6F120DFAFFFFFF0F0264641203626172")
-			.skipParse("protobuf") // round trip: elements of mixed type cannot share one repeated field
 			.ini("_type = dl\nc = [{_type:'dt',c:['foo']},{_type:'dd',c:['bar']}]\n")
 			.prototext("_type: \"dl\"\nc: [\"<dt>foo</dt>\", \"<dd>bar</dd>\"]\n")
-			.skipParse("prototext") // round trip: elements of mixed type cannot share one repeated field
+			.skipParse("prototext") // round trip: mixed-type list elements are written as text, which cannot be read back as elements
 			.yaml("_type: dl\nc: \n  - _type: dt\n    c: \n      - foo\n  - _type: dd\n    c: \n      - bar")
 			.yamlT("t: dl\nc: \n  - t: dt\n    c: \n      - foo\n  - t: dd\n    c: \n      - bar")
 			.yamlR("_type: dl\nc: \n  - _type: dt\n    c: \n      - foo\n  - _type: dd\n    c: \n      - bar")
@@ -1624,10 +1613,9 @@ class Html5_ComboRoundTripTest extends ComboRoundTripTest_Base {
 			.jsonl("{\"_type\":\"p\",\"a\":null,\"c\":[{\"_type\":\"del\",\"a\":null,\"c\":[\"foo\",{\"_type\":\"b\",\"a\":null,\"c\":[\"bbb\"]},\"bar\"]},{\"_type\":\"ins\",\"a\":null,\"c\":[\"baz\"]}]}\n")
 			.json5l("{\"_type\":\"p\",\"a\":null,\"c\":[{\"_type\":\"del\",\"a\":null,\"c\":[\"foo\",{\"_type\":\"b\",\"a\":null,\"c\":[\"bbb\"]},\"bar\"]},{\"_type\":\"ins\",\"a\":null,\"c\":[\"baz\"]}]}\n")
 			.protobuf("FAFFFFFF0F01701221FAFFFFFF0F0364656C1203666F6F120CFAFFFFFF0F016212036262621203626172120EFAFFFFFF0F03696E73120362617A")
-			.skipParse("protobuf") // round trip: elements of mixed type cannot share one repeated field
 			.ini("_type = p\nc = [{_type:'del',c:['foo',{_type:'b',c:['bbb']},'bar']},{_type:'ins',c:['baz']}]\n")
 			.prototext("_type: \"p\"\nc: [\"<del>foo<b>bbb</b>bar</del>\", \"<ins>baz</ins>\"]\n")
-			.skipParse("prototext") // round trip: elements of mixed type cannot share one repeated field
+			.skipParse("prototext") // round trip: mixed-type list elements are written as text, which cannot be read back as elements
 			.yaml("_type: p\nc: \n  - _type: del\n    c: \n      - foo\n      - _type: b\n        c: \n          - bbb\n      - bar\n  - _type: ins\n    c: \n      - baz")
 			.yamlT("t: p\nc: \n  - t: del\n    c: \n      - foo\n      - t: b\n        c: \n          - bbb\n      - bar\n  - t: ins\n    c: \n      - baz")
 			.yamlR("_type: p\nc: \n  - _type: del\n    c: \n      - foo\n      - _type: b\n        c: \n          - bbb\n      - bar\n  - _type: ins\n    c: \n      - baz")
@@ -1675,10 +1663,9 @@ class Html5_ComboRoundTripTest extends ComboRoundTripTest_Base {
 			.jsonl("{\"_type\":\"p\",\"a\":null,\"c\":[{\"_type\":\"dfn\",\"a\":null,\"c\":[\"foo\"]}]}\n")
 			.json5l("{\"_type\":\"p\",\"a\":null,\"c\":[{\"_type\":\"dfn\",\"a\":null,\"c\":[\"foo\"]}]}\n")
 			.protobuf("FAFFFFFF0F0170120EFAFFFFFF0F0364666E1203666F6F")
-			.skipParse("protobuf") // round trip: elements of mixed type cannot share one repeated field
 			.ini("_type = p\nc = [{_type:'dfn',c:['foo']}]\n")
 			.prototext("_type: \"p\"\nc: [\"<dfn>foo</dfn>\"]\n")
-			.skipParse("prototext") // round trip: elements of mixed type cannot share one repeated field
+			.skipParse("prototext") // round trip: mixed-type list elements are written as text, which cannot be read back as elements
 			.yaml("_type: p\nc: \n  - _type: dfn\n    c: \n      - foo")
 			.yamlT("t: p\nc: \n  - t: dfn\n    c: \n      - foo")
 			.yamlR("_type: p\nc: \n  - _type: dfn\n    c: \n      - foo")
@@ -1724,10 +1711,9 @@ class Html5_ComboRoundTripTest extends ComboRoundTripTest_Base {
 			.jsonl("{\"_type\":\"div\",\"a\":null,\"c\":[\"foo\",{\"_type\":\"b\",\"a\":null,\"c\":[\"bbb\"]},\"bar\"]}\n")
 			.json5l("{\"_type\":\"div\",\"a\":null,\"c\":[\"foo\",{\"_type\":\"b\",\"a\":null,\"c\":[\"bbb\"]},\"bar\"]}\n")
 			.protobuf("FAFFFFFF0F036469761203666F6F120CFAFFFFFF0F016212036262621203626172")
-			.skipParse("protobuf") // round trip: elements of mixed type cannot share one repeated field
 			.ini("_type = div\nc = ['foo',{_type:'b',c:['bbb']},'bar']\n")
 			.prototext("_type: \"div\"\nc: [\"foo\", \"<b>bbb</b>\", \"bar\"]\n")
-			.skipParse("prototext") // round trip: elements of mixed type cannot share one repeated field
+			.skipParse("prototext") // round trip: mixed-type list elements are written as text, which cannot be read back as elements
 			.yaml("_type: div\nc: \n  - foo\n  - _type: b\n    c: \n      - bbb\n  - bar")
 			.yamlT("t: div\nc: \n  - foo\n  - t: b\n    c: \n      - bbb\n  - bar")
 			.yamlR("_type: div\nc: \n  - foo\n  - _type: b\n    c: \n      - bbb\n  - bar")
@@ -1773,10 +1759,9 @@ class Html5_ComboRoundTripTest extends ComboRoundTripTest_Base {
 			.jsonl("{\"_type\":\"p\",\"a\":null,\"c\":[\"foo\",{\"_type\":\"em\",\"a\":null,\"c\":[\"bar\"]},\"baz\"]}\n")
 			.json5l("{\"_type\":\"p\",\"a\":null,\"c\":[\"foo\",{\"_type\":\"em\",\"a\":null,\"c\":[\"bar\"]},\"baz\"]}\n")
 			.protobuf("FAFFFFFF0F01701203666F6F120DFAFFFFFF0F02656D1203626172120362617A")
-			.skipParse("protobuf") // round trip: elements of mixed type cannot share one repeated field
 			.ini("_type = p\nc = ['foo',{_type:'em',c:['bar']},'baz']\n")
 			.prototext("_type: \"p\"\nc: [\"foo\", \"<em>bar</em>\", \"baz\"]\n")
-			.skipParse("prototext") // round trip: elements of mixed type cannot share one repeated field
+			.skipParse("prototext") // round trip: mixed-type list elements are written as text, which cannot be read back as elements
 			.yaml("_type: p\nc: \n  - foo\n  - _type: em\n    c: \n      - bar\n  - baz")
 			.yamlT("t: p\nc: \n  - foo\n  - t: em\n    c: \n      - bar\n  - baz")
 			.yamlR("_type: p\nc: \n  - foo\n  - _type: em\n    c: \n      - bar\n  - baz")
@@ -1879,10 +1864,9 @@ class Html5_ComboRoundTripTest extends ComboRoundTripTest_Base {
 			.jsonl("{\"_type\":\"form\",\"a\":{\"action\":\"bar\"},\"c\":[{\"_type\":\"fieldset\",\"a\":null,\"c\":[{\"_type\":\"legend\",\"a\":null,\"c\":[\"foo:\"]},\"Name:\",{\"_type\":\"input\",\"a\":{\"type\":\"text\"}},{\"_type\":\"br\",\"a\":null},\"Email:\",{\"_type\":\"input\",\"a\":{\"type\":\"text\"}},{\"_type\":\"br\",\"a\":null},\"X:\",{\"_type\":\"keygen\",\"a\":{\"name\":\"X\"}},{\"_type\":\"label\",\"a\":{\"for\":\"Name\"},\"c\":[\"label\"]}]}]}\n")
 			.json5l("{\"_type\":\"form\",\"a\":{\"action\":\"bar\"},\"c\":[{\"_type\":\"fieldset\",\"a\":null,\"c\":[{\"_type\":\"legend\",\"a\":null,\"c\":[\"foo:\"]},\"Name:\",{\"_type\":\"input\",\"a\":{\"type\":\"text\"}},{\"_type\":\"br\",\"a\":null},\"Email:\",{\"_type\":\"input\",\"a\":{\"type\":\"text\"}},{\"_type\":\"br\",\"a\":null},\"X:\",{\"_type\":\"keygen\",\"a\":{\"name\":\"X\"}},{\"_type\":\"label\",\"a\":{\"for\":\"Name\"},\"c\":[\"label\"]}]}]}\n")
 			.protobuf("FAFFFFFF0F04666F726D0A0D0A06616374696F6E120362617212B901FAFFFFFF0F086669656C647365741212FAFFFFFF0F066C6567656E641204666F6F3A12054E616D653A1219FAFFFFFF0F05696E7075740A0C0A04747970651204746578741208FAFFFFFF0F0262721206456D61696C3A1219FAFFFFFF0F05696E7075740A0C0A04747970651204746578741208FAFFFFFF0F0262721202583A1217FAFFFFFF0F066B657967656E0A090A046E616D65120158121FFAFFFFFF0F056C6162656C0A0B0A03666F7212044E616D6512056C6162656C")
-			.skipParse("protobuf") // round trip: elements of mixed type cannot share one repeated field
 			.ini("_type = form\nc = [{_type:'fieldset',c:[{_type:'legend',c:['foo:']},'Name:',{_type:'input',a:{type:'text'}},{_type:'br'},'Email:',{_type:'input',a:{type:'text'}},{_type:'br'},'X:',{_type:'keygen',a:{name:'X'}},{_type:'label',a:{'for':'Name'},c:['label']}]}]\n\n[a]\naction = bar\n")
 			.prototext("_type: \"form\"\na {action: \"bar\"\n}\nc: [\"<fieldset><legend>foo:</legend>Name:<input type=\\'text\\'/><br/>Email:<input type=\\'text\\'/><br/>X:<keygen name=\\'X\\'/><label for=\\'Name\\'>label</label></fieldset>\"]\n")
-			.skipParse("prototext") // round trip: elements of mixed type cannot share one repeated field
+			.skipParse("prototext") // round trip: mixed-type list elements are written as text, which cannot be read back as elements
 			.yaml("_type: form\na: \n  action: bar\nc: \n  - _type: fieldset\n    c: \n      - _type: legend\n        c: \n          - \"foo:\"\n      - \"Name:\"\n      - _type: input\n        a: \n          type: text\n      - _type: br\n      - \"Email:\"\n      - _type: input\n        a: \n          type: text\n      - _type: br\n      - \"X:\"\n      - _type: keygen\n        a: \n          name: X\n      - _type: label\n        a: \n          for: Name\n        c: \n          - label")
 			.yamlT("t: form\na: \n  action: bar\nc: \n  - t: fieldset\n    c: \n      - t: legend\n        c: \n          - \"foo:\"\n      - \"Name:\"\n      - t: input\n        a: \n          type: text\n      - t: br\n      - \"Email:\"\n      - t: input\n        a: \n          type: text\n      - t: br\n      - \"X:\"\n      - t: keygen\n        a: \n          name: X\n      - t: label\n        a: \n          for: Name\n        c: \n          - label")
 			.yamlR("_type: form\na: \n  action: bar\nc: \n  - _type: fieldset\n    c: \n      - _type: legend\n        c: \n          - \"foo:\"\n      - \"Name:\"\n      - _type: input\n        a: \n          type: text\n      - _type: br\n      - \"Email:\"\n      - _type: input\n        a: \n          type: text\n      - _type: br\n      - \"X:\"\n      - _type: keygen\n        a: \n          name: X\n      - _type: label\n        a: \n          for: Name\n        c: \n          - label")
@@ -1942,10 +1926,9 @@ class Html5_ComboRoundTripTest extends ComboRoundTripTest_Base {
 			.jsonl("{\"_type\":\"figure\",\"a\":null,\"c\":[{\"_type\":\"img\",\"a\":{\"src\":\"foo.png\",\"alt\":\"foo\",\"width\":100,\"height\":200}},{\"_type\":\"figcaption\",\"a\":null,\"c\":[\"The caption\"]}]}\n")
 			.json5l("{\"_type\":\"figure\",\"a\":null,\"c\":[{\"_type\":\"img\",\"a\":{\"src\":\"foo.png\",\"alt\":\"foo\",\"width\":100,\"height\":200}},{\"_type\":\"figcaption\",\"a\":null,\"c\":[\"The caption\"]}]}\n")
 			.protobuf("FAFFFFFF0F066669677572651242FAFFFFFF0F03696D670A0E0A037372631207666F6F2E706E670A0A0A03616C741203666F6F0A0C0A05776964746812033130300A0D0A066865696768741203323030121DFAFFFFFF0F0A66696763617074696F6E120B5468652063617074696F6E")
-			.skipParse("protobuf") // round trip: elements of mixed type cannot share one repeated field
 			.ini("_type = figure\nc = [{_type:'img',a:{src:'foo.png',alt:'foo',width:100,height:200}},{_type:'figcaption',c:['The caption']}]\n")
 			.prototext("_type: \"figure\"\nc: [\"<img src=\\'foo.png\\' alt=\\'foo\\' width=\\'100\\' height=\\'200\\'/>\", \"<figcaption>The caption</figcaption>\"]\n")
-			.skipParse("prototext") // round trip: elements of mixed type cannot share one repeated field
+			.skipParse("prototext") // round trip: mixed-type list elements are written as text, which cannot be read back as elements
 			.yaml("_type: figure\nc: \n  - _type: img\n    a: \n      src: foo.png\n      alt: foo\n      width: 100\n      height: 200\n  - _type: figcaption\n    c: \n      - The caption")
 			.yamlT("t: figure\nc: \n  - t: img\n    a: \n      src: foo.png\n      alt: foo\n      width: 100\n      height: 200\n  - t: figcaption\n    c: \n      - The caption")
 			.yamlR("_type: figure\nc: \n  - _type: img\n    a: \n      src: foo.png\n      alt: foo\n      width: 100\n      height: 200\n  - _type: figcaption\n    c: \n      - The caption")
@@ -1992,10 +1975,9 @@ class Html5_ComboRoundTripTest extends ComboRoundTripTest_Base {
 			.jsonl("{\"_type\":\"div\",\"a\":null,\"c\":[{\"_type\":\"h1\",\"a\":null,\"c\":[\"One\"]},{\"_type\":\"h2\",\"a\":null,\"c\":[\"Two\"]},{\"_type\":\"h3\",\"a\":null,\"c\":[\"Three\"]},{\"_type\":\"h4\",\"a\":null,\"c\":[\"Four\"]},{\"_type\":\"h5\",\"a\":null,\"c\":[\"Five\"]},{\"_type\":\"h6\",\"a\":null,\"c\":[\"Six\"]}]}\n")
 			.json5l("{\"_type\":\"div\",\"a\":null,\"c\":[{\"_type\":\"h1\",\"a\":null,\"c\":[\"One\"]},{\"_type\":\"h2\",\"a\":null,\"c\":[\"Two\"]},{\"_type\":\"h3\",\"a\":null,\"c\":[\"Three\"]},{\"_type\":\"h4\",\"a\":null,\"c\":[\"Four\"]},{\"_type\":\"h5\",\"a\":null,\"c\":[\"Five\"]},{\"_type\":\"h6\",\"a\":null,\"c\":[\"Six\"]}]}\n")
 			.protobuf("FAFFFFFF0F03646976120DFAFFFFFF0F02683112034F6E65120DFAFFFFFF0F026832120354776F120FFAFFFFFF0F02683312055468726565120EFAFFFFFF0F0268341204466F7572120EFAFFFFFF0F026835120446697665120DFAFFFFFF0F0268361203536978")
-			.skipParse("protobuf") // round trip: elements of mixed type cannot share one repeated field
 			.ini("_type = div\nc = [{_type:'h1',c:['One']},{_type:'h2',c:['Two']},{_type:'h3',c:['Three']},{_type:'h4',c:['Four']},{_type:'h5',c:['Five']},{_type:'h6',c:['Six']}]\n")
 			.prototext("_type: \"div\"\nc: [\"<h1>One</h1>\", \"<h2>Two</h2>\", \"<h3>Three</h3>\", \"<h4>Four</h4>\", \"<h5>Five</h5>\", \"<h6>Six</h6>\"]\n")
-			.skipParse("prototext") // round trip: elements of mixed type cannot share one repeated field
+			.skipParse("prototext") // round trip: mixed-type list elements are written as text, which cannot be read back as elements
 			.yaml("_type: div\nc: \n  - _type: h1\n    c: \n      - One\n  - _type: h2\n    c: \n      - Two\n  - _type: h3\n    c: \n      - Three\n  - _type: h4\n    c: \n      - Four\n  - _type: h5\n    c: \n      - Five\n  - _type: h6\n    c: \n      - Six")
 			.yamlT("t: div\nc: \n  - t: h1\n    c: \n      - One\n  - t: h2\n    c: \n      - Two\n  - t: h3\n    c: \n      - Three\n  - t: h4\n    c: \n      - Four\n  - t: h5\n    c: \n      - Five\n  - t: h6\n    c: \n      - Six")
 			.yamlR("_type: div\nc: \n  - _type: h1\n    c: \n      - One\n  - _type: h2\n    c: \n      - Two\n  - _type: h3\n    c: \n      - Three\n  - _type: h4\n    c: \n      - Four\n  - _type: h5\n    c: \n      - Five\n  - _type: h6\n    c: \n      - Six")
@@ -2046,10 +2028,9 @@ class Html5_ComboRoundTripTest extends ComboRoundTripTest_Base {
 			.jsonl("{\"_type\":\"p\",\"a\":null,\"c\":[{\"_type\":\"hr\",\"a\":null}]}\n")
 			.json5l("{\"_type\":\"p\",\"a\":null,\"c\":[{\"_type\":\"hr\",\"a\":null}]}\n")
 			.protobuf("FAFFFFFF0F01701208FAFFFFFF0F026872")
-			.skipParse("protobuf") // round trip: elements of mixed type cannot share one repeated field
 			.ini("_type = p\nc = [{_type:'hr'}]\n")
 			.prototext("_type: \"p\"\nc: [\"<hr/>\"]\n")
-			.skipParse("prototext") // round trip: elements of mixed type cannot share one repeated field
+			.skipParse("prototext") // round trip: mixed-type list elements are written as text, which cannot be read back as elements
 			.yaml("_type: p\nc: \n  - _type: hr")
 			.yamlT("t: p\nc: \n  - t: hr")
 			.yamlR("_type: p\nc: \n  - _type: hr")
@@ -2109,10 +2090,9 @@ class Html5_ComboRoundTripTest extends ComboRoundTripTest_Base {
 			.jsonl("{\"_type\":\"html\",\"a\":null,\"c\":[{\"_type\":\"head\",\"a\":null,\"c\":[{\"_type\":\"title\",\"a\":null,\"c\":\"title\"},{\"_type\":\"base\",\"a\":{\"href\":\"foo\",\"target\":\"_blank\"}},{\"_type\":\"link\",\"a\":{\"rel\":\"stylesheet\",\"type\":\"text/css\",\"href\":\"theme.css\"}},{\"_type\":\"meta\",\"a\":{\"charset\":\"UTF-8\"}}]},{\"_type\":\"body\",\"a\":null,\"c\":[\"bar\"]}]}\n")
 			.json5l("{\"_type\":\"html\",\"a\":null,\"c\":[{\"_type\":\"head\",\"a\":null,\"c\":[{\"_type\":\"title\",\"a\":null,\"c\":\"title\"},{\"_type\":\"base\",\"a\":{\"href\":\"foo\",\"target\":\"_blank\"}},{\"_type\":\"link\",\"a\":{\"rel\":\"stylesheet\",\"type\":\"text/css\",\"href\":\"theme.css\"}},{\"_type\":\"meta\",\"a\":{\"charset\":\"UTF-8\"}}]},{\"_type\":\"body\",\"a\":null,\"c\":[\"bar\"]}]}\n")
 			.protobuf("FAFFFFFF0F0468746D6C12AB01FAFFFFFF0F04686561641212FAFFFFFF0F057469746C6512057469746C651229FAFFFFFF0F04626173650A0B0A04687265661203666F6F0A100A0674617267657412065F626C616E6B1242FAFFFFFF0F046C696E6B0A110A0372656C120A7374796C6573686565740A100A04747970651208746578742F6373730A110A046872656612097468656D652E637373121CFAFFFFFF0F046D6574610A100A076368617273657412055554462D38120FFAFFFFFF0F04626F64791203626172")
-			.skipParse("protobuf") // round trip: elements of mixed type cannot share one repeated field
 			.ini("_type = html\nc = [{_type:'head',c:[{_type:'title',c:'title'},{_type:'base',a:{href:'foo',target:'_blank'}},{_type:'link',a:{rel:'stylesheet',type:'text/css',href:'theme.css'}},{_type:'meta',a:{charset:'UTF-8'}}]},{_type:'body',c:['bar']}]\n")
 			.prototext("_type: \"html\"\nc: [\"<head><title>title</title><base href=\\'foo\\' target=\\'_blank\\'/><link rel=\\'stylesheet\\' type=\\'text/css\\' href=\\'theme.css\\'/><meta charset=\\'UTF-8\\'/></head>\", \"<body>bar</body>\"]\n")
-			.skipParse("prototext") // round trip: elements of mixed type cannot share one repeated field
+			.skipParse("prototext") // round trip: mixed-type list elements are written as text, which cannot be read back as elements
 			.yaml("_type: html\nc: \n  - _type: head\n    c: \n      - _type: title\n        c: title\n      - _type: base\n        a: \n          href: foo\n          target: _blank\n      - _type: link\n        a: \n          rel: stylesheet\n          type: text/css\n          href: theme.css\n      - _type: meta\n        a: \n          charset: UTF-8\n  - _type: body\n    c: \n      - bar")
 			.yamlT("t: html\nc: \n  - t: head\n    c: \n      - t: title\n        c: title\n      - t: base\n        a: \n          href: foo\n          target: _blank\n      - t: link\n        a: \n          rel: stylesheet\n          type: text/css\n          href: theme.css\n      - t: meta\n        a: \n          charset: UTF-8\n  - t: body\n    c: \n      - bar")
 			.yamlR("_type: html\nc: \n  - _type: head\n    c: \n      - _type: title\n        c: title\n      - _type: base\n        a: \n          href: foo\n          target: _blank\n      - _type: link\n        a: \n          rel: stylesheet\n          type: text/css\n          href: theme.css\n      - _type: meta\n        a: \n          charset: UTF-8\n  - _type: body\n    c: \n      - bar")
@@ -2163,10 +2143,9 @@ class Html5_ComboRoundTripTest extends ComboRoundTripTest_Base {
 			.jsonl("{\"_type\":\"p\",\"a\":null,\"c\":[{\"_type\":\"i\",\"a\":null,\"c\":[\"foo\"]}]}\n")
 			.json5l("{\"_type\":\"p\",\"a\":null,\"c\":[{\"_type\":\"i\",\"a\":null,\"c\":[\"foo\"]}]}\n")
 			.protobuf("FAFFFFFF0F0170120CFAFFFFFF0F01691203666F6F")
-			.skipParse("protobuf") // round trip: elements of mixed type cannot share one repeated field
 			.ini("_type = p\nc = [{_type:'i',c:['foo']}]\n")
 			.prototext("_type: \"p\"\nc: [\"<i>foo</i>\"]\n")
-			.skipParse("prototext") // round trip: elements of mixed type cannot share one repeated field
+			.skipParse("prototext") // round trip: mixed-type list elements are written as text, which cannot be read back as elements
 			.yaml("_type: p\nc: \n  - _type: i\n    c: \n      - foo")
 			.yamlT("t: p\nc: \n  - t: i\n    c: \n      - foo")
 			.yamlR("_type: p\nc: \n  - _type: i\n    c: \n      - foo")
@@ -2257,10 +2236,9 @@ class Html5_ComboRoundTripTest extends ComboRoundTripTest_Base {
 			.jsonl("{\"_type\":\"p\",\"a\":null,\"c\":[{\"_type\":\"kbd\",\"a\":null,\"c\":[\"foo\"]}]}\n")
 			.json5l("{\"_type\":\"p\",\"a\":null,\"c\":[{\"_type\":\"kbd\",\"a\":null,\"c\":[\"foo\"]}]}\n")
 			.protobuf("FAFFFFFF0F0170120EFAFFFFFF0F036B62641203666F6F")
-			.skipParse("protobuf") // round trip: elements of mixed type cannot share one repeated field
 			.ini("_type = p\nc = [{_type:'kbd',c:['foo']}]\n")
 			.prototext("_type: \"p\"\nc: [\"<kbd>foo</kbd>\"]\n")
-			.skipParse("prototext") // round trip: elements of mixed type cannot share one repeated field
+			.skipParse("prototext") // round trip: mixed-type list elements are written as text, which cannot be read back as elements
 			.yaml("_type: p\nc: \n  - _type: kbd\n    c: \n      - foo")
 			.yamlT("t: p\nc: \n  - t: kbd\n    c: \n      - foo")
 			.yamlR("_type: p\nc: \n  - _type: kbd\n    c: \n      - foo")
@@ -2316,10 +2294,9 @@ class Html5_ComboRoundTripTest extends ComboRoundTripTest_Base {
 			.jsonl("{\"_type\":\"main\",\"a\":null,\"c\":[{\"_type\":\"article\",\"a\":null,\"c\":[{\"_type\":\"header\",\"a\":null,\"c\":[{\"_type\":\"h1\",\"a\":null,\"c\":[\"header1\"]},{\"_type\":\"p\",\"a\":null,\"c\":[\"header2\"]}]},{\"_type\":\"p\",\"a\":null,\"c\":[\"content\"]},{\"_type\":\"footer\",\"a\":null,\"c\":[{\"_type\":\"h2\",\"a\":null,\"c\":[\"footer1\"]},{\"_type\":\"p\",\"a\":null,\"c\":[\"footer2\"]}]}]}]}\n")
 			.json5l("{\"_type\":\"main\",\"a\":null,\"c\":[{\"_type\":\"article\",\"a\":null,\"c\":[{\"_type\":\"header\",\"a\":null,\"c\":[{\"_type\":\"h1\",\"a\":null,\"c\":[\"header1\"]},{\"_type\":\"p\",\"a\":null,\"c\":[\"header2\"]}]},{\"_type\":\"p\",\"a\":null,\"c\":[\"content\"]},{\"_type\":\"footer\",\"a\":null,\"c\":[{\"_type\":\"h2\",\"a\":null,\"c\":[\"footer1\"]},{\"_type\":\"p\",\"a\":null,\"c\":[\"footer2\"]}]}]}]}\n")
 			.protobuf("FAFFFFFF0F046D61696E128501FAFFFFFF0F0761727469636C651231FAFFFFFF0F066865616465721211FAFFFFFF0F0268311207686561646572311210FAFFFFFF0F01701207686561646572321210FAFFFFFF0F01701207636F6E74656E741231FAFFFFFF0F06666F6F7465721211FAFFFFFF0F0268321207666F6F746572311210FAFFFFFF0F01701207666F6F74657232")
-			.skipParse("protobuf") // round trip: elements of mixed type cannot share one repeated field
 			.ini("_type = main\nc = [{_type:'article',c:[{_type:'header',c:[{_type:'h1',c:['header1']},{_type:'p',c:['header2']}]},{_type:'p',c:['content']},{_type:'footer',c:[{_type:'h2',c:['footer1']},{_type:'p',c:['footer2']}]}]}]\n")
 			.prototext("_type: \"main\"\nc: [\"<article><header><h1>header1</h1><p>header2</p></header><p>content</p><footer><h2>footer1</h2><p>footer2</p></footer></article>\"]\n")
-			.skipParse("prototext") // round trip: elements of mixed type cannot share one repeated field
+			.skipParse("prototext") // round trip: mixed-type list elements are written as text, which cannot be read back as elements
 			.yaml("_type: main\nc: \n  - _type: article\n    c: \n      - _type: header\n        c: \n          - _type: h1\n            c: \n              - header1\n          - _type: p\n            c: \n              - header2\n      - _type: p\n        c: \n          - content\n      - _type: footer\n        c: \n          - _type: h2\n            c: \n              - footer1\n          - _type: p\n            c: \n              - footer2")
 			.yamlT("t: main\nc: \n  - t: article\n    c: \n      - t: header\n        c: \n          - t: h1\n            c: \n              - header1\n          - t: p\n            c: \n              - header2\n      - t: p\n        c: \n          - content\n      - t: footer\n        c: \n          - t: h2\n            c: \n              - footer1\n          - t: p\n            c: \n              - footer2")
 			.yamlR("_type: main\nc: \n  - _type: article\n    c: \n      - _type: header\n        c: \n          - _type: h1\n            c: \n              - header1\n          - _type: p\n            c: \n              - header2\n      - _type: p\n        c: \n          - content\n      - _type: footer\n        c: \n          - _type: h2\n            c: \n              - footer1\n          - _type: p\n            c: \n              - footer2")
@@ -2372,10 +2349,9 @@ class Html5_ComboRoundTripTest extends ComboRoundTripTest_Base {
 			.jsonl("{\"_type\":\"map\",\"a\":{\"name\":\"baz\"},\"c\":[{\"_type\":\"area\",\"a\":{\"shape\":\"rect\",\"coords\":\"0,1,2,3\",\"href\":\"foo\",\"alt\":\"bar\"}}]}\n")
 			.json5l("{\"_type\":\"map\",\"a\":{\"name\":\"baz\"},\"c\":[{\"_type\":\"area\",\"a\":{\"shape\":\"rect\",\"coords\":\"0,1,2,3\",\"href\":\"foo\",\"alt\":\"bar\"}}]}\n")
 			.protobuf("FAFFFFFF0F036D61700A0B0A046E616D65120362617A1245FAFFFFFF0F04617265610A0D0A0573686170651204726563740A110A06636F6F7264731207302C312C322C330A0B0A04687265661203666F6F0A0A0A03616C741203626172")
-			.skipParse("protobuf") // round trip: elements of mixed type cannot share one repeated field
 			.ini("_type = map\nc = [{_type:'area',a:{shape:'rect',coords:'0,1,2,3',href:'foo',alt:'bar'}}]\n\n[a]\nname = baz\n")
 			.prototext("_type: \"map\"\na {name: \"baz\"\n}\nc: [\"<area shape=\\'rect\\' coords=\\'0,1,2,3\\' href=\\'foo\\' alt=\\'bar\\'/>\"]\n")
-			.skipParse("prototext") // round trip: elements of mixed type cannot share one repeated field
+			.skipParse("prototext") // round trip: mixed-type list elements are written as text, which cannot be read back as elements
 			.yaml("_type: map\na: \n  name: baz\nc: \n  - _type: area\n    a: \n      shape: rect\n      coords: \"0,1,2,3\"\n      href: foo\n      alt: bar")
 			.yamlT("t: map\na: \n  name: baz\nc: \n  - t: area\n    a: \n      shape: rect\n      coords: \"0,1,2,3\"\n      href: foo\n      alt: bar")
 			.yamlR("_type: map\na: \n  name: baz\nc: \n  - _type: area\n    a: \n      shape: rect\n      coords: \"0,1,2,3\"\n      href: foo\n      alt: bar")
@@ -2421,10 +2397,9 @@ class Html5_ComboRoundTripTest extends ComboRoundTripTest_Base {
 			.jsonl("{\"_type\":\"p\",\"a\":null,\"c\":[{\"_type\":\"mark\",\"a\":null,\"c\":[\"foo\"]}]}\n")
 			.json5l("{\"_type\":\"p\",\"a\":null,\"c\":[{\"_type\":\"mark\",\"a\":null,\"c\":[\"foo\"]}]}\n")
 			.protobuf("FAFFFFFF0F0170120FFAFFFFFF0F046D61726B1203666F6F")
-			.skipParse("protobuf") // round trip: elements of mixed type cannot share one repeated field
 			.ini("_type = p\nc = [{_type:'mark',c:['foo']}]\n")
 			.prototext("_type: \"p\"\nc: [\"<mark>foo</mark>\"]\n")
-			.skipParse("prototext") // round trip: elements of mixed type cannot share one repeated field
+			.skipParse("prototext") // round trip: mixed-type list elements are written as text, which cannot be read back as elements
 			.yaml("_type: p\nc: \n  - _type: mark\n    c: \n      - foo")
 			.yamlT("t: p\nc: \n  - t: mark\n    c: \n      - foo")
 			.yamlR("_type: p\nc: \n  - _type: mark\n    c: \n      - foo")
@@ -2515,10 +2490,9 @@ class Html5_ComboRoundTripTest extends ComboRoundTripTest_Base {
 			.jsonl("{\"_type\":\"nav\",\"a\":null,\"c\":[{\"_type\":\"a\",\"a\":{\"href\":\"foo\"},\"c\":[\"bar\"]}]}\n")
 			.json5l("{\"_type\":\"nav\",\"a\":null,\"c\":[{\"_type\":\"a\",\"a\":{\"href\":\"foo\"},\"c\":[\"bar\"]}]}\n")
 			.protobuf("FAFFFFFF0F036E61761219FAFFFFFF0F01610A0B0A04687265661203666F6F1203626172")
-			.skipParse("protobuf") // round trip: elements of mixed type cannot share one repeated field
 			.ini("_type = nav\nc = [{_type:'a',a:{href:'foo'},c:['bar']}]\n")
 			.prototext("_type: \"nav\"\nc: [\"<a href=\\'foo\\'>bar</a>\"]\n")
-			.skipParse("prototext") // round trip: elements of mixed type cannot share one repeated field
+			.skipParse("prototext") // round trip: mixed-type list elements are written as text, which cannot be read back as elements
 			.yaml("_type: nav\nc: \n  - _type: a\n    a: \n      href: foo\n    c: \n      - bar")
 			.yamlT("t: nav\nc: \n  - t: a\n    a: \n      href: foo\n    c: \n      - bar")
 			.yamlR("_type: nav\nc: \n  - _type: a\n    a: \n      href: foo\n    c: \n      - bar")
@@ -2609,10 +2583,9 @@ class Html5_ComboRoundTripTest extends ComboRoundTripTest_Base {
 			.jsonl("{\"_type\":\"object\",\"a\":{\"width\":1,\"height\":2,\"data\":\"foo.swf\"},\"c\":[{\"_type\":\"param\",\"a\":{\"name\":\"autoplay\",\"value\":true}}]}\n")
 			.json5l("{\"_type\":\"object\",\"a\":{\"width\":1,\"height\":2,\"data\":\"foo.swf\"},\"c\":[{\"_type\":\"param\",\"a\":{\"name\":\"autoplay\",\"value\":true}}]}\n")
 			.protobuf("FAFFFFFF0F066F626A6563740A0A0A0577696474681201310A0B0A066865696768741201320A0F0A04646174611207666F6F2E737766122CFAFFFFFF0F05706172616D0A100A046E616D6512086175746F706C61790A0D0A0576616C7565120474727565")
-			.skipParse("protobuf") // round trip: elements of mixed type cannot share one repeated field
 			.ini("_type = object\nc = [{_type:'param',a:{name:'autoplay',value:true}}]\n\n[a]\nwidth = 1\nheight = 2\ndata = foo.swf\n")
 			.prototext("_type: \"object\"\na {width: 1\nheight: 2\ndata: \"foo.swf\"\n}\nc: [\"<param name=\\'autoplay\\' value=\\'true\\'/>\"]\n")
-			.skipParse("prototext") // round trip: elements of mixed type cannot share one repeated field
+			.skipParse("prototext") // round trip: mixed-type list elements are written as text, which cannot be read back as elements
 			.yaml("_type: object\na: \n  width: 1\n  height: 2\n  data: foo.swf\nc: \n  - _type: param\n    a: \n      name: autoplay\n      value: true")
 			.yamlT("t: object\na: \n  width: 1\n  height: 2\n  data: foo.swf\nc: \n  - t: param\n    a: \n      name: autoplay\n      value: true")
 			.yamlR("_type: object\na: \n  width: 1\n  height: 2\n  data: foo.swf\nc: \n  - _type: param\n    a: \n      name: autoplay\n      value: true")
@@ -2658,10 +2631,9 @@ class Html5_ComboRoundTripTest extends ComboRoundTripTest_Base {
 			.jsonl("{\"_type\":\"ol\",\"a\":null,\"c\":[{\"_type\":\"li\",\"a\":null,\"c\":[\"foo\"]}]}\n")
 			.json5l("{\"_type\":\"ol\",\"a\":null,\"c\":[{\"_type\":\"li\",\"a\":null,\"c\":[\"foo\"]}]}\n")
 			.protobuf("FAFFFFFF0F026F6C120DFAFFFFFF0F026C691203666F6F")
-			.skipParse("protobuf") // round trip: elements of mixed type cannot share one repeated field
 			.ini("_type = ol\nc = [{_type:'li',c:['foo']}]\n")
 			.prototext("_type: \"ol\"\nc: [\"<li>foo</li>\"]\n")
-			.skipParse("prototext") // round trip: elements of mixed type cannot share one repeated field
+			.skipParse("prototext") // round trip: mixed-type list elements are written as text, which cannot be read back as elements
 			.yaml("_type: ol\nc: \n  - _type: li\n    c: \n      - foo")
 			.yamlT("t: ol\nc: \n  - t: li\n    c: \n      - foo")
 			.yamlR("_type: ol\nc: \n  - _type: li\n    c: \n      - foo")
@@ -2715,10 +2687,9 @@ class Html5_ComboRoundTripTest extends ComboRoundTripTest_Base {
 			.jsonl("{\"_type\":\"form\",\"a\":{\"action\":\"testform\",\"oninput\":\"x.value=parseInt(a.value)+parseInt(b.value)\"},\"c\":[0,{\"_type\":\"input\",\"a\":{\"type\":\"range\",\"id\":\"a\",\"value\":50}},\"+\",{\"_type\":\"input\",\"a\":{\"type\":\"number\",\"id\":\"b\",\"value\":50}},\"=\",{\"_type\":\"output\",\"a\":{\"name\":\"x\",\"for\":\"a b\"},\"c\":null}]}\n")
 			.json5l("{\"_type\":\"form\",\"a\":{\"action\":\"testform\",\"oninput\":\"x.value=parseInt(a.value)+parseInt(b.value)\"},\"c\":[0,{\"_type\":\"input\",\"a\":{\"type\":\"range\",\"id\":\"a\",\"value\":50}},\"+\",{\"_type\":\"input\",\"a\":{\"type\":\"number\",\"id\":\"b\",\"value\":50}},\"=\",{\"_type\":\"output\",\"a\":{\"name\":\"x\",\"for\":\"a b\"},\"c\":null}]}\n")
 			.protobuf("FAFFFFFF0F04666F726D0A120A06616374696F6E120874657374666F726D0A360A076F6E696E707574122B782E76616C75653D7061727365496E7428612E76616C7565292B7061727365496E7428622E76616C7565291201301230FAFFFFFF0F05696E7075740A0D0A0474797065120572616E67650A070A0269641201610A0B0A0576616C75651202353012012B1231FAFFFFFF0F05696E7075740A0E0A047479706512066E756D6265720A070A0269641201620A0B0A0576616C75651202353012013D1223FAFFFFFF0F066F75747075740A090A046E616D651201780A0A0A03666F721203612062")
-			.skipParse("protobuf") // round trip: elements of mixed type cannot share one repeated field
 			.ini("_type = form\nc = [0,{_type:'input',a:{type:'range',id:'a',value:50}},'+',{_type:'input',a:{type:'number',id:'b',value:50}},'=',{_type:'output',a:{name:'x','for':'a b'}}]\n\n[a]\naction = testform\noninput = 'x.value=parseInt(a.value)+parseInt(b.value)'\n")
 			.prototext("_type: \"form\"\na {action: \"testform\"\noninput: \"x.value=parseInt(a.value)+parseInt(b.value)\"\n}\nc: [\"0\", \"<input type=\\'range\\' id=\\'a\\' value=\\'50\\'/>\", \"+\", \"<input type=\\'number\\' id=\\'b\\' value=\\'50\\'/>\", \"=\", \"<output name=\\'x\\' for=\\'a b\\'></output>\"]\n")
-			.skipParse("prototext") // round trip: elements of mixed type cannot share one repeated field
+			.skipParse("prototext") // round trip: mixed-type list elements are written as text, which cannot be read back as elements
 			.yaml("_type: form\na: \n  action: testform\n  oninput: x.value=parseInt(a.value)+parseInt(b.value)\nc: \n  - 0\n  - _type: input\n    a: \n      type: range\n      id: a\n      value: 50\n  - +\n  - _type: input\n    a: \n      type: number\n      id: b\n      value: 50\n  - =\n  - _type: output\n    a: \n      name: x\n      for: a b")
 			.yamlT("t: form\na: \n  action: testform\n  oninput: x.value=parseInt(a.value)+parseInt(b.value)\nc: \n  - 0\n  - t: input\n    a: \n      type: range\n      id: a\n      value: 50\n  - +\n  - t: input\n    a: \n      type: number\n      id: b\n      value: 50\n  - =\n  - t: output\n    a: \n      name: x\n      for: a b")
 			.yamlR("_type: form\na: \n  action: testform\n  oninput: x.value=parseInt(a.value)+parseInt(b.value)\nc: \n  - 0\n  - _type: input\n    a: \n      type: range\n      id: a\n      value: 50\n  - +\n  - _type: input\n    a: \n      type: number\n      id: b\n      value: 50\n  - =\n  - _type: output\n    a: \n      name: x\n      for: a b")
@@ -2946,10 +2917,9 @@ class Html5_ComboRoundTripTest extends ComboRoundTripTest_Base {
 			.jsonl("{\"_type\":\"p\",\"a\":null,\"c\":[\"foo\",{\"_type\":\"q\",\"a\":null,\"c\":[\"bar\"]},\"baz\"]}\n")
 			.json5l("{\"_type\":\"p\",\"a\":null,\"c\":[\"foo\",{\"_type\":\"q\",\"a\":null,\"c\":[\"bar\"]},\"baz\"]}\n")
 			.protobuf("FAFFFFFF0F01701203666F6F120CFAFFFFFF0F01711203626172120362617A")
-			.skipParse("protobuf") // round trip: elements of mixed type cannot share one repeated field
 			.ini("_type = p\nc = ['foo',{_type:'q',c:['bar']},'baz']\n")
 			.prototext("_type: \"p\"\nc: [\"foo\", \"<q>bar</q>\", \"baz\"]\n")
-			.skipParse("prototext") // round trip: elements of mixed type cannot share one repeated field
+			.skipParse("prototext") // round trip: mixed-type list elements are written as text, which cannot be read back as elements
 			.yaml("_type: p\nc: \n  - foo\n  - _type: q\n    c: \n      - bar\n  - baz")
 			.yamlT("t: p\nc: \n  - foo\n  - t: q\n    c: \n      - bar\n  - baz")
 			.yamlR("_type: p\nc: \n  - foo\n  - _type: q\n    c: \n      - bar\n  - baz")
@@ -2995,10 +2965,9 @@ class Html5_ComboRoundTripTest extends ComboRoundTripTest_Base {
 			.jsonl("{\"_type\":\"ruby\",\"a\":null,\"c\":[\"\u6cd5\",{\"_type\":\"rb\",\"a\":null,\"c\":[\"\u83ef\"]},\"\u7d4c\",{\"_type\":\"rtc\",\"a\":null,\"c\":[\"\u304d\",{\"_type\":\"rp\",\"a\":null,\"c\":[\"\u3051\"]},\"\u3087\"]}]}\n")
 			.json5l("{\"_type\":\"ruby\",\"a\":null,\"c\":[\"\u6cd5\",{\"_type\":\"rb\",\"a\":null,\"c\":[\"\u83ef\"]},\"\u7d4c\",{\"_type\":\"rtc\",\"a\":null,\"c\":[\"\u304d\",{\"_type\":\"rp\",\"a\":null,\"c\":[\"\u3051\"]},\"\u3087\"]}]}\n")
 			.protobuf("FAFFFFFF0F04727562791203E6B395120DFAFFFFFF0F0272621203E88FAF1203E7B58C1222FAFFFFFF0F037274631203E3818D120DFAFFFFFF0F0272701203E381911203E38287")
-			.skipParse("protobuf") // round trip: elements of mixed type cannot share one repeated field
 			.ini("_type = ruby\nc = ['\u6cd5',{_type:'rb',c:['\u83ef']},'\u7d4c',{_type:'rtc',c:['\u304d',{_type:'rp',c:['\u3051']},'\u3087']}]\n")
 			.prototext("_type: \"ruby\"\nc: [\"\u6cd5\", \"<rb>\u83ef</rb>\", \"\u7d4c\", \"<rtc>\u304d<rp>\u3051</rp>\u3087</rtc>\"]\n")
-			.skipParse("prototext") // round trip: elements of mixed type cannot share one repeated field
+			.skipParse("prototext") // round trip: mixed-type list elements are written as text, which cannot be read back as elements
 			.yaml("_type: ruby\nc: \n  - \u6cd5\n  - _type: rb\n    c: \n      - \u83ef\n  - \u7d4c\n  - _type: rtc\n    c: \n      - \u304d\n      - _type: rp\n        c: \n          - \u3051\n      - \u3087")
 			.yamlT("t: ruby\nc: \n  - \u6cd5\n  - t: rb\n    c: \n      - \u83ef\n  - \u7d4c\n  - t: rtc\n    c: \n      - \u304d\n      - t: rp\n        c: \n          - \u3051\n      - \u3087")
 			.yamlR("_type: ruby\nc: \n  - \u6cd5\n  - _type: rb\n    c: \n      - \u83ef\n  - \u7d4c\n  - _type: rtc\n    c: \n      - \u304d\n      - _type: rp\n        c: \n          - \u3051\n      - \u3087")
@@ -3046,10 +3015,9 @@ class Html5_ComboRoundTripTest extends ComboRoundTripTest_Base {
 			.jsonl("{\"_type\":\"p\",\"a\":null,\"c\":[\"foo\",{\"_type\":\"s\",\"a\":null,\"c\":[\"bar\"]},\"baz\"]}\n")
 			.json5l("{\"_type\":\"p\",\"a\":null,\"c\":[\"foo\",{\"_type\":\"s\",\"a\":null,\"c\":[\"bar\"]},\"baz\"]}\n")
 			.protobuf("FAFFFFFF0F01701203666F6F120CFAFFFFFF0F01731203626172120362617A")
-			.skipParse("protobuf") // round trip: elements of mixed type cannot share one repeated field
 			.ini("_type = p\nc = ['foo',{_type:'s',c:['bar']},'baz']\n")
 			.prototext("_type: \"p\"\nc: [\"foo\", \"<s>bar</s>\", \"baz\"]\n")
-			.skipParse("prototext") // round trip: elements of mixed type cannot share one repeated field
+			.skipParse("prototext") // round trip: mixed-type list elements are written as text, which cannot be read back as elements
 			.yaml("_type: p\nc: \n  - foo\n  - _type: s\n    c: \n      - bar\n  - baz")
 			.yamlT("t: p\nc: \n  - foo\n  - t: s\n    c: \n      - bar\n  - baz")
 			.yamlR("_type: p\nc: \n  - foo\n  - _type: s\n    c: \n      - bar\n  - baz")
@@ -3185,10 +3153,9 @@ class Html5_ComboRoundTripTest extends ComboRoundTripTest_Base {
 			.jsonl("{\"_type\":\"section\",\"a\":null,\"c\":[{\"_type\":\"h1\",\"a\":null,\"c\":[\"foo\"]},{\"_type\":\"p\",\"a\":null,\"c\":[\"bar\"]}]}\n")
 			.json5l("{\"_type\":\"section\",\"a\":null,\"c\":[{\"_type\":\"h1\",\"a\":null,\"c\":[\"foo\"]},{\"_type\":\"p\",\"a\":null,\"c\":[\"bar\"]}]}\n")
 			.protobuf("FAFFFFFF0F0773656374696F6E120DFAFFFFFF0F0268311203666F6F120CFAFFFFFF0F01701203626172")
-			.skipParse("protobuf") // round trip: elements of mixed type cannot share one repeated field
 			.ini("_type = section\nc = [{_type:'h1',c:['foo']},{_type:'p',c:['bar']}]\n")
 			.prototext("_type: \"section\"\nc: [\"<h1>foo</h1>\", \"<p>bar</p>\"]\n")
-			.skipParse("prototext") // round trip: elements of mixed type cannot share one repeated field
+			.skipParse("prototext") // round trip: mixed-type list elements are written as text, which cannot be read back as elements
 			.yaml("_type: section\nc: \n  - _type: h1\n    c: \n      - foo\n  - _type: p\n    c: \n      - bar")
 			.yamlT("t: section\nc: \n  - t: h1\n    c: \n      - foo\n  - t: p\n    c: \n      - bar")
 			.yamlR("_type: section\nc: \n  - _type: h1\n    c: \n      - foo\n  - _type: p\n    c: \n      - bar")
@@ -3235,10 +3202,9 @@ class Html5_ComboRoundTripTest extends ComboRoundTripTest_Base {
 			.jsonl("{\"_type\":\"select\",\"a\":{\"name\":\"foo\"},\"c\":[{\"_type\":\"optgroup\",\"a\":{\"label\":\"bar\"},\"c\":[{\"_type\":\"option\",\"a\":{\"value\":\"o1\"},\"c\":\"v1\"}]}]}\n")
 			.json5l("{\"_type\":\"select\",\"a\":{\"name\":\"foo\"},\"c\":[{\"_type\":\"optgroup\",\"a\":{\"label\":\"bar\"},\"c\":[{\"_type\":\"option\",\"a\":{\"value\":\"o1\"},\"c\":\"v1\"}]}]}\n")
 			.protobuf("FAFFFFFF0F0673656C6563740A0B0A046E616D651203666F6F123BFAFFFFFF0F086F707467726F75700A0C0A056C6162656C1203626172121DFAFFFFFF0F066F7074696F6E0A0B0A0576616C756512026F3112027631")
-			.skipParse("protobuf") // round trip: elements of mixed type cannot share one repeated field
 			.ini("_type = select\nc = [{_type:'optgroup',a:{label:'bar'},c:[{_type:'option',a:{value:'o1'},c:'v1'}]}]\n\n[a]\nname = foo\n")
 			.prototext("_type: \"select\"\na {name: \"foo\"\n}\nc: [\"<optgroup label=\\'bar\\'><option value=\\'o1\\'>v1</option></optgroup>\"]\n")
-			.skipParse("prototext") // round trip: elements of mixed type cannot share one repeated field
+			.skipParse("prototext") // round trip: mixed-type list elements are written as text, which cannot be read back as elements
 			.yaml("_type: select\na: \n  name: foo\nc: \n  - _type: optgroup\n    a: \n      label: bar\n    c: \n      - _type: option\n        a: \n          value: o1\n        c: v1")
 			.yamlT("t: select\na: \n  name: foo\nc: \n  - t: optgroup\n    a: \n      label: bar\n    c: \n      - t: option\n        a: \n          value: o1\n        c: v1")
 			.yamlR("_type: select\na: \n  name: foo\nc: \n  - _type: optgroup\n    a: \n      label: bar\n    c: \n      - _type: option\n        a: \n          value: o1\n        c: v1")
@@ -3285,10 +3251,9 @@ class Html5_ComboRoundTripTest extends ComboRoundTripTest_Base {
 			.jsonl("{\"_type\":\"p\",\"a\":null,\"c\":[{\"_type\":\"small\",\"a\":null,\"c\":[\"foo\"]}]}\n")
 			.json5l("{\"_type\":\"p\",\"a\":null,\"c\":[{\"_type\":\"small\",\"a\":null,\"c\":[\"foo\"]}]}\n")
 			.protobuf("FAFFFFFF0F01701210FAFFFFFF0F05736D616C6C1203666F6F")
-			.skipParse("protobuf") // round trip: elements of mixed type cannot share one repeated field
 			.ini("_type = p\nc = [{_type:'small',c:['foo']}]\n")
 			.prototext("_type: \"p\"\nc: [\"<small>foo</small>\"]\n")
-			.skipParse("prototext") // round trip: elements of mixed type cannot share one repeated field
+			.skipParse("prototext") // round trip: mixed-type list elements are written as text, which cannot be read back as elements
 			.yaml("_type: p\nc: \n  - _type: small\n    c: \n      - foo")
 			.yamlT("t: p\nc: \n  - t: small\n    c: \n      - foo")
 			.yamlR("_type: p\nc: \n  - _type: small\n    c: \n      - foo")
@@ -3334,10 +3299,9 @@ class Html5_ComboRoundTripTest extends ComboRoundTripTest_Base {
 			.jsonl("{\"_type\":\"p\",\"a\":null,\"c\":[\"My mother has \",{\"_type\":\"span\",\"a\":{\"style\":\"color:blue\"},\"c\":[\"blue\"]},\" eyes.\"]}\n")
 			.json5l("{\"_type\":\"p\",\"a\":null,\"c\":[\"My mother has \",{\"_type\":\"span\",\"a\":{\"style\":\"color:blue\"},\"c\":[\"blue\"]},\" eyes.\"]}\n")
 			.protobuf("FAFFFFFF0F0170120E4D79206D6F7468657220686173201225FAFFFFFF0F047370616E0A130A057374796C65120A636F6C6F723A626C75651204626C7565120620657965732E")
-			.skipParse("protobuf") // round trip: elements of mixed type cannot share one repeated field
 			.ini("_type = p\nc = ['My mother has ',{_type:'span',a:{style:'color:blue'},c:['blue']},' eyes.']\n")
 			.prototext("_type: \"p\"\nc: [\"My mother has \", \"<span style=\\'color:blue\\'>blue</span>\", \" eyes.\"]\n")
-			.skipParse("prototext") // round trip: elements of mixed type cannot share one repeated field
+			.skipParse("prototext") // round trip: mixed-type list elements are written as text, which cannot be read back as elements
 			.yaml("_type: p\nc: \n  - \"My mother has \"\n  - _type: span\n    a: \n      style: \"color:blue\"\n    c: \n      - blue\n  - \" eyes.\"")
 			.yamlT("t: p\nc: \n  - \"My mother has \"\n  - t: span\n    a: \n      style: \"color:blue\"\n    c: \n      - blue\n  - \" eyes.\"")
 			.yamlR("_type: p\nc: \n  - \"My mother has \"\n  - _type: span\n    a: \n      style: \"color:blue\"\n    c: \n      - blue\n  - \" eyes.\"")
@@ -3383,10 +3347,9 @@ class Html5_ComboRoundTripTest extends ComboRoundTripTest_Base {
 			.jsonl("{\"_type\":\"p\",\"a\":null,\"c\":[{\"_type\":\"strong\",\"a\":null,\"c\":[\"foo\"]}]}\n")
 			.json5l("{\"_type\":\"p\",\"a\":null,\"c\":[{\"_type\":\"strong\",\"a\":null,\"c\":[\"foo\"]}]}\n")
 			.protobuf("FAFFFFFF0F01701211FAFFFFFF0F067374726F6E671203666F6F")
-			.skipParse("protobuf") // round trip: elements of mixed type cannot share one repeated field
 			.ini("_type = p\nc = [{_type:'strong',c:['foo']}]\n")
 			.prototext("_type: \"p\"\nc: [\"<strong>foo</strong>\"]\n")
-			.skipParse("prototext") // round trip: elements of mixed type cannot share one repeated field
+			.skipParse("prototext") // round trip: mixed-type list elements are written as text, which cannot be read back as elements
 			.yaml("_type: p\nc: \n  - _type: strong\n    c: \n      - foo")
 			.yamlT("t: p\nc: \n  - t: strong\n    c: \n      - foo")
 			.yamlR("_type: p\nc: \n  - _type: strong\n    c: \n      - foo")
@@ -3432,10 +3395,9 @@ class Html5_ComboRoundTripTest extends ComboRoundTripTest_Base {
 			.jsonl("{\"_type\":\"head\",\"a\":null,\"c\":[{\"_type\":\"style\",\"a\":null,\"c\":\"\\n\\th1 {color:red;}\\n\\tp: {color:blue;}\\n\"}]}\n")
 			.json5l("{\"_type\":\"head\",\"a\":null,\"c\":[{\"_type\":\"style\",\"a\":null,\"c\":\"\\n\\th1 {color:red;}\\n\\tp: {color:blue;}\\n\"}]}\n")
 			.protobuf("FAFFFFFF0F04686561641231FAFFFFFF0F057374796C6512240A096831207B636F6C6F723A7265643B7D0A09703A207B636F6C6F723A626C75653B7D0A")
-			.skipParse("protobuf") // round trip: elements of mixed type cannot share one repeated field
 			.ini("_type = head\nc = [{_type:'style',c:'\\n\\th1 {color:red;}\\n\\tp: {color:blue;}\\n'}]\n")
 			.prototext("_type: \"head\"\nc: [\"<style>\\n\\th1 {color:red;}\\n\\tp: {color:blue;}\\n</style>\"]\n")
-			.skipParse("prototext") // round trip: elements of mixed type cannot share one repeated field
+			.skipParse("prototext") // round trip: mixed-type list elements are written as text, which cannot be read back as elements
 			.yaml("_type: head\nc: \n  - _type: style\n    c: \"\\n\\th1 {color:red;}\\n\\tp: {color:blue;}\\n\"")
 			.yamlT("t: head\nc: \n  - t: style\n    c: \"\\n\\th1 {color:red;}\\n\\tp: {color:blue;}\\n\"")
 			.yamlR("_type: head\nc: \n  - _type: style\n    c: \"\\n\\th1 {color:red;}\\n\\tp: {color:blue;}\\n\"")
@@ -3481,10 +3443,9 @@ class Html5_ComboRoundTripTest extends ComboRoundTripTest_Base {
 			.jsonl("{\"_type\":\"p\",\"a\":null,\"c\":[{\"_type\":\"sub\",\"a\":null,\"c\":[\"foo\"]}]}\n")
 			.json5l("{\"_type\":\"p\",\"a\":null,\"c\":[{\"_type\":\"sub\",\"a\":null,\"c\":[\"foo\"]}]}\n")
 			.protobuf("FAFFFFFF0F0170120EFAFFFFFF0F037375621203666F6F")
-			.skipParse("protobuf") // round trip: elements of mixed type cannot share one repeated field
 			.ini("_type = p\nc = [{_type:'sub',c:['foo']}]\n")
 			.prototext("_type: \"p\"\nc: [\"<sub>foo</sub>\"]\n")
-			.skipParse("prototext") // round trip: elements of mixed type cannot share one repeated field
+			.skipParse("prototext") // round trip: mixed-type list elements are written as text, which cannot be read back as elements
 			.yaml("_type: p\nc: \n  - _type: sub\n    c: \n      - foo")
 			.yamlT("t: p\nc: \n  - t: sub\n    c: \n      - foo")
 			.yamlR("_type: p\nc: \n  - _type: sub\n    c: \n      - foo")
@@ -3530,10 +3491,9 @@ class Html5_ComboRoundTripTest extends ComboRoundTripTest_Base {
 			.jsonl("{\"_type\":\"p\",\"a\":null,\"c\":[{\"_type\":\"sup\",\"a\":null,\"c\":[\"foo\"]}]}\n")
 			.json5l("{\"_type\":\"p\",\"a\":null,\"c\":[{\"_type\":\"sup\",\"a\":null,\"c\":[\"foo\"]}]}\n")
 			.protobuf("FAFFFFFF0F0170120EFAFFFFFF0F037375701203666F6F")
-			.skipParse("protobuf") // round trip: elements of mixed type cannot share one repeated field
 			.ini("_type = p\nc = [{_type:'sup',c:['foo']}]\n")
 			.prototext("_type: \"p\"\nc: [\"<sup>foo</sup>\"]\n")
-			.skipParse("prototext") // round trip: elements of mixed type cannot share one repeated field
+			.skipParse("prototext") // round trip: mixed-type list elements are written as text, which cannot be read back as elements
 			.yaml("_type: p\nc: \n  - _type: sup\n    c: \n      - foo")
 			.yamlT("t: p\nc: \n  - t: sup\n    c: \n      - foo")
 			.yamlR("_type: p\nc: \n  - _type: sup\n    c: \n      - foo")
@@ -3642,10 +3602,9 @@ class Html5_ComboRoundTripTest extends ComboRoundTripTest_Base {
 			.jsonl("{\"_type\":\"table\",\"a\":null,\"c\":[{\"_type\":\"caption\",\"a\":null,\"c\":[\"caption1\"]},{\"_type\":\"colgroup\",\"a\":null,\"c\":[{\"_type\":\"col\",\"a\":{\"class\":\"foo\"}},{\"_type\":\"col\",\"a\":{\"class\":\"bar\"}}]},{\"_type\":\"thead\",\"a\":null,\"c\":[{\"_type\":\"tr\",\"a\":null,\"c\":[{\"_type\":\"th\",\"a\":null,\"c\":[\"c1\"]},{\"_type\":\"th\",\"a\":null,\"c\":[\"c2\"]}]}]},{\"_type\":\"tbody\",\"a\":null,\"c\":[{\"_type\":\"tr\",\"a\":null,\"c\":[{\"_type\":\"td\",\"a\":null,\"c\":[\"v1\"]},{\"_type\":\"td\",\"a\":null,\"c\":[\"v2\"]}]}]},{\"_type\":\"tfoot\",\"a\":null,\"c\":[{\"_type\":\"tr\",\"a\":null,\"c\":[{\"_type\":\"td\",\"a\":null,\"c\":[\"f1\"]},{\"_type\":\"td\",\"a\":null,\"c\":[\"f2\"]}]}]}]}\n")
 			.json5l("{\"_type\":\"table\",\"a\":null,\"c\":[{\"_type\":\"caption\",\"a\":null,\"c\":[\"caption1\"]},{\"_type\":\"colgroup\",\"a\":null,\"c\":[{\"_type\":\"col\",\"a\":{\"class\":\"foo\"}},{\"_type\":\"col\",\"a\":{\"class\":\"bar\"}}]},{\"_type\":\"thead\",\"a\":null,\"c\":[{\"_type\":\"tr\",\"a\":null,\"c\":[{\"_type\":\"th\",\"a\":null,\"c\":[\"c1\"]},{\"_type\":\"th\",\"a\":null,\"c\":[\"c2\"]}]}]},{\"_type\":\"tbody\",\"a\":null,\"c\":[{\"_type\":\"tr\",\"a\":null,\"c\":[{\"_type\":\"td\",\"a\":null,\"c\":[\"v1\"]},{\"_type\":\"td\",\"a\":null,\"c\":[\"v2\"]}]}]},{\"_type\":\"tfoot\",\"a\":null,\"c\":[{\"_type\":\"tr\",\"a\":null,\"c\":[{\"_type\":\"td\",\"a\":null,\"c\":[\"f1\"]},{\"_type\":\"td\",\"a\":null,\"c\":[\"f2\"]}]}]}]}\n")
 			.protobuf("FAFFFFFF0F057461626C651217FAFFFFFF0F0763617074696F6E120863617074696F6E311240FAFFFFFF0F08636F6C67726F75701217FAFFFFFF0F03636F6C0A0C0A05636C6173731203666F6F1217FAFFFFFF0F03636F6C0A0C0A05636C61737312036261721231FAFFFFFF0F0574686561641224FAFFFFFF0F027472120CFAFFFFFF0F02746812026331120CFAFFFFFF0F027468120263321231FAFFFFFF0F0574626F64791224FAFFFFFF0F027472120CFAFFFFFF0F02746412027631120CFAFFFFFF0F027464120276321231FAFFFFFF0F0574666F6F741224FAFFFFFF0F027472120CFAFFFFFF0F02746412026631120CFAFFFFFF0F02746412026632")
-			.skipParse("protobuf") // round trip: elements of mixed type cannot share one repeated field
 			.ini("_type = table\nc = [{_type:'caption',c:['caption1']},{_type:'colgroup',c:[{_type:'col',a:{'class':'foo'}},{_type:'col',a:{'class':'bar'}}]},{_type:'thead',c:[{_type:'tr',c:[{_type:'th',c:['c1']},{_type:'th',c:['c2']}]}]},{_type:'tbody',c:[{_type:'tr',c:[{_type:'td',c:['v1']},{_type:'td',c:['v2']}]}]},{_type:'tfoot',c:[{_type:'tr',c:[{_type:'td',c:['f1']},{_type:'td',c:['f2']}]}]}]\n")
 			.prototext("_type: \"table\"\nc: [\"<caption>caption1</caption>\", \"<colgroup><col class=\\'foo\\'/><col class=\\'bar\\'/></colgroup>\", \"<thead><tr><th>c1</th><th>c2</th></tr></thead>\", \"<tbody><tr><td>v1</td><td>v2</td></tr></tbody>\", \"<tfoot><tr><td>f1</td><td>f2</td></tr></tfoot>\"]\n")
-			.skipParse("prototext") // round trip: elements of mixed type cannot share one repeated field
+			.skipParse("prototext") // round trip: mixed-type list elements are written as text, which cannot be read back as elements
 			.yaml("_type: table\nc: \n  - _type: caption\n    c: \n      - caption1\n  - _type: colgroup\n    c: \n      - _type: col\n        a: \n          class: foo\n      - _type: col\n        a: \n          class: bar\n  - _type: thead\n    c: \n      - _type: tr\n        c: \n          - _type: th\n            c: \n              - c1\n          - _type: th\n            c: \n              - c2\n  - _type: tbody\n    c: \n      - _type: tr\n        c: \n          - _type: td\n            c: \n              - v1\n          - _type: td\n            c: \n              - v2\n  - _type: tfoot\n    c: \n      - _type: tr\n        c: \n          - _type: td\n            c: \n              - f1\n          - _type: td\n            c: \n              - f2")
 			.yamlT("t: table\nc: \n  - t: caption\n    c: \n      - caption1\n  - t: colgroup\n    c: \n      - t: col\n        a: \n          class: foo\n      - t: col\n        a: \n          class: bar\n  - t: thead\n    c: \n      - t: tr\n        c: \n          - t: th\n            c: \n              - c1\n          - t: th\n            c: \n              - c2\n  - t: tbody\n    c: \n      - t: tr\n        c: \n          - t: td\n            c: \n              - v1\n          - t: td\n            c: \n              - v2\n  - t: tfoot\n    c: \n      - t: tr\n        c: \n          - t: td\n            c: \n              - f1\n          - t: td\n            c: \n              - f2")
 			.yamlR("_type: table\nc: \n  - _type: caption\n    c: \n      - caption1\n  - _type: colgroup\n    c: \n      - _type: col\n        a: \n          class: foo\n      - _type: col\n        a: \n          class: bar\n  - _type: thead\n    c: \n      - _type: tr\n        c: \n          - _type: th\n            c: \n              - c1\n          - _type: th\n            c: \n              - c2\n  - _type: tbody\n    c: \n      - _type: tr\n        c: \n          - _type: td\n            c: \n              - v1\n          - _type: td\n            c: \n              - v2\n  - _type: tfoot\n    c: \n      - _type: tr\n        c: \n          - _type: td\n            c: \n              - f1\n          - _type: td\n            c: \n              - f2")
@@ -3706,10 +3665,9 @@ class Html5_ComboRoundTripTest extends ComboRoundTripTest_Base {
 			.jsonl("{\"_type\":\"template\",\"a\":{\"id\":\"foo\"},\"c\":[{\"_type\":\"div\",\"a\":null,\"c\":[\"bar\"]}]}\n")
 			.json5l("{\"_type\":\"template\",\"a\":{\"id\":\"foo\"},\"c\":[{\"_type\":\"div\",\"a\":null,\"c\":[\"bar\"]}]}\n")
 			.protobuf("FAFFFFFF0F0874656D706C6174650A090A0269641203666F6F120EFAFFFFFF0F036469761203626172")
-			.skipParse("protobuf") // round trip: elements of mixed type cannot share one repeated field
 			.ini("_type = template\nc = [{_type:'div',c:['bar']}]\n\n[a]\nid = foo\n")
 			.prototext("_type: \"template\"\na {id: \"foo\"\n}\nc: [\"<div>bar</div>\"]\n")
-			.skipParse("prototext") // round trip: elements of mixed type cannot share one repeated field
+			.skipParse("prototext") // round trip: mixed-type list elements are written as text, which cannot be read back as elements
 			.yaml("_type: template\na: \n  id: foo\nc: \n  - _type: div\n    c: \n      - bar")
 			.yamlT("t: template\na: \n  id: foo\nc: \n  - t: div\n    c: \n      - bar")
 			.yamlR("_type: template\na: \n  id: foo\nc: \n  - _type: div\n    c: \n      - bar")
@@ -3800,10 +3758,9 @@ class Html5_ComboRoundTripTest extends ComboRoundTripTest_Base {
 			.jsonl("{\"_type\":\"p\",\"a\":null,\"c\":[\"I have a date on \",{\"_type\":\"time\",\"a\":{\"datetime\":\"2016-02-14 18:00\"},\"c\":[\"Valentines day\"]},\".\"]}\n")
 			.json5l("{\"_type\":\"p\",\"a\":null,\"c\":[\"I have a date on \",{\"_type\":\"time\",\"a\":{\"datetime\":\"2016-02-14 18:00\"},\"c\":[\"Valentines day\"]},\".\"]}\n")
 			.protobuf("FAFFFFFF0F0170121149206861766520612064617465206F6E201238FAFFFFFF0F0474696D650A1C0A086461746574696D651210323031362D30322D31342031383A3030120E56616C656E74696E65732064617912012E")
-			.skipParse("protobuf") // round trip: elements of mixed type cannot share one repeated field
 			.ini("_type = p\nc = ['I have a date on ',{_type:'time',a:{datetime:'2016-02-14 18:00'},c:['Valentines day']},'.']\n")
 			.prototext("_type: \"p\"\nc: [\"I have a date on \", \"<time datetime=\\'2016-02-14 18:00\\'>Valentines day</time>\", \".\"]\n")
-			.skipParse("prototext") // round trip: elements of mixed type cannot share one repeated field
+			.skipParse("prototext") // round trip: mixed-type list elements are written as text, which cannot be read back as elements
 			.yaml("_type: p\nc: \n  - \"I have a date on \"\n  - _type: time\n    a: \n      datetime: \"2016-02-14 18:00\"\n    c: \n      - Valentines day\n  - .")
 			.yamlT("t: p\nc: \n  - \"I have a date on \"\n  - t: time\n    a: \n      datetime: \"2016-02-14 18:00\"\n    c: \n      - Valentines day\n  - .")
 			.yamlR("_type: p\nc: \n  - \"I have a date on \"\n  - _type: time\n    a: \n      datetime: \"2016-02-14 18:00\"\n    c: \n      - Valentines day\n  - .")
@@ -3849,10 +3806,9 @@ class Html5_ComboRoundTripTest extends ComboRoundTripTest_Base {
 			.jsonl("{\"_type\":\"p\",\"a\":null,\"c\":[{\"_type\":\"u\",\"a\":null,\"c\":[\"foo\"]}]}\n")
 			.json5l("{\"_type\":\"p\",\"a\":null,\"c\":[{\"_type\":\"u\",\"a\":null,\"c\":[\"foo\"]}]}\n")
 			.protobuf("FAFFFFFF0F0170120CFAFFFFFF0F01751203666F6F")
-			.skipParse("protobuf") // round trip: elements of mixed type cannot share one repeated field
 			.ini("_type = p\nc = [{_type:'u',c:['foo']}]\n")
 			.prototext("_type: \"p\"\nc: [\"<u>foo</u>\"]\n")
-			.skipParse("prototext") // round trip: elements of mixed type cannot share one repeated field
+			.skipParse("prototext") // round trip: mixed-type list elements are written as text, which cannot be read back as elements
 			.yaml("_type: p\nc: \n  - _type: u\n    c: \n      - foo")
 			.yamlT("t: p\nc: \n  - t: u\n    c: \n      - foo")
 			.yamlR("_type: p\nc: \n  - _type: u\n    c: \n      - foo")
@@ -3898,10 +3854,9 @@ class Html5_ComboRoundTripTest extends ComboRoundTripTest_Base {
 			.jsonl("{\"_type\":\"ul\",\"a\":null,\"c\":[{\"_type\":\"li\",\"a\":null,\"c\":[\"foo\"]}]}\n")
 			.json5l("{\"_type\":\"ul\",\"a\":null,\"c\":[{\"_type\":\"li\",\"a\":null,\"c\":[\"foo\"]}]}\n")
 			.protobuf("FAFFFFFF0F02756C120DFAFFFFFF0F026C691203666F6F")
-			.skipParse("protobuf") // round trip: elements of mixed type cannot share one repeated field
 			.ini("_type = ul\nc = [{_type:'li',c:['foo']}]\n")
 			.prototext("_type: \"ul\"\nc: [\"<li>foo</li>\"]\n")
-			.skipParse("prototext") // round trip: elements of mixed type cannot share one repeated field
+			.skipParse("prototext") // round trip: mixed-type list elements are written as text, which cannot be read back as elements
 			.yaml("_type: ul\nc: \n  - _type: li\n    c: \n      - foo")
 			.yamlT("t: ul\nc: \n  - t: li\n    c: \n      - foo")
 			.yamlR("_type: ul\nc: \n  - _type: li\n    c: \n      - foo")
@@ -3947,10 +3902,9 @@ class Html5_ComboRoundTripTest extends ComboRoundTripTest_Base {
 			.jsonl("{\"_type\":\"p\",\"a\":null,\"c\":[{\"_type\":\"var\",\"a\":null,\"c\":[\"foo\"]}]}\n")
 			.json5l("{\"_type\":\"p\",\"a\":null,\"c\":[{\"_type\":\"var\",\"a\":null,\"c\":[\"foo\"]}]}\n")
 			.protobuf("FAFFFFFF0F0170120EFAFFFFFF0F037661721203666F6F")
-			.skipParse("protobuf") // round trip: elements of mixed type cannot share one repeated field
 			.ini("_type = p\nc = [{_type:'var',c:['foo']}]\n")
 			.prototext("_type: \"p\"\nc: [\"<var>foo</var>\"]\n")
-			.skipParse("prototext") // round trip: elements of mixed type cannot share one repeated field
+			.skipParse("prototext") // round trip: mixed-type list elements are written as text, which cannot be read back as elements
 			.yaml("_type: p\nc: \n  - _type: var\n    c: \n      - foo")
 			.yamlT("t: p\nc: \n  - t: var\n    c: \n      - foo")
 			.yamlR("_type: p\nc: \n  - _type: var\n    c: \n      - foo")
@@ -4003,10 +3957,9 @@ class Html5_ComboRoundTripTest extends ComboRoundTripTest_Base {
 			.jsonl("{\"_type\":\"video\",\"a\":{\"width\":100,\"height\":200,\"controls\":\"controls\"},\"c\":[{\"_type\":\"source\",\"a\":{\"src\":\"foo.mp4\",\"type\":\"video/mp4\"}},{\"_type\":\"track\",\"a\":{\"src\":\"subtitles_en.vtt\",\"kind\":\"subtitles\",\"srclang\":\"en\"}}]}\n")
 			.json5l("{\"_type\":\"video\",\"a\":{\"width\":100,\"height\":200,\"controls\":\"controls\"},\"c\":[{\"_type\":\"source\",\"a\":{\"src\":\"foo.mp4\",\"type\":\"video/mp4\"}},{\"_type\":\"track\",\"a\":{\"src\":\"subtitles_en.vtt\",\"kind\":\"subtitles\",\"srclang\":\"en\"}}]}\n")
 			.protobuf("FAFFFFFF0F05766964656F0A0C0A05776964746812033130300A0D0A0668656967687412033230300A140A08636F6E74726F6C731208636F6E74726F6C73122FFAFFFFFF0F06736F757263650A0E0A037372631207666F6F2E6D70340A110A04747970651209766964656F2F6D70341246FAFFFFFF0F05747261636B0A170A0373726312107375627469746C65735F656E2E7674740A110A046B696E6412097375627469746C65730A0D0A077372636C616E671202656E")
-			.skipParse("protobuf") // round trip: elements of mixed type cannot share one repeated field
 			.ini("_type = video\nc = [{_type:'source',a:{src:'foo.mp4',type:'video/mp4'}},{_type:'track',a:{src:'subtitles_en.vtt',kind:'subtitles',srclang:'en'}}]\n\n[a]\nwidth = 100\nheight = 200\ncontrols = controls\n")
 			.prototext("_type: \"video\"\na {width: 100\nheight: 200\ncontrols: \"controls\"\n}\nc: [\"<source src=\\'foo.mp4\\' type=\\'video/mp4\\'/>\", \"<track src=\\'subtitles_en.vtt\\' kind=\\'subtitles\\' srclang=\\'en\\'/>\"]\n")
-			.skipParse("prototext") // round trip: elements of mixed type cannot share one repeated field
+			.skipParse("prototext") // round trip: mixed-type list elements are written as text, which cannot be read back as elements
 			.yaml("_type: video\na: \n  width: 100\n  height: 200\n  controls: controls\nc: \n  - _type: source\n    a: \n      src: foo.mp4\n      type: video/mp4\n  - _type: track\n    a: \n      src: subtitles_en.vtt\n      kind: subtitles\n      srclang: en")
 			.yamlT("t: video\na: \n  width: 100\n  height: 200\n  controls: controls\nc: \n  - t: source\n    a: \n      src: foo.mp4\n      type: video/mp4\n  - t: track\n    a: \n      src: subtitles_en.vtt\n      kind: subtitles\n      srclang: en")
 			.yamlR("_type: video\na: \n  width: 100\n  height: 200\n  controls: controls\nc: \n  - _type: source\n    a: \n      src: foo.mp4\n      type: video/mp4\n  - _type: track\n    a: \n      src: subtitles_en.vtt\n      kind: subtitles\n      srclang: en")
@@ -4053,10 +4006,9 @@ class Html5_ComboRoundTripTest extends ComboRoundTripTest_Base {
 			.jsonl("{\"_type\":\"p\",\"a\":null,\"c\":[\"foo\",{\"_type\":\"wbr\",\"a\":null},\"bar\"]}\n")
 			.json5l("{\"_type\":\"p\",\"a\":null,\"c\":[\"foo\",{\"_type\":\"wbr\",\"a\":null},\"bar\"]}\n")
 			.protobuf("FAFFFFFF0F01701203666F6F1209FAFFFFFF0F037762721203626172")
-			.skipParse("protobuf") // round trip: elements of mixed type cannot share one repeated field
 			.ini("_type = p\nc = ['foo',{_type:'wbr'},'bar']\n")
 			.prototext("_type: \"p\"\nc: [\"foo\", \"<wbr/>\", \"bar\"]\n")
-			.skipParse("prototext") // round trip: elements of mixed type cannot share one repeated field
+			.skipParse("prototext") // round trip: mixed-type list elements are written as text, which cannot be read back as elements
 			.yaml("_type: p\nc: \n  - foo\n  - _type: wbr\n  - bar")
 			.yamlT("t: p\nc: \n  - foo\n  - t: wbr\n  - bar")
 			.yamlR("_type: p\nc: \n  - foo\n  - _type: wbr\n  - bar")

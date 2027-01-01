@@ -16,6 +16,7 @@
  */
 package org.apache.juneau.marshall.protobuf;
 
+import static java.nio.charset.StandardCharsets.*;
 import static org.apache.juneau.commons.utils.Shorts.*;
 
 import java.io.*;
@@ -144,6 +145,41 @@ public class ProtobufParserSession extends InputStreamParserSession {
 		return readMessageBody(type, is, outer);
 	}
 
+	/**
+	 * Decodes an element of a repeated field whose declared element type is not known.
+	 *
+	 * <p>
+	 * An element is either text or a message.  A message written with a bean type name starts with the type name field,
+	 * and text never does (its first byte would not be valid UTF-8), so the first tag tells the two apart.
+	 */
+	private Object decodeUntypedElement(ProtobufFieldEntry entry, ClassMeta<?> elType, ProtobufReader is, Object outer) throws IOException, ParseException, ExecutableException {
+		var bytes = is.readLenDelimited();
+		if (! startsWithTypeName(bytes))
+			return decodeString(elType, new String(bytes, UTF_8));
+		var typeName = readTypeName(bytes, is.getMaxLength());
+		var resolved = getClassMeta(typeName, entry.property(), elType);
+		if (resolved == null)
+			throw new ParseException(this, "Unknown bean type name '%s' for type '%s'.", typeName, cn(elType.inner()));
+		var reader = new ProtobufReader(bytes);
+		reader.setMaxLength(ctx.getMaxLength());
+		enterParseDepth();
+		try {
+			return readMessageBody(resolved, reader, outer);
+		} finally {
+			exitParseDepth();
+		}
+	}
+
+	private boolean startsWithTypeName(byte[] bytes) {
+		var r = new ProtobufReader(bytes);
+		try {
+			var tag = r.readTag();
+			return tag != ProtobufReader.EOF && ProtobufReader.fieldNumber(tag) == ctx.getTypeFieldNumber() && ProtobufReader.wireType(tag) == WireType.LEN;
+		} catch (IOException e) {
+			return false;  // Not a message, so the bytes are text.
+		}
+	}
+
 	/** Returns the bean type name carried by the message bytes, or <jk>null</jk> if the message has none. */
 	private String readTypeName(byte[] bytes, int maxLength) throws IOException {
 		var r = new ProtobufReader(bytes);
@@ -207,6 +243,8 @@ public class ProtobufParserSession extends InputStreamParserSession {
 						list.add(decodeSwapped(elSwap, elType, is, m.getBean(false)));
 					else if (elType.isBean() || elType.isMap() || ProtobufClassMeta.isPolymorphic(elType))
 						list.add(readMessage(elType, is.readLenDelimitedReader(), m.getBean(false)));
+					else if (elType.isObject())
+						list.add(decodeUntypedElement(entry, elType, is, m.getBean(false)));
 					else
 						list.add(decodeScalar(entry.scalarType(), elType, is));
 				}
@@ -228,7 +266,7 @@ public class ProtobufParserSession extends InputStreamParserSession {
 
 		// An empty Optional is omitted on the wire, so an Optional property that is still unset was empty.
 		m.getMeta().getProperties().values().stream()
-			.filter(pm -> pm.canRead() && pm.canWrite() && ((ClassMeta<?>)pm.getBeanInfo()).isOptional() && m.get(pm.getName()) == null)
+			.filter(pm -> pm.canRead() && pm.canWrite() && pm.getBeanInfo().isOptional() && m.get(pm.getName()) == null)
 			.forEach(pm -> m.put(pm.getName(), Optional.empty()));
 
 		return checkRequired(m).getBean();
@@ -327,7 +365,7 @@ public class ProtobufParserSession extends InputStreamParserSession {
 		var cm = entry.propertyType();
 		try {
 			var converted = convertToType(value, cm);
-			if (((ClassMeta<?>) entry.property().getBeanInfo()).isOptional())
+			if (entry.property().getBeanInfo().isOptional())
 				converted = Optional.ofNullable(converted);
 			entry.property().set(m, entry.name(), converted);
 		} catch (BeanRuntimeException e) {

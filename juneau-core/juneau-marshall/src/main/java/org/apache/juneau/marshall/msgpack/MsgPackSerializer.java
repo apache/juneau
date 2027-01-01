@@ -20,6 +20,7 @@ import static org.apache.juneau.commons.utils.Shorts.*;
 import static org.apache.juneau.commons.utils.SystemUtils.*;
 
 import java.io.*;
+import java.math.*;
 import java.time.*;
 import java.util.*;
 import java.util.concurrent.*;
@@ -100,6 +101,7 @@ public class MsgPackSerializer extends OutputStreamSerializer implements MsgPack
 		private static final Cache<HashKey,MsgPackSerializer> CACHE = Cache.of(HashKey.class, MsgPackSerializer.class).build();
 
 		private boolean addBeanTypesMsgPack;
+		private boolean numberStringFallback;
 
 		/**
 		 * Constructor, default settings.
@@ -108,6 +110,7 @@ public class MsgPackSerializer extends OutputStreamSerializer implements MsgPack
 			produces("application/msgpack");
 			accept("application/msgpack,octal/msgpack");
 			addBeanTypesMsgPack = env("MsgPackSerializer.addBeanTypesMsgPack", false);
+			numberStringFallback = env("MsgPackSerializer.numberStringFallback", false);
 		}
 
 		/**
@@ -119,6 +122,7 @@ public class MsgPackSerializer extends OutputStreamSerializer implements MsgPack
 		protected Builder(Builder copyFrom) {
 			super(reqnn("copyFrom", copyFrom));
 			addBeanTypesMsgPack = copyFrom.addBeanTypesMsgPack;
+			numberStringFallback = copyFrom.numberStringFallback;
 		}
 
 		/**
@@ -130,6 +134,7 @@ public class MsgPackSerializer extends OutputStreamSerializer implements MsgPack
 		protected Builder(MsgPackSerializer copyFrom) {
 			super(reqnn("copyFrom", copyFrom));
 			addBeanTypesMsgPack = copyFrom.addBeanTypesMsgPack;
+			numberStringFallback = copyFrom.numberStringFallback;
 		}
 
 		/**
@@ -160,6 +165,39 @@ public class MsgPackSerializer extends OutputStreamSerializer implements MsgPack
 			return this;
 		}
 
+		/**
+		 * Write numbers that MessagePack cannot hold as strings.
+		 *
+		 * <p>
+		 * MessagePack numbers are limited to 64 bits, so by default a {@link SerializeException} is thrown for a
+		 * {@link BigDecimal} that a 64-bit float cannot hold exactly, and for a {@link BigInteger} outside the
+		 * 64-bit integer range.
+		 * When this setting is enabled, those values are written as MessagePack strings holding their decimal
+		 * representation instead.
+		 * Values that fit keep their numeric encoding, so existing output does not change.
+		 * The parser reads those strings back when the target type is {@link BigDecimal} or {@link BigInteger}.
+		 *
+		 * <p>
+		 * The wire type of those values changes from a number to a string.
+		 * Untyped (<c>Object</c>) targets read the value back as a {@link String}.
+		 *
+		 * @return This object.
+		 */
+		public Builder numberStringFallback() {
+			return numberStringFallback(true);
+		}
+
+		/**
+		 * Same as {@link #numberStringFallback()} but allows you to explicitly specify the value.
+		 *
+		 * @param value The value for this setting.
+		 * @return This object.
+		 */
+		public Builder numberStringFallback(boolean value) {
+			numberStringFallback = value;
+			return this;
+		}
+
 		@Override /* Overridden from Context.Builder<?> */
 		public MsgPackSerializer build() {
 			return cache(CACHE).build(MsgPackSerializer.class);
@@ -172,7 +210,7 @@ public class MsgPackSerializer extends OutputStreamSerializer implements MsgPack
 
 		@Override /* Overridden from Context.Builder<?> */
 		public HashKey hashKey() {
-			return HashKey.of(super.hashKey(), addBeanTypesMsgPack);
+			return HashKey.of(super.hashKey(), addBeanTypesMsgPack, numberStringFallback);
 		}
 
 
@@ -209,6 +247,7 @@ public class MsgPackSerializer extends OutputStreamSerializer implements MsgPack
 	}
 
 	protected final boolean addBeanTypesMsgPack;
+	protected final boolean numberStringFallback;
 
 	private final Map<BeanPropertyMeta,MsgPackBeanPropertyMeta> msgPackBeanPropertyMetas = new ConcurrentHashMap<>();
 	private final Map<ClassMeta<?>,MsgPackClassMeta> msgPackClassMetas = new ConcurrentHashMap<>();
@@ -221,6 +260,7 @@ public class MsgPackSerializer extends OutputStreamSerializer implements MsgPack
 	public MsgPackSerializer(Builder builder) {
 		super(builder);
 		this.addBeanTypesMsgPack = builder.addBeanTypesMsgPack;
+		this.numberStringFallback = builder.numberStringFallback;
 	}
 
 	@Override /* Overridden from Context */
@@ -282,13 +322,23 @@ public class MsgPackSerializer extends OutputStreamSerializer implements MsgPack
 		return getSession().annotate(o);
 	}
 
+	/**
+	 * Write numbers that MessagePack cannot hold as strings.
+	 *
+	 * @see Builder#numberStringFallback()
+	 * @return
+	 * 	<jk>true</jk> if such numbers are written as strings instead of throwing an exception.
+	 */
+	protected final boolean isNumberStringFallback() { return numberStringFallback; }
+
 	@Override
 	protected final boolean isAddBeanTypes() { return addBeanTypesMsgPack || super.isAddBeanTypes(); }
 
 	@Override /* Overridden from OutputStreamSerializer */
 	protected FluentMap<String,Object> properties() {
 		return super.properties()
-			.a("addBeanTypesMsgPack", addBeanTypesMsgPack);
+			.a("addBeanTypesMsgPack", addBeanTypesMsgPack)
+			.a("numberStringFallback", numberStringFallback);
 	}
 
 	/**

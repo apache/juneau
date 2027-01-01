@@ -80,7 +80,7 @@ class Csv_NestedTypeMarker_Test extends TestBase {
 	private static final CsvSerializer SER_PLAIN = CsvSerializer.create().beanDictionary(Circle.class, Square.class).build();
 	private static final CsvParser PARSER = CsvParser.create().beanDictionary(Circle.class, Square.class).build();
 
-	private static Holder roundTrip(Holder h) throws Exception {
+	private static Holder roundTrip(Holder h) {
 		return PARSER.read(SER.writeToString(h), Holder.class);
 	}
 

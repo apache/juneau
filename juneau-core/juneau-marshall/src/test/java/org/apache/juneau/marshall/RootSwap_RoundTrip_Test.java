@@ -18,6 +18,7 @@ package org.apache.juneau.marshall;
 
 import static org.junit.jupiter.api.Assertions.*;
 
+import java.io.*;
 import java.util.*;
 
 import org.apache.juneau.marshall.hjson.*;
@@ -40,7 +41,9 @@ class RootSwap_RoundTrip_Test {
 	public static class Tag {
 		public String name;
 
-		public Tag() {}
+		public Tag() {
+			// Used by the parser.
+		}
 
 		public Tag(String name) {
 			this.name = name;
@@ -82,7 +85,7 @@ class RootSwap_RoundTrip_Test {
 			this.items = List.of(items);
 		}
 
-		public Holder swap(MarshallingSession session) {
+		public Holder swap() {
 			var h = new Holder();
 			h.setLabel(label);
 			h.setItems(items);
@@ -110,7 +113,7 @@ class RootSwap_RoundTrip_Test {
 			this.count = count;
 		}
 
-		public Plain swap(MarshallingSession session) {
+		public Plain swap() {
 			var p = new Plain();
 			p.label = label;
 			p.count = count;
@@ -126,39 +129,39 @@ class RootSwap_RoundTrip_Test {
 		assertEquals("b", ((Tag)s.items.get(1)).name);
 	}
 
-	private static void roundTrip(WriterSerializer ws, Parser rp) throws Exception {
+	private static void roundTrip(WriterSerializer ws, Parser rp) {
 		var text = ws.write(new Swapped("x", new Tag("a"), new Tag("b")));
 		assertSwapped(rp.read(text, Swapped.class));
 	}
 
-	private static void roundTripSimple(Serializer s, Parser p) throws Exception {
+	private static void roundTripSimple(Serializer s, Parser p) throws IOException {
 		var out = s.write(new SimpleSwapped("y", 7));
 		var r = p.read(out, SimpleSwapped.class);
 		assertEquals("y", r.label);
 		assertEquals(7, r.count);
 	}
 
-	@Test void a01_ini() throws Exception {
+	@Test void a01_ini() throws IOException {
 		roundTrip(IniSerializer.create().addBeanTypes().build(), IniParser.DEFAULT);
 		roundTripSimple(IniSerializer.DEFAULT, IniParser.DEFAULT);
 	}
 
-	@Test void a02_hjson() throws Exception {
+	@Test void a02_hjson() throws IOException {
 		roundTrip(HjsonSerializer.create().addBeanTypes().useWhitespace().build(), HjsonParser.DEFAULT);
 		roundTripSimple(HjsonSerializer.DEFAULT, HjsonParser.DEFAULT);
 	}
 
-	@Test void a03_hocon() throws Exception {
+	@Test void a03_hocon() throws IOException {
 		roundTrip(HoconSerializer.create().addBeanTypes().build(), HoconParser.DEFAULT);
 		roundTripSimple(HoconSerializer.DEFAULT, HoconParser.DEFAULT);
 	}
 
-	@Test void a04_javaProps() throws Exception {
+	@Test void a04_javaProps() throws IOException {
 		roundTrip(JavaPropsSerializer.create().addBeanTypes().build(), JavaPropsParser.DEFAULT);
 		roundTripSimple(JavaPropsSerializer.DEFAULT, JavaPropsParser.DEFAULT);
 	}
 
-	@Test void a08_javaPropsEmptyInnerContainers() throws Exception {
+	@Test void a08_javaPropsEmptyInnerContainers() {
 		var l = List.of(List.of("a"), List.<String>of(), List.of("b"));
 		var ls = JavaPropsSerializer.DEFAULT.write(l);
 		assertEquals(l, JavaPropsParser.DEFAULT.read(ls, List.class, List.class, String.class));
@@ -167,25 +170,31 @@ class RootSwap_RoundTrip_Test {
 		assertArrayEquals(arr, JavaPropsParser.DEFAULT.read(as, String[][].class));
 	}
 
-	@Test void a05_protobuf() throws Exception {
+	@Test void a05_protobuf() throws IOException {
 		roundTripSimple(ProtobufSerializer.DEFAULT, ProtobufParser.DEFAULT);
 	}
 
-	@Test void a06_prototext() throws Exception {
+	@Test void a06_prototext() throws IOException {
 		roundTripSimple(PrototextSerializer.DEFAULT, PrototextParser.DEFAULT);
 	}
 
-	@Test void a07_iniMapSwap() throws Exception {
+	@Test void a07_iniMapSwap() {
 		// A root swapped to something other than a bean or map is not written in its swapped form.
-		assertThrows(SerializeException.class, () -> IniSerializer.DEFAULT.write(new StringSwapped()));
+		var o = new StringSwapped();
+		assertThrows(SerializeException.class, () -> IniSerializer.DEFAULT.write(o));
 	}
 
 	public static class StringSwapped {
-		public StringSwapped() {}
+		public StringSwapped() {
+			// Used by the serializer.
+		}
 
-		public StringSwapped(String s) {}
+		@SuppressWarnings("java:S1172") // Unused parameter: the swap machinery requires a String constructor.
+		public StringSwapped(String s) {
+			// Used by the swap machinery only.
+		}
 
-		public String swap(MarshallingSession session) {
+		public String swap() {
 			return "s";
 		}
 	}
@@ -201,17 +210,17 @@ class RootSwap_RoundTrip_Test {
 			this.v = v;
 		}
 
-		public Map<String,Object> swap(MarshallingSession session) {
+		public Map<String,Object> swap() {
 			return Map.of("v", v);
 		}
 	}
 
-	@Test void a09_iniMapSwapRoundTrip() throws Exception {
+	@Test void a09_iniMapSwapRoundTrip() {
 		var out = IniSerializer.DEFAULT.write(new MapSwapped("q"));
 		assertEquals("q", IniParser.DEFAULT.read(out, MapSwapped.class).v);
 	}
 
-	@Test void a10_nonBeanSwapsKeepExistingHandling() throws Exception {
+	@Test void a10_nonBeanSwapsKeepExistingHandling() {
 		// A root swapped to a string is not treated as a swapped bean: each format keeps its scalar handling.
 		assertEquals("_value: \"s\"\n", PrototextSerializer.DEFAULT.write(new StringSwapped()));
 		assertEquals("s", HoconSerializer.DEFAULT.write(new StringSwapped()));

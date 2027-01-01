@@ -82,6 +82,7 @@ public class JsonConfigAnnotation {
 
 			bool(a.addBeanTypes()).ifPresent(b::addBeanTypesJson);
 			bool(a.escapeSolidus()).ifPresent(b::escapeSolidus);
+			bool(a.numberStringFallback()).ifPresent(b::numberStringFallback);
 		}
 	}
 }

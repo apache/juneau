@@ -350,6 +350,7 @@ class ParquetNestedListRoundTrip_Test extends TestBase {
 	}
 
 	public static class Clash {
+		@SuppressWarnings("java:S116") // The field name is the name of the null marker column.
 		public String _null;
 	}
 
@@ -374,5 +375,31 @@ class ParquetNestedListRoundTrip_Test extends TestBase {
 		var p = roundTrip(new AllNullable(), AllNullable.class);
 		assertNotNull(p);
 		assertNull(p.a);
+	}
+
+	public static class OptBytes {
+		public Optional<byte[]> data;
+		public Map<String,Optional<byte[]>> map;
+	}
+
+	@Test
+	void b04_optionalByteArraysBase64() throws Exception {
+		var s = ParquetSerializer.create().binaryFormat(BinaryFormat.BASE64).build();
+		var pa = ParquetParser.create().binaryFormat(BinaryFormat.BASE64).build();
+		var b = new OptBytes();
+		b.data = Optional.of(new byte[]{1, 2, 3});
+		b.map = new LinkedHashMap<>();
+		b.map.put("a", Optional.of(new byte[]{4, 5}));
+		var p = pa.read(s.write(b), OptBytes.class);
+		assertArrayEquals(new byte[]{1, 2, 3}, p.data.get());
+		assertArrayEquals(new byte[]{4, 5}, p.map.get("a").get());
+	}
+
+	@Test
+	void b05_optionalByteArraysDefaultFormat() throws Exception {
+		var b = new OptBytes();
+		b.data = Optional.of(new byte[]{1, 2, 3});
+		var p = ParquetParser.DEFAULT.read(ParquetSerializer.DEFAULT.write(b), OptBytes.class);
+		assertArrayEquals(new byte[]{1, 2, 3}, p.data.get());
 	}
 }

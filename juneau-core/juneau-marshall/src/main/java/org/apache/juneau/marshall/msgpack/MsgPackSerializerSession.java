@@ -58,6 +58,8 @@ public class MsgPackSerializerSession extends OutputStreamSerializerSession impl
 	 */
 	public static class Builder extends OutputStreamSerializerSession.Builder<Builder> {
 
+		private final MsgPackSerializer ctx;
+
 		/**
 		 * Constructor
 		 *
@@ -66,6 +68,7 @@ public class MsgPackSerializerSession extends OutputStreamSerializerSession impl
 		 */
 		protected Builder(MsgPackSerializer ctx) {
 			super(reqnn("ctx", ctx));
+			this.ctx = ctx;
 		}
 
 		@Override
@@ -76,6 +79,8 @@ public class MsgPackSerializerSession extends OutputStreamSerializerSession impl
 	}
 
 	private record SimpleMapEntry(Object key, Object value) {}
+
+	private final boolean numberStringFallback;
 
 	/**
 	 * Creates a new builder for this object.
@@ -107,6 +112,7 @@ public class MsgPackSerializerSession extends OutputStreamSerializerSession impl
 	 */
 	protected MsgPackSerializerSession(Builder builder) {
 		super(builder);
+		this.numberStringFallback = builder.ctx.isNumberStringFallback();
 	}
 
 	/**
@@ -314,7 +320,10 @@ public class MsgPackSerializerSession extends OutputStreamSerializerSession impl
 		} else if (sType.isBoolean()) {
 			out.appendBoolean((Boolean)o);
 		} else if (sType.isNumber()) {
-			out.appendNumber((Number)o);
+			if (numberStringFallback && MsgPackOutputStream.isUnrepresentable((Number)o))
+				out.appendString(o.toString());
+			else
+				out.appendNumber((Number)o);
 		} else if (sType.isUri() || (nn(pMeta) && pMeta.isUri())) {
 			out.appendString(resolveUri(o.toString()));
 		} else if (sType.isDate()) {

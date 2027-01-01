@@ -143,11 +143,11 @@ public final class ShapeMatrix_Formats {
 	 */
 	public static List<Format> all() {
 		var l = new ArrayList<Format>();
-		l.add(f("Json", JsonSerializer::create, JsonParser::create));
+		l.add(f("Json", () -> JsonSerializer.create().numberStringFallback(), JsonParser::create));
 		l.add(f("Json5", Json5Serializer::create, Json5Parser::create));
-		l.add(f("Jsonl", JsonlSerializer::create, JsonlParser::create));
-		l.add(f("Json5l", Json5lSerializer::create, Json5lParser::create));
-		l.add(f("Jcs", JcsSerializer::create, JsonParser::create));
+		l.add(f("Jsonl", () -> JsonlSerializer.create().numberStringFallback(), JsonlParser::create));
+		l.add(f("Json5l", () -> Json5lSerializer.create().numberStringFallback(), Json5lParser::create));
+		l.add(f("Jcs", () -> JcsSerializer.create().numberStringFallback(), JsonParser::create));
 		l.add(f("Hjson", () -> HjsonSerializer.create().ws(), HjsonParser::create));
 		l.add(f("Hocon", () -> HoconSerializer.create().ws(), HoconParser::create));
 		l.add(f("Yaml", YamlSerializer::create, YamlParser::create));
@@ -164,7 +164,7 @@ public final class ShapeMatrix_Formats {
 		l.add(f("HtmlStrippedDoc", HtmlStrippedDocSerializer::create, HtmlParser::create));
 		l.add(f("Uon", UonSerializer::create, UonParser::create));
 		l.add(f("UrlEncoding", UrlEncodingSerializer::create, UrlEncodingParser::create));
-		l.add(f("MsgPack", MsgPackSerializer::create, MsgPackParser::create));
+		l.add(f("MsgPack", () -> MsgPackSerializer.create().numberStringFallback(), MsgPackParser::create));
 		l.add(f("Cbor", CborSerializer::create, CborParser::create));
 		l.add(f("Bson", BsonSerializer::create, BsonParser::create));
 		l.add(f("Smile", SmileSerializer::create, SmileParser::create));

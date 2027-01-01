@@ -36,6 +36,8 @@ class CsvParser_ByteArrays_Test extends TestBase {
 		public Object any;
 		public Inner inner;
 		public List<Inner> inners;
+		public List<Optional<byte[]>> optList;
+		public Map<String,Optional<byte[]>> optMap;
 	}
 
 	public static class Inner {
@@ -164,5 +166,12 @@ class CsvParser_ByteArrays_Test extends TestBase {
 	@Test void c02_interfaceRoot_roundTripWithBeanTypes() throws Exception {
 		var csv = CsvSerializer.create().addBeanTypes().addRootType().build().writeToString(new Circle());
 		assertInstanceOf(Circle.class, PARSER.read(csv, Shape.class));
+	}
+
+	@Test void d01_optionalNestedValuesAreDecoded() throws Exception {
+		var r = PARSER.read("optList\n[AQID;BAUG]\n", Holder.class);
+		assertArrayEquals(ONE_TWO_THREE, r.optList.get(0).get());
+		assertArrayEquals(FOUR_FIVE_SIX, r.optList.get(1).get());
+		assertArrayEquals(ONE_TWO_THREE, PARSER.read("optMap\n{a:AQID}\n", Holder.class).optMap.get("a").get());
 	}
 }
