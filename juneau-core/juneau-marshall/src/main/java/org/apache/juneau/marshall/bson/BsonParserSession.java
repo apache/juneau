@@ -204,7 +204,7 @@ public class BsonParserSession extends InputStreamParserSession implements Recor
 					if (eq(name, getBeanTypePropertyName(eType))) {
 						value = readTypedValue(is, et, string(), null, null);
 						if (nn(value))
-							beanMap = applyTypeProperty(beanMap, value.toString(), eType);
+							beanMap = applyTypeProperty(beanMap, value.toString(), eType, pMeta);
 					} else if (bpm != null) {
 						var bcm = (ClassMeta<?>) bpm.getBeanInfo();
 						value = readTypedValue(is, et, bcm, beanMap.getBean(false), bpm);
@@ -232,7 +232,7 @@ public class BsonParserSession extends InputStreamParserSession implements Recor
 				var et = is.readElementType();
 				var name = is.readElementName();
 				var key = eq(name, nullKeyString) ? null : trimKey(name);
-			map.put(key, readTypedValue(is, et, eq(BSON_VALUE_KEY, name) ? eType : object(), map, null));
+			map.put(key, readTypedValue(is, et, eq(BSON_VALUE_KEY, name) ? eType : object(), map, pMeta));
 		}
 		is.readDocumentTerminator();
 		// Unwrap {"value":x} when target is Optional or when scalar-like (BSON root wrap convention)
@@ -269,8 +269,8 @@ public class BsonParserSession extends InputStreamParserSession implements Recor
 		return (T)(wrapInOptional ? o(result) : result);
 	}
 
-	private BeanMap<?> applyTypeProperty(BeanMap<?> beanMap, String typeName, ClassMeta<?> eType) throws ExecutableException {
-		var cm = getBeanRegistry().getClassMeta(typeName);
+	private BeanMap<?> applyTypeProperty(BeanMap<?> beanMap, String typeName, ClassMeta<?> eType, BeanPropertyMeta pMeta) throws ExecutableException {
+		var cm = getClassMeta(typeName, pMeta, eType);
 		if (nn(cm) && nn(eType) && eType.isAssignableFrom(cm))
 			return toBeanMap(newBean(cm.inner()));
 		return beanMap;
@@ -285,10 +285,6 @@ public class BsonParserSession extends InputStreamParserSession implements Recor
 		}
 	}
 
-	@SuppressWarnings({
-		"java:S1172", // pMeta kept for API consistency with other readXxx methods
-		"unused" // pMeta kept for API consistency with other readXxx methods
-	})
 	private Object readArrayImpl(BsonInputStream is, ClassMeta<?> eType, Object outer, BeanPropertyMeta pMeta) throws IOException, ParseException, ExecutableException {
 		is.readDocumentSize();
 		if (eType == null)
@@ -314,7 +310,7 @@ public class BsonParserSession extends InputStreamParserSession implements Recor
 		while (!is.isDocumentEnd()) {
 			var et = is.readElementType();
 			is.readElementName();
-			coll.add(readTypedValue(is, et, elementType, coll, null));
+			coll.add(readTypedValue(is, et, elementType, coll, pMeta));
 		}
 		is.readDocumentTerminator();
 

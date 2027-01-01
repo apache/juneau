@@ -503,7 +503,8 @@ public class HjsonTokenizer {
 				result.append('\n');
 			var line = lines[i];
 			var j = 0;
-			while (j < stripCount && j < line.length() && (line.charAt(j) == ' ' || line.charAt(j) == '\t'))
+			// The first line follows the opening quotes directly, so it has no indentation to strip.
+			while (i > 0 && j < stripCount && j < line.length() && (line.charAt(j) == ' ' || line.charAt(j) == '\t'))
 				j++;
 			result.append(line.substring(j));
 		}

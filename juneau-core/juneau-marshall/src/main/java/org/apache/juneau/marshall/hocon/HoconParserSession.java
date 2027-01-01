@@ -113,7 +113,7 @@ public class HoconParserSession extends ReaderParserSession implements RecordRea
 			var resolver = new HoconResolver(rootObj);
 			resolver.resolve();
 		}
-		var map = hoconToMap(root, type);
+		var map = hoconToMap(root, type, null);
 		return (T) convertToBean(map, type);
 	}
 
@@ -194,7 +194,7 @@ public class HoconParserSession extends ReaderParserSession implements RecordRea
 				throw new ParseException(this, "Expected =, : or brace at line %s", t.getLine());
 			}
 			t.skipWhitespaceAndComments();
-			if (t.peek().type() == HoconTokenizer.TokenType.NEWLINE)
+			if (t.peek().type() == HoconTokenizer.TokenType.NEWLINE || t.peek().type() == HoconTokenizer.TokenType.COMMA)
 				t.read();
 		}
 		return root;
@@ -218,16 +218,20 @@ public class HoconParserSession extends ReaderParserSession implements RecordRea
 		if (tok.type() == HoconTokenizer.TokenType.UNQUOTED_STRING && first.contains(".") && !first.startsWith("."))
 			path.addAll(Arrays.asList(first.split("\\.", -1)));
 		else {
-			var comp = first.startsWith(".") ? first.substring(1) : first;
-			if (!comp.isEmpty())
+			// A quoted key is taken literally (it can be empty or start with a dot); only an unquoted one is trimmed of a leading dot.
+			var quoted = tok.type() != HoconTokenizer.TokenType.UNQUOTED_STRING;
+			var comp = !quoted && first.startsWith(".") ? first.substring(1) : first;
+			if (quoted || !comp.isEmpty())
 				path.add(comp);
 			t.skipWhitespaceAndComments();
 			while (t.peek().type() == HoconTokenizer.TokenType.UNQUOTED_STRING
 					|| t.peek().type() == HoconTokenizer.TokenType.QUOTED_STRING
 					|| t.peek().type() == HoconTokenizer.TokenType.TRIPLE_QUOTED) {
-				var next = t.read().stringValue();
-				var part = next.startsWith(".") ? next.substring(1) : next;
-				if (!part.isEmpty())
+				var nextTok = t.read();
+				var next = nextTok.stringValue();
+				var nextQuoted = nextTok.type() != HoconTokenizer.TokenType.UNQUOTED_STRING;
+				var part = !nextQuoted && next.startsWith(".") ? next.substring(1) : next;
+				if (nextQuoted || !part.isEmpty())
 					path.add(part);
 				checkPathLength(path.size());
 				t.skipWhitespaceAndComments();
@@ -464,16 +468,16 @@ public class HoconParserSession extends ReaderParserSession implements RecordRea
 		return arr;
 	}
 
-	private Object hoconToMap(HoconValue val, ClassMeta<?> type) throws ParseException {
+	private Object hoconToMap(HoconValue val, ClassMeta<?> type, BeanPropertyMeta pMeta) throws ParseException {
 		enterParseDepth();
 		try {
-			return hoconToMapImpl(val, type);
+			return hoconToMapImpl(val, type, pMeta);
 		} finally {
 			exitParseDepth();
 		}
 	}
 
-	private Object hoconToMapImpl(HoconValue val, ClassMeta<?> type) throws ParseException {
+	private Object hoconToMapImpl(HoconValue val, ClassMeta<?> type, BeanPropertyMeta pMeta0) throws ParseException {
 		if (val == null)
 			return null;
 		// STRING values targeting byte[] consult the configured BinaryFormat's variant BinarySwap
@@ -514,16 +518,21 @@ public class HoconParserSession extends ReaderParserSession implements RecordRea
 				var map = newGenericMap();
 				for (var e : obj.getMembers().entrySet()) {
 					var key = e.getKey();
-					ClassMeta<?> childType = object();
+					// Map entries are read against the declared value type so that nested arrays and typed beans are rebuilt in place.
+					ClassMeta<?> childType = (type != null && type.isMap() && nn(type.getValueType())) ? type.getValueType() : object();
+					// Children of an untyped object inherit the enclosing property so its type dictionary still applies.
+					BeanPropertyMeta childMeta = pMeta0;
 					if (beanMeta != null && key != null && neq(key, getBeanTypePropertyName(type))) {
 						var pMeta = beanMeta.getPropertyMeta(key);
+						if (pMeta != null)
+							childMeta = pMeta;
 						if (pMeta != null) {
 							var cm = (ClassMeta<?>) pMeta.getBeanInfo();
 							if (cm != null && (cm.isMap() || cm.isCollectionOrArray() || cm.getSwap(this) != null))
 								childType = cm;
 						}
 					}
-					var child = hoconToMap(e.getValue(), childType);
+					var child = hoconToMap(e.getValue(), childType, childMeta);
 					// A swapped bean property arrives as the swap's surrogate form; unswap it here since the
 					// bean binder only sees the already-generic map.
 					var childSwap = childType.isObject() ? null : childType.getSwap(this);
@@ -531,6 +540,12 @@ public class HoconParserSession extends ReaderParserSession implements RecordRea
 						child = unswap(childSwap, convertToMemberType(null, child, childSwap.getSwapClassMeta(this)), childType);
 					map.put(key, child);
 				}
+				// An untyped object carrying a type name becomes the bean that the name selects.
+				if ((type == null || type.isObject()) && map.containsKey(getBeanTypePropertyName(type)))
+					yield cast(map, pMeta0, type == null ? object() : type);
+				// A bean-typed element (e.g. inside a nested list) is bound here since only the root is bound afterwards.
+				if (type != null && type.isBean() && ! map.isEmpty())
+					yield convertToBean(map, type);
 				yield map;
 			}
 			case ARRAY -> {
@@ -538,9 +553,10 @@ public class HoconParserSession extends ReaderParserSession implements RecordRea
 				var list = newGenericList();
 				var elType = (type != null && type.isCollectionOrArray()) ? coalesce(type.getElementType(), object()) : object();
 				for (var el : arr.getElements()) {
-					list.add(hoconToMap(el, elType));
+					list.add(hoconToMap(el, elType, pMeta0));
 				}
-				yield list;
+				// A nested array target (e.g. A[][][] inside a List) is rebuilt as an array of the declared component type.
+				yield (type != null && type.isArray()) ? convertToMemberType(null, list, type) : list;
 			}
 			default -> null;
 		};
@@ -559,12 +575,15 @@ public class HoconParserSession extends ReaderParserSession implements RecordRea
 			type = object();
 		if (map instanceof MarshalledMap mm) {
 			var casted = cast(mm, null, type);
-			if (casted != map)
+			if (casted != map && type.inner().isInstance(casted))
 				return casted;
 		} else if (map instanceof Map) {
 			// Already converted to the typed map by hoconToMap.
 			return map;
 		}
+		// A root byte[] is already decoded (and unswapped) by hoconToMap; swapping it a second time would corrupt it.
+		if (map instanceof byte[] && type.isByteArray())
+			return map;
 		if (!type.isObject()) {
 			var swap = type.getSwap(this);
 			if (nn(swap)) {

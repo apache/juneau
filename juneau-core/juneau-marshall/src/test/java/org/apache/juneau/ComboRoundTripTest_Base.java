@@ -1103,4 +1103,290 @@ public abstract class ComboRoundTripTest_Base extends TestBase {
 	public void i23_verifyMarkdown(ComboRoundTrip_Tester<?> t) throws Exception {
 		t.testParseVerify("markdown");
 	}
+
+	//-----------------------------------------------------------------------------------------------------------------
+	// INI
+	//-----------------------------------------------------------------------------------------------------------------
+
+	@ParameterizedTest
+	@MethodSource("testers")
+	public void i31_serializeIni(ComboRoundTrip_Tester<?> t) throws Exception {
+		t.testSerialize("ini");
+	}
+
+	@ParameterizedTest
+	@MethodSource("testers")
+	public void i32_parseIni(ComboRoundTrip_Tester<?> t) throws Exception {
+		t.testParse("ini");
+	}
+
+	@ParameterizedTest
+	@MethodSource("testers")
+	public void i33_verifyIni(ComboRoundTrip_Tester<?> t) throws Exception {
+		t.testParseVerify("ini");
+	}
+
+	//-----------------------------------------------------------------------------------------------------------------
+	// JavaProps
+	//-----------------------------------------------------------------------------------------------------------------
+
+	@ParameterizedTest
+	@MethodSource("testers")
+	public void i41_serializeJavaprops(ComboRoundTrip_Tester<?> t) throws Exception {
+		t.testSerialize("javaprops");
+	}
+
+	@ParameterizedTest
+	@MethodSource("testers")
+	public void i42_parseJavaprops(ComboRoundTrip_Tester<?> t) throws Exception {
+		t.testParse("javaprops");
+	}
+
+	@ParameterizedTest
+	@MethodSource("testers")
+	public void i43_verifyJavaprops(ComboRoundTrip_Tester<?> t) throws Exception {
+		t.testParseVerify("javaprops");
+	}
+
+	//-----------------------------------------------------------------------------------------------------------------
+	// Smile
+	//-----------------------------------------------------------------------------------------------------------------
+
+	@ParameterizedTest
+	@MethodSource("testers")
+	public void j11_serializeSmile(ComboRoundTrip_Tester<?> t) throws Exception {
+		t.testSerialize("smile");
+	}
+
+	@ParameterizedTest
+	@MethodSource("testers")
+	public void j12_parseSmile(ComboRoundTrip_Tester<?> t) throws Exception {
+		t.testParse("smile");
+	}
+
+	@ParameterizedTest
+	@MethodSource("testers")
+	public void j13_verifySmile(ComboRoundTrip_Tester<?> t) throws Exception {
+		t.testParseVerify("smile");
+	}
+
+	//-----------------------------------------------------------------------------------------------------------------
+	// Avro
+	//-----------------------------------------------------------------------------------------------------------------
+
+	@ParameterizedTest
+	@MethodSource("testers")
+	public void j21_serializeAvro(ComboRoundTrip_Tester<?> t) throws Exception {
+		t.testSerialize("avro");
+	}
+
+	@ParameterizedTest
+	@MethodSource("testers")
+	public void j22_parseAvro(ComboRoundTrip_Tester<?> t) throws Exception {
+		t.testParse("avro");
+	}
+
+	@ParameterizedTest
+	@MethodSource("testers")
+	public void j23_verifyAvro(ComboRoundTrip_Tester<?> t) throws Exception {
+		t.testParseVerify("avro");
+	}
+
+	//-----------------------------------------------------------------------------------------------------------------
+	// Ion
+	//-----------------------------------------------------------------------------------------------------------------
+
+	@ParameterizedTest
+	@MethodSource("testers")
+	public void j31_serializeIon(ComboRoundTrip_Tester<?> t) throws Exception {
+		t.testSerialize("ion");
+	}
+
+	@ParameterizedTest
+	@MethodSource("testers")
+	public void j32_parseIon(ComboRoundTrip_Tester<?> t) throws Exception {
+		t.testParse("ion");
+	}
+
+	@ParameterizedTest
+	@MethodSource("testers")
+	public void j33_verifyIon(ComboRoundTrip_Tester<?> t) throws Exception {
+		t.testParseVerify("ion");
+	}
+
+	//-----------------------------------------------------------------------------------------------------------------
+	// Ion binary
+	//-----------------------------------------------------------------------------------------------------------------
+
+	@ParameterizedTest
+	@MethodSource("testers")
+	public void j41_serializeIonBinary(ComboRoundTrip_Tester<?> t) throws Exception {
+		t.testSerialize("ionBinary");
+	}
+
+	@ParameterizedTest
+	@MethodSource("testers")
+	public void j42_parseIonBinary(ComboRoundTrip_Tester<?> t) throws Exception {
+		t.testParse("ionBinary");
+	}
+
+	@ParameterizedTest
+	@MethodSource("testers")
+	public void j43_verifyIonBinary(ComboRoundTrip_Tester<?> t) throws Exception {
+		t.testParseVerify("ionBinary");
+	}
+
+	//-----------------------------------------------------------------------------------------------------------------
+	// HJSON
+	//-----------------------------------------------------------------------------------------------------------------
+
+	@ParameterizedTest
+	@MethodSource("testers")
+	public void k11_serializeHjson(ComboRoundTrip_Tester<?> t) throws Exception {
+		t.testSerialize("hjson");
+	}
+
+	@ParameterizedTest
+	@MethodSource("testers")
+	public void k12_parseHjson(ComboRoundTrip_Tester<?> t) throws Exception {
+		t.testParse("hjson");
+	}
+
+	@ParameterizedTest
+	@MethodSource("testers")
+	public void k13_verifyHjson(ComboRoundTrip_Tester<?> t) throws Exception {
+		t.testParseVerify("hjson");
+	}
+
+	//-----------------------------------------------------------------------------------------------------------------
+	// HOCON
+	//-----------------------------------------------------------------------------------------------------------------
+
+	@ParameterizedTest
+	@MethodSource("testers")
+	public void k21_serializeHocon(ComboRoundTrip_Tester<?> t) throws Exception {
+		t.testSerialize("hocon");
+	}
+
+	@ParameterizedTest
+	@MethodSource("testers")
+	public void k22_parseHocon(ComboRoundTrip_Tester<?> t) throws Exception {
+		t.testParse("hocon");
+	}
+
+	@ParameterizedTest
+	@MethodSource("testers")
+	public void k23_verifyHocon(ComboRoundTrip_Tester<?> t) throws Exception {
+		t.testParseVerify("hocon");
+	}
+
+	//-----------------------------------------------------------------------------------------------------------------
+	// CBOR
+	//-----------------------------------------------------------------------------------------------------------------
+
+	@ParameterizedTest
+	@MethodSource("testers")
+	public void k31_serializeCbor(ComboRoundTrip_Tester<?> t) throws Exception {
+		t.testSerialize("cbor");
+	}
+
+	@ParameterizedTest
+	@MethodSource("testers")
+	public void k32_parseCbor(ComboRoundTrip_Tester<?> t) throws Exception {
+		t.testParse("cbor");
+	}
+
+	@ParameterizedTest
+	@MethodSource("testers")
+	public void k33_verifyCbor(ComboRoundTrip_Tester<?> t) throws Exception {
+		t.testParseVerify("cbor");
+	}
+
+	//-----------------------------------------------------------------------------------------------------------------
+	// BSON
+	//-----------------------------------------------------------------------------------------------------------------
+
+	@ParameterizedTest
+	@MethodSource("testers")
+	public void k41_serializeBson(ComboRoundTrip_Tester<?> t) throws Exception {
+		t.testSerialize("bson");
+	}
+
+	@ParameterizedTest
+	@MethodSource("testers")
+	public void k42_parseBson(ComboRoundTrip_Tester<?> t) throws Exception {
+		t.testParse("bson");
+	}
+
+	@ParameterizedTest
+	@MethodSource("testers")
+	public void k43_verifyBson(ComboRoundTrip_Tester<?> t) throws Exception {
+		t.testParseVerify("bson");
+	}
+
+	//-----------------------------------------------------------------------------------------------------------------
+	// Parquet
+	//-----------------------------------------------------------------------------------------------------------------
+
+	@ParameterizedTest
+	@MethodSource("testers")
+	public void k51_serializeParquet(ComboRoundTrip_Tester<?> t) throws Exception {
+		t.testSerialize("parquet");
+	}
+
+	@ParameterizedTest
+	@MethodSource("testers")
+	public void k52_parseParquet(ComboRoundTrip_Tester<?> t) throws Exception {
+		t.testParse("parquet");
+	}
+
+	@ParameterizedTest
+	@MethodSource("testers")
+	public void k53_verifyParquet(ComboRoundTrip_Tester<?> t) throws Exception {
+		t.testParseVerify("parquet");
+	}
+
+	//-----------------------------------------------------------------------------------------------------------------
+	// Protobuf
+	//-----------------------------------------------------------------------------------------------------------------
+
+	@ParameterizedTest
+	@MethodSource("testers")
+	public void k61_serializeProtobuf(ComboRoundTrip_Tester<?> t) throws Exception {
+		t.testSerialize("protobuf");
+	}
+
+	@ParameterizedTest
+	@MethodSource("testers")
+	public void k62_parseProtobuf(ComboRoundTrip_Tester<?> t) throws Exception {
+		t.testParse("protobuf");
+	}
+
+	@ParameterizedTest
+	@MethodSource("testers")
+	public void k63_verifyProtobuf(ComboRoundTrip_Tester<?> t) throws Exception {
+		t.testParseVerify("protobuf");
+	}
+
+	//-----------------------------------------------------------------------------------------------------------------
+	// Prototext
+	//-----------------------------------------------------------------------------------------------------------------
+
+	@ParameterizedTest
+	@MethodSource("testers")
+	public void k71_serializePrototext(ComboRoundTrip_Tester<?> t) throws Exception {
+		t.testSerialize("prototext");
+	}
+
+	@ParameterizedTest
+	@MethodSource("testers")
+	public void k72_parsePrototext(ComboRoundTrip_Tester<?> t) throws Exception {
+		t.testParse("prototext");
+	}
+
+	@ParameterizedTest
+	@MethodSource("testers")
+	public void k73_verifyPrototext(ComboRoundTrip_Tester<?> t) throws Exception {
+		t.testParseVerify("prototext");
+	}
 }

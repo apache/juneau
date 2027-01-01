@@ -424,12 +424,12 @@ class HoconTokenizer_Test extends TestBase {
 	}
 
 	@Test
-	void h03_tripleQuotedTrimsTrailingNewline() throws Exception {
-		// Trailing newline before closing """ is stripped
+	void h03_tripleQuotedKeepsTrailingNewline() throws Exception {
+		// Trailing newline before closing """ is part of the value
 		var t = tokenizer("\"\"\"hello\n\"\"\"");
 		var tok = t.read();
 		assertEquals(TRIPLE_QUOTED, tok.type());
-		assertEquals("hello", tok.stringValue());
+		assertEquals("hello\n", tok.stringValue());
 	}
 
 	@Test

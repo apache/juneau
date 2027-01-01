@@ -449,7 +449,7 @@ public class CsvSerializerSession extends WriterSerializerSession implements Rec
 		if (value instanceof Optional<?> opt)
 			return formatForCsvCell(opt.orElse(null));
 		// Nested values always use the inline cell notation; Object.toString() text is never written.
-		// allowNestedStructures only controls whether the parser reads that notation back.
+		// The parser reads that notation back by default (see CsvParser.Builder.allowNestedStructures).
 		var type = getClassMetaForObject(value);
 		if (value instanceof Map || value instanceof Collection || value instanceof Object[]
 				|| (type.isBean() && !(value instanceof Map)))
@@ -571,7 +571,9 @@ public class CsvSerializerSession extends WriterSerializerSession implements Rec
 	 */
 	boolean enterInline(Object value) {
 		try {
-			var ok = push2("inline", value, getClassMetaForObject(value)) != null;
+			// A bean is wrapped in a new BeanMap each time it is prepared, so track the bean itself for recursion detection.
+			var tracked = value instanceof BeanMap<?> bm ? bm.getBean() : value;
+			var ok = push2("inline", tracked, getClassMetaForObject(tracked)) != null;
 			if (! ok)
 				pop();   // A push is always paired with a pop, even when it returns null.
 			return ok;

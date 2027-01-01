@@ -970,6 +970,43 @@ public class ParserSession extends MarshallingSession {
 	}
 
 	/**
+	 * Replaces untyped maps that carry a bean type property with the beans that the type name selects.
+	 *
+	 * <p>
+	 * A nested parser that is built from the session context only knows the session-wide dictionary.  A collection or
+	 * map property whose elements are named by the property's own dictionary therefore comes back as plain maps.
+	 * This pass resolves them in place, recursing through lists and maps.
+	 *
+	 * @param o The freshly parsed value.
+	 * @param pMeta The current bean property being parsed.
+	 * 	<br>Can be <jk>null</jk>.
+	 * @param eType The current expected type being parsed.
+	 * 	<br>Can be <jk>null</jk>.
+	 * @return The value with resolvable maps replaced by beans.
+	 */
+	@SuppressWarnings({
+		"unchecked" // Elements of a freshly parsed list or map are replaced in place.
+	})
+	protected final Object resolveNestedTypes(Object o, BeanPropertyMeta pMeta, ClassMeta<?> eType) {
+		if (o instanceof List<?> l) {
+			var list = (List<Object>)l;
+			for (var i = 0; i < list.size(); i++)
+				list.set(i, resolveNestedTypes(list.get(i), pMeta, eType));
+			return o;
+		}
+		if (o instanceof MarshalledMap m) {
+			for (var e : m.entrySet())
+				e.setValue(resolveNestedTypes(e.getValue(), pMeta, eType));
+			return cast(m, pMeta, eType);
+		}
+		if (o instanceof Map<?,?> m) {
+			for (var e : ((Map<Object,Object>)m).entrySet())
+				e.setValue(resolveNestedTypes(e.getValue(), pMeta, eType));
+		}
+		return o;
+	}
+
+	/**
 	 * Converts the specified string to the specified type.
 	 *
 	 * @param outer

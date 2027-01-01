@@ -346,9 +346,13 @@ public class CsvParserSession extends ReaderParserSession implements RecordReada
 			m = newGenericMap();
 		var keyType = eType.getKeyType() != null ? eType.getKeyType() : string();
 		var valueType = eType.getValueType() != null ? eType.getValueType() : object();
+		var typeColName = getBeanTypePropertyName(eType);
 		for (var i = 0; i < headers.size(); i++) {
 			var header = headers.get(i);
 			var val = i < row.size() ? row.get(i) : null;
+			// The serializer writes an empty type column for maps that have no type name; it is not an entry.
+			if (eq(header, typeColName) && ie(val))
+				continue;
 			var key = convertAttrToType(m, header, keyType);
 			var value = readCellValue(val, valueType);
 			m.put(key, value);
@@ -375,12 +379,19 @@ public class CsvParserSession extends ReaderParserSession implements RecordReada
 		if (val.isEmpty() && eType.isCharSequence())
 			return null;
 		try {
-			if (allowNestedStructures && !val.isEmpty()) {
+			if (allowNestedStructures && !val.isEmpty() && readsNotation(eType)) {
 				var trimmed = isTrimStrings() ? val.trim() : val;
 				if (trimmed.startsWith("{") || trimmed.startsWith("[")) {
-					var parsed = CsvCellParser.read(trimmed, nullValue, DEFAULT_MAX_PARSE_DEPTH);
-					if (parsed != null)
-						return convertToType(parsed, eType);
+					try {
+						var parsed = CsvCellParser.read(trimmed, nullValue, DEFAULT_MAX_PARSE_DEPTH);
+						if (parsed != null)
+							return convertToType(parsed, eType);
+					} catch (ParseException e) {
+						// An Object target may legitimately hold literal text such as "[draft]"; keep the raw string.
+						// Depth-limit violations are never swallowed.
+						if (!eType.isObject() || CsvCellParser.isDepthViolation(e))
+							throw e;
+					}
 				}
 			}
 			var csvParsed = readCsvCellValue(val, eType);
@@ -390,6 +401,21 @@ public class CsvParserSession extends ReaderParserSession implements RecordReada
 		} catch (InvalidDataConversionException | NumberFormatException e) {
 			throw new ParseException(e, "Could not convert CSV cell value '%s' to type '%s'.", val, eType);
 		}
+	}
+
+	/**
+	 * Returns <jk>true</jk> if a cell of the specified target type may hold the inline <c>{k:v}</c> / <c>[v;v]</c> notation.
+	 *
+	 * <p>
+	 * Only beans, maps, collections, arrays (other than <c>byte[]</c> and primitive arrays, which have their own cell formats)
+	 * and <c>Object</c> targets qualify.  Text targets such as {@link CharSequence} always receive the raw cell.
+	 */
+	private static boolean readsNotation(ClassMeta<?> eType) {
+		if (eType.isCharSequence())
+			return false;
+		if (eType.isArray())
+			return !eType.isByteArray() && !eType.getElementType().isPrimitive();
+		return eType.isObject() || eType.isBean() || eType.isMap() || eType.isCollection();
 	}
 
 	/**

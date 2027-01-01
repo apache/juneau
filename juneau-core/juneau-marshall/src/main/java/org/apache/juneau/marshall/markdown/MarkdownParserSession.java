@@ -366,7 +366,7 @@ public class MarkdownParserSession extends ReaderParserSession implements Record
 				if (pm != null) {
 					setCurrentProperty(pm);
 					var pmcm = (ClassMeta<?>) pm.getBeanInfo();
-					var val = readCellValue(rawVal, pmcm, m.getBean(false));
+					var val = readCellValue(rawVal, pmcm, m.getBean(false), pm);
 					try {
 						setName(pmcm, val, key);
 					} catch (Exception e) {
@@ -560,7 +560,7 @@ public class MarkdownParserSession extends ReaderParserSession implements Record
 				var pm = m.getPropertyMeta(header);
 				if (pm != null) {
 					setCurrentProperty(pm);
-					var val = readCellValue(rawVal, (ClassMeta<?>) pm.getBeanInfo(), m.getBean(false));
+					var val = readCellValue(rawVal, (ClassMeta<?>) pm.getBeanInfo(), m.getBean(false), pm);
 					pm.set(m, header, val);
 					setCurrentProperty(null);
 				} else if (rawVal != null && ! rawVal.isBlank() && neq(rawVal, nullValue)) {
@@ -691,6 +691,10 @@ public class MarkdownParserSession extends ReaderParserSession implements Record
 	 * @throws ParseException If parsing fails.
 	 */
 	protected <T> T readCellValue(String val, ClassMeta<T> eType, Object outer) throws ParseException {
+		return readCellValue(val, eType, outer, null);
+	}
+
+	private <T> T readCellValue(String val, ClassMeta<T> eType, Object outer, BeanPropertyMeta pMeta) throws ParseException {
 		if (val == null)
 			return null;
 		val = val.trim();
@@ -707,7 +711,7 @@ public class MarkdownParserSession extends ReaderParserSession implements Record
 		if (val.startsWith("`") && val.endsWith("`") && val.length() > 1) {
 			var inner = val.substring(1, val.length() - 1);
 			try {
-				return getJson5Parser().readWithOuter(inner, eType, outer);
+				return (T)resolveNestedTypes(getJson5Parser().readWithOuter(inner, eType, outer), pMeta, eType);
 			} catch (Exception e) {
 				throw new ParseException(this, e, "Could not parse inline JSON5 '%s' to type '%s'.", inner, eType);
 			}

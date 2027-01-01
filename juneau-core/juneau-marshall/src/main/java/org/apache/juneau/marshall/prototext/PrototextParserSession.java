@@ -30,6 +30,7 @@ import org.apache.juneau.commons.reflect.*;
 import org.apache.juneau.marshall.*;
 import org.apache.juneau.marshall.collections.*;
 import org.apache.juneau.marshall.parser.*;
+import org.apache.juneau.marshall.swap.spi.*;
 import org.apache.juneau.marshall.stream.*;
 import org.apache.juneau.marshall.utils.*;
 
@@ -318,6 +319,15 @@ public class PrototextParserSession extends ReaderParserSession implements Recor
 				return convertToMemberType(null, typed, type);
 			return (T) typed;
 		}
+		// A type property in the root message selects the concrete bean class (e.g. an interface or base class target).
+		if (map.get(getBeanTypePropertyName(type)) instanceof String typeName) {
+			var resolved = getClassMeta(typeName, null, type);
+			if (nn(resolved) && ! eq(resolved, type) && type.inner().isAssignableFrom(resolved.inner()))
+				type = (ClassMeta<T>) resolved;
+		}
+		var builder = (BuilderSwap<T,Object>) type.getBuilderSwap(this);
+		if (nn(builder))
+			return builder.build(this, convertMapToType(map, (ClassMeta<Object>) builder.getBuilderClassMeta(this)), type);
 		var bm = toBeanMap(type.newInstance(getOuter()));
 		populateBeanMap(bm, map);
 		return checkRequired(bm).getBean();
@@ -356,10 +366,10 @@ public class PrototextParserSession extends ReaderParserSession implements Recor
 		var typePropName = getBeanTypePropertyName((ClassMeta<?>) bm.getBeanInfo());
 		for (Entry<String,Object> e : map.entrySet()) {
 			var key = e.getKey();
-			if (eq(key, typePropName))
-				continue;
 			var val = e.getValue();
-			var pMeta = bm.getMeta().getProperties().get(key);
+			var pMeta = bm.getPropertyMeta(key);
+			if (eq(key, typePropName) && (pMeta == null || pMeta.isDyna()))
+				continue;
 			if (pMeta == null && isIgnoreUnknownBeanProperties())
 				continue;
 			if (pMeta == null)
@@ -406,12 +416,15 @@ public class PrototextParserSession extends ReaderParserSession implements Recor
 				if (swapType.isBean() || swapType.isMap())
 					return unswap(swap, convertValue(val2, swapType), targetType);
 			}
+			var builder = (BuilderSwap<Object,Object>) targetType.getBuilderSwap(this);
+			if (nn(builder))
+				return builder.build(this, convertValue(val2, builder.getBuilderClassMeta(this)), (ClassMeta<Object>) targetType);
 			if (targetType.isBean()) {
 				var typeName = (String) val2.get(getBeanTypePropertyName(targetType));
 				var beanType = targetType;
 				if (!isEmpty(typeName)) {
 					var resolved = getClassMeta(typeName, null, targetType);
-					if (resolved != null)
+					if (resolved != null && targetType.inner().isAssignableFrom(resolved.inner()))
 						beanType = resolved;
 				}
 				var child = toBeanMap(beanType.newInstance(getOuter()));

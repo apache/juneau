@@ -253,6 +253,8 @@ public class ProtobufSerializerSession extends OutputStreamSerializerSession imp
 				rType = getClassMetaForObject(v);
 			st = ProtobufClassMeta.defaultScalarType(rType);
 		}
+		if (v instanceof byte[])
+			st = ProtobufScalarType.BYTES;  // Raw bytes always use the bytes wire type, even when the declared type was swapped to Object.
 		if (rType.isBean() || rType.isMap())
 			writeMessageField(out, fn, v, rType, declaredType);
 		else

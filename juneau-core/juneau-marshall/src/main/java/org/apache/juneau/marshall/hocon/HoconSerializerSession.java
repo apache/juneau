@@ -159,11 +159,11 @@ public class HoconSerializerSession extends WriterSerializerSession implements R
 				if (enterNested(key, value, cMeta)) {
 					out.append(" ");
 					if (value instanceof BeanMap value2)
-						writeBeanMap(out, value2, getBeanTypeName(this, cMeta, cMeta, pMeta), false);
+						writeBeanMap(out, value2, getBeanTypeName(this, cMeta, getClassMetaForObject(value2.getBean()), pMeta), false);
 					else if (value instanceof Map value3)
 						writeMap(out, value3, cMeta.isMap() ? cMeta : object(), false);
 					else if (cMeta.isBean())
-						writeBeanMap(out, toBeanMap(value), getBeanTypeName(this, cMeta, cMeta, pMeta), false);
+						writeBeanMap(out, toBeanMap(value), getBeanTypeName(this, cMeta, getClassMetaForObject(value), pMeta), false);
 					else
 						writeMap(out, (Map) value, cMeta.isMap() ? cMeta : object(), false);
 				} else {

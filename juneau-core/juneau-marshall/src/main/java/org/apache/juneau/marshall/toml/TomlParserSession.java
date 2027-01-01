@@ -33,6 +33,7 @@ import org.apache.juneau.marshall.*;
 import org.apache.juneau.marshall.collections.*;
 import org.apache.juneau.marshall.parser.*;
 import org.apache.juneau.marshall.stream.*;
+import org.apache.juneau.marshall.swap.spi.*;
 
 /**
  * Session for parsing TOML into POJOs.
@@ -451,6 +452,10 @@ public class TomlParserSession extends ReaderParserSession implements RecordRead
 	}
 
 	private <T> T convertMapToType(Map<String,Object> map, ClassMeta<T> type) throws ParseException, ExecutableException {
+		return convertMapToType(map, type, null);
+	}
+
+	private <T> T convertMapToType(Map<String,Object> map, ClassMeta<T> type, BeanPropertyMeta pMeta) throws ParseException, ExecutableException {
 		if (type.isMap()) {
 			var keyType = type.getKeyType();
 			var valueType = type.getValueType();
@@ -458,11 +463,20 @@ public class TomlParserSession extends ReaderParserSession implements RecordRead
 			for (var e : map.entrySet()) {
 				String keyStr = eq(e.getKey(), "null") ? null : e.getKey();
 				Object key = convertAttrToType(m, keyStr, keyType);
-				Object val = convertValue(e.getValue(), valueType);
+				Object val = convertValue(e.getValue(), valueType, pMeta);
 				m.put(key, val);
 			}
 			return (T) m;
 		}
+		// A type property in the root table selects the concrete bean class (e.g. an interface or base class target).
+		if (map.get(getBeanTypePropertyName(type)) instanceof String typeName) {
+			var resolved = getClassMeta(typeName, pMeta, type);
+			if (nn(resolved) && ! eq(resolved, type) && type.inner().isAssignableFrom(resolved.inner()))
+				type = (ClassMeta<T>) resolved;
+		}
+		var builder = (BuilderSwap<T,Object>) type.getBuilderSwap(this);
+		if (nn(builder))
+			return builder.build(this, convertMapToType(map, (ClassMeta<Object>) builder.getBuilderClassMeta(this)), type);
 		BeanMap<?> bm = toBeanMap(type.newInstance(getOuter()));
 		populateBeanMap(bm, map);
 		return (T) checkRequired(bm).getBean();
@@ -488,13 +502,16 @@ public class TomlParserSession extends ReaderParserSession implements RecordRead
 		for (Entry<String,Object> e : map.entrySet()) {
 			String key = e.getKey();
 			Object val = e.getValue();
-			BeanPropertyMeta pMeta = bm.getMeta().getProperties().get(key);
+			BeanPropertyMeta pMeta = bm.getPropertyMeta(key);
+			// The bean type property is metadata, not a bean property.
+			if ((pMeta == null || pMeta.isDyna()) && eq(key, getBeanTypePropertyName((ClassMeta<?>) bm.getBeanInfo())))
+				continue;
 			if (pMeta == null && isIgnoreUnknownBeanProperties())
 				continue;
 			if (pMeta == null)
 				throw new ParseException(this, "Unknown property '%s'", key);
 			ClassMeta<?> targetType = (ClassMeta<?>) pMeta.getBeanInfo();
-			Object converted = convertValue(val, targetType);
+			Object converted = convertValue(val, targetType, pMeta);
 			bm.put(key, converted);
 		}
 	}
@@ -528,9 +545,13 @@ public class TomlParserSession extends ReaderParserSession implements RecordRead
 	}
 
 	private Object convertValue(Object val, ClassMeta<?> targetType) throws ParseException, ExecutableException {
+		return convertValue(val, targetType, null);
+	}
+
+	private Object convertValue(Object val, ClassMeta<?> targetType, BeanPropertyMeta pMeta) throws ParseException, ExecutableException {
 		enterParseDepth();
 		try {
-			return convertValueImpl(val, targetType);
+			return convertValueImpl(val, targetType, pMeta);
 		} finally {
 			exitParseDepth();
 		}
@@ -539,7 +560,7 @@ public class TomlParserSession extends ReaderParserSession implements RecordRead
 	@SuppressWarnings({
 		"java:S9391" // Hot path; avoids stream allocation (and loop body throws checked exceptions).
 	})
-	private Object convertValueImpl(Object val, ClassMeta<?> targetType) throws ParseException, ExecutableException {
+	private Object convertValueImpl(Object val, ClassMeta<?> targetType, BeanPropertyMeta pMeta) throws ParseException, ExecutableException {
 		if (val == null)
 			return null;
 		if (val instanceof TomlDecimalLiteral val2)
@@ -559,15 +580,21 @@ public class TomlParserSession extends ReaderParserSession implements RecordRead
 		if (val instanceof Map val2) {
 			var typeKey = getBeanTypePropertyName(targetType);
 			if (val2.get(typeKey) instanceof String typeName) {
-				var resolved = getClassMeta(typeName, null, targetType);
-				if (nn(resolved) && !eq(resolved, targetType)) {
+				var resolved = getClassMeta(typeName, pMeta, targetType);
+				if (nn(resolved) && !eq(resolved, targetType) && targetType.inner().isAssignableFrom(resolved.inner())) {
 					var typed = new LinkedHashMap<String,Object>(val2);
 					typed.remove(typeKey);
-					return convertValue(typed, resolved);
+					return convertValue(typed, resolved, pMeta);
 				}
 			}
 			if (JsonMap.class.isAssignableFrom(targetType.inner()))
 				return toJsonMap(val2);
+			// A map with a declared value type is rebuilt entry by entry so that nested arrays and typed beans are restored.
+			if (targetType.isMap() && nn(targetType.getValueType()) && ! targetType.getValueType().isObject())
+				return convertMapToType((Map<String,Object>) val2, targetType, pMeta);
+			var builder = (BuilderSwap<Object,Object>) targetType.getBuilderSwap(this);
+			if (nn(builder))
+				return builder.build(this, convertValue(val2, builder.getBuilderClassMeta(this)), (ClassMeta<Object>) targetType);
 			if (targetType.isBean()) {
 				BeanMap<?> child = toBeanMap(targetType.newInstance(getOuter()));
 				populateBeanMap(child, val2);
@@ -578,7 +605,7 @@ public class TomlParserSession extends ReaderParserSession implements RecordRead
 			ClassMeta<?> elType = targetType.getElementType();
 			List result = new ArrayList();
 			for (Object item : val2) {
-				result.add(convertValue(item, elType));
+				result.add(convertValue(item, elType, pMeta));
 			}
 			return targetType.isArray() ? toArray(targetType, result) : result;
 		}

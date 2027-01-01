@@ -123,12 +123,8 @@ class IniParserSession_Test extends TestBase {
 		assertEquals("Jane", result.name);
 		assertNotNull(result.extra);
 		assertEquals("senior", result.extra.get("level"));
-		// valueType here is Object.class (Map<String,Object>'s declared value type), and readValue only
-		// special-cases numeric strings when the *declared* target type isNumber() -- an Object-typed map
-		// value leaves numeric-looking strings as plain Strings (matches root-level Map<String,Object>
-		// reads, e.g. IniParser_Test.a05_numbersAndBooleans, which round-trips via assertBean's
-		// string-normalized comparison and so never surfaces this distinction).
-		assertEquals("5", result.extra.get("years"));
+		// An Object-typed map value holding a numeric literal is read back as a number.
+		assertEquals(5L, result.extra.get("years"));
 	}
 
 	public static class C_G_D {
@@ -242,8 +238,8 @@ class IniParserSession_Test extends TestBase {
 		var b = (Map<String,Object>) a.get("b");
 		var x = (Map<String,Object>) b.get("x");
 		var y = (Map<String,Object>) b.get("y");
-		assertEquals("1", x.get("val"));
-		assertEquals("2", y.get("val"));
+		assertEquals(1L, x.get("val"));
+		assertEquals(2L, y.get("val"));
 	}
 
 	@Test void d03_duplicateChildNameDeduped() {
@@ -254,9 +250,9 @@ class IniParserSession_Test extends TestBase {
 		var ini = "[a]\nx = 1\n\n[a/b]\ny = 2";
 		var result = (Map<String,Object>) IniParser.DEFAULT.read(ini, Map.class, String.class, Object.class);
 		var a = (Map<String,Object>) result.get("a");
-		assertEquals("1", a.get("x"));
+		assertEquals(1L, a.get("x"));
 		var b = (Map<String,Object>) a.get("b");
-		assertEquals("2", b.get("y"));
+		assertEquals(2L, b.get("y"));
 	}
 
 	//------------------------------------------------------------------------------------------------------------------

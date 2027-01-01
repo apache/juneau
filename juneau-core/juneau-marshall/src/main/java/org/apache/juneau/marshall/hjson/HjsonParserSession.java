@@ -103,7 +103,7 @@ public class HjsonParserSession extends ReaderParserSession implements RecordRea
 		var peekType = peek.type();
 		// LBRACE/LBRACKET -> readValue (object/array)
 		if (peekType == HjsonTokenizer.TokenType.LBRACE || peekType == HjsonTokenizer.TokenType.LBRACKET) {
-			return (T) readValue(tokenizer, type);
+			return (T) readValue(tokenizer, type, null);
 		}
 		// QUOTELESS/STRING: distinguish braceless root "key: value" from lone value "string"
 		if (peekType == HjsonTokenizer.TokenType.QUOTELESS || peekType == HjsonTokenizer.TokenType.STRING) {
@@ -121,7 +121,7 @@ public class HjsonParserSession extends ReaderParserSession implements RecordRea
 			return (T) coerceMemberValue(trimIfConfigured(firstVal), type);
 		}
 		// NUMBER, TRUE, FALSE, NULL, etc - lone value; use (T) not type.cast (cast fails for boxed->primitive)
-		return (T) coerceMemberValue(readValue(tokenizer, type), type);
+		return (T) coerceMemberValue(readValue(tokenizer, type, null), type);
 	}
 
 	private String trimIfConfigured(String s) {
@@ -135,7 +135,7 @@ public class HjsonParserSession extends ReaderParserSession implements RecordRea
 		if (t.read().type() != HjsonTokenizer.TokenType.COLON)
 			throw new ParseException(this, "Expected : after key at line %s", t.getLine());
 		t.skipWhitespaceAndComments();
-		var value = readValue(t, propertyType(beanMeta, firstKey, type));
+		var value = readValue(t, propertyType(beanMeta, firstKey, type), propertyMeta(beanMeta, firstKey, type));
 		result.put(firstKey, value);
 		t.skipWhitespaceAndComments();
 		if (t.peek().type() == HjsonTokenizer.TokenType.NEWLINE)
@@ -146,16 +146,16 @@ public class HjsonParserSession extends ReaderParserSession implements RecordRea
 			if (t.read().type() != HjsonTokenizer.TokenType.COLON)
 				throw new ParseException(this, "Expected : after key at line %s", t.getLine());
 			t.skipWhitespaceAndComments();
-			value = readValue(t, propertyType(beanMeta, key, type));
+			value = readValue(t, propertyType(beanMeta, key, type), propertyMeta(beanMeta, key, type));
 			result.put(key, value);
 			t.skipWhitespaceAndComments();
 			if (t.peek().type() == HjsonTokenizer.TokenType.NEWLINE)
 				t.read();
 		}
-		return convertToBean(result, type);
+		return convertToBean(result, type, null);
 	}
 
-	private Object readValue(HjsonTokenizer t, ClassMeta<?> type) throws IOException, ParseException, ExecutableException {
+	private Object readValue(HjsonTokenizer t, ClassMeta<?> type, BeanPropertyMeta pMeta) throws IOException, ParseException, ExecutableException {
 		var tok = t.read();
 		Object raw = switch (tok.type()) {
 			case STRING, QUOTELESS, MULTILINE -> isTrimStrings() ? tok.stringValue().trim() : tok.stringValue();
@@ -163,8 +163,8 @@ public class HjsonParserSession extends ReaderParserSession implements RecordRea
 			case TRUE -> true;
 			case FALSE -> false;
 			case NULL -> null;
-			case LBRACE -> readObject(t, type);
-			case LBRACKET -> readArray(t, type);
+			case LBRACE -> readObject(t, type, pMeta);
+			case LBRACKET -> readArray(t, type, pMeta);
 			case EOF -> null;
 			default -> throw new ParseException(this, "Unexpected token %s at line %s", tok.type(), t.getLine());
 		};
@@ -175,16 +175,16 @@ public class HjsonParserSession extends ReaderParserSession implements RecordRea
 		return coerceMemberValue(raw, type);
 	}
 
-	private Object readObject(HjsonTokenizer t, ClassMeta<?> type) throws IOException, ParseException, ExecutableException {
+	private Object readObject(HjsonTokenizer t, ClassMeta<?> type, BeanPropertyMeta pMeta) throws IOException, ParseException, ExecutableException {
 		enterParseDepth();
 		try {
-			return readObjectImpl(t, type);
+			return readObjectImpl(t, type, pMeta);
 		} finally {
 			exitParseDepth();
 		}
 	}
 
-	private Object readObjectImpl(HjsonTokenizer t, ClassMeta<?> type) throws IOException, ParseException, ExecutableException {
+	private Object readObjectImpl(HjsonTokenizer t, ClassMeta<?> type, BeanPropertyMeta pMeta) throws IOException, ParseException, ExecutableException {
 		var result = newGenericMap();
 		// When parsing a typed Bean, look up per-property ClassMetas so that nested Map<K,V> properties
 		// see their declared key/value types and the key coercion in the inner readObject can fire
@@ -194,7 +194,7 @@ public class HjsonParserSession extends ReaderParserSession implements RecordRea
 		var next = t.peek();
 		if (next.type() == HjsonTokenizer.TokenType.RBRACE) {
 			t.read();
-			return convertToBean(result, type);
+			return convertToBean(result, type, pMeta);
 		}
 		while (true) {
 			var key = readKey(t);
@@ -202,8 +202,9 @@ public class HjsonParserSession extends ReaderParserSession implements RecordRea
 			if (t.read().type() != HjsonTokenizer.TokenType.COLON)
 				throw new ParseException(this, "Expected : after key at line %s", t.getLine());
 			t.skipWhitespaceAndComments();
-			var valueType = propertyType(beanMeta, key, type);
-			var value = readValue(t, valueType);
+			// Map entries are read against the declared value type so that nested arrays and typed beans are rebuilt in place.
+			var valueType = type != null && type.isMap() && nn(type.getValueType()) ? type.getValueType() : propertyType(beanMeta, key, type);
+			var value = readValue(t, valueType, coalesce(propertyMeta(beanMeta, key, type), pMeta));
 			result.put(key, value);
 			t.skipWhitespaceAndComments();
 			next = t.peek();
@@ -216,7 +217,7 @@ public class HjsonParserSession extends ReaderParserSession implements RecordRea
 				t.skipWhitespaceAndComments();
 			}
 		}
-		return convertToBean(result, type);
+		return convertToBean(result, type, pMeta);
 	}
 
 	/**
@@ -265,6 +266,12 @@ public class HjsonParserSession extends ReaderParserSession implements RecordRea
 		return object();
 	}
 
+	private BeanPropertyMeta propertyMeta(BeanMeta<?> beanMeta, String key, ClassMeta<?> enclosingType) {
+		if (beanMeta != null && key != null && neq(key, getBeanTypePropertyName(enclosingType)))
+			return beanMeta.getPropertyMeta(key);
+		return null;
+	}
+
 	private String readKey(HjsonTokenizer t) throws IOException {
 		var tok = t.read();
 		return switch (tok.type()) {
@@ -277,16 +284,16 @@ public class HjsonParserSession extends ReaderParserSession implements RecordRea
 		};
 	}
 
-	private Object readArray(HjsonTokenizer t, ClassMeta<?> type) throws IOException, ParseException, ExecutableException {
+	private Object readArray(HjsonTokenizer t, ClassMeta<?> type, BeanPropertyMeta pMeta) throws IOException, ParseException, ExecutableException {
 		enterParseDepth();
 		try {
-			return readArrayImpl(t, type);
+			return readArrayImpl(t, type, pMeta);
 		} finally {
 			exitParseDepth();
 		}
 	}
 
-	private Object readArrayImpl(HjsonTokenizer t, ClassMeta<?> type) throws IOException, ParseException, ExecutableException {
+	private Object readArrayImpl(HjsonTokenizer t, ClassMeta<?> type, BeanPropertyMeta pMeta) throws IOException, ParseException, ExecutableException {
 		if (type == null)
 			type = object();
 		var result = new JsonList();
@@ -300,7 +307,7 @@ public class HjsonParserSession extends ReaderParserSession implements RecordRea
 			if (next.type() == HjsonTokenizer.TokenType.EOF)
 				throw new ParseException(this, "Unexpected end of input in array at line %s", t.getLine());
 			var eType = coalesce(type.getElementType(), object());
-			result.add(readValue(t, eType));
+			result.add(readValue(t, eType, pMeta));
 			t.skipWhitespaceAndComments();
 			next = t.peek();
 			if (next.type() == HjsonTokenizer.TokenType.EOF)
@@ -317,11 +324,11 @@ public class HjsonParserSession extends ReaderParserSession implements RecordRea
 		return convertToCollection(result, type);
 	}
 
-	private Object convertToBean(MarshalledMap map, ClassMeta<?> type) throws ExecutableException, ParseException {
+	private Object convertToBean(MarshalledMap map, ClassMeta<?> type, BeanPropertyMeta pMeta) throws ExecutableException, ParseException {
 		if (type == null)
 			type = object();
-		var casted = cast(map, null, type);
-		if (casted != map)
+		var casted = cast(map, pMeta, type);
+		if (casted != map && type.inner().isInstance(casted))
 			return casted;
 		if (!type.isObject()) {
 			// If target type has a swap (e.g. surrogate D1→D2), parse JsonMap as swap class first, then unswap.

@@ -435,6 +435,9 @@ public class MarkdownSerializerSession extends WriterSerializerSession implement
 			b = b.addRootType();
 		if (isTrimStrings())
 			b = b.trimStrings();
+		// The nested serializer must apply the same traversal limits so recursions are detected or ignored consistently.
+		var ignore = isIgnoreRecursions();
+		b = b.maxDepth(getMaxDepth()).ignoreRecursions(ignore).detectRecursions(isDetectRecursions() && !ignore);
 		return b.build();
 	}
 
@@ -486,12 +489,8 @@ public class MarkdownSerializerSession extends WriterSerializerSession implement
 			return MarkdownWriter.escapeCell(writePeriod((Period)o));
 
 		// Complex value: serialize as JSON5 in backticks — use context-aware serializer for swaps
-		try {
-			var json5 = getJson5Serializer().write(o);
-			return "`" + protectCodeSpan(json5) + "`";
-		} catch (@SuppressWarnings("unused") SerializeException e) {
-			return MarkdownWriter.escapeCell(o.toString());
-		}
+		var json5 = getJson5Serializer().write(o);
+		return "`" + protectCodeSpan(json5) + "`";
 	}
 
 	/**

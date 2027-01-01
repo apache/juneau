@@ -103,10 +103,8 @@ public class IniSerializerSession extends WriterSerializerSession implements Rec
 		var eType = getExpectedRootType(o);
 		if (isAddBeanTypes() || isAddRootType()) {
 			var typeName = getBeanTypeName(this, eType, aType, null);
-			if (typeName == null)
-				typeName = aType.inner().getSimpleName();
-			var typeKey = getBeanTypePropertyName(eType);
-			w.keyValue(typeKey, typeName);
+			if (nn(typeName))
+				w.keyValue(getBeanTypePropertyName(aType), typeName);
 		}
 		if (aType.isBean())
 			writeBean(w, toBeanMap(o), "");
@@ -124,10 +122,33 @@ public class IniSerializerSession extends WriterSerializerSession implements Rec
 		return w;
 	}
 
+	/** Writes the bean type name of a nested section when bean types are enabled and the runtime type differs from the declared type. */
+	private void writeTypeName(IniWriter w, ClassMeta<?> declaredType, ClassMeta<?> runtimeType, BeanPropertyMeta pMeta) throws IOException {
+		if (! isAddBeanTypes())
+			return;
+		var typeName = getBeanTypeName(this, declaredType, runtimeType, pMeta);
+		if (nn(typeName))
+			w.keyValue(getBeanTypePropertyName(runtimeType), typeName);
+	}
+
 	private void writeBean(IniWriter w, BeanMap<?> m, String sectionPath) throws IOException, SerializeException {
+		// Track the bean so that a cycle is detected (or ignored, per the recursion settings) instead of overflowing the stack.
+		var entered = push2(sectionPath, m.getBean(), getClassMetaForObject(m.getBean()));
+		try {
+			if (nn(entered))
+				writeBean0(w, m, sectionPath);
+		} finally {
+			pop();
+		}
+	}
+
+	// A bean property value paired with the name it is written under (a dynamic property is written under each of its keys).
+	private record BeanProp(BeanPropertyMeta meta, String name, Object value) {}
+
+	private void writeBean0(IniWriter w, BeanMap<?> m, String sectionPath) throws IOException, SerializeException {
 		Predicate<Object> checkNull = x -> isKeepNullProperties() || nn(x);
-		var simple = new ArrayList<Map.Entry<BeanPropertyMeta,Object>>();
-		var sections = new ArrayList<Map.Entry<BeanPropertyMeta,Object>>();
+		var simple = new ArrayList<BeanProp>();
+		var sections = new ArrayList<BeanProp>();
 
 		m.forEachValue(checkNull, (pMeta, key, value, thrown) -> {
 			if (nn(thrown))
@@ -141,29 +162,29 @@ public class IniSerializerSession extends WriterSerializerSession implements Rec
 			// the default section before any [section] headers for correct parsing
 			if (iniMeta.isJson5Encoding() || isSimpleOrJson5Inline(aType)
 				|| aType.isCollectionOrArrayOrOptional()) {
-				simple.add(new AbstractMap.SimpleEntry<>(pMeta, value));
+				simple.add(new BeanProp(pMeta, key, value));
 			} else {
-				sections.add(new AbstractMap.SimpleEntry<>(pMeta, value));
+				sections.add(new BeanProp(pMeta, key, value));
 			}
 		});
 
 		// Pass 1: simple properties and JSON5-inline values
 		for (var e : simple) {
-			BeanPropertyMeta pMeta = e.getKey();
+			var pMeta = e.meta();
 			if (ctx.useComments) {
 				var iniMeta = ctx.getIniBeanPropertyMeta(pMeta);
 				if (ine(iniMeta.getComment()))
 					w.comment(iniMeta.getComment());
 			}
-			writeKeyValue(w, pMeta.getName(), e.getValue(), pMeta);
+			writeKeyValue(w, e.name(), e.value(), pMeta);
 		}
 
 		// Pass 2: bean and Map sections
 		for (var e : sections) {
-			BeanPropertyMeta pMeta = e.getKey();
-			Object value = e.getValue();
+			var pMeta = e.meta();
+			var value = e.value();
 			var iniMeta = ctx.getIniBeanPropertyMeta(pMeta);
-			var key = ine(iniMeta.getSection()) ? iniMeta.getSection() : pMeta.getName();
+			var key = ine(iniMeta.getSection()) ? iniMeta.getSection() : e.name();
 			var cMeta = (ClassMeta<?>) pMeta.getBeanInfo();
 			var newPath = sectionPath.isEmpty() ? key : sectionPath + SECTION_PATH_DELIMITER + key;
 
@@ -173,6 +194,7 @@ public class IniSerializerSession extends WriterSerializerSession implements Rec
 				var aType = getClassMetaForObject(value, cMeta);
 				if (aType.isBean()) {
 					w.section(newPath);
+					writeTypeName(w, cMeta, aType, pMeta);
 					writeBean(w, toBeanMap(value), newPath);
 				} else if (aType.isMap()) {
 					var map = (Map<?,?>)value;
@@ -182,7 +204,7 @@ public class IniSerializerSession extends WriterSerializerSession implements Rec
 					} else {
 						if (ctx.useComments && ine(iniMeta.getComment()))
 							w.comment(iniMeta.getComment());
-						writeKeyValue(w, pMeta.getName(), value, pMeta);
+						writeKeyValue(w, e.name(), value, pMeta);
 					}
 				} else {
 					// Collections and arrays, plus anything that is neither bean, map, collection, nor array
@@ -191,12 +213,12 @@ public class IniSerializerSession extends WriterSerializerSession implements Rec
 					// write it as an inline key-value rather than silently dropping it.
 					if (ctx.useComments && ine(iniMeta.getComment()))
 						w.comment(iniMeta.getComment());
-					writeKeyValue(w, pMeta.getName(), value, pMeta);
+					writeKeyValue(w, e.name(), value, pMeta);
 				}
 			} else if (isKeepNullProperties()) {
 				if (ctx.useComments && ine(iniMeta.getComment()))
 					w.comment(iniMeta.getComment());
-				writeKeyValue(w, pMeta.getName(), null, pMeta);
+				writeKeyValue(w, e.name(), null, pMeta);
 			}
 		}
 	}
@@ -214,6 +236,7 @@ public class IniSerializerSession extends WriterSerializerSession implements Rec
 					if (isUseWhitespace())
 						w.blankLine();
 					w.section(k);
+					writeTypeName(w, type, aType, null);
 					writeBean(w, toBeanMap(v), k);
 				} else if (aType.isMap() && v != null) {
 					var nested = (Map<?,?>)v;

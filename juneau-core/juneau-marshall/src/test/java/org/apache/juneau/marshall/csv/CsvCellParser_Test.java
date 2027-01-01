@@ -215,7 +215,8 @@ class CsvCellParser_Test extends TestBase {
 	}
 
 	@Test void e06_array_invalid_separator_throws() {
-		assertThrows(ParseException.class, () -> CsvCellParser.read("[1 2]", null));
+		assertThrows(ParseException.class, () -> CsvCellParser.read("[1}", null));
+		assertEquals(List.of("1 2"), CsvCellParser.read("[1 2]", null));
 	}
 
 	@Test void e07_array_with_objects() throws ParseException {

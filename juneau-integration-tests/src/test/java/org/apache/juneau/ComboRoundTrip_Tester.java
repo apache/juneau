@@ -28,7 +28,11 @@ import java.util.function.*;
 import org.junit.jupiter.api.*;
 import org.apache.juneau.commons.function.*;
 import org.apache.juneau.marshall.*;
+import org.apache.juneau.marshall.bson.*;
+import org.apache.juneau.marshall.cbor.*;
 import org.apache.juneau.marshall.csv.*;
+import org.apache.juneau.marshall.hjson.*;
+import org.apache.juneau.marshall.hocon.*;
 import org.apache.juneau.marshall.html.*;
 import org.apache.juneau.marshall.ini.*;
 import org.apache.juneau.marshall.ion.*;
@@ -40,7 +44,10 @@ import org.apache.juneau.marshall.json5l.*;
 import org.apache.juneau.marshall.jsonl.*;
 import org.apache.juneau.marshall.markdown.*;
 import org.apache.juneau.marshall.msgpack.*;
+import org.apache.juneau.marshall.parquet.*;
 import org.apache.juneau.marshall.parser.*;
+import org.apache.juneau.marshall.protobuf.*;
+import org.apache.juneau.marshall.prototext.*;
 import org.apache.juneau.marshall.serializer.*;
 import org.apache.juneau.marshall.avro.*;
 import org.apache.juneau.marshall.smile.*;
@@ -55,7 +62,7 @@ import org.apache.juneau.marshall.yaml.*;
  * @param <T>
  */
 @SuppressWarnings({
-	"rawtypes", // Raw Serializer.Builder/Parser.Builder/MarshallingContext.Builder are used in the Consumer<...> apply hooks keyed by builder class
+	"rawtypes", // Raw Consumer/Serializer.Builder/Parser.Builder types are used to apply type-erased builder customizers
 	"unchecked" // Consumer/Builder casts and generic round-trip in test infra
 })
 public class ComboRoundTrip_Tester<T> {
@@ -70,6 +77,7 @@ public class ComboRoundTrip_Tester<T> {
 		private Supplier<T> in;
 		private String exceptionMsg;
 		private Predicate<String> skipTest = x -> false;
+		private Set<String> skipParse = set();
 		private Function<T,T> postConvert = x -> x;
 		private List<Function<T,String>> verify = list();
 		private List<Class<?>> swaps = list();
@@ -100,6 +108,14 @@ public class ComboRoundTrip_Tester<T> {
 		public Builder<T> exceptionMsg(String v) { exceptionMsg = v; return this; }
 
 		public Builder<T> skipTest(Predicate<String> v) { skipTest = v; return this; }
+
+		/**
+		 * Marks formats whose output is asserted, but whose parse and verify tests are reported as skipped.
+		 *
+		 * <p>
+		 * Used when the format serializes the input but cannot parse its own output back to an equal value.
+		 */
+		public Builder<T> skipParse(String...formats) { skipParse.addAll(l(formats)); return this; }
 
 		public Builder<T> postConvert(Function<T,T> v) { postConvert = v; return this; }
 
@@ -136,6 +152,25 @@ public class ComboRoundTrip_Tester<T> {
 		public Builder<T> urlEncR(String value) { expected.put("urlEncR", value); return this; }
 		public Builder<T> msgPack(String value) { expected.put("msgPack", value); return this; }
 		public Builder<T> msgPackT(String value) { expected.put("msgPackT", value); return this; }
+		public Builder<T> yaml(String value) { expected.put("yaml", value); return this; }
+		public Builder<T> yamlT(String value) { expected.put("yamlT", value); return this; }
+		public Builder<T> yamlR(String value) { expected.put("yamlR", value); return this; }
+		public Builder<T> csv(String value) { expected.put("csv", value); return this; }
+		public Builder<T> toml(String value) { expected.put("toml", value); return this; }
+		public Builder<T> ini(String value) { expected.put("ini", value); return this; }
+		public Builder<T> javaprops(String value) { expected.put("javaprops", value); return this; }
+		public Builder<T> smile(String value) { expected.put("smile", value); return this; }
+		public Builder<T> avro(String value) { expected.put("avro", value); return this; }
+		public Builder<T> ion(String value) { expected.put("ion", value); return this; }
+		public Builder<T> ionBinary(String value) { expected.put("ionBinary", value); return this; }
+		public Builder<T> markdown(String value) { expected.put("markdown", value); return this; }
+		public Builder<T> hjson(String value) { expected.put("hjson", value); return this; }
+		public Builder<T> hocon(String value) { expected.put("hocon", value); return this; }
+		public Builder<T> cbor(String value) { expected.put("cbor", value); return this; }
+		public Builder<T> bson(String value) { expected.put("bson", value); return this; }
+		public Builder<T> parquet(String value) { expected.put("parquet", value); return this; }
+		public Builder<T> protobuf(String value) { expected.put("protobuf", value); return this; }
+		public Builder<T> prototext(String value) { expected.put("prototext", value); return this; }
 		public Builder<T> rdfXml(String value) { expected.put("rdfXml", value); return this; }
 		public Builder<T> rdfXmlT(String value) { expected.put("rdfXmlT", value); return this; }
 		public Builder<T> rdfXmlR(String value) { expected.put("rdfXmlR", value); return this; }
@@ -152,18 +187,6 @@ public class ComboRoundTrip_Tester<T> {
 		public Builder<T> rdfThriftT(String value) { expected.put("rdfThriftT", value); return this; }
 		public Builder<T> rdfProto(String value) { expected.put("rdfProto", value); return this; }
 		public Builder<T> rdfProtoT(String value) { expected.put("rdfProtoT", value); return this; }
-		public Builder<T> yaml(String value) { expected.put("yaml", value); return this; }
-		public Builder<T> yamlT(String value) { expected.put("yamlT", value); return this; }
-		public Builder<T> yamlR(String value) { expected.put("yamlR", value); return this; }
-		public Builder<T> csv(String value) { expected.put("csv", value); return this; }
-		public Builder<T> toml(String value) { expected.put("toml", value); return this; }
-		public Builder<T> ini(String value) { expected.put("ini", value); return this; }
-		public Builder<T> javaprops(String value) { expected.put("javaprops", value); return this; }
-		public Builder<T> smile(String value) { expected.put("smile", value); return this; }
-		public Builder<T> avro(String value) { expected.put("avro", value); return this; }
-		public Builder<T> ion(String value) { expected.put("ion", value); return this; }
-		public Builder<T> ionBinary(String value) { expected.put("ionBinary", value); return this; }
-		public Builder<T> markdown(String value) { expected.put("markdown", value); return this; }
 
 		public ComboRoundTrip_Tester<T> build() {
 			return new ComboRoundTrip_Tester<>(this);
@@ -174,6 +197,7 @@ public class ComboRoundTrip_Tester<T> {
 	private final Supplier<T> in;
 	private final String exceptionMsg;
 	private final Predicate<String> skipTest;
+	private final Set<String> skipParse;
 	private final List<Function<T,String>> verify;
 	private final Type type;
 	private final Map<String,String> expected;
@@ -191,6 +215,7 @@ public class ComboRoundTrip_Tester<T> {
 		postConvert = b.postConvert;
 		verify = b.verify;
 		skipTest = b.skipTest;
+		skipParse = b.skipParse;
 		exceptionMsg = b.exceptionMsg;
 
 		serializers.put("json", create(b, JsonSerializer.DEFAULT.copy().addBeanTypes().addRootType()));
@@ -216,6 +241,25 @@ public class ComboRoundTrip_Tester<T> {
 		serializers.put("urlEncR", create(b, UrlEncodingSerializer.DEFAULT_READABLE.copy().addBeanTypes().addRootType()));
 		serializers.put("msgPack", create(b, MsgPackSerializer.create().addBeanTypes().addRootType()));
 		serializers.put("msgPackT", create(b, MsgPackSerializer.create().typePropertyName("t").addBeanTypes().addRootType()));
+		serializers.put("yaml", create(b, YamlSerializer.DEFAULT.copy().addBeanTypes().addRootType()));
+		serializers.put("yamlT", create(b, YamlSerializer.create().typePropertyName("t").addBeanTypes().addRootType()));
+		serializers.put("yamlR", create(b, YamlSerializer.DEFAULT_READABLE.copy().addBeanTypes().addRootType()));
+		serializers.put("csv", create(b, CsvSerializer.create()));
+		serializers.put("toml", create(b, TomlSerializer.DEFAULT.copy().addBeanTypes().addRootType()));
+		serializers.put("ini", create(b, IniSerializer.DEFAULT.copy().addBeanTypes().addRootType()));
+		serializers.put("javaprops", create(b, JavaPropsSerializer.DEFAULT.copy().addBeanTypes().addRootType()));
+		serializers.put("smile", create(b, SmileSerializer.create().addBeanTypes().addRootType()));
+		serializers.put("avro", create(b, fixedSyncMarker(AvroSerializer.create()).addBeanTypes().addRootType()));
+		serializers.put("ion", create(b, IonSerializer.create().addBeanTypes().addRootType()));
+		serializers.put("ionBinary", create(b, IonBinarySerializer.create().addBeanTypes().addRootType()));
+		serializers.put("markdown", create(b, MarkdownSerializer.create().keepNullProperties().addBeanTypes().addRootType()));
+		serializers.put("hjson", create(b, HjsonSerializer.DEFAULT.copy().addBeanTypes().addRootType()));
+		serializers.put("hocon", create(b, HoconSerializer.DEFAULT.copy().addBeanTypes().addRootType()));
+		serializers.put("cbor", create(b, CborSerializer.create().addBeanTypes().addRootType()));
+		serializers.put("bson", create(b, BsonSerializer.create().addBeanTypes().addRootType()));
+		serializers.put("parquet", create(b, ParquetSerializer.create().addBeanTypes().addRootType()));
+		serializers.put("protobuf", create(b, ProtobufSerializer.create().addBeanTypes().addRootType()));
+		serializers.put("prototext", create(b, PrototextSerializer.create().addBeanTypes().addRootType()));
 		serializers.put("rdfXml", create(b, RdfXmlSerializer.create().addBeanTypes().addRootType()));
 		serializers.put("rdfXmlT", create(b, RdfXmlSerializer.create().typePropertyName("t").addBeanTypes().addRootType()));
 		serializers.put("rdfXmlR", create(b, RdfXmlSerializer.create().useWhitespace().addBeanTypes().addRootType()));
@@ -232,18 +276,6 @@ public class ComboRoundTrip_Tester<T> {
 		serializers.put("rdfThriftT", create(b, RdfThriftSerializer.create().typePropertyName("t").addBeanTypes().addRootType()));
 		serializers.put("rdfProto", create(b, RdfProtoSerializer.create().addBeanTypes().addRootType()));
 		serializers.put("rdfProtoT", create(b, RdfProtoSerializer.create().typePropertyName("t").addBeanTypes().addRootType()));
-		serializers.put("yaml", create(b, YamlSerializer.DEFAULT.copy().addBeanTypes().addRootType()));
-		serializers.put("yamlT", create(b, YamlSerializer.create().typePropertyName("t").addBeanTypes().addRootType()));
-		serializers.put("yamlR", create(b, YamlSerializer.DEFAULT_READABLE.copy().addBeanTypes().addRootType()));
-		serializers.put("csv", create(b, CsvSerializer.create()));
-		serializers.put("toml", create(b, TomlSerializer.DEFAULT.copy().addBeanTypes().addRootType()));
-		serializers.put("ini", create(b, IniSerializer.DEFAULT.copy().addBeanTypes().addRootType()));
-		serializers.put("javaprops", create(b, JavaPropsSerializer.DEFAULT.copy().addBeanTypes().addRootType()));
-		serializers.put("smile", create(b, SmileSerializer.create().addBeanTypes().addRootType()));
-		serializers.put("avro", create(b, AvroSerializer.create().addBeanTypes().addRootType()));
-		serializers.put("ion", create(b, IonSerializer.create().addBeanTypes().addRootType()));
-		serializers.put("ionBinary", create(b, IonBinarySerializer.create().addBeanTypes().addRootType()));
-		serializers.put("markdown", create(b, MarkdownSerializer.create().keepNullProperties().addBeanTypes().addRootType()));
 
 		parsers.put("json", create(b, JsonParser.DEFAULT.copy()));
 		parsers.put("jsonT", create(b, JsonParser.create().typePropertyName("t")));
@@ -268,6 +300,25 @@ public class ComboRoundTrip_Tester<T> {
 		parsers.put("urlEncR", create(b, UrlEncodingParser.DEFAULT.copy()));
 		parsers.put("msgPack", create(b, MsgPackParser.DEFAULT.copy()));
 		parsers.put("msgPackT", create(b, MsgPackParser.create().typePropertyName("t")));
+		parsers.put("yaml", create(b, YamlParser.DEFAULT.copy()));
+		parsers.put("yamlT", create(b, YamlParser.create().typePropertyName("t")));
+		parsers.put("yamlR", create(b, YamlParser.DEFAULT.copy()));
+		parsers.put("csv", create(b, CsvParser.create()));
+		parsers.put("toml", create(b, TomlParser.DEFAULT.copy()));
+		parsers.put("ini", create(b, IniParser.DEFAULT.copy()));
+		parsers.put("javaprops", create(b, JavaPropsParser.DEFAULT.copy()));
+		parsers.put("smile", create(b, SmileParser.DEFAULT.copy()));
+		parsers.put("avro", create(b, AvroParser.DEFAULT.copy()));
+		parsers.put("ion", create(b, IonParser.DEFAULT.copy()));
+		parsers.put("ionBinary", create(b, IonBinaryParser.DEFAULT.copy()));
+		parsers.put("markdown", create(b, MarkdownParser.create()));
+		parsers.put("hjson", create(b, HjsonParser.DEFAULT.copy()));
+		parsers.put("hocon", create(b, HoconParser.DEFAULT.copy()));
+		parsers.put("cbor", create(b, CborParser.DEFAULT.copy()));
+		parsers.put("bson", create(b, BsonParser.DEFAULT.copy()));
+		parsers.put("parquet", create(b, ParquetParser.DEFAULT.copy()));
+		parsers.put("protobuf", create(b, ProtobufParser.DEFAULT.copy()));
+		parsers.put("prototext", create(b, PrototextParser.DEFAULT.copy()));
 		parsers.put("rdfXml", create(b, RdfXmlParser.DEFAULT.copy()));
 		parsers.put("rdfXmlT", create(b, RdfXmlParser.create().typePropertyName("t")));
 		parsers.put("rdfXmlR", create(b, RdfXmlParser.DEFAULT.copy()));
@@ -284,20 +335,22 @@ public class ComboRoundTrip_Tester<T> {
 		parsers.put("rdfThriftT", create(b, RdfThriftParser.create().typePropertyName("t")));
 		parsers.put("rdfProto", create(b, RdfProtoParser.DEFAULT.copy()));
 		parsers.put("rdfProtoT", create(b, RdfProtoParser.create().typePropertyName("t")));
-		parsers.put("yaml", create(b, YamlParser.DEFAULT.copy()));
-		parsers.put("yamlT", create(b, YamlParser.create().typePropertyName("t")));
-		parsers.put("yamlR", create(b, YamlParser.DEFAULT.copy()));
-		parsers.put("csv", create(b, CsvParser.create()));
-		parsers.put("toml", create(b, TomlParser.DEFAULT.copy()));
-		parsers.put("ini", create(b, IniParser.DEFAULT.copy()));
-		parsers.put("javaprops", create(b, JavaPropsParser.DEFAULT.copy()));
-		parsers.put("smile", create(b, SmileParser.DEFAULT.copy()));
-		parsers.put("avro", create(b, AvroParser.DEFAULT.copy()));
-		parsers.put("ion", create(b, IonParser.DEFAULT.copy()));
-		parsers.put("ionBinary", create(b, IonBinaryParser.DEFAULT.copy()));
-		parsers.put("markdown", create(b, MarkdownParser.create()));
 
 		jsonForEquivalency = (JsonSerializer) serializers.get("json");
+	}
+
+	/**
+	 * Fixes the Avro container sync marker, which is random by default, so the output is repeatable.
+	 */
+	private static AvroSerializer.Builder fixedSyncMarker(AvroSerializer.Builder b) {
+		try {
+			var m = AvroSerializer.Builder.class.getDeclaredMethod("syncMarker", byte[].class);
+			m.setAccessible(true);
+			m.invoke(b, (Object)new byte[]{1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16});
+			return b;
+		} catch (ReflectiveOperationException e) {
+			throw new BasicAssertionError(e, "Unable to fix the Avro sync marker");
+		}
 	}
 
 	private void applySerializerBuilderContext(Builder<?> tb, Serializer.Builder<?> sb) {
@@ -351,6 +404,14 @@ public class ComboRoundTrip_Tester<T> {
 	 */
 	private void assumeExpected(String testName, String exp) {
 		Assumptions.assumeFalse(exp == null, "No expectation set for " + label + "/" + testName);
+		Assumptions.assumeFalse(eq(exp, "SKIP"), "Not supported by " + testName + " for " + label);
+	}
+
+	/**
+	 * Reports the parse-based test as skipped when the case is marked with {@link Builder#skipParse(String...)}.
+	 */
+	private void assumeParseable(String testName) {
+		Assumptions.assumeFalse(skipParse.contains(testName), "Round trip not supported by " + testName + " for " + label);
 	}
 
 	private boolean isSkipped(String testName, String expected) {
@@ -389,6 +450,7 @@ public class ComboRoundTrip_Tester<T> {
 		var exp = expected.get(testName);
 		var p = parsers.get(testName);
 		assumeExpected(testName, exp);
+		assumeParseable(testName);
 		try {
 			if (isSkipped(testName + "-parse", exp)) return;
 
@@ -413,6 +475,7 @@ public class ComboRoundTrip_Tester<T> {
 		var s = serializers.get(testName);
 		var p = parsers.get(testName);
 		assumeExpected(testName, expected.get(testName));
+		assumeParseable(testName);
 		try {
 			if (isSkipped(testName + "verify", expected.get(testName))) return;
 
@@ -436,6 +499,7 @@ public class ComboRoundTrip_Tester<T> {
 		var exp = expected.get("json");
 		var p = parsers.get(testName);
 		assumeExpected(testName, expected.get(testName));
+		assumeParseable(testName);
 		try {
 			if (isSkipped(testName + "-parseJsonEquivalency", expected.get(testName))) return;
 

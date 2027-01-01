@@ -943,8 +943,8 @@ public class ParquetSerializerSession extends OutputStreamSerializerSession impl
 
 	private void flattenListValues(Object obj, String path, int partIndex, boolean firstInRow, int currentRep, int listDepth, int maxDef, List<FlattenedEntry> out, Set<Object> seen) throws SerializeException {
 		if (obj != null && seen.contains(obj)) {
-			if (ctx.cycleHandling == ParquetCycleHandling.THROW)
-				throw new SerializeException("Cyclic reference at path '%s'. Set cycleHandling(NULL) to serialize as null.", path);
+			if (throwOnCycle())
+				throw cycleException(path);
 			out.add(new FlattenedEntry(null, Math.max(0, maxDef - 1), currentRep));
 			return;
 		}
@@ -1064,9 +1064,26 @@ public class ParquetSerializerSession extends OutputStreamSerializerSession impl
 	}
 
 	private Object handleCycle(String path) throws SerializeException {
-		if (ctx.cycleHandling == ParquetCycleHandling.THROW)
-			throw new SerializeException("Cyclic reference at path '%s'. Set cycleHandling(NULL) to serialize as null.", path);
+		if (throwOnCycle())
+			throw cycleException(path);
 		return null;
+	}
+
+	/**
+	 * Returns <jk>true</jk> if an instance cycle must raise an exception.
+	 *
+	 * <p>
+	 * That is the case when {@link ParquetCycleHandling#THROW} is set, or when the common
+	 * <c>detectRecursions</c> setting is enabled (and <c>ignoreRecursions</c> is not).
+	 */
+	private boolean throwOnCycle() {
+		return ctx.cycleHandling == ParquetCycleHandling.THROW || (isDetectRecursions() && !isIgnoreRecursions());
+	}
+
+	private SerializeException cycleException(String path) {
+		if (ctx.cycleHandling == ParquetCycleHandling.THROW)
+			return new SerializeException("Cyclic reference at path '%s'. Set cycleHandling(NULL) to serialize as null.", path);
+		return new SerializeException("Recursion occurred at path '%s'.  Enable ignoreRecursions to serialize the cycle as null.", path);
 	}
 
 	/** Unwraps Optional (including nested Optional<Optional<T>>) to inner value or null. */

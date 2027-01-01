@@ -125,6 +125,10 @@ public class ProtobufParserSession extends InputStreamParserSession {
 	private Object readMessage0(ClassMeta<?> type, ProtobufReader is, Object outer) throws IOException, ParseException, ExecutableException {
 		if (type.isMap())
 			return readMapMessage(type, is);
+		// A target that is built through a builder is read as its builder, then built.
+		var builder = (BuilderSwap<Object,Object>)type.getBuilderSwap(this);
+		if (nn(builder))
+			return builder.build(this, readMessage0(builder.getBuilderClassMeta(this), is, outer), (ClassMeta<Object>)type);
 		var pcm = ctx.getProtobufClassMeta(type);
 		var m = newBeanMap(outer, type.inner());
 

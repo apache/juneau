@@ -42,8 +42,8 @@ import org.apache.juneau.marshall.stream.*;
  *       adds a {@code _type} column for polymorphic parsing.
  *   <li><b>Byte arrays</b> — {@link CsvSerializer.Builder#byteArrayFormat(CsvByteArrayCellFormat) byteArrayFormat(BASE64)} (default) or
  *       {@code SEMICOLON_DELIMITED} for {@code byte[]}; primitive arrays as {@code [1;2;3]}.
- *   <li><b>Nested structures</b> — {@link CsvSerializer.Builder#allowNestedStructures(boolean) allowNestedStructures(true)}
- *       enables inline {@code {key:val}} and {@code [val;val]} in cells.
+ *   <li><b>Nested structures</b> — nested beans, maps, collections and object arrays are always written as inline
+ *       {@code {key:val}} and {@code [val;val]} cells.  {@link CsvParser} reads that notation back by default.
  *   <li><b>Null marker</b> — {@link CsvSerializer.Builder#nullValue(String) nullValue("&lt;NULL&gt;")} (default) for unambiguous null.
  * </ul>
  *
@@ -56,7 +56,7 @@ import org.apache.juneau.marshall.stream.*;
  * <h2 class='section'>Best Supported:</h2>
  * <p>
  * Collections of flat beans or maps whose properties are primitives, strings, numbers, enums, dates,
- * byte arrays, or (with {@code allowNestedStructures}) nested beans, maps, and lists.
+ * byte arrays, or nested beans, maps, and lists (written in the inline cell notation).
  *
  * <h2 class='figure'>Example output (list of maps with a,b):</h2>
  * <p class='bcode'>
@@ -147,7 +147,11 @@ public class CsvSerializer extends WriterSerializer implements CsvMetaProvider, 
 		}
 
 		/**
-		 * Enables inline {@code {key:val}} and {@code [val;val]} notation in cells for nested beans, maps, and lists.
+		 * Accepted for symmetry with {@link CsvParser.Builder#allowNestedStructures(boolean)}.
+		 *
+		 * <p>
+		 * Nested beans, maps, collections and object arrays are always written in the inline {@code {key:val}} and
+		 * {@code [val;val]} notation, so this setting does not change the output.
 		 *
 		 * @param value Whether to allow nested structures.
 		 * @return This object.

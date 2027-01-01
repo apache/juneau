@@ -581,10 +581,8 @@ public class HoconTokenizer {
 			if (c == '"') {
 				quoteCount++;
 				if (quoteCount == 3) {
-					var s = sb.toString();
-					if (s.endsWith("\n"))
-						s = s.substring(0, s.length() - 1);
-					return s.replace("\r\n", "\n").replace("\r", "\n");
+					// The HOCON spec keeps triple-quoted text exactly as written, including a trailing newline.
+					return sb.toString();
 				}
 			} else {
 				if (quoteCount == 1)

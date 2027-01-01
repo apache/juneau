@@ -146,14 +146,19 @@ public class YamlWriter extends SerializerWriter<YamlWriter> {
 	 * Appends a URI value to the output.
 	 *
 	 * <p>
-	 * Resolves the URI and writes it as a double-quoted YAML string.
+	 * Resolves the URI and writes it like any other string: plain when the text is a safe YAML scalar, double-quoted
+	 * otherwise.  This keeps the output stable when the value is parsed back as a string and written again.
 	 *
 	 * @param uri The URI to append to the output.
 	 * 	<br>Can be <jk>null</jk>.  The effect is implementation-dependent — see {@link UriResolver#resolve(Object)}.
 	 * @return This object.
 	 */
 	public YamlWriter uriValue(Object uri) {
-		writeQuoted(uriResolver.resolve(uri));
+		var s = uriResolver.resolve(uri);
+		if (s == null || needsQuoting(s))
+			writeQuoted(s);
+		else
+			w(s);
 		return this;
 	}
 
