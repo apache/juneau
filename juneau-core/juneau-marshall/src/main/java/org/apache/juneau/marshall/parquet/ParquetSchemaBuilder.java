@@ -339,24 +339,21 @@ public final class ParquetSchemaBuilder {
 		}
 	}
 
-	/** Optional&lt;X&gt; → optional group with "value" child of type X (2.2). */
-	/** The number of Optional layers currently being expanded below a list element. */
-	private int optionalsInListElements;
+	/** The number of Optional layers currently being expanded. */
+	private int optionalDepth;
 
+	/** Optional&lt;X&gt; → optional group with "value" child of type X (2.2). */
 	private void addOptionalSchema(List<ParquetSchemaElement> elements, ClassMeta<?> cm, String name, String parentPath, boolean isRoot, Object sampleBean, Map<Class<?>,Integer> typesInProgress) {
 		var et = cm.getElementType();
 		Object innerSample = sampleBean instanceof Optional<?> sampleBean2 ? sampleBean2.orElse(null) : sampleBean;
 		var optPath = parentPath != null ? parentPath + "." + name : name;
 		elements.add(new ParquetSchemaElement(name, null, null, isRoot ? null : OPTIONAL, 1, null, null, null, null, optPath));
-		// A map below an Optional held by a list element would read back wrapped in its own value group, so it is rejected.
-		var inListElement = optPath.contains(".list.element");
-		if (inListElement)
-			optionalsInListElements++;
+		// A map in a list element below an Optional (above or inside the element) would read back wrapped in its own value group, so it is rejected.
+		optionalDepth++;
 		try {
 			addSchemaElements(elements, et, "value", optPath, false, innerSample, typesInProgress);
 		} finally {
-			if (inListElement)
-				optionalsInListElements--;
+			optionalDepth--;
 		}
 	}
 
@@ -530,7 +527,7 @@ public final class ParquetSchemaBuilder {
 			throw new SerializeException("Parquet does not support map values of collection or array type at '%s' unless the property is a map of lists of simple values. Wrap the values in a bean or use another format.", mapPath);
 		// A map held by a list element needs two repetition levels.  That layout is supported only for one list level,
 		// a single map level and a scalar value; anything else fails clearly instead of writing nulls.
-		if (mapPath.contains(".list.element") && (optionalsInListElements > 0 || ! isSupportedListMap(mapPath, vt)))
+		if (mapPath.contains(".list.element") && (optionalDepth > 0 || ! isSupportedListMap(mapPath, vt)))
 			throw new SerializeException("Parquet does not support a map inside a list element at '%s' unless it is a single list of maps (or of beans with map properties) with simple values. Wrap the values in a bean or use another format.", mapPath);
 		elements.add(new ParquetSchemaElement(name, null, null, isRoot ? null : OPTIONAL, 1, CONVERTED_MAP, null, null, null, null));
 		elements.add(new ParquetSchemaElement("key_value", null, null, REPEATED, 2, null, null, null, null, null));

@@ -21,6 +21,7 @@ import static org.junit.jupiter.api.Assertions.*;
 import java.util.*;
 
 import org.apache.juneau.*;
+import org.apache.juneau.marshall.*;
 import org.apache.juneau.marshall.parser.*;
 import org.apache.juneau.marshall.serializer.*;
 import org.junit.jupiter.api.*;
@@ -273,12 +274,124 @@ class ParquetMapInListRoundTrip_Test extends TestBase {
 		assertThrows(SerializeException.class, () -> ParquetSerializer.DEFAULT.write(h));
 	}
 
+	public static class Outer {
+		public MapList inner;
+	}
+
+	public static class OptionalListMap {
+		public Optional<List<Map<String,String>>> maps = Optional.of(new ArrayList<>(List.of(m("k", "v"))));
+	}
+
+	public static class OptionalListItems {
+		public Optional<List<Item>> items = Optional.of(new ArrayList<>(List.of(item("a", m("k", "v")))));
+	}
+
+	public static class OptionalHolder {
+		public Optional<Holder> holder;
+
+		OptionalHolder(Holder h) {
+			holder = Optional.of(h);
+		}
+	}
+
+	/** Returns {maxDef, maxRep} of the leaf column with the given path, computed from the written schema. */
+	private static int[] levels(Class<?> type, String leafPath) {
+		var schema = new ParquetSchemaBuilder(MarshallingContext.DEFAULT, true, ParquetCycleHandling.NULL).buildSchema(MarshallingContext.DEFAULT.getClassMeta(type));
+		var pos = new int[]{0};
+		var found = new int[][]{null};
+		walkLevels(schema, pos, 0, 0, leafPath, found);
+		assertNotNull(found[0], "leaf not found: " + leafPath);
+		return found[0];
+	}
+
+	private static void walkLevels(List<ParquetSchemaElement> schema, int[] pos, int def, int rep, String leafPath, int[][] found) {
+		var e = schema.get(pos[0]++);
+		var r = e.repetitionType;
+		var d = def + (r != null && r != ParquetSchemaElement.REQUIRED ? 1 : 0);
+		var p = rep + (r != null && r == ParquetSchemaElement.REPEATED ? 1 : 0);
+		if (e.numChildren == null) {
+			if (leafPath.equals(e.path))
+				found[0] = new int[]{d, p};
+			return;
+		}
+		for (var i = 0; i < e.numChildren; i++)
+			walkLevels(schema, pos, d, p, leafPath, found);
+	}
+
+	@Test void d01_schemaLevelsMatchWrittenLevelsForBeanElementMap() {
+		assertArrayEquals(new int[]{5, 2}, levels(Holder.class, "root.items.list.element.attrs.key_value.key"));
+		assertArrayEquals(new int[]{6, 2}, levels(Holder.class, "root.items.list.element.attrs.key_value.value"));
+	}
+
+	@Test void d02_schemaLevelsMatchWrittenLevelsForDirectMap() {
+		assertArrayEquals(new int[]{4, 2}, levels(MapList.class, "root.maps.list.element.key_value.key"));
+		assertArrayEquals(new int[]{5, 2}, levels(MapList.class, "root.maps.list.element.key_value.value"));
+	}
+
+	@Test void d03_directMapNullVsEmptyVsNullElementRoundTripDistinctly() throws Exception {
+		var h = new MapList();
+		h.maps = new ArrayList<>(Arrays.asList(m(), null, m("k", null), m("a", "b")));
+		var p = roundTrip(h, MapList.class);
+		assertEquals(4, p.maps.size());
+		assertEquals(m(), p.maps.get(0));
+		assertNull(p.maps.get(1));
+		assertEquals(m("k", null), p.maps.get(2));
+		assertEquals(m("a", "b"), p.maps.get(3));
+	}
+
+	@Test void d05_schemaLevelsFollowPrefixAndElementDepth() throws Exception {
+		// Nested list property (L=2) with a direct map element, and a nested bean property (N=2) inside the element.
+		var key = "root.inner.maps.list.element.key_value.key";
+		assertArrayEquals(new int[]{5, 2}, levels(Outer.class, key));
+		assertEquals(5, ParquetSerializerSession.listMapKeyMaxDef(key.substring(5)));
+		assertEquals(2, ParquetSerializerSession.listMapPrefixLength(key.substring(5)));
+		var wkey = "root.wrappers.list.element.inner.attrs.key_value.key";
+		assertArrayEquals(new int[]{6, 2}, levels(WrapperList.class, wkey));
+		assertEquals(6, ParquetSerializerSession.listMapKeyMaxDef(wkey.substring(5)));
+
+		var o = new Outer();
+		o.inner = new MapList();
+		o.inner.maps = new ArrayList<>(Arrays.asList(m(), null, m("k", null), m("a", "b")));
+		var p = roundTrip(o, Outer.class);
+		assertEquals(Arrays.asList(m(), null, m("k", null), m("a", "b")), p.inner.maps);
+		assertNull(ParquetParser.DEFAULT.read(ParquetSerializer.DEFAULT.write(new Outer()), Outer.class).inner.maps);
+		o.inner.maps = null;
+		assertNull(roundTrip(o, Outer.class).inner.maps);
+		o.inner.maps = new ArrayList<>();
+		assertEquals(0, roundTrip(o, Outer.class).inner.maps.size());
+
+		var w1 = new Wrapper();
+		w1.inner = new Nested();
+		w1.inner.attrs = m();
+		var w2 = new Wrapper();
+		var w3 = new Wrapper();
+		w3.inner = new Nested();
+		var l = new WrapperList();
+		l.wrappers = new ArrayList<>(Arrays.asList(w1, w2, w3, null));
+		WrapperList q = ParquetParser.DEFAULT.read(ParquetSerializer.DEFAULT.write(l), WrapperList.class);
+		assertEquals(m(), q.wrappers.get(0).inner.attrs);
+		assertNull(q.wrappers.get(3));
+	}
+
+	@Test void d04_optionalAroundListOfMapsFailsLoudly() {
+		for (var v : new Object[]{new OptionalListMap(), new OptionalListItems(), new OptionalHolder(holderValue())}) {
+			var ex = assertThrows(SerializeException.class, () -> ParquetSerializer.DEFAULT.write(v));
+			assertTrue(ex.getMessage().contains("map inside a list element"), ex.getMessage());
+		}
+	}
+
+	private static Holder holderValue() {
+		var h = new Holder();
+		h.items = new ArrayList<>(List.of(item("a", m("k", "v"))));
+		return h;
+	}
+
 	@Test void c01_foldRowsAndPadding() throws Exception {
 		var entries = new ArrayList<Object[]>();
 		entries.add(new Object[]{null, 0, 0});
 		entries.add(new Object[]{null, 0, 2});
 		entries.add(new Object[]{"k", 1, 5});
-		var rows = ParquetParserSession.foldListMapEntries(entries, 3, 100, "c");
+		var rows = ParquetParserSession.foldListMapEntries(entries, 1, 5, 3, 100, "c");
 		assertEquals(3, rows.size());
 		assertNull(rows.get(0));
 		assertEquals(Arrays.asList(null, List.of("k")), rows.get(1));
@@ -288,11 +401,11 @@ class ParquetMapInListRoundTrip_Test extends TestBase {
 	@Test void c02_foldRejectsBadLevels() {
 		var noRow = new ArrayList<Object[]>();
 		noRow.add(new Object[]{"k", 1, 5});
-		assertThrows(ParseException.class, () -> ParquetParserSession.foldListMapEntries(noRow, 1, 100, "c"));
+		assertThrows(ParseException.class, () -> ParquetParserSession.foldListMapEntries(noRow, 1, 5, 1, 100, "c"));
 		var noMap = new ArrayList<Object[]>();
 		noMap.add(new Object[]{null, 0, 2});
 		noMap.add(new Object[]{"k", 2, 5});
-		assertThrows(ParseException.class, () -> ParquetParserSession.foldListMapEntries(noMap, 1, 100, "c"));
+		assertThrows(ParseException.class, () -> ParquetParserSession.foldListMapEntries(noMap, 1, 5, 1, 100, "c"));
 	}
 
 	@Test void c03_entryCountMismatchFails() throws Exception {

@@ -820,10 +820,11 @@ public class ParquetSerializerSession extends OutputStreamSerializerSession impl
 	}
 
 	// A map held by a list element (a list of maps, or a list of beans with a map property) uses two repetition levels:
-	// 1 for the list elements and 2 for the map entries.  Definition levels: 0=list null, 1=list empty, 2=element null,
-	// 3=map null, 4=map empty, 5=entry present (key column) or entry with a null value, 6=entry with a value.
-	private static final int LIST_MAP_KEY_MAX_DEF = 5;
-	private static final int LIST_MAP_VALUE_MAX_DEF = 6;
+	// 1 for the list elements and 2 for the map entries.  The definition levels follow the schema, where every group on the
+	// path adds one level: with L property groups above the list and N property groups between the element and the map
+	// (N is 0 when the element is the map itself), a null group above the list is its index (0..L-1), then L=list empty,
+	// L+1=element null, L+2+j=null property j of the element (the last one is the map), L+2+N=map empty,
+	// L+3+N=entry present (key column) or entry with a null value, L+4+N=entry with a value.
 	private static final int LIST_MAP_MAX_REP = 2;
 
 	/**
@@ -844,6 +845,29 @@ public class ParquetSerializerSession extends OutputStreamSerializerSession impl
 		return listIdx >= 0 && listDepth(path) == 1 && mapIdx == path.lastIndexOf(".key_value.");
 	}
 
+	/**
+	 * Returns the maximum definition level of the key column of a map held by a list element (one more for the value column).
+	 *
+	 * <p>
+	 * Every group and the leaf-side <c>key_value</c> group on the path adds one level, so the level is the number of path segments minus one.
+	 *
+	 * @param path The row-relative path of a key or value column, as accepted by {@link #isListMapColumnPath(String)}.
+	 * @return The key column's maximum definition level.
+	 */
+	static int listMapKeyMaxDef(String path) {
+		return path.split("\\.").length - 1;
+	}
+
+	/**
+	 * Returns the number of property groups above the list of a column accepted by {@link #isListMapColumnPath(String)}.
+	 *
+	 * @param path The row-relative path of a key or value column.
+	 * @return The number of property groups above the list.
+	 */
+	static int listMapPrefixLength(String path) {
+		return path.substring(0, path.indexOf(".list.element")).split("\\.").length;
+	}
+
 	private ColumnChunkMeta writeListMapColumnChunk(OutputStream out, List<?> rows, ParquetSchemaElement col, String path, long chunkStart) throws IOException, SerializeException {
 		var valueColumn = path.endsWith(".key_value.value");
 		var listIdx = path.indexOf(".list.element");
@@ -851,16 +875,19 @@ public class ParquetSerializerSession extends OutputStreamSerializerSession impl
 		var mapIdx = path.indexOf(".key_value.");
 		var elementProps = path.substring(listIdx + ".list.element".length(), mapIdx);
 		var elementPath = elementProps.isEmpty() ? new String[0] : elementProps.substring(1).split("\\.");
+		var listDef = listProp.length;
+		var entryDef = listMapKeyMaxDef(path);
+		var mapDef = entryDef - 1;
 		var flattened = new ArrayList<FlattenedEntry>();
 		for (var row : rows) {
 			var list = stepPath(row, listProp);
 			if (list == null) {
-				flattened.add(new FlattenedEntry(null, 0, 0));
+				flattened.add(new FlattenedEntry(null, firstNullStep(row, listProp), 0));
 				continue;
 			}
 			var elements = toList(list);
 			if (elements.isEmpty()) {
-				flattened.add(new FlattenedEntry(null, 1, 0));
+				flattened.add(new FlattenedEntry(null, listDef, 0));
 				continue;
 			}
 			var elementIdx = 0;
@@ -868,29 +895,38 @@ public class ParquetSerializerSession extends OutputStreamSerializerSession impl
 				var elementRep = elementIdx++ == 0 ? 0 : 1;
 				var unwrapped = unwrapOptional(element);
 				if (unwrapped == null) {
-					flattened.add(new FlattenedEntry(null, 2, elementRep));
+					flattened.add(new FlattenedEntry(null, listDef + 1, elementRep));
 					continue;
 				}
 				var map = (Map<?,?>)stepPath(unwrapped, elementPath);
 				if (map == null) {
-					flattened.add(new FlattenedEntry(null, 3, elementRep));
+					flattened.add(new FlattenedEntry(null, listDef + 2 + firstNullStep(unwrapped, elementPath), elementRep));
 				} else if (map.isEmpty()) {
-					flattened.add(new FlattenedEntry(null, 4, elementRep));
+					flattened.add(new FlattenedEntry(null, mapDef, elementRep));
 				} else {
 					var entryIdx = 0;
 					for (var e : map.entrySet()) {
 						var entryRep = entryIdx++ == 0 ? elementRep : 2;
 						if (! valueColumn) {
-							flattened.add(new FlattenedEntry(mapKeyToStoredString(e.getKey()), LIST_MAP_KEY_MAX_DEF, entryRep));
+							flattened.add(new FlattenedEntry(mapKeyToStoredString(e.getKey()), entryDef, entryRep));
 						} else {
 							var v = unwrapOptional(e.getValue());
-							flattened.add(new FlattenedEntry(v, v == null ? LIST_MAP_KEY_MAX_DEF : LIST_MAP_VALUE_MAX_DEF, entryRep));
+							flattened.add(new FlattenedEntry(v, v == null ? entryDef : entryDef + 1, entryRep));
 						}
 					}
 				}
 			}
 		}
-		return writeLeveledColumnChunk(out, col, flattened, valueColumn ? LIST_MAP_VALUE_MAX_DEF : LIST_MAP_KEY_MAX_DEF, LIST_MAP_MAX_REP, chunkStart);
+		return writeLeveledColumnChunk(out, col, flattened, valueColumn ? entryDef + 1 : entryDef, LIST_MAP_MAX_REP, chunkStart);
+	}
+
+	/** Returns the index of the first property in {@code parts} whose value is null; the caller has already found that {@link #stepPath} yields null. */
+	private int firstNullStep(Object start, String[] parts) throws SerializeException {
+		var i = 0;
+		var current = unwrapOptional(toBeanMap(start).get(parts[0]));
+		while (current != null)
+			current = unwrapOptional(toBeanMap(current).get(parts[++i]));
+		return i;
 	}
 
 	/** Follows the property names in {@code parts} from {@code start}, returning null as soon as a value on the way is null. */

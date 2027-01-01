@@ -979,7 +979,7 @@ public class ParquetParserSession extends InputStreamParserSession implements Re
 			List<Object> values;
 			var trim = isTrimStrings();
 			if (ParquetSerializerSession.isListMapColumnPath(rowRelativePath(path)))
-				values = readListMapColumnChunk(fileBytes, cc, path.endsWith(".key_value.value"), numRows, trim, maxLength, maxCount, budget);
+				values = readListMapColumnChunk(fileBytes, cc, rowRelativePath(path), numRows, trim, maxLength, maxCount, budget);
 			else if (isMapListValueColumnPath(path))
 				values = readMapListColumnChunk(fileBytes, cc, true, numRows, trim, maxLength, maxCount, budget);
 			else if (path.endsWith(".key_value.key") && mapListProps.contains(mapPropertyPath(rowRelativePath(path))))
@@ -1268,9 +1268,11 @@ public class ParquetParserSession extends InputStreamParserSession implements Re
 	 * Each row is <jk>null</jk> (null list) or a list with one slot per list element.  A slot is <jk>null</jk> for a null
 	 * element or a null map, and otherwise the list of the keys (or values) of the map.
 	 */
-	private static List<Object> readListMapColumnChunk(byte[] fileBytes, ColumnChunkMeta cc, boolean valueColumn, int numRows, boolean trimStrings, int maxLength, long maxCount, DecompressionBudget budget) throws ParseException {
-		var entries = readLeveledEntries(fileBytes, cc, valueColumn ? 6 : 5, 2, trimStrings, maxLength, maxCount, budget);
-		return foldListMapEntries(entries, numRows, maxCount, String.join(".", cc.pathInSchema()));
+	private static List<Object> readListMapColumnChunk(byte[] fileBytes, ColumnChunkMeta cc, String relPath, int numRows, boolean trimStrings, int maxLength, long maxCount, DecompressionBudget budget) throws ParseException {
+		var listDef = ParquetSerializerSession.listMapPrefixLength(relPath);
+		var entryDef = ParquetSerializerSession.listMapKeyMaxDef(relPath);
+		var entries = readLeveledEntries(fileBytes, cc, relPath.endsWith(".key_value.value") ? entryDef + 1 : entryDef, 2, trimStrings, maxLength, maxCount, budget);
+		return foldListMapEntries(entries, listDef, entryDef, numRows, maxCount, String.join(".", cc.pathInSchema()));
 	}
 
 	/**
@@ -1278,8 +1280,10 @@ public class ParquetParserSession extends InputStreamParserSession implements Re
 	 *
 	 * <p>
 	 * Each row is null (no list) or holds one slot per element, and a slot is null (no element or no map) or the list of keys or values.
+	 * The definition levels come from the schema: the list is present from <c>listDef</c> (the number of groups above it), an element
+	 * from <c>listDef + 2</c>, an empty map at <c>entryDef - 1</c> and an entry at <c>entryDef</c>.
 	 */
-	static List<Object> foldListMapEntries(List<Object[]> entries, int numRows, long maxCount, String column) throws ParseException {
+	static List<Object> foldListMapEntries(List<Object[]> entries, int listDef, int entryDef, int numRows, long maxCount, String column) throws ParseException {
 		var result = new ArrayList<>(clampCapacity(numRows, maxCount));
 		List<Object> row = null;
 		List<Object> inner = null;
@@ -1288,18 +1292,18 @@ public class ParquetParserSession extends InputStreamParserSession implements Re
 			int rep = (Integer)e[1];
 			int def = (Integer)e[2];
 			if (rep == 0) {
-				row = def == 0 ? null : new ArrayList<>();
+				row = def < listDef ? null : new ArrayList<>();
 				result.add(row);
 			}
-			if (def < 2)
+			if (def <= listDef)
 				continue;
 			if (row == null || (rep == 2 && inner == null))
 				throw new ParseException("Invalid repetition levels in column '%s'", column);
 			if (rep < 2) {
-				inner = def == 2 || def == 3 ? null : new ArrayList<>();
+				inner = def < entryDef - 1 ? null : new ArrayList<>();
 				row.add(inner);
 			}
-			if (def >= 5)
+			if (def >= entryDef)
 				inner.add(val);
 		}
 		while (result.size() < numRows)
