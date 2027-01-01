@@ -96,4 +96,26 @@ class IniDeclaredTypeName_Test extends TestBase {
 		var r = IniParser.DEFAULT.read("name = \n", Base.class);
 		assertEquals(Base.class, r.getClass());
 	}
+
+	@Test void a08_rootUnresolvableDeclaredNameEntryWithRuntimeNameEntry() throws Exception {
+		var r = IniParser.DEFAULT.read("_type = zzz\nkind = sub\nname = n\nextra = 3\n", Base.class);
+		assertInstanceOf(Sub.class, r);
+		assertEquals(3, ((Sub)r).extra);
+	}
+
+	@Test void a09_rootNonAssignableDeclaredNameEntryWithRuntimeNameEntry() throws Exception {
+		var r = IniParser.DEFAULT.read("_type = other\nkind = sub\nname = n\nextra = 3\n", Base.class);
+		assertInstanceOf(Sub.class, r);
+		assertEquals("n", r.name);
+	}
+
+	@Test void a10_rootUnresolvableDeclaredNameEntryAloneKeepsDeclaredType() throws Exception {
+		var r = IniParser.DEFAULT.read("_type = zzz\nname = n\n", Base.class);
+		assertEquals(Base.class, r.getClass());
+	}
+
+	@Test void a11_rootDeclaredNameEntryStillResolves() throws Exception {
+		var r = IniParser.DEFAULT.read("_type = sub\nname = n\nextra = 3\n", Base.class);
+		assertInstanceOf(Sub.class, r);
+	}
 }

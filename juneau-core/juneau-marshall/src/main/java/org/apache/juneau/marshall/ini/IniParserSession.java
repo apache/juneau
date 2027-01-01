@@ -199,9 +199,14 @@ public class IniParserSession extends ReaderParserSession implements RecordReada
 				section.remove(typePropName);
 				return resolved;
 			}
-			return type;
 		}
-		return root ? resolveRootByOwnTypeName(type, section) : type;
+		if (! root)
+			return type;
+		var fallback = resolveRootByOwnTypeName(type, section);
+		// A declared-name entry that did not resolve is superseded by the runtime-name entry, so it is not a bean property.
+		if (fallback != type && typeName != null)
+			section.remove(typePropName);
+		return fallback;
 	}
 
 	/**
