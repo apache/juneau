@@ -20,6 +20,7 @@ import static org.junit.jupiter.api.Assertions.*;
 
 import org.apache.juneau.*;
 import org.apache.juneau.marshall.*;
+import org.apache.juneau.marshall.parser.*;
 import org.junit.jupiter.api.*;
 
 /**
@@ -71,5 +72,28 @@ class IniDeclaredTypeName_Test extends TestBase {
 	@Test void a03_unrelatedTypeNameKeepsDeclaredType() throws Exception {
 		var r = IniParser.DEFAULT.read("[item]\n_type = other\nname = n\n", Holder.class);
 		assertEquals(Base.class, r.item.getClass());
+	}
+
+	@Test void a04_rootSubtypeWithOwnTypePropertyNameReadThroughBase() throws Exception {
+		var out = IniSerializer.create().addBeanTypes().addRootType().build().write(sub());
+		assertTrue(out.contains("kind"), out);
+		var r = IniParser.DEFAULT.read(out, Base.class);
+		assertInstanceOf(Sub.class, r);
+		assertEquals(3, ((Sub)r).extra);
+		assertEquals("n", r.name);
+	}
+
+	@Test void a05_rootUnrelatedTypeNameIsNotResolved() {
+		// 'other' resolves to a type that is not a Base, and 'kind' is then an unknown property of Base.
+		assertThrows(ParseException.class, () -> IniParser.DEFAULT.read("kind = other\nname = n\n", Base.class));
+	}
+
+	@Test void a06_rootTypeNameUnderWrongKeyIsNotResolved() {
+		assertThrows(ParseException.class, () -> IniParser.DEFAULT.read("foo = sub\nname = n\n", Base.class));
+	}
+
+	@Test void a07_rootBlankTypeValueIsSkipped() throws Exception {
+		var r = IniParser.DEFAULT.read("name = \n", Base.class);
+		assertEquals(Base.class, r.getClass());
 	}
 }

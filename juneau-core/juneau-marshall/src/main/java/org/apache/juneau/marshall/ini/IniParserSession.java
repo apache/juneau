@@ -114,7 +114,7 @@ public class IniParserSession extends ReaderParserSession implements RecordReada
 			var sections = readIniContent(r);
 			// A type property in the root section selects the concrete bean class (e.g. an interface or base class target).
 			if (! type.isMap())
-				type = (ClassMeta<T>) resolveSectionType(type, sections.get(""), null);
+				type = (ClassMeta<T>) resolveSectionType(type, sections.get(""), null, true);
 			if (!type.isBean() && !type.isMap())
 				throw new ParseException(this, "INI format requires bean or Map<String,?> target. Got: %s", type.inner().getName());
 			if (type.isMap()) {
@@ -187,18 +187,40 @@ public class IniParserSession extends ReaderParserSession implements RecordReada
 	 * @return The named type when it is assignable to the declared type, otherwise the declared type.
 	 * 	When the named type is used, its type entry is removed from the section.
 	 */
-	private ClassMeta<?> resolveSectionType(ClassMeta<?> type, Map<String,String> section, BeanPropertyMeta pMeta) {
+	private ClassMeta<?> resolveSectionType(ClassMeta<?> type, Map<String,String> section, BeanPropertyMeta pMeta, boolean root) {
 		if (section == null)
 			return type;
 		var typePropName = getBeanTypePropertyName(type);
 		var typeName = unquote(section.get(typePropName));
-		if (typeName == null)
+		if (typeName != null) {
+			var resolved = getClassMeta(typeName, pMeta, type);
+			if (nn(resolved) && type.inner().isAssignableFrom(resolved.inner())) {
+				// The entry is metadata named by the declared type; the resolved bean may use a different type property name.
+				section.remove(typePropName);
+				return resolved;
+			}
 			return type;
-		var resolved = getClassMeta(typeName, pMeta, type);
-		if (nn(resolved) && type.inner().isAssignableFrom(resolved.inner())) {
-			// The entry is metadata named by the declared type; the resolved bean may use a different type property name.
-			section.remove(typePropName);
-			return resolved;
+		}
+		return root ? resolveRootByOwnTypeName(type, section) : type;
+	}
+
+	/**
+	 * Resolves the root type when the type entry is keyed by the concrete bean's own type property name.
+	 *
+	 * <p>
+	 * The serializer does not know the type the caller will parse into, so the root entry is written under the
+	 * runtime class's type property name, which can differ from the declared target type's name.
+	 */
+	private ClassMeta<?> resolveRootByOwnTypeName(ClassMeta<?> type, Map<String,String> section) {
+		for (var e : section.entrySet()) {
+			var name = unquote(e.getValue());
+			if (name == null)
+				continue;
+			var resolved = getClassMeta(name, null, type);
+			if (nn(resolved) && type.inner().isAssignableFrom(resolved.inner()) && eq(e.getKey(), getBeanTypePropertyName(resolved))) {
+				section.remove(e.getKey());
+				return resolved;
+			}
 		}
 		return type;
 	}
@@ -305,7 +327,7 @@ public class IniParserSession extends ReaderParserSession implements RecordReada
 				// Each nested bean is populated once per level, regardless of how many sections share its prefix.
 				if (! populatedChildren.add(childName))
 					continue;
-				cMeta = resolveSectionType(cMeta, sections.get(childPath), pMeta);
+				cMeta = resolveSectionType(cMeta, sections.get(childPath), pMeta, false);
 				var child = toBeanMap(cMeta.newInstance(getOuter()));
 				populateBean(child, sections, descendants, childPath);
 				bm.put(childName, checkRequired(child).getBean());
