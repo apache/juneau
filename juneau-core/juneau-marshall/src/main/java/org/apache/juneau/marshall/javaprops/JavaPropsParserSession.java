@@ -153,10 +153,19 @@ public class JavaPropsParserSession extends ReaderParserSession {
 				return readCollapsed(str, type);
 			return convertAttrToType(getOuter(), str, type);
 		}
-		if (type.getSwap(this) != null)
+		var swap = type.getSwap(this);
+		if (nn(swap)) {
+			// A map swapped to a bean is prepared as that bean, so its nested values are typed, then unswapped.
+			var sType = swap.getSwapClassMeta(this);
+			if (sType.isBean())
+				return unswap(swap, convert(prepare(node, sType, pMeta), sType), type);
 			return node;
+		}
 		if (node instanceof Map m) {
 			Map<String,Object> map = m;
+			// An empty map stands for an empty container, which writes no entries; it is restored in the shape the type declares.
+			if (map.isEmpty() && (type.isCollection() || type.isArray()))
+				return convertToType(new ArrayList<Object>(), type);
 			prepareEntries(map, type, pMeta);
 			var typeKey = getBeanTypePropertyName(type);
 			if (map.get(typeKey) instanceof String tn) {

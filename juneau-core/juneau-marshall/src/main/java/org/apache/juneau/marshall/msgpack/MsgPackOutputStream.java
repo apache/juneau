@@ -486,15 +486,37 @@ public class MsgPackOutputStream extends OutputStream {
 	 * @param value The value to append.  Must not be <jk>null</jk>.
 	 * @return This stream.
 	 */
+	MsgPackOutputStream appendBigDecimal(BigDecimal value) {
+		reqnn("value", value);
+		if (! fitsDouble(value))
+			throw new SerializeException("BigDecimal value '%s' is outside the precision supported by MessagePack float types (64-bit).", value);
+		return appendDouble(value.doubleValue());
+	}
+
+	/**
+	 * Returns <jk>true</jk> if the number is a {@link BigDecimal} or {@link BigInteger} that MessagePack numbers cannot hold.
+	 *
+	 * @param n The number.  Must not be <jk>null</jk>.
+	 * @return <jk>true</jk> if writing the number as a MessagePack number would throw.
+	 */
+	static boolean isUnrepresentable(Number n) {
+		if (n instanceof BigDecimal bd)
+			return ! fitsDouble(bd);
+		if (n instanceof BigInteger bi)
+			return ! fitsInt64(bi);
+		return false;
+	}
+
 	@SuppressWarnings({
 		"java:S2111" // new BigDecimal(double) is intended: it is the exact binary expansion of the double, which a BigDecimal holding that exact value must be accepted as
 	})
-	MsgPackOutputStream appendBigDecimal(BigDecimal value) {
-		reqnn("value", value);
+	private static boolean fitsDouble(BigDecimal value) {
 		var d = value.doubleValue();
-		if (Double.isInfinite(d) || (new BigDecimal(d).compareTo(value) != 0 && BigDecimal.valueOf(d).compareTo(value) != 0))
-			throw new SerializeException("BigDecimal value '%s' is outside the precision supported by MessagePack float types (64-bit).", value);
-		return appendDouble(d);
+		return ! Double.isInfinite(d) && (new BigDecimal(d).compareTo(value) == 0 || BigDecimal.valueOf(d).compareTo(value) == 0);
+	}
+
+	private static boolean fitsInt64(BigInteger value) {
+		return value.bitLength() < 64 || (value.signum() > 0 && value.bitLength() == 64);
 	}
 
 	/**

@@ -321,7 +321,7 @@ public class ParquetParserSession extends InputStreamParserSession implements Re
 			if (rows.size() == 1 && rows.get(0) instanceof Map<?,?> m && m.containsKey("value") && m.size() == 1) {
 				var inner = m.get("value");
 				if (inner instanceof Map<?,?>)
-					return (T)convertToType(inner, type);
+					return (T)convertMapValue(inner, type);
 			}
 			var keyType = type.getKeyType();
 			if (keyType != null && !keyType.isAssignableTo(String.class) && isKeyValuePairFormat(rows)) {
@@ -343,7 +343,7 @@ public class ParquetParserSession extends InputStreamParserSession implements Re
 				// Unwrap {root: {...}} from buildSchemaFromMap flat format
 				if (m.size() == 1 && m.containsKey("root") && m.get("root") instanceof Map<?,?> inner)
 					return (T)convertToType(prepareMapForBean(inner, type), type);
-				return (T)convertToType(prepareMapForBean(m, type), type);
+				return (T)convertMapValue(prepareMapForBean(m, type), type);
 			}
 		}
 		if (type.isOptional()) {
@@ -378,6 +378,27 @@ public class ParquetParserSession extends InputStreamParserSession implements Re
 		if (rows.isEmpty())
 			return null;
 		return (T)rows;
+	}
+
+	/**
+	 * Converts a parsed map to the target map type.
+	 *
+	 * <p>
+	 * The generic conversion leaves the elements of a collection value unconverted when they are themselves arrays or
+	 * collections (for example a <c>Map&lt;String,List&lt;A[][]&gt;&gt;</c>), so those values are converted here element by element.
+	 */
+	private Object convertMapValue(Object value, ClassMeta<?> mapType) throws ParseException {
+		var valueType = mapType.getValueType();
+		var elementType = valueType == null || ! valueType.isCollection() ? null : valueType.getElementType();
+		if (! (value instanceof Map<?,?> source) || elementType == null || ! (elementType.isArray() || elementType.isCollection()))
+			return convertToType(value, mapType);
+		var keyType = mapType.getKeyType();
+		var result = new LinkedHashMap<Object,Object>();
+		for (var e : source.entrySet()) {
+			var key = keyType == null ? e.getKey() : convertToType(e.getKey(), keyType);
+			result.put(key, e.getValue() instanceof List<?> list ? toCollection(new ArrayList<Object>(list), valueType) : convertToType(e.getValue(), valueType));
+		}
+		return mapType.inner().isInstance(result) ? result : convertToType(result, mapType);
 	}
 
 	private static byte[] readAllBytes(ParserPipe pipe, long maxInputLength) throws IOException, ParseException {
@@ -957,7 +978,9 @@ public class ParquetParserSession extends InputStreamParserSession implements Re
 			var path = String.join(".", cc.pathInSchema());
 			List<Object> values;
 			var trim = isTrimStrings();
-			if (isMapListValueColumnPath(path))
+			if (ParquetSerializerSession.isListMapColumnPath(rowRelativePath(path)))
+				values = readListMapColumnChunk(fileBytes, cc, rowRelativePath(path), numRows, trim, maxLength, maxCount, budget);
+			else if (isMapListValueColumnPath(path))
 				values = readMapListColumnChunk(fileBytes, cc, true, numRows, trim, maxLength, maxCount, budget);
 			else if (path.endsWith(".key_value.key") && mapListProps.contains(mapPropertyPath(rowRelativePath(path))))
 				values = readMapListColumnChunk(fileBytes, cc, false, numRows, trim, maxLength, maxCount, budget);
@@ -1232,6 +1255,56 @@ public class ParquetParserSession extends InputStreamParserSession implements Re
 					}
 				}
 			}
+		}
+		while (result.size() < numRows)
+			result.add(null);
+		return result;
+	}
+
+	/**
+	 * Reads one column of a map held by a list element.
+	 *
+	 * <p>
+	 * Each row is <jk>null</jk> (null list) or a list with one slot per list element.  A slot is <jk>null</jk> for a null
+	 * element or a null map, and otherwise the list of the keys (or values) of the map.
+	 */
+	private static List<Object> readListMapColumnChunk(byte[] fileBytes, ColumnChunkMeta cc, String relPath, int numRows, boolean trimStrings, int maxLength, long maxCount, DecompressionBudget budget) throws ParseException {
+		var listDef = ParquetSerializerSession.listMapPrefixLength(relPath);
+		var entryDef = ParquetSerializerSession.listMapKeyMaxDef(relPath);
+		var entries = readLeveledEntries(fileBytes, cc, relPath.endsWith(".key_value.value") ? entryDef + 1 : entryDef, 2, trimStrings, maxLength, maxCount, budget);
+		return foldListMapEntries(entries, listDef, entryDef, numRows, maxCount, String.join(".", cc.pathInSchema()));
+	}
+
+	/**
+	 * Folds the (value, repetition level, definition level) entries of a list-map column into one list per row.
+	 *
+	 * <p>
+	 * Each row is null (no list) or holds one slot per element, and a slot is null (no element or no map) or the list of keys or values.
+	 * The definition levels come from the schema: the list is present from <c>listDef</c> (the number of groups above it), an element
+	 * from <c>listDef + 2</c>, an empty map at <c>entryDef - 1</c> and an entry at <c>entryDef</c>.
+	 */
+	static List<Object> foldListMapEntries(List<Object[]> entries, int listDef, int entryDef, int numRows, long maxCount, String column) throws ParseException {
+		var result = new ArrayList<>(clampCapacity(numRows, maxCount));
+		List<Object> row = null;
+		List<Object> inner = null;
+		for (var e : entries) {
+			var val = e[0];
+			int rep = (Integer)e[1];
+			int def = (Integer)e[2];
+			if (rep == 0) {
+				row = def < listDef ? null : new ArrayList<>();
+				result.add(row);
+			}
+			if (def <= listDef)
+				continue;
+			if (row == null || (rep == 2 && inner == null))
+				throw new ParseException("Invalid repetition levels in column '%s'", column);
+			if (rep < 2) {
+				inner = def < entryDef - 1 ? null : new ArrayList<>();
+				row.add(inner);
+			}
+			if (def >= entryDef)
+				inner.add(val);
 		}
 		while (result.size() < numRows)
 			result.add(null);
@@ -1622,6 +1695,9 @@ public class ParquetParserSession extends InputStreamParserSession implements Re
 	private List<Object> reassembleRows(Map<String,List<Object>> columnData, int numRows, ClassMeta<?> elementType) throws ParseException {
 		var result = new ArrayList<>(clampCapacity(numRows, effectiveMaxCount()));
 		var listBeanColumns = groupListBeanColumns(columnData.keySet(), elementType);
+		var nestedListGroups = groupNestedListColumns(columnData.keySet(), elementType, listBeanColumns.keySet());
+		var nestedListColumnPaths = new HashSet<String>();
+		nestedListGroups.values().forEach(nestedListColumnPaths::addAll);
 		var mapColumns = groupMapColumns(columnData.keySet());
 		for (int i = 0; i < numRows; i++) {
 			var row = new JsonMap();
@@ -1629,7 +1705,7 @@ public class ParquetParserSession extends InputStreamParserSession implements Re
 				var fullPath = e.getKey();
 				var rowRelPath = rowRelativePath(fullPath);
 				var listProp = listPropertyPath(rowRelPath);
-				if (listBeanColumns.containsKey(listProp) || isMapKeyValueColumnPath(rowRelPath))
+				if (listBeanColumns.containsKey(listProp) || nestedListColumnPaths.contains(fullPath) || isMapKeyValueColumnPath(rowRelPath))
 					continue;
 				var values = e.getValue();
 				var v = values.get(i);
@@ -1655,6 +1731,8 @@ public class ParquetParserSession extends InputStreamParserSession implements Re
 				var mergedList = mergeListBeanColumns(columnsInGroup, columnData, i);
 				setByPath(row, listProp, mergedList);
 			}
+			for (var e : nestedListGroups.entrySet())
+				setByPath(row, e.getKey(), assembleNestedList(e.getValue(), columnData, i));
 			for (var e : mapColumns.entrySet()) {
 				var mapProp = e.getKey();
 				var columnsInGroup = e.getValue();
@@ -1663,6 +1741,12 @@ public class ParquetParserSession extends InputStreamParserSession implements Re
 				setByPath(row, mapProp, mergedMap);
 			}
 			replaceNullKeySentinel(row);
+			// The marker column is only there when the row is a null element; it is never a property of the row.
+			if (isNullTypedRow(row, elementType) || nn(row.remove(ParquetSchemaBuilder.NULL_ROW_COLUMN))) {
+				result.add(null);
+				continue;
+			}
+			pruneSiblingTypeColumns(row, elementType);
 			if (elementType.isBean()) {
 				collapseOptionalWrappers(row, elementType);
 				readSwappedBeanProperties(row, elementType);
@@ -1678,22 +1762,198 @@ public class ParquetParserSession extends InputStreamParserSession implements Re
 		if (!elementType.isBean())
 			return groups;
 		var bm = elementType.getBeanMeta();
+		// A list whose elements hold a map is rebuilt by the nested-list assembly, which knows about the map columns.
+		var listMapProps = new HashSet<String>();
 		for (var fullPath : columnPaths) {
-			if (!isListColumnPath(fullPath))
-				continue;
+			if (ParquetSerializerSession.isListMapColumnPath(rowRelativePath(fullPath)))
+				listMapProps.add(listPropertyPath(rowRelativePath(fullPath)));
+		}
+		for (var fullPath : columnPaths) {
 			var rowRelPath = rowRelativePath(fullPath);
-			var listProp = listPropertyPath(rowRelPath);
+			var listProp = isListColumnPath(fullPath) ? listPropertyPath(rowRelPath) : null;
+			if (listProp == null || listMapProps.contains(listProp))
+				continue;
 			var suffix = ".list.element.";
 			var suffixStart = listProp.length() + suffix.length();
 			var pMeta = rowRelPath.length() > suffixStart ? bm.getPropertyMeta(listProp) : null;
 			var propClassMeta = pMeta != null ? (ClassMeta<?>) pMeta.getBeanInfo() : null;
 			var elemType = propClassMeta != null && (propClassMeta.isCollection() || propClassMeta.isArray()) ? propClassMeta.getElementType() : null;
-			if (elemType != null && elemType.isBean()) {
+			if (elemType != null && elemType.isBean() && ! rowRelPath.substring(listProp.length() + 1).substring(LIST_ELEMENT.length()).contains(LIST_ELEMENT)) {
 				var elementProp = rowRelPath.substring(suffixStart);
 				groups.computeIfAbsent(listProp, k -> l()).add(new ListColumnInfo(fullPath, elementProp, elemType));
 			}
 		}
 		return groups;
+	}
+
+	private static final String LIST_ELEMENT = "list.element";
+
+	/**
+	 * Groups the columns of list properties whose elements are structs nested in lists the legacy merge cannot handle.
+	 *
+	 * <p>
+	 * That is a struct element of a list inside a list (for example <c>A[][]</c>), or a struct element whose own properties
+	 * include a list.  The result maps the row-relative property path to the full paths of all of its columns.
+	 * Lists of scalars, lists of <c>Optional</c> values and lists of structs handled by {@link #groupListBeanColumns} are left out.
+	 */
+	private static Map<String,List<String>> groupNestedListColumns(Set<String> columnPaths, ClassMeta<?> elementType, Set<String> legacyProps) {
+		var byProp = new LinkedHashMap<String,List<String>>();
+		for (var fullPath : columnPaths) {
+			var isListMap = ParquetSerializerSession.isListMapColumnPath(rowRelativePath(fullPath));
+			if (! isListColumnPath(fullPath) || (isMapKeyValueColumnPath(fullPath) && ! isListMap))
+				continue;
+			var prop = listPropertyPath(rowRelativePath(fullPath));
+			if (! legacyProps.contains(prop))
+				byProp.computeIfAbsent(prop, k -> l()).add(fullPath);
+		}
+		var result = new LinkedHashMap<String,List<String>>();
+		for (var e : byProp.entrySet()) {
+			var prop = e.getKey();
+			var structSegments = new LinkedHashSet<String>();
+			var hasStruct = false;
+			for (var fullPath : e.getValue()) {
+				var tail = structTail(rowRelativePath(fullPath).substring(prop.length() + 1));
+				if (! tail.isEmpty()) {
+					hasStruct = true;
+					structSegments.add(tail.contains(".") ? tail.substring(0, tail.indexOf('.')) : tail);
+				}
+			}
+			// With no type information, a lone "value" segment is an Optional wrapper, which the plain path already handles.
+			var loneValueWrapper = ! resolvesToBean(elementType, prop) && structSegments.size() == 1 && structSegments.contains("value");
+			if (hasStruct && ! isOptionalElement(elementType, prop, e.getValue().get(0)) && ! loneValueWrapper)
+				result.put(prop, e.getValue());
+		}
+		return result;
+	}
+
+	/** Strips the leading <c>list.element</c> segments from a tail, returning the struct part that remains. */
+	private static String structTail(String listTail) {
+		var t = listTail;
+		while (t.startsWith(LIST_ELEMENT)) {
+			t = t.substring(LIST_ELEMENT.length());
+			if (t.startsWith("."))
+				t = t.substring(1);
+		}
+		return t;
+	}
+
+	private static ClassMeta<?> propertyType(ClassMeta<?> rowType, String prop) {
+		if (rowType == null || ! rowType.isBean())
+			return null;
+		var type = rowType;
+		for (var part : prop.split("\\.")) {
+			if (type == null || ! type.isBean())
+				return null;
+			var pMeta = type.getBeanMeta().getPropertyMeta(part);
+			if (pMeta == null)
+				return null;
+			type = (ClassMeta<?>) pMeta.getBeanInfo();
+		}
+		return type;
+	}
+
+	private static boolean resolvesToBean(ClassMeta<?> rowType, String prop) {
+		var t = propertyType(rowType, prop);
+		while (t != null && (t.isCollection() || t.isArray()))
+			t = t.getElementType();
+		return t != null && t.isBean();
+	}
+
+	private static boolean isOptionalElement(ClassMeta<?> rowType, String prop, String sampleColumn) {
+		var t = propertyType(rowType, prop);
+		var depth = 0;
+		var rel = rowRelativePath(sampleColumn).substring(prop.length() + 1);
+		while (rel.startsWith(LIST_ELEMENT)) {
+			depth++;
+			rel = rel.substring(LIST_ELEMENT.length());
+			if (rel.startsWith("."))
+				rel = rel.substring(1);
+		}
+		while (t != null && depth-- > 0 && (t.isCollection() || t.isArray()))
+			t = t.getElementType();
+		return t != null && t.isOptional();
+	}
+
+	/**
+	 * Rebuilds the value of a list property from the columns of its elements.
+	 *
+	 * <p>
+	 * Every column of the property holds the same list shape, with one leaf per element.  The shapes are walked together, and at each
+	 * element the leaves are gathered into a struct keyed by property name.  A struct whose leaves are all null, inside
+	 * a list nested in another list, reads back as null, since a null element and an all-null struct write the same levels.
+	 */
+	private Object assembleNestedList(List<String> columnPaths, Map<String,List<Object>> columnData, int rowIndex) throws ParseException {
+		var cols = new LinkedHashMap<String,Object>();
+		for (var fullPath : columnPaths) {
+			var rel = rowRelativePath(fullPath);
+			var prop = listPropertyPath(rel);
+			cols.put(rel.substring(prop.length() + 1), columnData.get(fullPath).get(rowIndex));
+		}
+		// When the elements hold maps, a struct of null leaves is a null element even in a list that is not nested in another list.
+		var hasListMap = columnPaths.stream().anyMatch(p -> ParquetSerializerSession.isListMapColumnPath(rowRelativePath(p)));
+		return assembleListNode(cols, 0, hasListMap ? 1 : 2);
+	}
+
+	private Object assembleListNode(Map<String,Object> cols, int listLevels, int nullStructLevels) throws ParseException {
+		if (cols.size() == 1 && cols.containsKey(""))
+			return cols.get("");
+		if (cols.containsKey("key_value.key"))
+			return assembleListMap((List<?>)cols.get("key_value.key"), (List<?>)cols.get("key_value.value"));
+		var first = cols.keySet().iterator().next();
+		if (first.startsWith(LIST_ELEMENT)) {
+			var lists = new LinkedHashMap<String,List<?>>();
+			int size = -1;
+			for (var e : cols.entrySet()) {
+				if (e.getValue() == null)
+					return null;
+				if (! (e.getValue() instanceof List<?> list) || (size >= 0 && size != list.size()))
+					throw new ParseException("Malformed Parquet list columns: shapes of '%s' differ", e.getKey());
+				size = list.size();
+				lists.put(e.getKey(), list);
+			}
+			var result = new ArrayList<>(size);
+			for (int j = 0; j < size; j++) {
+				var sub = new LinkedHashMap<String,Object>();
+				for (var e : lists.entrySet()) {
+					var rest = e.getKey().substring(LIST_ELEMENT.length());
+					sub.put(rest.startsWith(".") ? rest.substring(1) : rest, e.getValue().get(j));
+				}
+				result.add(assembleListNode(sub, listLevels + 1, nullStructLevels));
+			}
+			return result;
+		}
+		var groups = new LinkedHashMap<String,Map<String,Object>>();
+		for (var e : cols.entrySet()) {
+			var tail = e.getKey();
+			int dot = tail.indexOf('.');
+			groups.computeIfAbsent(dot < 0 ? tail : tail.substring(0, dot), k -> new LinkedHashMap<>()).put(dot < 0 ? "" : tail.substring(dot + 1), e.getValue());
+		}
+		var struct = new JsonMap();
+		for (var e : groups.entrySet())
+			struct.put(e.getKey(), assembleListNode(e.getValue(), listLevels, nullStructLevels));
+		return listLevels >= nullStructLevels && allNullStructLeaves(struct) ? null : struct;
+	}
+
+	/** Builds the map of one list element from the lists of its keys and values, or null when the element has no map. */
+	@SuppressWarnings("java:S1168") // Null means the element has no map, which is different from an empty map.
+	private Map<Object,Object> assembleListMap(List<?> keys, List<?> values) throws ParseException {
+		if (keys == null)
+			return null;
+		if (values == null || values.size() != keys.size())
+			throw new ParseException("Map key and value columns have different entry counts");
+		var result = new LinkedHashMap<Object,Object>();
+		for (var i = 0; i < keys.size(); i++) {
+			var k = keys.get(i);
+			result.put(ctx.nullKeyString.equals(String.valueOf(k)) ? null : k, values.get(i));
+		}
+		return result;
+	}
+
+	/** Returns true if every leaf of the struct is null; a map read from a list element (even an empty one) is a value, not a struct. */
+	private static boolean allNullStructLeaves(Object obj) {
+		if (obj == null)
+			return true;
+		return obj instanceof JsonMap obj2 && obj2.values().stream().allMatch(ParquetParserSession::allNullStructLeaves);
 	}
 
 	private record ListColumnInfo(String fullPath, String elementProp, ClassMeta<?> elementType) {}
@@ -1716,7 +1976,7 @@ public class ParquetParserSession extends InputStreamParserSession implements Re
 		var groups = new LinkedHashMap<String,MapColumnInfo>();
 		for (var fullPath : columnPaths) {
 			var rowRelPath = rowRelativePath(fullPath);
-			if (!isMapKeyValueColumnPath(rowRelPath))
+			if (!isMapKeyValueColumnPath(rowRelPath) || ParquetSerializerSession.isListMapColumnPath(rowRelPath))
 				continue;
 			var prop = mapPropertyPath(rowRelPath);
 			var info = groups.computeIfAbsent(prop, k -> new MapColumnInfo());
@@ -1793,6 +2053,11 @@ public class ParquetParserSession extends InputStreamParserSession implements Re
 			for (var col : columnsInGroup) {
 				var rowList = (List<?>) columnData.get(col.fullPath()).get(rowIndex);
 				elemMap.put(col.elementProp(), rowList.get(j));
+			}
+			// A null element and a bean whose properties are all null write the same levels, so both read back as null.
+			if (allNullLeaves(elemMap)) {
+				result.add(null);
+				continue;
 			}
 			result.add(convertToType(prepareMapForBean(elemMap, elemType), elemType));
 		}
@@ -1941,10 +2206,39 @@ public class ParquetParserSession extends InputStreamParserSession implements Re
 		((Map<String,Object>)current).put(parts[parts.length - 1], value);
 	}
 
+	/** Returns true when a row of a typed file has a null type column and nothing else, which is how a null element is stored. */
+	private boolean isNullTypedRow(Map<String,Object> row, ClassMeta<?> elementType) {
+		if (elementType.getBeanRegistry() == null)
+			return false;
+		var typeProperty = getBeanTypePropertyName(elementType);
+		return row.containsKey(typeProperty) && row.values().stream().allMatch(Objects::isNull);
+	}
+
+	/**
+	 * Drops the null columns a row inherits from sibling bean types when its type column names a concrete bean.
+	 *
+	 * <p>
+	 * Rows of different bean types share one schema, so a row of one type carries null columns belonging to the others.
+	 */
+	private void pruneSiblingTypeColumns(Map<String,Object> row, ClassMeta<?> elementType) {
+		var registry = elementType.getBeanRegistry();
+		if (registry == null)
+			return;
+		var typeProperty = getBeanTypePropertyName(elementType);
+		if (! (row.get(typeProperty) instanceof String typeName))
+			return;
+		var actual = registry.getClassMeta(typeName);
+		if (actual == null || ! actual.isBean())
+			return;
+		var beanMeta = actual.getBeanMeta();
+		row.entrySet().removeIf(e -> e.getValue() == null && ! e.getKey().equals(typeProperty) && beanMeta.getPropertyMeta(e.getKey()) == null);
+	}
+
 	/** Wraps Map in JsonMap when target expects JsonMap (e.g. bean with constructor A(JsonMap)). */
-	private static Object prepareMapForBean(Object value, ClassMeta<?> type) {
+	private Object prepareMapForBean(Object value, ClassMeta<?> type) throws ParseException {
 		if (value == null)
 			return value;
+		value = decodeBinary(value, type);
 		if (value instanceof JsonMap)
 			return value;
 		if (value instanceof Map<?,?> value2 && !type.isMap())
@@ -1952,7 +2246,51 @@ public class ParquetParserSession extends InputStreamParserSession implements Re
 		return value;
 	}
 
+	/**
+	 * Reverses the configured binary text form of every <c>byte[]</c> found in a parsed value, following the target type.
+	 *
+	 * <p>
+	 * A <c>byte[]</c> written at any binary format other than the default is a text column, and the generic conversion
+	 * to <c>byte[]</c> would take the characters as the bytes.  The walk covers bean properties, collection and array
+	 * elements and map values, and changes the parsed containers in place.  Without a binary swap it returns the value as is.
+	 */
+	@SuppressWarnings("unchecked")
+	private Object decodeBinary(Object value, ClassMeta<?> type) throws ParseException {
+		if (value == null)
+			return value;
+		if (type.isByteArray()) {
+			var swap = type.getSwap(this);
+			return value instanceof String && nn(swap) ? unswap(swap, value, type) : value;
+		}
+		if (type.isOptional()) {
+			var elementType = type.getElementType();
+			// The column of an Optional<byte[]> holds the text form as raw bytes, so the text is read back from them first.
+			var swap = elementType.isByteArray() ? elementType.getSwap(this) : null;
+			if (value instanceof byte[] raw && nn(swap))
+				return decodeBinary(new String(raw, StandardCharsets.UTF_8), elementType);
+			return decodeBinary(value, elementType);
+		}
+		if (type.isBean() && value instanceof Map<?,?> map) {
+			var bm = type.getBeanMeta();
+			for (var e : ((Map<String,Object>)map).entrySet()) {
+				var pm = bm.getPropertyMeta(e.getKey());
+				if (nn(pm))
+					e.setValue(decodeBinary(e.getValue(), (ClassMeta<?>)pm.getBeanInfo()));
+			}
+		} else if ((type.isCollection() || type.isArray()) && value instanceof List<?> list) {
+			var elementType = type.getElementType();
+			for (int i = 0; i < list.size(); i++)
+				((List<Object>)list).set(i, decodeBinary(list.get(i), elementType));
+		} else if (type.isMap() && value instanceof Map<?,?> map) {
+			var valueType = type.getValueType();
+			for (var e : ((Map<Object,Object>)map).entrySet())
+				e.setValue(decodeBinary(e.getValue(), valueType));
+		}
+		return value;
+	}
+
 	/** Unwraps ValueHolder map {value: X} to X when target is scalar; else converts via MarshallingSession. */
+	@SuppressWarnings("java:S3358") // The shape test reads clearest as one chained conditional.
 	private Object unwrapValueHolder(Object row, ClassMeta<?> targetType) throws ParseException {
 		if (!(row instanceof Map<?,?> row2))
 			return convertToType(row, targetType);
@@ -1969,7 +2307,8 @@ public class ParquetParserSession extends InputStreamParserSession implements Re
 			var v = row2.get("value");
 			if (v == null)
 				return null;
-			if (targetType.isMap() ? v instanceof Map<?,?> : v instanceof Collection<?>)
+			// An array may also arrive as a single value, such as a byte[] or its swapped string form.
+			if (targetType.isMap() ? v instanceof Map<?,?> : targetType.isArray() ? ! (v instanceof Map<?,?>) : v instanceof Collection<?>)
 				return convertToType(prepareMapForBean(v, targetType), targetType);
 		}
 		return convertToType(prepareMapForBean(row, targetType), targetType);

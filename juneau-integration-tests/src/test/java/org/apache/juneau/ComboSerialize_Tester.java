@@ -204,7 +204,7 @@ public class ComboSerialize_Tester<T> {
 		serializers.put("rdfThriftT", create(b, RdfThriftSerializer.create().typePropertyName("t").addBeanTypes().addRootType()));
 		serializers.put("rdfProto", create(b, RdfProtoSerializer.create().addBeanTypes().addRootType()));
 		serializers.put("rdfProtoT", create(b, RdfProtoSerializer.create().typePropertyName("t").addBeanTypes().addRootType()));
-		serializers.put("csv", create(b, CsvSerializer.create()));
+		serializers.put("csv", create(b, CsvSerializer.create().addBeanTypes().addRootType()));
 		serializers.put("yaml", create(b, YamlSerializer.DEFAULT.copy().addBeanTypes().addRootType()));
 		serializers.put("yamlT", create(b, YamlSerializer.create().typePropertyName("t").addBeanTypes().addRootType()));
 		serializers.put("yamlR", create(b, YamlSerializer.DEFAULT_READABLE.copy().addBeanTypes().addRootType()));

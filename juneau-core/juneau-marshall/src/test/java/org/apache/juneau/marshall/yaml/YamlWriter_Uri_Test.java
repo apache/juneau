@@ -30,24 +30,24 @@ import org.junit.jupiter.api.*;
  */
 class YamlWriter_Uri_Test extends TestBase {
 
-	@Test void a01_safeUriWrittenPlain() throws Exception {
+	@Test void a01_safeUriWrittenPlain() {
 		var out = YamlSerializer.DEFAULT.write(Map.of("u", URI.create("foo/bar")));
 		assertTrue(out.contains("u: foo/bar"), out);
 	}
 
-	@Test void a02_uriNeedingQuotesStaysQuoted() throws Exception {
+	@Test void a02_uriNeedingQuotesStaysQuoted() {
 		var out = YamlSerializer.DEFAULT.write(Map.of("u", URI.create("http://x/a#b")));
 		assertTrue(out.contains("'http://x/a#b'") || out.contains("\"http://x/a#b\""), out);
 	}
 
-	@Test void a03_uriRoundTrips() throws Exception {
+	@Test void a03_uriRoundTrips() {
 		var m = Map.of("u", URI.create("foo/bar"));
 		var back = YamlParser.DEFAULT.read(YamlSerializer.DEFAULT.write(m), Map.class, String.class, URI.class);
 		assertEquals(m, back);
 	}
 
 
-	@Test void b01_nullUriWrittenQuoted() throws Exception {
+	@Test void b01_nullUriWrittenQuoted() {
 		var sw = new java.io.StringWriter();
 		var r = UriResolver.of(UriResolution.NONE, UriRelativity.RESOURCE, UriContext.DEFAULT);
 		new YamlWriter(sw, false, -1, false, r).uriValue(null);

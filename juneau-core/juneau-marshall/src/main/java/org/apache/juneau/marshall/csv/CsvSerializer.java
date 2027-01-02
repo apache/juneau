@@ -44,6 +44,9 @@ import org.apache.juneau.marshall.stream.*;
  *       {@code SEMICOLON_DELIMITED} for {@code byte[]}; primitive arrays as {@code [1;2;3]}.
  *   <li><b>Nested structures</b> — nested beans, maps, collections and object arrays are always written as inline
  *       {@code {key:val}} and {@code [val;val]} cells.  {@link CsvParser} reads that notation back by default.
+ *       With {@code addBeanTypes()}, a nested bean whose type differs from the declared type starts with its type name,
+ *       for example {@code {_type:person;name:Al}}.  A string in an {@code Object} or interface slot that starts with
+ *       <code>[</code>, <code>&#123;</code> or a double quote is written in double quotes so that it is not read back as notation.
  *   <li><b>Null marker</b> — {@link CsvSerializer.Builder#nullValue(String) nullValue("&lt;NULL&gt;")} (default) for unambiguous null.
  * </ul>
  *

@@ -76,7 +76,7 @@ class BeanTraverseProperties_ComboRoundTripTest extends ComboRoundTripTest_Base 
 			.hjson("\t\t{\n\t\tf: 1}")
 			.bson("0C0000001066000100000000")
 			.parquet("504152311500151415142C15021500150615060000020000000301010000001502192C4804726F6F74150200150225021801662522001602191C191C26081C150219250006192804726F6F740166150016021614163626080000161416022608163600280D417061636865204A756E656175005400000050415231")
-			.csv("f\n1\n")
+			.csv("f,_type\n1,\n")
 			.hocon("\t\t\n\t\tf = 1")
 			.build(),
 		tester(2, "BEANTRAVERSE_detectRecursions", B.class, new B().initRecursion())
@@ -167,8 +167,8 @@ class BeanTraverseProperties_ComboRoundTripTest extends ComboRoundTripTest_Base 
 			.hjson("{\nf: {}}")
 			.bson("0D000000036600050000000000")
 			.parquet("504152311500150E150E2C15021500150615060000030000000300001502193C4804726F6F741502003502180166150200150C25021801662500001602191C191C26081C150C19250006193804726F6F740166016615001602160E163026080000160E16022608163000280D417061636865204A756E656175005E00000050415231")
-			.skipParse("parquet") // round trip: parse does not restore an equal value
-			.csv("f\n<NULL>\n")
+			.skipParse("parquet") // round trip: the column layout follows the written depth, and a cut-off reference is stored as null, so the parsed value writes a shallower layout
+			.csv("f,_type\n<NULL>,\n")
 			.hocon("\nf = {\n\n}")
 			.build(),
 		tester(4, "BEANTRAVERSE_maxDepth", B.class, new B().initA())
@@ -213,8 +213,8 @@ class BeanTraverseProperties_ComboRoundTripTest extends ComboRoundTripTest_Base 
 			.hjson("{\nf: {}}")
 			.bson("140000000366000C000000106600010000000000")
 			.parquet("504152311500151615162C1502150015061506000003000000030100010000001502193C4804726F6F741502003502180166150200150225021801662522001602191C191C26081C150219250006193804726F6F7401660166150016021616163826080000161616022608163800280D417061636865204A756E656175005E00000050415231")
-			.skipParse("parquet") // round trip: parse does not restore an equal value
-			.csv("f\n<NULL>\n")
+			.skipParse("parquet") // round trip: the column layout follows the written depth, and a cut-off reference is stored as null, so the parsed value writes a shallower layout
+			.csv("f,_type\n<NULL>,\n")
 			.hocon("\nf = {\n\n}")
 			.build()
 	};

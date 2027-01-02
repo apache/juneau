@@ -144,6 +144,7 @@ public class JsonSerializer extends WriterSerializer implements JsonMetaProvider
 
 		private boolean addBeanTypesJson;
 		private boolean escapeSolidus;
+		private boolean numberStringFallback;
 
 		/**
 		 * Constructor, default settings.
@@ -153,6 +154,7 @@ public class JsonSerializer extends WriterSerializer implements JsonMetaProvider
 			accept("application/json,text/json");
 			addBeanTypesJson = env("JsonSerializer.addBeanTypes", false);
 			escapeSolidus = env("JsonSerializer.escapeSolidus", false);
+			numberStringFallback = env("JsonSerializer.numberStringFallback", false);
 		}
 
 		/**
@@ -165,6 +167,7 @@ public class JsonSerializer extends WriterSerializer implements JsonMetaProvider
 			super(reqnn("copyFrom", copyFrom));
 			addBeanTypesJson = copyFrom.addBeanTypesJson;
 			escapeSolidus = copyFrom.escapeSolidus;
+			numberStringFallback = copyFrom.numberStringFallback;
 		}
 
 		/**
@@ -177,6 +180,7 @@ public class JsonSerializer extends WriterSerializer implements JsonMetaProvider
 			super(reqnn("copyFrom", copyFrom));
 			addBeanTypesJson = copyFrom.addBeanTypesJson;
 			escapeSolidus = copyFrom.escapeSolidus;
+			numberStringFallback = copyFrom.numberStringFallback;
 		}
 
 		/**
@@ -261,13 +265,47 @@ public class JsonSerializer extends WriterSerializer implements JsonMetaProvider
 			return self();
 		}
 
+		/**
+		 * Write non-finite floating-point numbers as strings.
+		 *
+		 * <p>
+		 * JSON has no representation for <c>NaN</c>, <c>Infinity</c> and <c>-Infinity</c>, so by default
+		 * a {@link SerializeException} is thrown when one is serialized.
+		 * When this setting is enabled, those values are written as the strings <js>"NaN"</js>,
+		 * <js>"Infinity"</js> and <js>"-Infinity"</js> instead.
+		 * The parser reads those strings back when the target type is <c>double</c>, <c>float</c>,
+		 * {@link Double} or {@link Float}.
+		 *
+		 * <p>
+		 * The wire type of those values changes from a number to a string, so strict consumers see a string.
+		 * Untyped (<c>Object</c>) targets read the value back as a {@link String}.
+		 * JSON5 output is not affected and keeps its bare <c>NaN</c> and <c>Infinity</c> literals.
+		 *
+		 * @return This object.
+		 */
+		public SELF numberStringFallback() {
+			return numberStringFallback(true);
+		}
+
+		/**
+		 * Same as {@link #numberStringFallback()} but allows you to explicitly specify the value.
+		 *
+		 * @param value The value for this setting.
+		 * @return This object.
+		 */
+		public SELF numberStringFallback(boolean value) {
+			numberStringFallback = value;
+			return self();
+		}
+
 		@Override /* Overridden from Context.Builder<?> */
 		public HashKey hashKey() {
 			// @formatter:off
 			return HashKey.of(
 				super.hashKey(),
 				addBeanTypesJson,
-				escapeSolidus
+				escapeSolidus,
+				numberStringFallback
 			);
 			// @formatter:on
 		}
@@ -329,6 +367,7 @@ public class JsonSerializer extends WriterSerializer implements JsonMetaProvider
 
 	protected final boolean addBeanTypesJson;
 	protected final boolean escapeSolidus;
+	protected final boolean numberStringFallback;
 
 	private final boolean addBeanTypes2;
 	private final Map<BeanPropertyMeta,JsonBeanPropertyMeta> jsonBeanPropertyMetas = new ConcurrentHashMap<>();
@@ -345,6 +384,7 @@ public class JsonSerializer extends WriterSerializer implements JsonMetaProvider
 		super(builder);
 		addBeanTypesJson = builder.addBeanTypesJson;
 		escapeSolidus = builder.escapeSolidus;
+		numberStringFallback = builder.numberStringFallback;
 
 		addBeanTypes2 = addBeanTypesJson || super.isAddBeanTypes();
 	}
@@ -433,11 +473,21 @@ public class JsonSerializer extends WriterSerializer implements JsonMetaProvider
 	 */
 	protected final boolean isEscapeSolidus() { return escapeSolidus; }
 
+	/**
+	 * Write non-finite floating-point numbers as strings.
+	 *
+	 * @see Builder#numberStringFallback()
+	 * @return
+	 * 	<jk>true</jk> if <c>NaN</c>, <c>Infinity</c> and <c>-Infinity</c> are written as strings.
+	 */
+	protected final boolean isNumberStringFallback() { return numberStringFallback; }
+
 	@Override /* Overridden from WriterSerializer */
 	protected FluentMap<String,Object> properties() {
 		return super.properties()
 			.a("addBeanTypesJson", addBeanTypesJson)
-			.a("escapeSolidus", escapeSolidus);
+			.a("escapeSolidus", escapeSolidus)
+			.a("numberStringFallback", numberStringFallback);
 	}
 
 	/**

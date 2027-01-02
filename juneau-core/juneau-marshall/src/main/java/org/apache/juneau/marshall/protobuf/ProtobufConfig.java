@@ -83,6 +83,16 @@ public @interface ProtobufConfig {
 	String maxLength() default "";
 
 	/**
+	 * The field number of the string field that carries the bean type name.
+	 *
+	 * <p>
+	 * Default is <js>"536870911"</js>, the largest legal protobuf field number.  No bean property may use this number.
+	 *
+	 * @return The annotation value.
+	 */
+	String typeFieldNumber() default "";
+
+	/**
 	 * Optional rank for this config.
 	 *
 	 * @return The annotation value.

@@ -286,9 +286,19 @@ public class CsvSerializerSession extends WriterSerializerSession implements Rec
 					var headerClass = entryType.inner();
 					// Bean or DynaBean path: header row = property names + optional _type
 					var addComma = Flag.create();
-					bm.getProperties().values().stream().filter(BeanPropertyMeta::canRead).forEach(x -> {
+					var readableProps = bm.getProperties().values().stream().filter(BeanPropertyMeta::canRead).toList();
+					// A dynamic ("*") property has no fixed column: it contributes one column per key found in the rows.
+					var dynaKeys = readableProps.stream().anyMatch(BeanPropertyMeta::isDyna) ? collectDynaKeys(l, headerClass, bm) : List.<String>of();
+					var columns = new ArrayList<Map.Entry<BeanPropertyMeta,String>>();
+					readableProps.forEach(x -> {
+						if (x.isDyna())
+							dynaKeys.forEach(k -> columns.add(Map.entry(x, k)));
+						else
+							columns.add(Map.entry(x, x.getName()));
+					});
+					columns.forEach(x -> {
 						addComma.ifSet(() -> w.w(',')).set();
-						w.writeEntry(x.getName());
+						w.writeEntry(x.getValue());
 					});
 					// Always append _type when addBeanTypes or addRootType to support polymorphic parsing
 					if (addTypeColumn && ine(typeColName)) {
@@ -296,12 +306,11 @@ public class CsvSerializerSession extends WriterSerializerSession implements Rec
 						w.writeEntry(typeColName);
 					}
 					w.append('\n');
-					var readableProps = bm.getProperties().values().stream().filter(BeanPropertyMeta::canRead).toList();
 					l.forEach(x -> {
 						var addComma2 = Flag.create();
 						if (x == null) {
 							// Null entry: write null marker for each column
-							readableProps.forEach(y -> {
+							columns.forEach(y -> {
 								addComma2.ifSet(() -> w.w(',')).set();
 								w.writeEntry(nullValue);
 							});
@@ -321,12 +330,13 @@ public class CsvSerializerSession extends WriterSerializerSession implements Rec
 									"CSV rows must all be of the same bean type because the header row comes from the first row. First row is %s but found %s with different columns. Serialize each type separately or use a format that supports mixed types.",
 									headerClass.getName(), objForBean.getClass().getName()));
 							BeanMap<?> bean = toBeanMap(objForBean);
-							readableProps.forEach(y -> {
+							columns.forEach(y -> {
 								addComma2.ifSet(() -> w.w(',')).set();
-								var value = y.get(bean, y.getName());
+								var pm = y.getKey();
+								var value = pm.get(bean, y.getValue());
 								value = formatIfDateOrDuration(value);
 								value = applyPropertySwap(value);
-								value = formatForCsvCell(value);
+								value = formatForCsvCell(value, (ClassMeta<?>)pm.getBeanInfo(), pm);
 								// Use toString() to respect trimStrings setting on String values
 								if (value instanceof String value2) value = toString(value2);
 								w.writeEntry(or(value, nullValue));
@@ -360,6 +370,7 @@ public class CsvSerializerSession extends WriterSerializerSession implements Rec
 						w.writeEntry(typeColName);
 					}
 					w.append('\n');
+					var mapValueType = entryType.getValueType();
 					l.forEach(x -> {
 						var addComma2 = Flag.create();
 						var swapped = applySwap(x, getClassMetaForObject(x));
@@ -368,7 +379,7 @@ public class CsvSerializerSession extends WriterSerializerSession implements Rec
 						map.values().forEach(y -> {
 							addComma2.ifSet(() -> w.w(',')).set();
 							var value = applySwap(y, getClassMetaForObject(y));
-							value = formatForCsvCell(value);
+							value = formatForCsvCell(value, mapValueType, null);
 							// Apply trimStrings to map values
 							if (value instanceof String value2) value = toString(value2);
 							w.writeEntry(or(value, nullValue));
@@ -390,7 +401,8 @@ public class CsvSerializerSession extends WriterSerializerSession implements Rec
 					w.append('\n');
 					l.forEach(x -> {
 						var value = applySwap(x, getClassMetaForObject(x));
-						value = formatForCsvCell(value);
+						// The root is known only by its runtime classes, so a container cell declares nothing about its elements (same as JSON).
+						value = formatForCsvCell(value, value instanceof String ? eType : object(), null);
 						// Use toString() to respect trimStrings setting
 						w.writeEntry(value != null ? toString(value) : nullValue);
 						if (addTypeColumn && ine(typeColName)) {
@@ -442,18 +454,21 @@ public class CsvSerializerSession extends WriterSerializerSession implements Rec
 	/**
 	 * Formats a value for a CSV cell, handling byte[], primitive arrays, and nested structures.
 	 */
-	private Object formatForCsvCell(Object value) {
+	private Object formatForCsvCell(Object value, ClassMeta<?> declared, BeanPropertyMeta pMeta) {
 		if (value == null)
 			return null;
 		// An Optional is written as its content; an empty one is written as null.
 		if (value instanceof Optional<?> opt)
-			return formatForCsvCell(opt.orElse(null));
+			return formatForCsvCell(opt.orElse(null), getOptionalType(declared), pMeta);
+		// A string in an untyped slot that the reader would take for nested notation or a quoted string is quoted.
+		if (value instanceof String s && CsvParserSession.readsNotation(declared))
+			return CsvCellSerializer.escapeAmbiguous(s);
 		// Nested values always use the inline cell notation; Object.toString() text is never written.
 		// The parser reads that notation back by default (see CsvParser.Builder.allowNestedStructures).
 		var type = getClassMetaForObject(value);
 		if (value instanceof Map || value instanceof Collection || value instanceof Object[]
 				|| (type.isBean() && !(value instanceof Map)))
-			return new CsvCellSerializer(byteArrayFormat, nullValue).write(value, this);
+			return new CsvCellSerializer(byteArrayFormat, nullValue).write(value, declared, pMeta, this);
 		if (value instanceof byte[] value2) {
 			return byteArrayFormat == CsvByteArrayCellFormat.SEMICOLON_DELIMITED
 				? formatByteArraySemicolon(value2)
@@ -564,6 +579,36 @@ public class CsvSerializerSession extends WriterSerializerSession implements Rec
 	}
 
 	/**
+	 * Resolves the dictionary name written as the type marker of a nested bean or map.
+	 *
+	 * @param declared The declared type of the slot.  <br>Can be <jk>null</jk> (an untyped slot).
+	 * @param actual The runtime type of the value.
+	 * @param pMeta The bean property the value belongs to.  <br>Can be <jk>null</jk>.
+	 * @return The dictionary name, or <jk>null</jk> if bean types are not written or the types are the same.
+	 */
+	String nestedTypeName(ClassMeta<?> declared, ClassMeta<?> actual, BeanPropertyMeta pMeta) {
+		if (! isAddBeanTypes())
+			return null;
+		var slotType = declared == null ? object() : declared;
+		return getBeanTypeName(this, slotType, actual, pMeta);
+	}
+
+	/**
+	 * Returns the name of the property that holds the type marker of a nested value.
+	 *
+	 * @param actual The runtime type of the value.
+	 * @return The property name.
+	 */
+	String nestedTypePropertyName(ClassMeta<?> actual) {
+		return getBeanTypePropertyName(actual);
+	}
+
+	@SuppressWarnings("java:S1452") // The wildcard is the type the framework's getOptionalType returns.
+	ClassMeta<?> optionalType(ClassMeta<?> declared) {
+		return getOptionalType(declared);
+	}
+
+	/**
 	 * Registers a container being written inline so that recursion detection applies.
 	 *
 	 * @param value The container.
@@ -584,6 +629,21 @@ public class CsvSerializerSession extends WriterSerializerSession implements Rec
 
 	void exitInline() {
 		pop();
+	}
+
+	/**
+	 * Collects the dynamic property keys of all rows, in order of first appearance.
+	 */
+	private List<String> collectDynaKeys(Collection<?> rows, Class<?> headerClass, BeanMeta<?> bm) {
+		var keys = new LinkedHashSet<String>();
+		rows.stream().filter(x -> x != null).forEach(x -> {
+			var swapped = applySwap(x, getClassMetaForObject(x));
+			var objForBean = getClassMetaForObject(swapped).isBean() ? swapped : x;
+			if (headerClass.isInstance(objForBean)) {
+				toBeanMap(objForBean).keySet().stream().filter(k -> ! bm.getProperties().containsKey(k)).forEach(keys::add);
+			}
+		});
+		return new ArrayList<>(keys);
 	}
 
 	CsvWriter getCsvWriter(SerializerPipe out) {

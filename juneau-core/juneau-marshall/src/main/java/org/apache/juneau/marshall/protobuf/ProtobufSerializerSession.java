@@ -151,6 +151,12 @@ public class ProtobufSerializerSession extends OutputStreamSerializerSession imp
 		if (o == null)
 			return;
 		var cm = getClassMetaForObject(o);
+		// A root that is swapped to a bean is written in its swapped form.
+		var swap = cm.getSwap(this);
+		if (nn(swap) && swap.getSwapClassMeta(this).isBean()) {
+			o = swap(swap, o);
+			cm = getClassMetaForObject(o);
+		}
 		if (cm != null && ! cm.isBean() && ! cm.isBeanMap()) {
 			String kind;
 			if (cm.isMap())
@@ -167,12 +173,20 @@ public class ProtobufSerializerSession extends OutputStreamSerializerSession imp
 				+ "Wrap the value in a bean property to serialize it.",
 				kind, o.getClass().getSimpleName());
 		}
-		writeBean(w, toBeanMap(o), getClassMetaForObject(o));
+		writeBean(w, toBeanMap(o), cm, getExpectedRootType(o));
 		w.flush();
 	}
 
-	private void writeBean(ProtobufWriter out, BeanMap<?> m, ClassMeta<?> cm) throws SerializeException {
+	private void writeBean(ProtobufWriter out, BeanMap<?> m, ClassMeta<?> cm, ClassMeta<?> eType) throws SerializeException {
 		var pcm = ctx.getProtobufClassMeta(cm);
+
+		// The bean type name, when one is needed, is the first field of the message.
+		var typeName = getBeanTypeName(this, eType, cm, null);
+		if (nn(typeName)) {
+			var ts = slotOf(BinaryRole.FIELD_NAME, "_type", BinaryRole.VALUE, "_type");
+			writeTag(out, ctx.getTypeFieldNumber(), WireType.LEN, ts);
+			out.writeString(typeName);
+		}
 
 		// Collect non-null property values keyed by name (presence model:  null => omit).
 		var values = new HashMap<String,Object>();
@@ -289,7 +303,7 @@ public class ProtobufSerializerSession extends OutputStreamSerializerSession imp
 				var s = slot;
 				var block = new ByteArrayOutputStream();
 				var bw = out.scratch(block);
-				writeBean(bw, toBeanMap(value), aType);
+				writeBean(bw, toBeanMap(value), aType, declaredType);
 				writeTag(out, fn, WireType.LEN, s);
 				out.writeBlock(block.toByteArray(), "message", bw);
 			}

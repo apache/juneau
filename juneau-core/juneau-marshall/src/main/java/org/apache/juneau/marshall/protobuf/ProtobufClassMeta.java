@@ -22,6 +22,7 @@ import java.math.*;
 import java.util.*;
 
 import org.apache.juneau.commons.bean.*;
+import org.apache.juneau.commons.reflect.*;
 import org.apache.juneau.marshall.*;
 import org.apache.juneau.marshall.protobuf.ProtobufFieldEntry.*;
 
@@ -43,6 +44,19 @@ public class ProtobufClassMeta extends ExtendedClassMeta {
 
 	private static final int RESERVED_LOW = 19000;
 	private static final int RESERVED_HIGH = 19999;
+
+	/** The largest field number that protobuf allows.  It is the default number of the field that carries the bean type name. */
+	public static final int MAX_FIELD_NUMBER = 536870911;
+
+	/**
+	 * Returns whether the specified number can be used as the field number that carries the bean type name.
+	 *
+	 * @param fieldNumber The number to test.
+	 * @return <jk>true</jk> if the number is a legal protobuf field number outside the reserved <c>19000&ndash;19999</c> band.
+	 */
+	public static boolean isValidTypeFieldNumber(int fieldNumber) {
+		return fieldNumber >= 1 && fieldNumber <= MAX_FIELD_NUMBER && ! isReserved(fieldNumber);
+	}
 
 	private final Map<String,ProtobufFieldEntry> entriesByName;
 	private final Map<Integer,ProtobufFieldEntry> entriesByNumber;
@@ -78,6 +92,8 @@ public class ProtobufClassMeta extends ExtendedClassMeta {
 				var bpm = bm.getProperties().get(name);
 				var pMeta = mp.getProtobufBeanPropertyMeta(bpm);
 				var fn = pMeta.getFieldNumber();
+				if (fn == mp.getTypeFieldNumber())
+					throw new BeanRuntimeException(cm.inner(), "Property '%s' uses field number %s, which is reserved for the bean type name.", name, fn);
 				if (fn > 0) {
 					explicit.put(name, fn);
 					used.add(fn);
@@ -107,6 +123,20 @@ public class ProtobufClassMeta extends ExtendedClassMeta {
 		this.entriesByName = u(byName);
 		this.entriesByNumber = u(byNumber);
 		this.entries = List.copyOf(byNumber.values());
+	}
+
+	/**
+	 * Returns whether the specified type is not itself a bean but names a bean dictionary, such as an interface whose
+	 * implementations are registered by type name.
+	 *
+	 * <p>
+	 * A value of such a type is written as a message and is read back as the class named by its type field.
+	 *
+	 * @param cm The class metadata.
+	 * @return <jk>true</jk> if the type resolves to a bean through its bean dictionary.
+	 */
+	static boolean isPolymorphic(ClassMeta<?> cm) {
+		return ! cm.isBean() && ! cm.isMap() && ! cm.isCollection() && ! cm.isArray() && ! cm.isObject() && cm.getBeanRegistry() != null;
 	}
 
 	private static boolean isReserved(int fieldNumber) {
@@ -142,7 +172,7 @@ public class ProtobufClassMeta extends ExtendedClassMeta {
 	private static Kind kindOf(ClassMeta<?> cm, ProtobufScalarType elementScalarType) {
 		if (cm.isByteArray())
 			return Kind.SCALAR;
-		if (cm.isBean())
+		if (cm.isBean() || isPolymorphic(cm))
 			return Kind.MESSAGE;
 		if (cm.isMap())
 			return Kind.MAP;

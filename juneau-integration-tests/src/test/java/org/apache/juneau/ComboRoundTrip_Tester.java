@@ -79,6 +79,7 @@ public class ComboRoundTrip_Tester<T> {
 		private Predicate<String> skipTest = x -> false;
 		private Set<String> skipParse = set();
 		private Function<T,T> postConvert = x -> x;
+		private UnaryOperator<String> normalize = x -> x;
 		private List<Function<T,String>> verify = list();
 		private List<Class<?>> swaps = list();
 		private Type type;
@@ -118,6 +119,14 @@ public class ComboRoundTrip_Tester<T> {
 		public Builder<T> skipParse(String...formats) { skipParse.addAll(l(formats)); return this; }
 
 		public Builder<T> postConvert(Function<T,T> v) { postConvert = v; return this; }
+
+		/**
+		 * Normalizes both the expected and the actual output before they are compared.
+		 *
+		 * <p>
+		 * Used when a format embeds values that change between runs, such as generated identifiers.
+		 */
+		public Builder<T> normalize(UnaryOperator<String> v) { normalize = v; return this; }
 
 		public Builder<T> verify(Function<T,String> v) { verify.add(v); return this; }
 
@@ -206,6 +215,7 @@ public class ComboRoundTrip_Tester<T> {
 	/** Used for {@link #testParseJsonEquivalency(String)}; matches {@link #serializers}{@code .get("json")}. */
 	private final JsonSerializer jsonForEquivalency;
 	private final Function<T,T> postConvert;
+	private final UnaryOperator<String> normalize;
 
 	private ComboRoundTrip_Tester(Builder<T> b) {
 		label = "[" + b.index + "] " + b.label;
@@ -213,6 +223,7 @@ public class ComboRoundTrip_Tester<T> {
 		in = b.in;
 		expected = b.expected;
 		postConvert = b.postConvert;
+		normalize = b.normalize;
 		verify = b.verify;
 		skipTest = b.skipTest;
 		skipParse = b.skipParse;
@@ -244,7 +255,7 @@ public class ComboRoundTrip_Tester<T> {
 		serializers.put("yaml", create(b, YamlSerializer.DEFAULT.copy().addBeanTypes().addRootType()));
 		serializers.put("yamlT", create(b, YamlSerializer.create().typePropertyName("t").addBeanTypes().addRootType()));
 		serializers.put("yamlR", create(b, YamlSerializer.DEFAULT_READABLE.copy().addBeanTypes().addRootType()));
-		serializers.put("csv", create(b, CsvSerializer.create()));
+		serializers.put("csv", create(b, CsvSerializer.create().addBeanTypes().addRootType()));
 		serializers.put("toml", create(b, TomlSerializer.DEFAULT.copy().addBeanTypes().addRootType()));
 		serializers.put("ini", create(b, IniSerializer.DEFAULT.copy().addBeanTypes().addRootType()));
 		serializers.put("javaprops", create(b, JavaPropsSerializer.DEFAULT.copy().addBeanTypes().addRootType()));
@@ -433,7 +444,7 @@ public class ComboRoundTrip_Tester<T> {
 				System.out.println(r);
 			}
 
-			assertEquals(exp, r, fs("%s/%s serialize-normal failed.", label, testName));
+			assertEquals(normalize.apply(exp), normalize.apply(r), fs("%s/%s serialize-normal failed.", label, testName));
 		} catch (AssertionError e) {
 			if (exceptionMsg == null)
 				throw e;
@@ -459,7 +470,7 @@ public class ComboRoundTrip_Tester<T> {
 			o = postConvert.apply((T)o);
 			r = s.writeToString(o);
 
-			assertEquals(exp, r, fs("%s/%s parse-normal failed", label, testName));
+			assertEquals(normalize.apply(exp), normalize.apply(r), fs("%s/%s parse-normal failed", label, testName));
 		} catch (AssertionError e) {
 			if (exceptionMsg == null)
 				throw e;

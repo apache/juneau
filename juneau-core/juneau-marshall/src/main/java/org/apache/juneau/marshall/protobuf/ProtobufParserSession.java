@@ -16,9 +16,11 @@
  */
 package org.apache.juneau.marshall.protobuf;
 
+import static java.nio.charset.StandardCharsets.*;
 import static org.apache.juneau.commons.utils.Shorts.*;
 
 import java.io.*;
+import java.lang.reflect.Modifier;
 import java.math.*;
 import java.util.*;
 
@@ -99,7 +101,11 @@ public class ProtobufParserSession extends InputStreamParserSession {
 	protected <T> T doRead(ParserPipe pipe, ClassMeta<T> type) throws IOException, ParseException, ExecutableException {
 		var is = new ProtobufReader(pipe.getInputStream());
 		is.setMaxLength(ctx.getMaxLength());
-		if (! type.isBean())
+		// A root type that is swapped to a bean is read in its swapped form, then unswapped.
+		var swap = type.getSwap(this);
+		if (nn(swap) && swap.getSwapClassMeta(this).isBean())
+			return (T)unswap(swap, readMessage(swap.getSwapClassMeta(this), is, getOuter()), type);
+		if (! type.isBean() && ! ProtobufClassMeta.isPolymorphic(type))
 			throw new ParseException(this, "Protobuf binary parsing requires a bean target type, but got '%s'", cn(type.inner()));
 		return (T)readMessage(type, is, getOuter());
 	}
@@ -118,17 +124,87 @@ public class ProtobufParserSession extends InputStreamParserSession {
 		}
 	}
 
+	private Object readMessage0(ClassMeta<?> type, ProtobufReader is, Object outer) throws IOException, ParseException, ExecutableException {
+		if (type.isMap())
+			return readMapMessage(type, is);
+		if (type.getBeanRegistry() != null || type.inner().isInterface() || Modifier.isAbstract(type.inner().getModifiers())) {
+			// The message may name the bean class that it is an instance of, so the message is resolved before it is read.
+			var bytes = is.readRemaining();
+			var typeName = readTypeName(bytes, is.getMaxLength());
+			if (typeName != null) {
+				var resolved = getClassMeta(typeName, null, type);
+				if (resolved == null)
+					throw new ParseException(this, "Unknown bean type name '%s' for type '%s'.", typeName, cn(type.inner()));
+				type = resolved;
+			} else if (type.inner().isInterface() || Modifier.isAbstract(type.inner().getModifiers())) {
+				throw new ParseException(this, "Cannot read type '%s' because the message has no bean type name.", cn(type.inner()));
+			}
+			is = new ProtobufReader(bytes);
+			is.setMaxLength(ctx.getMaxLength());
+		}
+		return readMessageBody(type, is, outer);
+	}
+
+	/**
+	 * Decodes an element of a repeated field whose declared element type is not known.
+	 *
+	 * <p>
+	 * An element is either text or a message.  A message written with a bean type name starts with the type name field,
+	 * and text never does (its first byte would not be valid UTF-8), so the first tag tells the two apart.
+	 */
+	private Object decodeUntypedElement(ProtobufFieldEntry entry, ClassMeta<?> elType, ProtobufReader is, Object outer) throws IOException, ParseException, ExecutableException {
+		var bytes = is.readLenDelimited();
+		if (! startsWithTypeName(bytes))
+			return decodeString(elType, new String(bytes, UTF_8));
+		var typeName = readTypeName(bytes, is.getMaxLength());
+		var resolved = getClassMeta(typeName, entry.property(), elType);
+		if (resolved == null)
+			throw new ParseException(this, "Unknown bean type name '%s' for type '%s'.", typeName, cn(elType.inner()));
+		var reader = new ProtobufReader(bytes);
+		reader.setMaxLength(ctx.getMaxLength());
+		enterParseDepth();
+		try {
+			return readMessageBody(resolved, reader, outer);
+		} finally {
+			exitParseDepth();
+		}
+	}
+
+	private boolean startsWithTypeName(byte[] bytes) {
+		var r = new ProtobufReader(bytes);
+		try {
+			var tag = r.readTag();
+			return tag != ProtobufReader.EOF && ProtobufReader.fieldNumber(tag) == ctx.getTypeFieldNumber() && ProtobufReader.wireType(tag) == WireType.LEN;
+		} catch (IOException e) {
+			return false;  // Not a message, so the bytes are text.
+		}
+	}
+
+	/** Returns the bean type name carried by the message bytes, or <jk>null</jk> if the message has none. */
+	private String readTypeName(byte[] bytes, int maxLength) throws IOException {
+		var r = new ProtobufReader(bytes);
+		r.setMaxLength(maxLength);
+		long tag;
+		while ((tag = r.readTag()) != ProtobufReader.EOF) {
+			var wt = ProtobufReader.wireType(tag);
+			if (ProtobufReader.fieldNumber(tag) == ctx.getTypeFieldNumber() && wt == WireType.LEN)
+				return r.readString();
+			r.skipField(wt);
+		}
+		return null;
+	}
+
 	@SuppressWarnings({
 		"java:S3776", // Cognitive complexity acceptable for the tag-loop dispatch
 		"java:S6541" // Brain method acceptable for the parse workhorse
 	})
-	private Object readMessage0(ClassMeta<?> type, ProtobufReader is, Object outer) throws IOException, ParseException, ExecutableException {
+	private Object readMessageBody(ClassMeta<?> type, ProtobufReader is, Object outer) throws IOException, ParseException, ExecutableException {
 		if (type.isMap())
 			return readMapMessage(type, is);
 		// A target that is built through a builder is read as its builder, then built.
 		var builder = (BuilderSwap<Object,Object>)type.getBuilderSwap(this);
 		if (nn(builder))
-			return builder.build(this, readMessage0(builder.getBuilderClassMeta(this), is, outer), (ClassMeta<Object>)type);
+			return builder.build(this, readMessageBody(builder.getBuilderClassMeta(this), is, outer), (ClassMeta<Object>)type);
 		var pcm = ctx.getProtobufClassMeta(type);
 		var m = newBeanMap(outer, type.inner());
 
@@ -165,8 +241,10 @@ public class ProtobufParserSession extends InputStreamParserSession {
 					var elSwap = elType == null ? null : elType.getSwap(this);
 					if (elSwap != null)
 						list.add(decodeSwapped(elSwap, elType, is, m.getBean(false)));
-					else if (elType.isBean() || elType.isMap())
+					else if (elType.isBean() || elType.isMap() || ProtobufClassMeta.isPolymorphic(elType))
 						list.add(readMessage(elType, is.readLenDelimitedReader(), m.getBean(false)));
+					else if (elType.isObject())
+						list.add(decodeUntypedElement(entry, elType, is, m.getBean(false)));
 					else
 						list.add(decodeScalar(entry.scalarType(), elType, is));
 				}
@@ -188,7 +266,7 @@ public class ProtobufParserSession extends InputStreamParserSession {
 
 		// An empty Optional is omitted on the wire, so an Optional property that is still unset was empty.
 		m.getMeta().getProperties().values().stream()
-			.filter(pm -> pm.canRead() && pm.canWrite() && ((ClassMeta<?>)pm.getBeanInfo()).isOptional() && m.get(pm.getName()) == null)
+			.filter(pm -> pm.canRead() && pm.canWrite() && pm.getBeanInfo().isOptional() && m.get(pm.getName()) == null)
 			.forEach(pm -> m.put(pm.getName(), Optional.empty()));
 
 		return checkRequired(m).getBean();
@@ -287,7 +365,7 @@ public class ProtobufParserSession extends InputStreamParserSession {
 		var cm = entry.propertyType();
 		try {
 			var converted = convertToType(value, cm);
-			if (((ClassMeta<?>) entry.property().getBeanInfo()).isOptional())
+			if (entry.property().getBeanInfo().isOptional())
 				converted = Optional.ofNullable(converted);
 			entry.property().set(m, entry.name(), converted);
 		} catch (BeanRuntimeException e) {
@@ -370,7 +448,7 @@ public class ProtobufParserSession extends InputStreamParserSession {
 		var swap = cm.getSwap(this);
 		if (swap != null)
 			return decodeSwapped(swap, cm, is, null);
-		if (cm.isBean() || cm.isMap())
+		if (cm.isBean() || cm.isMap() || ProtobufClassMeta.isPolymorphic(cm))
 			return readMessage(cm, is.readLenDelimitedReader(), null);
 		return decodeScalar(ProtobufClassMeta.defaultScalarType(cm), cm, is);
 	}

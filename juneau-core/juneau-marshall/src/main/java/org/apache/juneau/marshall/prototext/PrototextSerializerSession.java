@@ -318,7 +318,7 @@ public class PrototextSerializerSession extends WriterSerializerSession implemen
 					nested = nn(c.iterator().next()) && isNestedCollection(getClassMetaForObject(c.iterator().next()));
 				if (nested) {
 					writeCollection(out, c, cMeta.isCollectionOrArray() ? cMeta : aType, key);
-				} else if (elType.isBean() || elType.isMap()) {
+				} else if ((elType.isBean() || elType.isMap()) && !c.isEmpty()) {
 					if (ctx.useListSyntaxForBeans) {
 						out.scalarField(key);
 						out.listStart();
@@ -460,7 +460,8 @@ public class PrototextSerializerSession extends WriterSerializerSession implemen
 			var firstType = getClassMetaForObject(c.iterator().next());
 			elementIsBeanOrMap = firstType.isBean() || firstType.isMap() || isNestedCollection(firstType);
 		}
-		if (elementIsBeanOrMap) {
+		// An empty collection is always written as an empty list, so it reads back as an empty collection.
+		if (elementIsBeanOrMap && !c.isEmpty()) {
 			if (ctx.useListSyntaxForBeans && nn(fieldName)) {
 				out.scalarField(fieldName);
 				out.listStart();
@@ -504,13 +505,21 @@ public class PrototextSerializerSession extends WriterSerializerSession implemen
 	private void writeStreamable(PrototextWriter out, Object o, ClassMeta<?> sType, String fieldName) throws SerializeException {
 		var elType = sType.getElementType();
 		if (elType.isBean() || elType.isMap()) {
+			var written = Flag.create();
 			forEachStreamableEntry(o, sType, item -> {
+				written.set();
 				out.messageStart(fieldName, ctx.useColonForMessages);
 				indent++;
 				writeCollectionItem(out, item, elType);
 				indent--;
 				out.messageEnd(indent);
 			});
+			// An empty stream is written as an empty list, like any other empty collection.
+			if (written.isUnset()) {
+				out.scalarField(fieldName);
+				out.listStart();
+				out.listEnd().w('\n');
+			}
 		} else if (nn(fieldName)) {
 			out.scalarField(fieldName);
 			out.listStart();

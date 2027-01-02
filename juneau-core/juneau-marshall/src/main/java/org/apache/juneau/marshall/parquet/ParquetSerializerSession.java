@@ -173,6 +173,9 @@ public class ParquetSerializerSession extends OutputStreamSerializerSession impl
 	@Override
 	protected void doWrite(SerializerPipe pipe, Object o) throws IOException, SerializeException {
 		var out = nn(tracer) ? tracer.wrap(pipe.getOutputStream()) : pipe.getOutputStream();
+		rowTypes.clear();
+		typeColumn = null;
+		nullRows = false;
 		var rows = collectBeans(o);
 		if (rows.isEmpty()) {
 			writeEmptyFile(out);
@@ -191,11 +194,34 @@ public class ParquetSerializerSession extends OutputStreamSerializerSession impl
 		// collectBeans() always returns rows whose first element is a BeanMap (bean / collection / array /
 		// single-value roots, all BeanMap-wrapped) or a Map (string-keyed and non-string-keyed map roots),
 		// so those are the only two cases.
-		if (first instanceof BeanMap<?> first2) {
+		if (! rowTypes.isEmpty()) {
+			// Rows that carry a bean type name share one schema: the type column plus the union of the columns of every row type.
+			var types = new ArrayList<ClassMeta<?>>();
+			var samples = new ArrayList<Object>();
+			var seen = new HashSet<Class<?>>();
+			for (var r : rows) {
+				if (isNullPlaceholder(r))
+					continue;
+				var bean = ((BeanMap<?>)r).getBean();
+				if (seen.add(bean.getClass())) {
+					types.add(getClassMetaForObject(bean));
+					samples.add(r);
+				}
+			}
+			schema = new ParquetSchemaBuilder(ctx.getMarshallingContext(), ctx.writeDatesAsTimestamp, ctx.cycleHandling, ctx.maxRecursionDepth, ctx.nativeLogicalTypes).session(this).buildUnionSchema(typeColumn, types, samples);
+			// A null element has no bean type, so a marker column tells it apart from a row whose columns are all null.
+			nullRows = rows.stream().anyMatch(ParquetSerializerSession::isNullPlaceholder);
+			if (nullRows)
+				schema = ParquetSchemaBuilder.withNullRowColumn(schema);
+		} else if (first instanceof BeanMap<?> first2) {
 			var elementType = getClassMetaForObject(first2.getBean());
 			// For collection root: use element type for flat row schema (root.name, root.age).
 			// Each collection element becomes one Parquet row. Avoids list column format issues.
 			schema = new ParquetSchemaBuilder(ctx.getMarshallingContext(), ctx.writeDatesAsTimestamp, ctx.cycleHandling, ctx.maxRecursionDepth, ctx.nativeLogicalTypes).session(this).buildSchema(elementType, first);
+			// A null element leaves every bean column null, so a marker column tells it apart from a bean whose properties are all null.
+			nullRows = ! (first2.getBean() instanceof ValueHolder) && rows.stream().anyMatch(ParquetSerializerSession::isNullPlaceholder);
+			if (nullRows)
+				schema = ParquetSchemaBuilder.withNullRowColumn(schema);
 		} else {
 			var mapFirst = (Map<?,?>) first;
 			if (!(((Map<?,?>) o).keySet().iterator().next() instanceof String)) {
@@ -376,7 +402,7 @@ public class ParquetSerializerSession extends OutputStreamSerializerSession impl
 				return List.of();
 			return collectBeans(inner);
 		}
-		// Parquet has no type-name column, so addRootType must not hide the root's real shape (map, collection or array).
+		// addRootType must not hide the root's real shape (map, collection or array).
 		var sType = getClassMetaForObject(o);
 		if (sType.isMap()) {
 			var m = (Map<?,?>) o;
@@ -427,15 +453,20 @@ public class ParquetSerializerSession extends OutputStreamSerializerSession impl
 				else
 					toUse = swapped;
 				var useType = getClassMetaForObject(toUse);
+				var rowTypeName = useType.isBean() && ! (toUse instanceof ValueHolder) ? getBeanTypeName(this, sType.getElementType(), useType, null) : null;
 				if (useType.isBean() && ! (toUse instanceof ValueHolder)) {
-					// Every row shares the first row's schema, so rows of another bean class would silently lose their own columns.
-					if (rowClass != null && rowClass != useType.inner())
+					// Every row shares the first row's schema, so rows of another bean class would silently lose their own columns,
+					// unless each row names its own type.
+					if (rowTypeName == null && rowClass != null && rowClass != useType.inner())
 						throw new SerializeException("Parquet rows must all be of the same bean type, but found %s and %s", rowClass.getName(), useType.inner().getName());
 					rowClass = useType.inner();
 				}
-				if (useType.isBean())
-					result.add(toBeanMap(toUse));
-				else
+				if (useType.isBean()) {
+					var row = toBeanMap(toUse);
+					if (nn(rowTypeName))
+						nameRowType(row, rowTypeName, useType);
+					result.add(row);
+				} else
 					result.add(toBeanMap(createWrapperBean(toUse)));
 			}
 			return result;
@@ -445,9 +476,23 @@ public class ParquetSerializerSession extends OutputStreamSerializerSession impl
 		}
 		var swapped = applySwap(o, sType);
 		var aType = getClassMetaForObject(swapped);
-		if (aType.isBean())
-			return List.of(toBeanMap(swapped));
+		if (aType.isBean()) {
+			var row = toBeanMap(swapped);
+			var rowTypeName = getBeanTypeName(this, getExpectedRootType(o), aType, null);
+			if (nn(rowTypeName))
+				nameRowType(row, rowTypeName, aType);
+			return List.of(row);
+		}
 		return List.of(toBeanMap(createWrapperBean(swapped)));
+	}
+
+	/** Records the bean type name to write in the type column of a row.  The column is named as the row's own type names it. */
+	private void nameRowType(BeanMap<?> row, String typeName, ClassMeta<?> rowType) throws SerializeException {
+		var column = getBeanTypePropertyName(rowType);
+		if (nn(typeColumn) && ! eq(typeColumn, column))
+			throw new SerializeException("Parquet rows must name their bean type in one column, but '%s' uses '%s' and the other rows use '%s'", rowType.inner().getName(), column, typeColumn);
+		typeColumn = column;
+		rowTypes.put(row, typeName);
 	}
 
 	/** Simple bean for wrapping non-bean values (Map is not convertible to BeanMap). */
@@ -510,6 +555,8 @@ public class ParquetSerializerSession extends OutputStreamSerializerSession impl
 			return writeMapListColumnChunk(out, rows, col, path, true, chunkStart);
 		if (path.endsWith(".key_value.key") && mapListProps.contains(mapPropertyPath(path)))
 			return writeMapListColumnChunk(out, rows, col, path, false, chunkStart);
+		if (isListMapColumnPath(path))
+			return writeListMapColumnChunk(out, rows, col, path, chunkStart);
 		if (path.contains(".list.element"))
 			return writeListColumnChunk(out, rows, col, path, chunkStart);
 		if (isMapKeyValueColumnPath(path) || isMapValueSubColumn(path))
@@ -754,6 +801,9 @@ public class ParquetSerializerSession extends OutputStreamSerializerSession impl
 
 	/** Names of the map properties (row-relative) whose values are lists; see {@link #writeMapListColumnChunk}. */
 	private Set<String> mapListProps = Set.of();
+	private String typeColumn;
+	private boolean nullRows;
+	private final Map<Object,String> rowTypes = new IdentityHashMap<>();
 
 	private static boolean isMapListValuePath(String path) {
 		return path.endsWith(".key_value.value.list.element");
@@ -767,6 +817,125 @@ public class ParquetSerializerSession extends OutputStreamSerializerSession impl
 				result.add(mapPropertyPath(path));
 		}
 		return result;
+	}
+
+	// A map held by a list element (a list of maps, or a list of beans with a map property) uses two repetition levels:
+	// 1 for the list elements and 2 for the map entries.  The definition levels follow the schema, where every group on the
+	// path adds one level: with L property groups above the list and N property groups between the element and the map
+	// (N is 0 when the element is the map itself), a null group above the list is its index (0..L-1), then L=list empty,
+	// L+1=element null, L+2+j=null property j of the element (the last one is the map), L+2+N=map empty,
+	// L+3+N=entry present (key column) or entry with a null value, L+4+N=entry with a value.
+	private static final int LIST_MAP_MAX_REP = 2;
+
+	/**
+	 * Returns true if the row-relative path is a key or value column of a map held by a list element.
+	 *
+	 * <p>
+	 * Only one list level and one map level are supported, and the map must come after the list
+	 * (for example <c>items.list.element.tags.key_value.key</c> or <c>maps.list.element.key_value.value</c>).
+	 *
+	 * @param path The row-relative column path.
+	 * @return <jk>true</jk> if the column belongs to a map inside a list element.
+	 */
+	static boolean isListMapColumnPath(String path) {
+		if (! (path.endsWith(".key_value.key") || path.endsWith(".key_value.value")))
+			return false;
+		var listIdx = path.indexOf(".list.element");
+		var mapIdx = path.indexOf(".key_value.");
+		return listIdx >= 0 && listDepth(path) == 1 && mapIdx == path.lastIndexOf(".key_value.");
+	}
+
+	/**
+	 * Returns the maximum definition level of the key column of a map held by a list element (one more for the value column).
+	 *
+	 * <p>
+	 * Every group and the leaf-side <c>key_value</c> group on the path adds one level, so the level is the number of path segments minus one.
+	 *
+	 * @param path The row-relative path of a key or value column, as accepted by {@link #isListMapColumnPath(String)}.
+	 * @return The key column's maximum definition level.
+	 */
+	static int listMapKeyMaxDef(String path) {
+		return path.split("\\.").length - 1;
+	}
+
+	/**
+	 * Returns the number of property groups above the list of a column accepted by {@link #isListMapColumnPath(String)}.
+	 *
+	 * @param path The row-relative path of a key or value column.
+	 * @return The number of property groups above the list.
+	 */
+	static int listMapPrefixLength(String path) {
+		return path.substring(0, path.indexOf(".list.element")).split("\\.").length;
+	}
+
+	private ColumnChunkMeta writeListMapColumnChunk(OutputStream out, List<?> rows, ParquetSchemaElement col, String path, long chunkStart) throws IOException, SerializeException {
+		var valueColumn = path.endsWith(".key_value.value");
+		var listIdx = path.indexOf(".list.element");
+		var listProp = path.substring(0, listIdx).split("\\.");
+		var mapIdx = path.indexOf(".key_value.");
+		var elementProps = path.substring(listIdx + ".list.element".length(), mapIdx);
+		var elementPath = elementProps.isEmpty() ? new String[0] : elementProps.substring(1).split("\\.");
+		var listDef = listProp.length;
+		var entryDef = listMapKeyMaxDef(path);
+		var mapDef = entryDef - 1;
+		var flattened = new ArrayList<FlattenedEntry>();
+		for (var row : rows) {
+			var list = stepPath(row, listProp);
+			var elements = list == null ? List.of() : toList(list);
+			if (list == null) {
+				flattened.add(new FlattenedEntry(null, firstNullStep(row, listProp), 0));
+			} else if (elements.isEmpty()) {
+				flattened.add(new FlattenedEntry(null, listDef, 0));
+			} else {
+				var elementIdx = 0;
+				for (var element : elements) {
+					var elementRep = elementIdx++ == 0 ? 0 : 1;
+					var unwrapped = unwrapOptional(element);
+					if (unwrapped == null) {
+						flattened.add(new FlattenedEntry(null, listDef + 1, elementRep));
+						continue;
+					}
+					var map = (Map<?,?>)stepPath(unwrapped, elementPath);
+					if (map == null) {
+						flattened.add(new FlattenedEntry(null, listDef + 2 + firstNullStep(unwrapped, elementPath), elementRep));
+					} else if (map.isEmpty()) {
+						flattened.add(new FlattenedEntry(null, mapDef, elementRep));
+					} else {
+						var entryIdx = 0;
+						for (var e : map.entrySet()) {
+							var entryRep = entryIdx++ == 0 ? elementRep : 2;
+							if (! valueColumn) {
+								flattened.add(new FlattenedEntry(mapKeyToStoredString(e.getKey()), entryDef, entryRep));
+							} else {
+								var v = unwrapOptional(e.getValue());
+								flattened.add(new FlattenedEntry(v, v == null ? entryDef : entryDef + 1, entryRep));
+							}
+						}
+					}
+				}
+			}
+		}
+		return writeLeveledColumnChunk(out, col, flattened, valueColumn ? entryDef + 1 : entryDef, LIST_MAP_MAX_REP, chunkStart);
+	}
+
+	/** Returns the index of the first property in {@code parts} whose value is null; the caller has already found that {@link #stepPath} yields null. */
+	private int firstNullStep(Object start, String[] parts) throws SerializeException {
+		var i = 0;
+		var current = unwrapOptional(toBeanMap(start).get(parts[0]));
+		while (current != null)
+			current = unwrapOptional(toBeanMap(current).get(parts[++i]));
+		return i;
+	}
+
+	/** Follows the property names in {@code parts} from {@code start}, returning null as soon as a value on the way is null. */
+	private Object stepPath(Object start, String[] parts) throws SerializeException {
+		Object current = start;
+		for (var i = 0; i < parts.length; i++) {
+			if (current == null)
+				return null;
+			current = toBeanMap(current).get(parts[i]);
+		}
+		return unwrapOptional(current);
 	}
 
 	private ColumnChunkMeta writeMapListColumnChunk(OutputStream out, List<?> rows, ParquetSchemaElement col, String path, boolean valueColumn, long chunkStart) throws IOException, SerializeException {
@@ -1040,6 +1209,10 @@ public class ParquetSerializerSession extends OutputStreamSerializerSession impl
 	}
 
 	private Object getValueByPath(Object row, String path) throws SerializeException {
+		if (nn(typeColumn) && eq(path, typeColumn))
+			return rowTypes.get(row);
+		if (nullRows && eq(path, ParquetSchemaBuilder.NULL_ROW_COLUMN))
+			return isNullPlaceholder(row) ? Boolean.TRUE : null;
 		var parts = path.split("\\.");
 		var seen = Collections.newSetFromMap(new IdentityHashMap<Object,Boolean>());
 		seen.add(row);

@@ -145,13 +145,14 @@ public class HoconParserSession extends ReaderParserSession implements RecordRea
 		};
 	}
 
-	private static boolean isScalarRootType(ClassMeta<?> type) {
+	private boolean isScalarRootType(ClassMeta<?> type) {
 		if (type == null || type.isObject())
 			return false;
 		var t = type;
 		if (t.isOptional() && t.getElementType() != null)
 			t = t.getElementType();
-		return ! (t.isBean() || t.isMap() || t.isObject());
+		// A type swapped to a bean is written as an object, not as a scalar.
+		return ! (t.isBean() || t.isMap() || t.isObject() || nn(getParseBeanMeta(t)));
 	}
 
 	private HoconValue.HoconObject readRootBraceless(HoconTokenizer t) throws IOException, ParseException {
@@ -507,7 +508,7 @@ public class HoconParserSession extends ReaderParserSession implements RecordRea
 		// into recursion and the byte[] swap dispatch above can fire at the right depth.  Other property
 		// shapes (Optional, primitive, bean) still pass through as object() so the lazy-typed conversion
 		// path stays in place.
-		var beanMeta = (type != null && type.isBean()) ? type.getBeanMeta() : null;
+		var beanMeta = getParseBeanMeta(type);
 		var result = switch (val.getType()) {
 			case STRING -> ((HoconValue.HoconString) val).getValue();
 			case NUMBER -> ((HoconValue.HoconNumber) val).getValue();

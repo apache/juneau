@@ -112,29 +112,43 @@ public class IniParserSession extends ReaderParserSession implements RecordReada
 			if (r == null)
 				return null;
 			var sections = readIniContent(r);
-			// A type property in the root section selects the concrete bean class (e.g. an interface or base class target).
-			if (! type.isMap())
-				type = (ClassMeta<T>) resolveSectionType(type, sections.get(""), null, true);
-			if (!type.isBean() && !type.isMap())
-				throw new ParseException(this, "INI format requires bean or Map<String,?> target. Got: %s", type.inner().getName());
-			if (type.isMap()) {
-				var result = buildMapFromSections(sections, findParentPaths(sections), indexDescendants(sections), "");
-				// Section values are untyped maps; bind them to the declared value type (e.g. Map<String,Bean>).
-				var valueType = type.getValueType();
-				if (valueType != null && ! valueType.isObject() && ! JsonMap.class.isAssignableFrom(type.inner())) {
-					for (var e : result.entrySet())
-						e.setValue(convertToMemberType(null, e.getValue(), valueType));
-				}
-				return (T) convertMapToTarget(result, type);
+			// A root type that is swapped to a bean or map is read in its swapped form, then unswapped.
+			var swap = type.isObject() ? null : type.getSwap(this);
+			if (nn(swap)) {
+				var sType = swap.getSwapClassMeta(this);
+				if (sType.isBean() || sType.isMap())
+					return (T) unswap(swap, readRoot(sections, sType), type);
 			}
-			// A bean that is created through a builder is populated on the builder, which then creates the bean.
-			var builder = (BuilderSwap<T,Object>) type.getBuilderSwap(this);
-			var sType = nn(builder) ? builder.getBuilderClassMeta(this) : type;
-			var bm = toBeanMap(sType.newInstance(getOuter()));
-			populateBean(bm, sections, indexDescendants(sections), "");
-			var bean = checkRequired(bm).getBean();
-			return nn(builder) ? builder.build(this, bean, type) : type.cast(bean);
+			return readRoot(sections, type);
 		}
+	}
+
+	@SuppressWarnings({
+		"unchecked" // Type erasure requires cast to T
+	})
+	private <T> T readRoot(Map<String,Map<String,String>> sections, ClassMeta<T> type) throws ParseException, ExecutableException {
+		// A type property in the root section selects the concrete bean class (e.g. an interface or base class target).
+		if (! type.isMap())
+			type = (ClassMeta<T>) resolveSectionType(type, sections.get(""), null, true);
+		if (!type.isBean() && !type.isMap())
+			throw new ParseException(this, "INI format requires bean or Map<String,?> target. Got: %s", type.inner().getName());
+		if (type.isMap()) {
+			var result = buildMapFromSections(sections, findParentPaths(sections), indexDescendants(sections), "");
+			// Section values are untyped maps; bind them to the declared value type (e.g. Map<String,Bean>).
+			var valueType = type.getValueType();
+			if (valueType != null && ! valueType.isObject() && ! JsonMap.class.isAssignableFrom(type.inner())) {
+				for (var e : result.entrySet())
+					e.setValue(convertToMemberType(null, e.getValue(), valueType));
+			}
+			return (T) convertMapToTarget(result, type);
+		}
+		// A bean that is created through a builder is populated on the builder, which then creates the bean.
+		var builder = (BuilderSwap<T,Object>) type.getBuilderSwap(this);
+		var sType = nn(builder) ? builder.getBuilderClassMeta(this) : type;
+		var bm = toBeanMap(sType.newInstance(getOuter()));
+		populateBean(bm, sections, indexDescendants(sections), "");
+		var bean = checkRequired(bm).getBean();
+		return nn(builder) ? builder.build(this, bean, type) : type.cast(bean);
 	}
 
 	/**

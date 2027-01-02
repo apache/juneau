@@ -66,9 +66,14 @@ class JavaPropsTree_Test {
 		assertThrows(IOException.class, () -> tree("", "1", "a", "2"));
 		assertThrows(IOException.class, () -> tree("a[0]", "1", "a", "2"));
 	}
-	@Test void a09_indexGapsRejected() {
-		assertThrows(IOException.class, () -> tree("a[1]", "x"));
-		assertThrows(IOException.class, () -> tree("a[0]", "x", "a[2]", "y"));
+	@Test void a09_indexGaps() throws Exception {
+		// Unmentioned positions are built as empty placeholders.
+		assertEquals(Map.of("a", List.of(Map.of(), "x")), tree("a[1]", "x"));
+		assertEquals(Map.of("a", List.of("x", Map.of(), "y")), tree("a[0]", "x", "a[2]", "y"));
+		// Several leading unmentioned positions (empty inner lists) are allowed.
+		assertEquals(Map.of("a", List.of(Map.of(), Map.of(), "x")), tree("a[2]", "x"));
+		// The unmentioned positions cannot outnumber the entries by more than the slack.
 		assertThrows(IOException.class, () -> tree("a[999999999]", "x"));
+		assertThrows(IOException.class, () -> tree("a[2000]", "x"));
 	}
 }

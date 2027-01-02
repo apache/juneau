@@ -1615,6 +1615,27 @@ public class ParserSession extends MarshallingSession {
 	}
 
 	/**
+	 * Returns the bean metadata that drives property-level parsing (types and type dictionaries) for the specified type.
+	 *
+	 * <p>
+	 * For a type that is swapped to a bean (e.g. a class with an unswap constructor taking a bean), this is the
+	 * metadata of the swapped-to bean, since that is the shape that appears in the input.
+	 * Otherwise, for a bean type this is its own bean metadata.
+	 *
+	 * @param type The type being parsed.
+	 * @return The bean metadata, or <jk>null</jk> if the type is neither a bean nor swapped to a bean.
+	 */
+	protected final BeanMeta<?> getParseBeanMeta(ClassMeta<?> type) {
+		var swap = type.isObject() ? null : type.getSwap(this);
+		if (nn(swap)) {
+			var sType = swap.getSwapClassMeta(this);
+			if (sType.isBean())
+				return sType.getBeanMeta();
+		}
+		return type.isBean() ? type.getBeanMeta() : null;
+	}
+
+	/**
 	 * Invokes the specified swap on the specified object.
 	 *
 	 * @param swap The swap to invoke.

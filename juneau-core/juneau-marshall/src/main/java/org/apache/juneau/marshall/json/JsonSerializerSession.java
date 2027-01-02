@@ -428,10 +428,13 @@ public class JsonSerializerSession extends WriterSerializerSession implements To
 			writeCollection(out, toList(sType.inner(), o), eType);
 		} else if (sType.isNumber() || sType.isBoolean()) {
 			// Non-finite floating-point values have no strict JSON representation.
-			// JSON5 output keeps the NaN/Infinity literals.
-			if (isNonFinite(o) && isNonFiniteRejected())
+			// JSON5 output keeps the NaN/Infinity literals.  With numberStringFallback they are written as strings instead.
+			if (isNonFinite(o) && ctx.isNumberStringFallback() && ! isSimpleAttrs())
+				out.stringValue(o.toString());
+			else if (isNonFinite(o) && isNonFiniteRejected())
 				throw new SerializeException("Non-finite number " + o + " cannot be represented in JSON.");
-			out.append(o);
+			else
+				out.append(o);
 		} else if (sType.isUri() || (nn(pMeta) && pMeta.isUri())) {
 			out.uriValue(o);
 		} else if (sType.isDate()) {

@@ -490,8 +490,11 @@ public class RdfStreamParserSession extends InputStreamParserSession {
 			var value = convertAttrToType(m, r.getURI(), valueType);
 			m.put(uri, value);
 		}
-		for (StmtIterator i = r.listProperties(); i.hasNext();) {
-			var st = i.next();
+		// RDF statements are unordered, so give unsorted maps a repeatable entry order by reading the statements in key order.
+		var statements = r.listProperties().toList();
+		if (! (m instanceof SortedMap))
+			statements.sort(Comparator.comparing(st -> st.getPredicate().getLocalName()));
+		for (var st : statements) {
 			var p = st.getPredicate();
 			var key = p.getLocalName();
 			if (! (eq(key, "root") && p.equals(pRoot))) {

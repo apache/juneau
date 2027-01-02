@@ -260,7 +260,7 @@ public abstract class RoundTripTest_Base extends TestBase {
 
 	/**
 	 * Returns true if the object contains structures Parquet cannot serialize due to inherent format limitations:
-	 * recursive schemas, annotation-based reconstruction, null beans in collections, etc.
+	 * recursive schemas, annotation-based reconstruction, etc.
 	 */
 	private static boolean isParquetIncompatibleBeanOrCollection(Object o) {
 		if (o == null) return false;
@@ -275,16 +275,8 @@ public abstract class RoundTripTest_Base extends TestBase {
 			return true;
 		// Collection containing Class or other incompatible elements
 		if (o instanceof Collection<?> c) {
-			boolean hasNull = false;
-			Object firstNonNull = null;
-			for (var elem : c) {
-				if (elem == null) { hasNull = true; continue; }
-				if (elem instanceof Class || isParquetIncompatibleBeanOrCollection(elem)) return true;
-				if (firstNonNull == null) firstNonNull = elem;
-			}
-			// Parquet cannot encode a null bean in a list (no row-null sentinel in flat schema)
-			if (hasNull && firstNonNull != null && isUserDefinedBeanInstance(firstNonNull))
-				return true;
+			for (var elem : c)
+				if (elem != null && (elem instanceof Class || isParquetIncompatibleBeanOrCollection(elem))) return true;
 		}
 		// Map containing Class keys/values or other incompatible elements
 		if (o instanceof Map<?,?> m) {
@@ -296,26 +288,6 @@ public abstract class RoundTripTest_Base extends TestBase {
 					return true;
 		}
 		return false;
-	}
-
-	/**
-	 * Returns true if the object is a user-defined bean instance (not a scalar, array, collection, or JDK type).
-	 * Used to detect collections of beans that contain null elements, which Parquet cannot encode faithfully.
-	 */
-	private static boolean isUserDefinedBeanInstance(Object o) {
-		if (o == null) return false;
-		var cls = o.getClass();
-		return !cls.isPrimitive()
-			&& !cls.isArray()
-			&& !(o instanceof Number)
-			&& !(o instanceof String)
-			&& !(o instanceof Boolean)
-			&& !(o instanceof Character)
-			&& !(o instanceof Optional)
-			&& !(o instanceof Collection)
-			&& !(o instanceof Map)
-			&& !cls.getName().startsWith("java.")
-			&& !cls.getName().startsWith("javax.");
 	}
 
 	/**

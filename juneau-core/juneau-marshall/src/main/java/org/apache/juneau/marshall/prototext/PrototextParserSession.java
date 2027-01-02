@@ -117,6 +117,10 @@ public class PrototextParserSession extends ReaderParserSession implements Recor
 			}
 			return convertValue(raw, type);
 		}
+		// A root type that is swapped to a bean is read in its swapped form, then unswapped.
+		var swap = type.getSwap(this);
+		if (nn(swap) && swap.getSwapClassMeta(this).isBean())
+			return unswap(swap, convertMapToType(root, swap.getSwapClassMeta(this)), type);
 		return convertMapToType(root, type);
 	}
 

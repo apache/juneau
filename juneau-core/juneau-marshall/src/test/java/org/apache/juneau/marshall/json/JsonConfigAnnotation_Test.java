@@ -47,6 +47,7 @@ class JsonConfigAnnotation_Test extends TestBase {
 	@JsonConfig(
 		addBeanTypes="${X:true}",
 		escapeSolidus="${X:true}",
+		numberStringFallback="${X:true}",
 		validateEnd="${X:true}"
 	)
 	static class A {}
@@ -54,9 +55,11 @@ class JsonConfigAnnotation_Test extends TestBase {
 
 	@Test void a01_basicSerializer() {
 		var al = AnnotationWorkList.of(sr, rstream(a.getAnnotations()));
-		var x = JsonSerializer.create().apply(al).build().getSession();
+		var s = JsonSerializer.create().apply(al).build();
+		var x = s.getSession();
 		check("true", x.isAddBeanTypes());
 		check("true", x.isEscapeSolidus());
+		check("true", s.isNumberStringFallback());
 	}
 
 	@Test void a02_basicParser() {

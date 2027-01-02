@@ -45,15 +45,18 @@ class MsgPackConfigAnnotation_Test extends TestBase {
 	//-----------------------------------------------------------------------------------------------------------------
 
 	 @MsgPackConfig(
-		addBeanTypes="${X:true}"
+		addBeanTypes="${X:true}",
+		numberStringFallback="${X:true}"
 	)
 	static class A {}
 	static ClassInfo a = ClassInfo.of(A.class);
 
 	@Test void a01_basicSerializer() {
 		var al = AnnotationWorkList.of(sr, rstream(a.getAnnotations()));
-		var x = MsgPackSerializer.create().apply(al).build().getSession();
+		var s = MsgPackSerializer.create().apply(al).build();
+		var x = s.getSession();
 		check("true", x.isAddBeanTypes());
+		check("true", s.isNumberStringFallback());
 	}
 
 	@Test void a02_basicParser() {
@@ -71,8 +74,10 @@ class MsgPackConfigAnnotation_Test extends TestBase {
 
 	@Test void a03_noValuesSerializer() {
 		var al = AnnotationWorkList.of(sr, rstream(b.getAnnotations()));
-		var x = MsgPackSerializer.create().apply(al).build().getSession();
+		var s = MsgPackSerializer.create().apply(al).build();
+		var x = s.getSession();
 		check("false", x.isAddBeanTypes());
+		check("false", s.isNumberStringFallback());
 	}
 
 	@Test void a04_noValuesParser() {

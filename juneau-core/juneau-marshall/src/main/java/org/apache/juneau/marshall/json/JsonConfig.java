@@ -97,6 +97,31 @@ public @interface JsonConfig {
 	String escapeSolidus() default "";
 
 	/**
+	 * Write non-finite floating-point numbers as strings.
+	 *
+	 * <p>
+	 * If <js>"true"</js>, <c>NaN</c>, <c>Infinity</c> and <c>-Infinity</c> are written as the strings
+	 * <js>"NaN"</js>, <js>"Infinity"</js> and <js>"-Infinity"</js> instead of throwing an exception.
+	 *
+	 * <ul class='values'>
+	 * 	<li><js>"true"</js>
+	 * 	<li><js>"false"</js> (default)
+	 * </ul>
+	 *
+	 * <h4 class='section'>Notes:</h4><ul>
+	 * 	<li class='note'>
+	 * 		Supports <a class="doclink" href="https://juneau.apache.org/docs/topics/DefaultVarResolver">VarResolver.DEFAULT</a> (e.g. <js>"${C:myConfigVar}"</js>).
+	 * </ul>
+	 *
+	 * <h4 class='section'>See Also:</h4><ul>
+	 * 	<li class='jm'>{@link JsonSerializer.Builder#numberStringFallback()}
+	 * </ul>
+	 *
+	 * @return The annotation value.
+	 */
+	String numberStringFallback() default "";
+
+	/**
 	 * Optional rank for this config.
 	 *
 	 * <p>
