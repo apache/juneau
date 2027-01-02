@@ -50,6 +50,8 @@ final class JavaPropsTree {
 
 	private final Node root = new Node();
 	private int entries;
+	private static final int GAP_SLACK = 1024;
+
 	private int gapBudget;
 	private final Supplier<Map<String,Object>> mapFactory;
 
@@ -115,12 +117,13 @@ final class JavaPropsTree {
 	 * Builds the structure.
 	 *
 	 * @return A {@link Map}, {@link List} or {@link String} (or <jk>null</jk>); an empty map if there were no entries.
-	 * @throws IOException If the unmentioned list positions outnumber the entries.
+	 * @throws IOException If the unmentioned list positions outnumber the entries by more than the fixed slack.
 	 */
 	Object build() throws IOException {
 		if (isEmpty())
 			return mapFactory.get();
-		gapBudget = entries;
+		// Leading empty inner lists leave positions no entry mentions, so allow a fixed slack beyond the entry count.
+		gapBudget = entries + GAP_SLACK;
 		return build(root);
 	}
 

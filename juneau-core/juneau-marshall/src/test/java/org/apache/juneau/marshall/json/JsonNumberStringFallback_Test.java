@@ -49,7 +49,7 @@ class JsonNumberStringFallback_Test extends TestBase {
 		public int i;
 	}
 
-	private static void roundTrip(WriterSerializer s, Parser p) throws Exception {
+	private static void roundTrip(WriterSerializer s, Parser p) {
 		var out = s.write(new Doubles());
 		var d = p.read(out, Doubles.class);
 		assertTrue(Double.isNaN(d.nan));

@@ -242,7 +242,7 @@ class Csv_NestedTypeMarker_Test extends TestBase {
 	// c - Text that looks like notation
 	//====================================================================================================
 
-	private static Object roundTripItem(Object item) throws Exception {
+	private static Object roundTripItem(Object item) {
 		var h = new Holder();
 		h.item = item;
 		return roundTrip(h).item;

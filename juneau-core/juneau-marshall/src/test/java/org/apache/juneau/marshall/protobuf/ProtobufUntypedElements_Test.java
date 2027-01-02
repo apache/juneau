@@ -44,7 +44,7 @@ class ProtobufUntypedElements_Test extends TestBase {
 		public Bag(Object...items) { this.items = new ArrayList<>(Arrays.asList(items)); }
 	}
 
-	private static byte[] write(Object o) throws Exception {
+	private static byte[] write(Object o) {
 		return ProtobufSerializer.create().addBeanTypes().addRootType().build().write(o);
 	}
 

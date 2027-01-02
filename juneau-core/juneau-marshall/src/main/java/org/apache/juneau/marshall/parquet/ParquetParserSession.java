@@ -1769,11 +1769,9 @@ public class ParquetParserSession extends InputStreamParserSession implements Re
 				listMapProps.add(listPropertyPath(rowRelativePath(fullPath)));
 		}
 		for (var fullPath : columnPaths) {
-			if (!isListColumnPath(fullPath))
-				continue;
 			var rowRelPath = rowRelativePath(fullPath);
-			var listProp = listPropertyPath(rowRelPath);
-			if (listMapProps.contains(listProp))
+			var listProp = isListColumnPath(fullPath) ? listPropertyPath(rowRelPath) : null;
+			if (listProp == null || listMapProps.contains(listProp))
 				continue;
 			var suffix = ".list.element.";
 			var suffixStart = listProp.length() + suffix.length();
@@ -1937,6 +1935,7 @@ public class ParquetParserSession extends InputStreamParserSession implements Re
 	}
 
 	/** Builds the map of one list element from the lists of its keys and values, or null when the element has no map. */
+	@SuppressWarnings("java:S1168") // Null means the element has no map, which is different from an empty map.
 	private Map<Object,Object> assembleListMap(List<?> keys, List<?> values) throws ParseException {
 		if (keys == null)
 			return null;

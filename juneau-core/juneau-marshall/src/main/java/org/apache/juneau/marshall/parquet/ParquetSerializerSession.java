@@ -881,37 +881,35 @@ public class ParquetSerializerSession extends OutputStreamSerializerSession impl
 		var flattened = new ArrayList<FlattenedEntry>();
 		for (var row : rows) {
 			var list = stepPath(row, listProp);
+			var elements = list == null ? List.of() : toList(list);
 			if (list == null) {
 				flattened.add(new FlattenedEntry(null, firstNullStep(row, listProp), 0));
-				continue;
-			}
-			var elements = toList(list);
-			if (elements.isEmpty()) {
+			} else if (elements.isEmpty()) {
 				flattened.add(new FlattenedEntry(null, listDef, 0));
-				continue;
-			}
-			var elementIdx = 0;
-			for (var element : elements) {
-				var elementRep = elementIdx++ == 0 ? 0 : 1;
-				var unwrapped = unwrapOptional(element);
-				if (unwrapped == null) {
-					flattened.add(new FlattenedEntry(null, listDef + 1, elementRep));
-					continue;
-				}
-				var map = (Map<?,?>)stepPath(unwrapped, elementPath);
-				if (map == null) {
-					flattened.add(new FlattenedEntry(null, listDef + 2 + firstNullStep(unwrapped, elementPath), elementRep));
-				} else if (map.isEmpty()) {
-					flattened.add(new FlattenedEntry(null, mapDef, elementRep));
-				} else {
-					var entryIdx = 0;
-					for (var e : map.entrySet()) {
-						var entryRep = entryIdx++ == 0 ? elementRep : 2;
-						if (! valueColumn) {
-							flattened.add(new FlattenedEntry(mapKeyToStoredString(e.getKey()), entryDef, entryRep));
-						} else {
-							var v = unwrapOptional(e.getValue());
-							flattened.add(new FlattenedEntry(v, v == null ? entryDef : entryDef + 1, entryRep));
+			} else {
+				var elementIdx = 0;
+				for (var element : elements) {
+					var elementRep = elementIdx++ == 0 ? 0 : 1;
+					var unwrapped = unwrapOptional(element);
+					if (unwrapped == null) {
+						flattened.add(new FlattenedEntry(null, listDef + 1, elementRep));
+						continue;
+					}
+					var map = (Map<?,?>)stepPath(unwrapped, elementPath);
+					if (map == null) {
+						flattened.add(new FlattenedEntry(null, listDef + 2 + firstNullStep(unwrapped, elementPath), elementRep));
+					} else if (map.isEmpty()) {
+						flattened.add(new FlattenedEntry(null, mapDef, elementRep));
+					} else {
+						var entryIdx = 0;
+						for (var e : map.entrySet()) {
+							var entryRep = entryIdx++ == 0 ? elementRep : 2;
+							if (! valueColumn) {
+								flattened.add(new FlattenedEntry(mapKeyToStoredString(e.getKey()), entryDef, entryRep));
+							} else {
+								var v = unwrapOptional(e.getValue());
+								flattened.add(new FlattenedEntry(v, v == null ? entryDef : entryDef + 1, entryRep));
+							}
 						}
 					}
 				}
