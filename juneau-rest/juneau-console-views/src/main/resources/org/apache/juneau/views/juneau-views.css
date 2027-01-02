@@ -411,6 +411,24 @@
 	gap: 0;
 }
 
+/*
+ * The label yields first: in a narrow header it shrinks and ellipsizes instead of pushing the sort control and the
+ * position numeral past the cell edge (a flex item otherwise never shrinks below its content width).  The control and
+ * numeral keep their size, and logical margins keep the row correct on right-to-left pages.
+ */
+table[data-juneau-view] thead th div.dt-column-header,
+table.dataTable thead th div.dt-column-header {
+	min-width: 0;
+	max-width: 100%;
+	box-sizing: border-box;
+}
+table[data-juneau-view] thead th div.dt-column-header .dt-column-title,
+table.dataTable thead th div.dt-column-header .dt-column-title {
+	min-width: 0;
+	overflow: hidden;
+	text-overflow: ellipsis;
+}
+
 /* Label left; magnifier + sort control pushed right (reference spacing: 4px after label, 1px between icons). */
 table[data-juneau-view] thead th div.dt-column-header .dt-column-title,
 table.dataTable thead th div.dt-column-header .dt-column-title {
@@ -1447,7 +1465,9 @@ table[data-juneau-frozen] > tbody > tr.child > td > * {
  */
 .juneau-view-sort-pos {
 	flex: 0 0 auto;
-	margin-inline-start: -2px;
+	min-width: 1ch;
+	text-align: center;
+	margin-inline-start: 0;
 	font-size: 0.75em;
 	font-weight: 600;
 	line-height: 1;
